@@ -26,3 +26,20 @@
 - Arquitetura de combate: componentes de vida/postura, hitbox/hurtbox e `CombatResolver` central (ADR-005).
 - Gerados placeholders de áudio sintéticos para feedback de combate (registrados em ASSET_REGISTRY.md).
 - Harness de testes nativo headless (`tests/run_tests.gd`) com testes unitários de postura e regras de combate.
+
+## 2026-11-04 — Atualização 2 (plataforma, arte, apresentação)
+
+### Decisão de plataforma (criador)
+
+- **Plataforma mínima: Windows 10 22H2 ou superior** (ADR-011). Windows 7/8/8.1 fora do escopo; compatibilidade adicional só com aprovação. Validação em hardware pendente.
+- Atualizados: PRODUCT_DEFINITION, SCOPE, TECHNICAL_DESIGN, PROJECT_RULES, RELEASE_PLAN, decisions/DECISIONS (T3, O24), ARCHITECTURE_DECISIONS (ADR-011; nota no ADR-003).
+- Inconsistência registrada: site ainda anuncia Windows 7 — página deve ser atualizada (RELEASE_PLAN §4).
+
+### Arte e apresentação
+
+- Pixel art gerada programaticamente (`tools/asset_generation/generate_sprites.py`): Neko (8 direções × 13 linhas com espada embutida), Sabu, inimigo de teste, tiles de grama/pedra e rocha — registrados em ASSET_REGISTRY.
+- Sprites integrados ao player, inimigo e arena (animações por estado; seleção de frame por direção/ângulo).
+- **Tela inicial** (`scenes/main/main_menu.tscn`): título, botões iniciar/sair com navegação por teclado/controle; cena principal do projeto.
+- **Sistema de cutscene** provisório (`scenes/cinematics/intro_cutscene.tscn`): sequência de texto com typewriter, retratos, letterbox, avanço (J/E/Enter) e skip (ESC). Roteiro demonstrativo baseado apenas na premissa oficial — não é canon; produção definitiva depende de roteiro aprovado.
+- Fluxo: menu → cutscene (pulável) → arena → ESC volta ao menu.
+- Validação completa reaplicada: import, testes unitários, smoke de combate, runs headless de menu/cutscene/arena — sem erros.
