@@ -19,14 +19,23 @@ const SFX := {
 
 const BAR_WIDTH: float = 28.0
 
+const CELL: int = 24
+# Linhas da spritesheet (tools/asset_generation/generate_sprites.py):
+const ROW_IDLE: int = 0      # 2 frames
+const ROW_WINDUP: int = 2    # 1 frame
+const ROW_ATTACK: int = 3    # 1 frame
+const ROW_HIT: int = 4       # 1 frame (flinch/stagger)
+const ROW_DEATH: int = 5     # 1 frame
+
 @onready var health: HealthComponent = $Health
 @onready var posture: PostureComponent = $Posture
 @onready var hitbox: Hitbox = $Hitbox
-@onready var visual: ColorRect = $Visual
+@onready var visual: Sprite2D = $Visual
 
 var state: State = State.IDLE
 var facing: Vector2 = Vector2.LEFT
 
+var _anim_clock: float = 0.0
 var _state_time: float = 0.0
 var _attack_cooldown_left: float = 0.0
 var _player: Node2D
@@ -64,6 +73,7 @@ func _build_attack() -> AttackData:
 
 
 func _physics_process(delta: float) -> void:
+	_anim_clock += delta
 	_attack_cooldown_left = maxf(_attack_cooldown_left - delta, 0.0)
 	_state_time += delta
 
@@ -92,7 +102,32 @@ func _physics_process(delta: float) -> void:
 			_process_staggered(delta)
 
 	move_and_slide()
+	_update_sprite()
 	queue_redraw()
+
+
+func _update_sprite() -> void:
+	var row := ROW_IDLE
+	var frame := int(_anim_clock * 4.0) % 2
+	match state:
+		State.WINDUP:
+			row = ROW_WINDUP
+			frame = 0
+		State.ATTACK:
+			row = ROW_ATTACK
+			frame = 0
+		State.FLINCHED, State.STAGGERED:
+			row = ROW_HIT
+			frame = 0
+		State.DEAD:
+			row = ROW_DEATH
+			frame = 0
+	visual.region_rect = Rect2(_dir_col(facing) * CELL, (row + frame) * CELL, CELL, CELL)
+
+
+func _dir_col(dir: Vector2) -> int:
+	var angle := wrapf(dir.angle(), 0.0, TAU)
+	return int(round(angle / (PI / 4.0))) % 8
 
 
 func _process_idle(to_player: Vector2) -> void:

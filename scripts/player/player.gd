@@ -21,16 +21,26 @@ const SFX := {
 
 const ACTIONABLE_STATES: Array[State] = [State.IDLE, State.MOVING, State.BLOCKING]
 
+const CELL: int = 24
+# Linhas da spritesheet (gerada por tools/asset_generation/generate_sprites.py):
+const ROW_IDLE: int = 0      # 2 frames
+const ROW_WALK: int = 2      # 4 frames
+const ROW_ATTACK: int = 6    # 3 frames
+const ROW_BLOCK: int = 9     # 1 frame
+const ROW_DODGE: int = 10    # 1 frame
+const ROW_HIT: int = 11      # 1 frame (usado também em stagger)
+const ROW_DEATH: int = 12    # 1 frame
+
 @onready var health: HealthComponent = $Health
 @onready var posture: PostureComponent = $Posture
 @onready var hitbox: Hitbox = $Hitbox
-@onready var visual: ColorRect = $Visual
-@onready var sword_pivot: Node2D = $SwordPivot
+@onready var visual: Sprite2D = $Visual
 @onready var camera: Camera2D = $Camera2D
 
 var state: State = State.IDLE
 var facing: Vector2 = Vector2.DOWN
 
+var _anim_clock: float = 0.0
 var _state_time: float = 0.0
 var _parry_window_elapsed: float = 0.0
 var _dodge_direction: Vector2 = Vector2.DOWN
@@ -54,10 +64,11 @@ func _ready() -> void:
 	_current_attack = _build_basic_attack()
 	hitbox.attack = _current_attack
 	hitbox.end_attack()
-	_update_sword()
+	_update_sprite()
 
 
 func _physics_process(delta: float) -> void:
+	_anim_clock += delta
 	_dodge_cooldown_left = maxf(_dodge_cooldown_left - delta, 0.0)
 	_attack_buffer_left = maxf(_attack_buffer_left - delta, 0.0)
 	_dodge_buffer_left = maxf(_dodge_buffer_left - delta, 0.0)
@@ -98,7 +109,7 @@ func _physics_process(delta: float) -> void:
 			_process_staggered(delta)
 
 	move_and_slide()
-	_update_sword()
+	_update_sprite()
 
 
 # --- Estados livres -------------------------------------------------------
@@ -335,11 +346,39 @@ func _snap_eight_directions(v: Vector2) -> Vector2:
 	return Vector2.RIGHT.rotated(sector * (PI / 4.0))
 
 
-func _update_sword() -> void:
-	sword_pivot.rotation = facing.angle()
-	var reaching := state == State.ATTACKING and _state_time >= CombatDefaults.ATTACK_STARTUP \
-		and _state_time < CombatDefaults.ATTACK_STARTUP + CombatDefaults.ATTACK_ACTIVE
-	sword_pivot.position = facing * (14.0 if reaching else 10.0)
+func _update_sprite() -> void:
+	var row := ROW_IDLE
+	var frame := 0
+	match state:
+		State.IDLE:
+			row = ROW_IDLE
+			frame = int(_anim_clock * 3.0) % 2
+		State.MOVING:
+			row = ROW_WALK
+			frame = int(_anim_clock * 8.0) % 4
+		State.ATTACKING:
+			row = ROW_ATTACK
+			if _state_time < CombatDefaults.ATTACK_STARTUP:
+				frame = 0
+			elif _state_time < CombatDefaults.ATTACK_STARTUP + CombatDefaults.ATTACK_ACTIVE:
+				frame = 1
+			else:
+				frame = 2
+		State.BLOCKING, State.PARRY_WINDOW:
+			row = ROW_BLOCK
+		State.DODGING:
+			row = ROW_DODGE
+		State.HIT, State.STAGGERED:
+			row = ROW_HIT
+		State.DEAD:
+			row = ROW_DEATH
+	visual.region_rect = Rect2(_dir_col(facing) * CELL, (row + frame) * CELL, CELL, CELL)
+
+
+## Coluna da spritesheet para a direção atual (E, SE, S, SW, W, NW, N, NE).
+func _dir_col(dir: Vector2) -> int:
+	var angle := wrapf(dir.angle(), 0.0, TAU)
+	return int(round(angle / (PI / 4.0))) % 8
 
 
 func _flash_visual(color: Color) -> void:

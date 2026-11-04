@@ -31,9 +31,18 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 | `assets/audio/sfx/enemy_telegraph.wav` | Aviso ascendente | Telegraph de ataque inimigo |
 | `assets/audio/sfx/enemy_hit.wav` | Impacto pesado | Acerto inimigo em Neko |
 
-## 2.2. Visual — placeholders programáticos
+## 2.2. Visual — pixel art gerada programaticamente
 
-O protótipo não contém arquivos de imagem: personagens, cenário e efeitos usam nós Godot programáticos (ColorRect/formas), conforme política da ART_BIBLE.md seção 6. Substituir por sprites reais conforme o pipeline de arte produzir assets.
+**Origem:** gerada por `tools/asset_generation/generate_sprites.py` (Python stdlib, desenho pixel a pixel, sem conteúdo de terceiros), 04/11/2026. Placeholders de qualidade para o protótipo — **não** são a direção visual final (ART_BIBLE.md seção 6).
+
+| Arquivo | Descrição | Uso |
+|---|---|---|
+| `assets/sprites/neko_sheet.png` | Neko: 8 direções × 13 linhas (idle 2, walk 4, ataque 3, bloqueio, esquiva, dano, morte), células 24×24 | Player |
+| `assets/sprites/sabu_sheet.png` | Sabu: 8 direções × 4 linhas (idle 2, talk 2), células 24×24 | Cutscene (retrato) |
+| `assets/sprites/enemy_sheet.png` | Inimigo de teste: 8 direções × 6 linhas (idle 2, windup, ataque, dano, morte), células 24×24 | TestEnemy |
+| `assets/sprites/tile_grass.png` | Tile 16×16 de grama, sem emenda | Arena (piso) |
+| `assets/sprites/tile_wall.png` | Tile 16×16 de pedra (tijolos) | Arena (paredes) |
+| `assets/sprites/rock.png` | Rocha 44×44 | Arena (obstáculos) |
 
 # 3. Estrutura de registro para assets futuros
 
