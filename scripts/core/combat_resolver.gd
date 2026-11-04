@@ -1,0 +1,73 @@
+class_name CombatResolver
+extends RefCounted
+
+## Regras compartilhadas de resolução de combate (ADR-005).
+## A regra do parry perfeito existe APENAS aqui — nunca duplicá-la por
+## entidade (TECHNICAL_DESIGN.md 8.3, PROJECT_RULES.md 6).
+##
+## Interface esperada do defensor (duck typing documentada):
+##   is_invulnerable() -> bool
+##   get_defense_state() -> int (DefenseState)
+##   get_parry_window_elapsed() -> float
+##   posture -> PostureComponent
+##   health -> HealthComponent
+##   on_hit_taken(attack: AttackData, attacker: Node)   [opcional]
+## O atacante pode implementar on_attack_parried(perfect: bool)  [opcional]
+
+enum Outcome { EVADED, PERFECT_PARRY, PARRY, BLOCK, HIT }
+enum DefenseState { NONE, BLOCKING, PARRY_WINDOW }
+
+
+## Determina o resultado de um acerto com base no estado defensivo atual
+## do defensor. Função pura — testável isoladamente.
+static func resolve_attack(attack: AttackData, invulnerable: bool, defense_state: int, parry_elapsed: float) -> int:
+	if invulnerable:
+		return Outcome.EVADED
+	if attack.unblockable:
+		return Outcome.HIT
+	match defense_state:
+		DefenseState.PARRY_WINDOW:
+			if parry_elapsed > CombatDefaults.PARRY_WINDOW:
+				# Janela esgotada sem transição de estado: parry falhou.
+				return Outcome.HIT
+			if not attack.parryable:
+				return Outcome.HIT
+			if parry_elapsed <= CombatDefaults.PERFECT_PARRY_WINDOW:
+				return Outcome.PERFECT_PARRY
+			return Outcome.PARRY
+		DefenseState.BLOCKING:
+			return Outcome.BLOCK
+		_:
+			return Outcome.HIT
+
+
+## Aplica o resultado a defensor e atacante via componentes.
+## Regra confirmada (G3): parry perfeito NÃO consome a postura do defensor
+## e REDUZ a postura do atacante.
+static func apply_outcome(defender: Node, attacker: Node, attack: AttackData, outcome: int) -> Dictionary:
+	var result := {
+		"outcome": outcome,
+		"damage_dealt": 0.0,
+		"posture_damage_dealt": 0.0,
+	}
+	match outcome:
+		Outcome.EVADED:
+			pass
+		Outcome.PERFECT_PARRY:
+			if attacker != null and attacker.get("posture") != null:
+				attacker.posture.add_damage(CombatDefaults.PERFECT_PARRY_ENEMY_POSTURE_DAMAGE)
+				result["posture_damage_dealt"] = CombatDefaults.PERFECT_PARRY_ENEMY_POSTURE_DAMAGE
+			if attacker != null and attacker.has_method("on_attack_parried"):
+				attacker.on_attack_parried(true)
+		Outcome.PARRY:
+			defender.posture.add_damage(CombatDefaults.PARRY_POSTURE_COST)
+			result["posture_damage_dealt"] = CombatDefaults.PARRY_POSTURE_COST
+		Outcome.BLOCK:
+			defender.posture.add_damage(attack.posture_damage)
+			result["posture_damage_dealt"] = attack.posture_damage
+		Outcome.HIT:
+			defender.health.take_damage(attack.damage)
+			result["damage_dealt"] = attack.damage
+			if defender.has_method("on_hit_taken"):
+				defender.on_hit_taken(attack, attacker)
+	return result

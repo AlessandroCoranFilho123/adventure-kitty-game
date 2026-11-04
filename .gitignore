@@ -1,0 +1,20 @@
+# Godot 4 cache/imports gerados
+.godot/
+
+# Exportações
+export/
+export.cfg
+export_credentials.cfg
+
+# Sistema operacional
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Python (ferramentas internas)
+__pycache__/
+*.pyc
+
+# Arquivos temporários
+*.tmp
+*.bak
