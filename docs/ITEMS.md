@@ -1,0 +1,104 @@
+# Adventure Kitty — Items
+
+> **Projeto:** Adventure Kitty
+> **Documento:** Items
+> **Versão:** 1.0
+> **Última atualização:** 04/11/2026
+> **Status:** Regras confirmadas + catálogo indefinido
+> **Referências:** GDD.md, GAME_BALANCE.md, TECHNICAL_DESIGN.md
+
+---
+
+# 1. Objetivo
+
+Este documento define as regras de itens de Adventure Kitty. O catálogo de itens ainda não existe.
+
+# 2. Regras confirmadas
+
+**Status: CONFIRMED**
+
+| Regra | Definição |
+|---|---|
+| Inventário | Sem limite fixo de slots; uma entrada por tipo de item; quantidades acumuláveis |
+| Crafting | Não existirá |
+| Consumíveis | Não fazem parte do escopo inicial |
+| Kibble | Moeda do jogo, representada por grãos de ração |
+| Itens vendáveis | Definidos por item (permissão de venda nos dados do item) |
+| Identificadores | IDs estáveis independentes do nome traduzido |
+| Save/load | Inventário e quantidades devem sobreviver a salvamento |
+
+# 3. Itens conhecidos
+
+## 3.1. Kibble
+
+**Status: CONFIRMED**
+
+- Moeda principal do jogo.
+- Fontes: quebrar vegetação, resolver puzzles, abrir baús, completar missões secundárias, descobrir recompensas.
+- Usos: lojas (itens, equipamentos, melhorias de vida, mapas).
+- Perda de ~5% ao morrer (GAME_BALANCE.md).
+- Representação consistente na UI e no inventário.
+
+## 3.2. Folha seca
+
+**Status: CONFIRMED — exemplo de item vendável**
+
+- Coletada ao cortar ou quebrar vegetação.
+- Pode ser vendida a mercadores.
+- Serve como exemplo do padrão de itens vendáveis.
+
+## 3.3. Sachês místicos
+
+**Status: CONFIRMED**
+
+- Dez artefatos sagrados, um por reino.
+- Itens de progressão narrativa central, não itens de inventário convencionais.
+- Não podem ser vendidos, perdidos ao morrer ou descartados.
+
+## 3.4. Mapas
+
+**Status: CONFIRMED**
+
+- Itens compráveis em lojas.
+- Desbloqueiam a visualização da área correspondente na interface do mapa.
+- Não são necessários para explorar (LEVEL_DESIGN.md).
+
+# 4. Categorias propostas
+
+**Status: PROPOSED**
+
+| Categoria | Exemplos previstos |
+|---|---|
+| Armas | Espada (inicial); machado (futuro) |
+| Equipamentos | Itens que influenciam defesa, dano ou vida |
+| Ferramentas de exploração | Itens que liberam áreas inacessíveis |
+| Itens de missão | Objetos de missões secundárias |
+| Itens vendáveis | Folha seca e similares |
+| Mapas | Mapas de áreas e reinos |
+| Melhorias permanentes | Aumentos de vida, dano e defesa |
+
+A classificação final acompanhará os itens efetivamente criados.
+
+# 5. Estrutura de dados
+
+**Status: CONFIRMED — diretrizes**
+
+- Itens definidos como Resources data-driven, com ID estável (`item_dry_leaf`, `item_kibble`, `map_kingdom_01`).
+- Campos mínimos por item: ID, categoria, nome (localizável), descrição (localizável), empilhável (sim/não), quantidade máxima (quando aplicável), permissão de venda e preço base.
+- Dados de item não devem ser duplicados em múltiplos scripts.
+- Segurança numérica: quantidades com limites definidos e tratamento seguro de overflow.
+
+# 6. Equipamentos
+
+**Status: CONFIRMED — existência; sistema detalhado OPEN**
+
+- Equipamentos serão comprados, encontrados ou recebidos como recompensa.
+- Equipamentos raros ou melhores devem vir principalmente por compra (podem existir exceções).
+- Podem influenciar defesa, dano, vida e outros atributos aprovados.
+- **OPEN:** slots, categorias definitivas e sistema de modificadores.
+
+# 7. Regras de manutenção
+
+1. Todo item novo entra neste documento com ficha completa e ID estável.
+2. Não implementar consumíveis ou crafting sem aprovação explícita.
+3. Permissões de venda ficam nos dados do item, não em lógica de loja espalhada.

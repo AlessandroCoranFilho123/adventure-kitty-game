@@ -1,0 +1,113 @@
+# Adventure Kitty — Game Balance
+
+> **Projeto:** Adventure Kitty
+> **Documento:** Game Balance
+> **Versão:** 1.0
+> **Última atualização:** 04/11/2026
+> **Status:** Restrições confirmadas + valores indefinidos
+> **Referências:** GDD.md, SCOPE.md, ENEMIES.md, BOSSES.md
+
+---
+
+# 1. Objetivo
+
+Este documento centraliza as regras de balanceamento de Adventure Kitty. Valores numéricos definitivos não foram aprovados: este documento registra as restrições confirmadas, as variáveis a balancear e os valores provisórios do protótipo técnico.
+
+# 2. Regras de balanceamento confirmadas
+
+**Status: CONFIRMED**
+
+| Regra | Definição |
+|---|---|
+| Parry perfeito | Não consome a postura de Neko; reduz a postura do inimigo |
+| Postura | Mecânica central do combate, presente em Neko e inimigos; defesa passiva não pode ser a estratégia dominante |
+| Perda de Kibble ao morrer | Aproximadamente **5%** do Kibble acumulado (valor ajustável em balanceamento) |
+| Penalidade de morte | Afeta apenas Kibble; nunca armas, equipamentos, melhorias permanentes ou sachês |
+| Chefes opcionais | Concedem melhorias permanentes de vida e defesa |
+| Campanha sem opcionais | Deve permanecer concluível sem os chefes opcionais |
+| Dificuldade | Única; recompensa aprendizado, observação, domínio do combate e exploração |
+| Checkpoints | Frequentes; reduzem frustração sem eliminar o valor de sobreviver aos encontros |
+| Mapas | Compráveis; a ausência de mapa não pode impedir a progressão obrigatória |
+| Cura | **OPEN** — sistema indefinido (alternativas em GDD.md 6.2) |
+
+Não confundir dificuldade única com dificuldade excessiva.
+
+# 3. Variáveis a balancear
+
+O projeto deve documentar e testar:
+
+**Combate**
+- Vida, dano e defesa de Neko.
+- Vida, dano e postura dos inimigos e chefes.
+- Dano de postura de ataques, parrys e parrys perfeitos.
+- Recuperação de postura (jogador e inimigos).
+- Duração de janelas: parry, parry perfeito, esquiva, i-frames.
+- Duração de ataques (startup, active, recovery).
+- Knockback e stun.
+- Ataques não bloqueáveis e não parryáveis.
+
+**Economia**
+- Recompensas de Kibble por fonte (vegetação, puzzles, baús, missões).
+- Preços de lojas: itens, equipamentos, melhorias de vida, mapas.
+- Preço de venda de itens (ex.: folha seca).
+- Custo de morte (percentual de Kibble).
+- Ritmo de acúmulo versus progressão de preços.
+
+**Progressão**
+- Ganhos de vida e defesa por melhorias permanentes e chefes opcionais.
+- Impacto das melhorias opcionais sobre a dificuldade do restante da campanha.
+
+Nenhum valor definitivo deve ser atribuído sem testes.
+
+# 4. Valores provisórios do protótipo técnico
+
+**Status: PROPOSED — implementação provisória, não balanceamento final**
+
+Os valores abaixo existem apenas para tornar o protótipo jogável e testável. Estão centralizados em `scripts/core/combat_defaults.gd` e são fáceis de ajustar.
+
+| Parâmetro | Valor provisório | Observação |
+|---|---|---|
+| Vida de Neko | 100 | |
+| Postura de Neko | 100 | Recuperação contínua fora de pressão |
+| Vida do inimigo de teste | 40 | |
+| Postura do inimigo de teste | 80 | |
+| Dano do ataque básico | 10 | Espada |
+| Dano de postura do ataque | 10 | |
+| Dano do ataque inimigo | 12 | |
+| Dano de postura do ataque inimigo | 15 | Aplicado em bloqueio também |
+| Bloqueio | Zera dano de vida; transfere pressão de postura | |
+| Parry (janela normal) | 0,25 s | Sem dano de vida; pequeno custo de postura |
+| Parry perfeito (janela) | 0,12 s iniciais da janela de parry | Postura de Neko intacta; dano de postura ao inimigo |
+| Esquiva | 0,30 s, i-frames 0,18 s | Distância ~90 px |
+| Quebra de postura | Stagger temporário + vulnerabilidade | Regras definitivas ainda OPEN |
+| Recuperação de postura | Após 1 s sem dano de postura | Valor provisório |
+
+Esses valores devem ser ajustados por playtest. O objetivo do protótipo é validar a sensação do combate, não o balanceamento final.
+
+# 5. Diretrizes de balanceamento
+
+**Status: CONFIRMED — princípios**
+
+- Combate justo e legível; ataques com telegraphs compreensíveis.
+- Recompensa por habilidade: parrys perfeitos devem valer a pena.
+- Progressão perceptível sem grind obrigatório.
+- Economia equilibrada: Kibble obtido por exploração e combate deve ser suficiente sem repetição artificial.
+- A campanha deve ser concluível por jogadores que ignoram conteúdo opcional.
+- Balanceamento construído para a dificuldade única.
+
+# 6. Processo
+
+1. Alterar valores apenas em `combat_defaults.gd` / Resources de dados.
+2. Registrar alterações relevantes neste documento.
+3. Validar por playtest e pelos testes automatizados aplicáveis.
+4. Não considerar um valor definitivo sem sessão de testes documentada.
+
+# 7. Em aberto
+
+**Status: OPEN**
+
+- Sistema de cura e seu custo no balanceamento.
+- Valores definitivos de todas as variáveis da seção 3.
+- Percentual definitivo de perda de Kibble.
+- Recompensas numéricas dos chefes opcionais.
+- Diferenças numéricas entre armas (espada agora; machado futuro).

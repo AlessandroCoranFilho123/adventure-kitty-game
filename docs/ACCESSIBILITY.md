@@ -1,0 +1,67 @@
+# Adventure Kitty — Accessibility
+
+> **Projeto:** Adventure Kitty
+> **Documento:** Accessibility
+> **Versão:** 1.0
+> **Última atualização:** 04/11/2026
+> **Status:** Requisitos confirmados + implementação gradual
+> **Referências:** GDD.md, UI_UX.md, GAME_BALANCE.md
+
+---
+
+# 1. Objetivo
+
+Este documento define os requisitos de acessibilidade de Adventure Kitty. O público-alvo inclui jogadores casuais e jovens; acessibilidade não reduz a qualidade do jogo — ela amplia quem consegue apreciá-lo.
+
+# 2. Princípios
+
+**Status: CONFIRMED**
+
+- Dificuldade única não significa acessibilidade ausente: o balanceamento para uma única experiência deve incluir recursos que facilitem aprendizado sem remover desafio.
+- Informações de combate devem ser compreensíveis por múltiplos canais (visual, sonoro, espacial).
+- Opções de acessibilidade não devem ser substitutas de dificuldade: elas ajustam apresentação e controle, não o desafio em si.
+- O jogo pode ser pausado a qualquer momento.
+
+# 3. Requisitos confirmados
+
+**Status: CONFIRMED — requisitos; implementação gradual**
+
+| Requisito | Área |
+|---|---|
+| Controles independentes de áudio (Master, Music, SFX, Ambience) | Áudio |
+| Opção de silenciar canais individualmente | Áudio |
+| Legendas em diálogos e cenas | Narrativa |
+| Texto legível (tamanho e contraste adequados à identidade visual) | UI |
+| Telegraphs visuais claros para todos os ataques | Combate |
+| Informações não dependentes exclusivamente de cor | Combate/UI |
+| Remapeamento de teclado, quando viável | Controles |
+| Suporte a controles (gamepad) | Controles |
+| Redução de screen shake, quando viável | Efeitos |
+| Redução de flashes, quando viável | Efeitos |
+| Pausa disponível em jogo | Sistema |
+| Checkpoints frequentes (GAME_BALANCE.md/LEVEL_DESIGN.md) | Progressão |
+
+# 4. Requisitos propostos
+
+**Status: PROPOSED**
+
+- Modo de alto contraste para elementos de combate.
+- Opção de aumentar tamanho da fonte.
+- Indicadores direcionais adicionais para ataques em oito direções.
+- Modo de cores alternativo para daltônicos (postura/vida com formas distintas).
+- Ajuste de velocidade de texto.
+
+# 5. Controles
+
+**Status: OPEN — mapeamento definitivo**
+
+- O mapeamento final de teclado e controles não está aprovado.
+- O sistema de entrada deve usar o Input Map da Godot, com remapeamento avaliado no escopo de acessibilidade (TECHNICAL_DESIGN.md, seção 15).
+- Movimentação em oito direções deve ser acessível tanto no stick analógico quanto no teclado.
+- Ações previstas: mover, ataque básico, ataque carregado, ataque à distância, bloqueio/parry, esquiva, interagir, inventário, mapa, pausa.
+
+# 6. Regras de manutenção
+
+1. Cada tela nova deve ser avaliada contra os requisitos da seção 3.
+2. Efeitos visuais novos (flash, shake) devem prever opção de redução.
+3. Requisitos propostos só se tornam obrigatórios com aprovação.
