@@ -1,0 +1,580 @@
+# Adventure Kitty — Development Roadmap
+
+> **Projeto:** Adventure Kitty  
+> **Documento:** Development Roadmap  
+> **Versão:** 1.0  
+> **Última atualização:** 04/11/2026  
+> **Status:** Planejamento  
+> **Referências:** PRODUCT_DEFINITION.md, GDD.md, SCOPE.md, PROJECT_RULES.md
+
+---
+
+# 1. Objetivo
+
+Este documento organiza o desenvolvimento de Adventure Kitty em fases sequenciais.
+
+O roadmap estabelece:
+- Ordem de implementação.
+- Objetivos de cada fase.
+- Entregáveis.
+- Dependências.
+- Critérios de conclusão.
+- Pontos de validação.
+
+O projeto não possui prazo obrigatório.
+
+As fases serão concluídas com base em critérios técnicos e de qualidade, não em datas arbitrárias.
+
+# 2. Estratégia de desenvolvimento
+
+Adventure Kitty será desenvolvido utilizando uma abordagem incremental.
+
+A estratégia será:
+
+1. Validar as mecânicas fundamentais.
+2. Validar a arquitetura.
+3. Construir uma experiência representativa.
+4. Consolidar os sistemas.
+5. Produzir o conteúdo da campanha.
+6. Integrar e testar o jogo completo.
+7. Preparar a distribuição comercial.
+
+A produção de conteúdo em larga escala não deverá começar antes da validação dos sistemas fundamentais.
+
+# 3. Visão geral das fases
+
+| Fase | Nome | Resultado esperado |
+|---|---|---|
+| 0 | Foundation | Documentação e ambiente preparados |
+| 1 | Core Prototype | Movimento e combate validados |
+| 2 | Gameplay Expansion | Sistemas fundamentais integrados |
+| 3 | Vertical Slice | Pequena experiência representativa |
+| 4 | Production Foundation | Ferramentas e pipeline de produção |
+| 5 | World Production | Produção dos dez reinos |
+| 6 | Campaign Integration | Campanha completa e integrada |
+| 7 | Alpha | Jogo completo, ainda em refinamento |
+| 8 | Beta | Conteúdo congelado e estabilização |
+| 9 | Release Candidate | Versão candidata ao lançamento |
+| 10 | Launch | Distribuição comercial |
+
+# 4. Fase 0 — Foundation
+
+<badge color="success">Primeira fase</badge>
+
+## Objetivo
+
+Preparar a estrutura de desenvolvimento antes da implementação de sistemas complexos.
+
+## Tarefas
+
+### Documentação
+- [x] Criar `PRODUCT_DEFINITION.md`.
+- [x] Criar `GDD.md`.
+- [x] Criar `SCOPE.md`.
+- [x] Criar `PROJECT_RULES.md`.
+- [x] Criar `ROADMAP.md`.
+- [x] Criar `TECHNICAL_DESIGN.md`.
+- [x] Criar estrutura inicial de documentação complementar (`NARRATIVE.md`, `CHARACTERS.md`, `KINGDOMS.md`, `ART_BIBLE.md`, `AUDIO_BIBLE.md`, `GAME_BALANCE.md`, `LEVEL_DESIGN.md`, `ENEMIES.md`, `BOSSES.md`, `ITEMS.md`, `QUESTS.md`, `UI_UX.md`, `ACCESSIBILITY.md`, `TEST_PLAN.md`, `ASSET_REGISTRY.md`, `THIRD_PARTY_LICENSES.md`, `RELEASE_PLAN.md`, `ARCHITECTURE_DECISIONS.md`, `decisions/DECISIONS.md`, `AGENTS.md`).
+
+### Ambiente
+- [ ] Configurar projeto Godot.
+- [ ] Confirmar versão da engine.
+- [ ] Configurar Git.
+- [ ] Criar `.gitignore`.
+- [ ] Definir estrutura inicial de pastas.
+- [ ] Configurar resolução de teste.
+- [ ] Configurar controles.
+- [ ] Criar cena inicial.
+- [ ] Validar execução de uma build Windows.
+
+## Critérios de conclusão
+
+- Projeto abre corretamente.
+- Estrutura inicial está organizada.
+- Git está funcional.
+- Documentação fundamental está disponível.
+- Não existem dependências desnecessárias.
+
+# 5. Fase 1 — Core Prototype
+
+## Objetivo
+
+Validar o movimento e o combate de Neko.
+
+Esta é a fase de maior prioridade técnica.
+
+## Tarefas
+
+### Movimento
+- [ ] Movimento em oito direções.
+- [ ] Normalização diagonal.
+- [ ] Colisões.
+- [ ] Controle de velocidade.
+- [ ] Animações direcionais.
+
+### Combate
+- [ ] Ataque básico.
+- [ ] Hitboxes.
+- [ ] Hurtboxes.
+- [ ] Sistema de dano.
+- [ ] Bloqueio.
+- [ ] Parry.
+- [ ] Parry perfeito.
+- [ ] Esquiva.
+- [ ] I-frames.
+- [ ] Sistema de postura.
+- [ ] Recuperação de postura.
+- [ ] Quebra de postura.
+- [ ] Stagger.
+
+### Inimigo de teste
+- [ ] Movimento básico.
+- [ ] Detecção do jogador.
+- [ ] Telegraph.
+- [ ] Ataque.
+- [ ] Recebimento de dano.
+- [ ] Recebimento de parry.
+- [ ] Quebra de postura.
+- [ ] Morte.
+
+### Feedback
+- [ ] Efeitos de impacto.
+- [ ] Feedback de bloqueio.
+- [ ] Feedback de parry.
+- [ ] Feedback de parry perfeito.
+- [ ] Feedback de quebra de postura.
+- [ ] Efeitos sonoros básicos.
+
+## Critérios de conclusão
+
+- Combate funciona de maneira consistente.
+- Parry e parry perfeito possuem comportamentos distintos.
+- A postura funciona para jogador e inimigos.
+- Os ataques são legíveis.
+- As colisões correspondem ao comportamento esperado.
+- Não existem erros críticos conhecidos.
+
+**Gate:** não avançar para a produção da Vertical Slice sem validar o combate.
+
+# 6. Fase 2 — Gameplay Expansion
+
+## Objetivo
+
+Transformar o protótipo de combate em uma base de gameplay mais completa.
+
+## Tarefas
+
+### Jogador
+- [ ] Consolidar máquina de estados.
+- [ ] Implementar vida.
+- [ ] Implementar recebimento de dano.
+- [ ] Implementar morte.
+- [ ] Implementar recuperação após combate.
+- [ ] Integrar animações definitivas de teste.
+
+### Inimigos
+- [ ] Criar arquitetura reutilizável.
+- [ ] Criar variações de comportamento.
+- [ ] Implementar diferentes padrões de ataque.
+- [ ] Implementar estados de combate.
+- [ ] Testar diferentes configurações de postura.
+
+### Ambiente
+- [ ] Criar colisões ambientais.
+- [ ] Criar obstáculos.
+- [ ] Criar arena de combate.
+- [ ] Criar elementos interativos básicos.
+
+### Sistemas
+- [ ] Criar sistema de interação.
+- [ ] Criar sistema de dano reutilizável.
+- [ ] Criar sistema de feedback.
+- [ ] Definir estratégia de dados de inimigos.
+
+## Critérios de conclusão
+
+- Sistemas fundamentais possuem responsabilidades claras.
+- Inimigos podem ser criados sem duplicação excessiva.
+- Combate funciona em diferentes configurações de arena.
+- O código pode ser expandido sem reescritas constantes.
+
+# 7. Fase 3 — Vertical Slice
+
+## Objetivo
+
+Construir uma pequena experiência que represente a qualidade pretendida para o jogo completo.
+
+## Conteúdo
+
+- Neko.
+- Sabu.
+- Um NPC adicional.
+- Uma pequena região explorável.
+- Um conjunto limitado de inimigos.
+- Um chefe ou mini-chefe.
+- Uma dungeon ou área de desafio.
+- Um puzzle.
+- Um segredo.
+- Uma pequena missão.
+- Kibble.
+- Uma loja.
+- Um equipamento.
+- Uma melhoria permanente.
+- Interface básica.
+- Sistema de salvamento.
+- Música e efeitos sonoros.
+
+## Tarefas
+
+- [ ] Implementar diálogos.
+- [ ] Implementar interações.
+- [ ] Implementar missões.
+- [ ] Implementar inventário.
+- [ ] Implementar economia básica.
+- [ ] Implementar loja.
+- [ ] Implementar mapa de teste.
+- [ ] Implementar exploração.
+- [ ] Implementar puzzle.
+- [ ] Implementar chefe.
+- [ ] Implementar save/load.
+- [ ] Integrar áudio.
+- [ ] Produzir assets representativos.
+- [ ] Criar build de teste.
+
+## Critérios de conclusão
+
+A Vertical Slice deverá demonstrar:
+
+- Qualidade visual consistente.
+- Combate satisfatório.
+- Exploração interessante.
+- Narrativa funcional.
+- Interface compreensível.
+- Sistemas integrados.
+- Desempenho adequado.
+- Identidade visual e sonora.
+
+**Gate:** aprovação da Vertical Slice antes de iniciar a produção em larga escala dos reinos.
+
+# 8. Fase 4 — Production Foundation
+
+## Objetivo
+
+Preparar ferramentas e processos para produzir conteúdo em maior escala.
+
+## Tarefas
+
+- [ ] Consolidar arquitetura.
+- [ ] Criar pipeline de assets.
+- [ ] Definir padrões de cenas.
+- [ ] Definir padrões de inimigos.
+- [ ] Definir padrões de NPCs.
+- [ ] Definir padrões de interação.
+- [ ] Definir padrões de puzzles.
+- [ ] Consolidar sistema de mapas.
+- [ ] Consolidar inventário.
+- [ ] Consolidar salvamento.
+- [ ] Criar ferramentas internas necessárias.
+- [ ] Documentar padrões de produção.
+
+## Critérios de conclusão
+
+- Sistemas principais estão estáveis.
+- Conteúdo pode ser produzido de maneira previsível.
+- Assets seguem padrões definidos.
+- Novos conteúdos não exigem reimplementação dos sistemas centrais.
+
+# 9. Fase 5 — World Production
+
+## Objetivo
+
+Produzir os dez reinos de Adventure Kitty.
+
+Cada reino deverá possuir identidade visual, exploração, personagens e conteúdo próprios.
+
+## Estratégia de produção
+
+Não produzir todos os reinos simultaneamente.
+
+Trabalhar em ciclos:
+
+1. Pesquisa de referências.
+2. Definição conceitual.
+3. Planejamento de level design.
+4. Produção de cenário.
+5. Produção de personagens.
+6. Produção de inimigos.
+7. Implementação de puzzles.
+8. Implementação de missões.
+9. Integração narrativa.
+10. Testes.
+11. Revisão de qualidade.
+
+## Requisitos por reino
+
+Cada reino deverá ter sua própria documentação e incluir, conforme seu papel na campanha:
+
+- Identidade visual.
+- Tema ambiental.
+- Ambientação sonora.
+- NPCs.
+- Inimigos.
+- Áreas exploráveis.
+- Puzzles.
+- Segredos.
+- Missões.
+- Estruturas importantes.
+- Conexões com a narrativa.
+- Um sachê místico.
+
+Não é necessário que todos os reinos tenham exatamente a mesma quantidade de conteúdo.
+
+## Chefes e sachês
+
+A campanha deverá preservar as decisões narrativas confirmadas:
+
+- Dez reinos.
+- Dez sachês.
+- Dois sachês recuperados de chefes em reinos dominados pelo terror.
+- Um sachê que permanece com o antagonista no último reino.
+- Um sachê originalmente por reino.
+
+A distribuição dos demais acontecimentos deverá ser definida em `NARRATIVE.md` e nos documentos específicos dos reinos.
+
+## Critérios de conclusão
+
+- Dez reinos implementados.
+- Cada reino possui conteúdo próprio.
+- Todos os sachês estão integrados.
+- Conexões entre reinos funcionam.
+- A progressão da campanha é consistente.
+
+# 10. Fase 6 — Campaign Integration
+
+## Objetivo
+
+Integrar todo o conteúdo em uma campanha completa.
+
+## Tarefas
+
+- [ ] Integrar os dez reinos.
+- [ ] Integrar missões principais.
+- [ ] Integrar missões secundárias.
+- [ ] Integrar chefes.
+- [ ] Integrar progressão.
+- [ ] Integrar desbloqueios.
+- [ ] Integrar fast travel.
+- [ ] Integrar mapas.
+- [ ] Integrar lojas.
+- [ ] Integrar narrativa.
+- [ ] Integrar cutscenes.
+- [ ] Integrar salvamento.
+- [ ] Validar todos os caminhos de progressão.
+- [ ] Validar condições de conclusão.
+
+## Critérios de conclusão
+
+- Campanha pode ser iniciada e concluída.
+- Não existem bloqueios de progressão conhecidos.
+- Todos os sistemas estão integrados.
+- Os dez sachês possuem comportamento correto.
+- O antagonista está integrado à conclusão narrativa.
+
+# 11. Fase 7 — Alpha
+
+## Objetivo
+
+Atingir uma versão completa em conteúdo, permitindo revisão geral.
+
+## Características
+
+- Campanha principal implementada.
+- Dez reinos presentes.
+- Sistemas fundamentais implementados.
+- Chefes implementados.
+- Narrativa integrada.
+- Interface funcional.
+- Saves funcionais.
+
+## Atividades
+
+- Identificar bugs.
+- Corrigir problemas estruturais.
+- Ajustar balanceamento.
+- Revisar ritmo da campanha.
+- Revisar exploração.
+- Revisar dificuldade.
+- Revisar economia.
+- Revisar desempenho.
+
+## Critério de conclusão
+
+O jogo deve ser concluível do início ao fim, mesmo que ainda existam problemas visuais, de balanceamento e acabamento.
+
+# 12. Fase 8 — Beta
+
+## Objetivo
+
+Estabilizar o produto e impedir expansão desnecessária.
+
+## Regras
+
+- Não adicionar sistemas grandes.
+- Não adicionar novos reinos.
+- Não alterar a estrutura central da campanha sem justificativa crítica.
+- Priorizar correções.
+- Priorizar balanceamento.
+- Priorizar otimização.
+- Priorizar consistência visual.
+- Priorizar testes de regressão.
+
+## Atividades
+
+- Testes completos de campanha.
+- Testes de salvamento.
+- Testes de interface.
+- Testes de desempenho.
+- Revisão de áudio.
+- Revisão de assets.
+- Revisão de licenças.
+- Revisão de localização.
+- Correção de bugs.
+
+## Critério de conclusão
+
+Não devem existir bugs críticos ou bloqueadores conhecidos.
+
+# 13. Fase 9 — Release Candidate
+
+## Objetivo
+
+Preparar uma build candidata ao lançamento.
+
+## Tarefas
+
+- [ ] Congelar conteúdo.
+- [ ] Congelar funcionalidades.
+- [ ] Gerar build final candidata.
+- [ ] Testar instalação limpa.
+- [ ] Testar execução em ambiente limpo.
+- [ ] Testar saves.
+- [ ] Testar configurações.
+- [ ] Validar desempenho.
+- [ ] Validar créditos.
+- [ ] Validar licenças.
+- [ ] Preparar materiais comerciais.
+- [ ] Preparar página de distribuição.
+
+## Critério de conclusão
+
+A build deve estar pronta para distribuição, sem problemas críticos conhecidos.
+
+# 14. Fase 10 — Launch
+
+## Objetivo
+
+Disponibilizar Adventure Kitty comercialmente.
+
+## Tarefas
+
+- Publicar a build.
+- Disponibilizar os materiais de apresentação.
+- Verificar instalação.
+- Verificar execução.
+- Monitorar problemas reportados.
+- Preparar processo de correção.
+
+A distribuição será inicialmente direcionada ao Windows.
+
+Steam é a plataforma desejada, com itch.io como possibilidade adicional.
+
+# 15. Pós-lançamento
+
+Não assumir compromissos de conteúdo adicional antes de avaliar o resultado do lançamento.
+
+Possíveis atividades:
+
+- Correções.
+- Melhorias de desempenho.
+- Melhorias de acessibilidade.
+- Ajustes de balanceamento.
+- Compatibilidade.
+- Traduções.
+- Conquistas.
+- Conteúdo adicional.
+
+New Game Plus, novas armas e expansões continuam opcionais.
+
+# 16. Dependências entre fases
+
+A sequência geral deverá respeitar:
+
+```text
+Foundation
+    |
+    v
+Core Prototype
+    |
+    v
+Gameplay Expansion
+    |
+    v
+Vertical Slice
+    |
+    v
+Production Foundation
+    |
+    v
+World Production
+    |
+    v
+Campaign Integration
+    |
+    v
+Alpha
+    |
+    v
+Beta
+    |
+    v
+Release Candidate
+    |
+    v
+Launch
+```
+
+Não avançar apenas porque uma fase possui todos os itens marcados como concluídos.
+
+Os critérios de qualidade também precisam ser atendidos.
+
+# 17. Gestão de progresso
+
+Cada fase deverá possuir:
+- Lista de tarefas.
+- Responsável.
+- Dependências.
+- Estado.
+- Critérios de conclusão.
+- Problemas conhecidos.
+
+Estados recomendados:
+
+| Estado | Significado |
+|---|---|
+| NOT STARTED | Não iniciado |
+| IN PROGRESS | Em andamento |
+| BLOCKED | Bloqueado |
+| REVIEW | Aguardando revisão |
+| COMPLETED | Concluído |
+| DEFERRED | Adiado |
+| CANCELLED | Cancelado |
+
+Não marcar tarefas como concluídas sem validação.
+
+# 18. Regra final
+
+O roadmap representa uma ordem de desenvolvimento, não uma obrigação de implementar todas as ideias imediatamente.
+
+O projeto deverá avançar conforme a qualidade e a estabilidade dos sistemas.
+
+**A prioridade é validar antes de escalar, integrar antes de expandir e estabilizar antes de lançar.**
