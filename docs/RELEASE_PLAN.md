@@ -23,6 +23,7 @@ Este documento planeja a distribuição comercial de Adventure Kitty. Nenhum mat
 | Plataforma alternativa | itch.io (builds iniciais e distribuição alternativa) |
 | Modelo | Premium, sem microtransações |
 | Plataforma de build | Windows x64 |
+| SO mínimo pretendido | Windows 10 22H2 ou superior (validação em hardware pendente — ADR-011) |
 | Conectividade | Offline, sem serviços online obrigatórios |
 | Idioma inicial | Português brasileiro |
 
@@ -45,10 +46,11 @@ Antes de definir o preço, pesquisar:
 
 **Status: OPEN — estabelecer por testes**
 
-- O site atual lista mínimos (Windows 7, Intel Celeron 847 / Athlon 3000G, 4 GB RAM, Intel HD 4000 / RX Vega 5) e recomendados (Windows 10+, i3-7100 / Ryzen 5 5600G, 8 GB RAM, RTX 3050 / RX 550).
-- Esses valores são referências de apresentação, **não** requisitos validados.
-- Godot 4 requer Windows 7 ou superior e GPU compatível com OpenGL 3.3 (renderizador Compatibility) — compatível em tese com os mínimos anunciados, mas deve ser validado em hardware real antes da publicação.
-- Não inventar requisitos mínimos: estabelecê-los por testes em hardware representativo.
+- **Decisão do criador (04/11/2026): Windows 10 22H2 ou superior é o sistema operacional mínimo pretendido.** Windows 7, 8 e 8.1 não são suportados oficialmente (ADR-011).
+- **Inconsistência documentada:** o site atual ainda lista Windows 7 como mínimo — a página deve ser atualizada para refletir esta decisão.
+- Mínimos de GPU/CPU/RAM anunciados no site (Intel HD 4000, RX Vega 5 etc.) continuam sendo referências de apresentação, **não** requisitos validados.
+- A compatibilidade real (versão da engine + renderizador + build exportada) deve ser validada em hardware representativo antes da publicação.
+- Não inventar requisitos mínimos: estabelecê-los por testes em hardware real.
 
 # 5. Materiais de loja
 
