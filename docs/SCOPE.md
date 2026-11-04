@@ -35,7 +35,7 @@ Por isso, controlar o escopo é fundamental para garantir que o projeto possa se
 | Desenvolvedor | Desenvolvimento independente assistido por IA |
 | Engine | Godot 4.7.2 Stable (baseline proposta) |
 | Linguagem | GDScript |
-| Plataforma inicial | Windows |
+| Plataforma inicial | Windows 10 22H2 ou superior (validação pendente) |
 | Modo | Single-player |
 | Conectividade | Offline |
 | Distribuição | Steam, possivelmente itch.io |
@@ -611,6 +611,7 @@ Adventure Kitty estará pronto para lançamento quando:
 - Save/load estiver confiável.
 - Não existirem bugs críticos conhecidos.
 - Desempenho estiver adequado.
+- Requisito mínimo Windows 10 22H2+ validado em hardware real (build exportada).
 - Build Windows estiver validada.
 - Interface estiver funcional.
 - Licenças de recursos externos estiverem verificadas.

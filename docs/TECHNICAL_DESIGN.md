@@ -98,6 +98,14 @@ Regras:
 
 A escolha de ferramentas auxiliares não deve gerar custos obrigatórios.
 
+## 2.4. Plataforma alvo
+
+**Status:** CONFIRMED — requisito pretendido (validação em hardware pendente).
+
+- Windows x64, com **Windows 10 22H2 ou superior** como sistema operacional mínimo (decisão do criador, 04/11/2026 — ADR-011).
+- Windows 7, 8 e 8.1 ficam fora do escopo oficial. Ampliações de compatibilidade dependem de aprovação (PROJECT_RULES.md, seção 5).
+- A baseline ainda deve ser validada em hardware real: versão da engine, renderizador e build exportada.
+
 # 3. Arquitetura geral
 
 ## 3.1. Princípios
@@ -837,6 +845,7 @@ As seguintes decisões deverão ser tomadas conforme o desenvolvimento avançar:
 | Versão definitiva da Godot | CONFIRMED (ADR-001: 4.7.2 Stable, verificada no ambiente) |
 | Renderizador do projeto | PROPOSED (ADR-003: Compatibility) |
 | Resolução interna | OPEN (protótipo usa valor provisório — ADR-004) |
+| Validação do requisito Windows 10 22H2+ em hardware real | OPEN (requisito pretendido — ADR-011) |
 | Tamanho dos tiles | OPEN |
 | Escala dos personagens | OPEN |
 | Estrutura definitiva da câmera | OPEN |

@@ -48,7 +48,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 **Decisão proposta:** usar o renderizador **Compatibility** no projeto. É o único que atende GPUs tão antigas via OpenGL 3.3, e para 2D pixel art o ganho do Forward+ é irrelevante.
 
-**Consequências:** limita shaders 3D avançados (irrelevantes para este jogo); deve ser validada com a build de protótipo. Reversível em `project.godot` se o criador decidir por Forward+.
+**Consequências:** limita shaders 3D avançados (irrelevantes para este jogo); deve ser validada com a build de protótipo. A restrição de Windows 7 que motivava esta escolha foi removida pelo ADR-011; o Compatibility segue recomendado para cobrir GPUs antigas em máquinas com Windows 10. Reversível em `project.godot` se o criador decidir por Forward+.
 
 ## ADR-004 — Resolução interna provisória 640×360
 
@@ -126,3 +126,14 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 **Decisão:** inicializar repositório Git dentro de `Adventure Kitty/` (repositório aninhado; o externo permanece intocado) e versionar o projeto a partir dele.
 
 **Consequências:** histórico limpo e portátil; o repositório externo continua não rastreado — sugerir remoção futura pelo criador.
+
+## ADR-011 — Plataforma mínima Windows 10 22H2+
+
+**Status:** CONFIRMED — requisito pretendido (validação em hardware pendente)
+**Data:** 04/11/2026
+
+**Contexto:** o site do projeto anunciava Windows 7 como requisito mínimo. Suportar sistemas pré-Windows 10 restringiria versões/recursos da engine, APIs gráficas, plugins e bibliotecas, além de ampliar o custo de exportação, testes e manutenção — sem atender o público-alvo. O criador decidiu abandonar essa compatibilidade.
+
+**Decisão:** plataforma mínima oficial: **Windows 10 22H2 ou superior (x64)**. Windows 7, 8 e 8.1 fora do escopo. Windows 11 e versões posteriores compatíveis com a engine incluídos. Nenhuma compatibilidade adicional sem aprovação (PROJECT_RULES.md, seção 5).
+
+**Consequências:** o requisito é pretendido, não comprovado — engine, renderizador e build exportada devem ser validados em hardware real. O ADR-003 perde a motivação ligada ao Windows 7, mas o renderizador Compatibility segue recomendado (provisoriamente): cobre GPUs antigas ainda presentes em máquinas com Windows 10 e é suficiente para 2D pixel art. A página do site deve ser atualizada (inconsistência registrada em RELEASE_PLAN.md §4). Compatibilidade do jogo não equivale ao suporte de segurança da Microsoft (fim do suporte geral do Windows 10: 14/10/2025).

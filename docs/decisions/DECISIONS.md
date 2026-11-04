@@ -76,6 +76,7 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | P3 | Orçamento R$ 0,00 | Atualização 5.3 |
 | T1 | Godot 4.7.2 Stable + GDScript estático (verificado no ambiente: `4.7.2.stable.official`) | Prompt mestre / ADR-001 |
 | T2 | Repositório Git no diretório do projeto (ambiente) | ADR-010 |
+| T3 | Plataforma mínima: **Windows 10 22H2 ou superior**; Windows 7/8/8.1 fora do escopo; compatibilidade adicional só com aprovação; validação em hardware pendente | Decisão do criador (04/11/2026) / ADR-011 |
 
 # 3. Propostas aguardando aprovação (PROPOSED)
 
@@ -133,6 +134,7 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | O21 | Tipo de arma/ferramenta dos ataques à distância |
 | O22 | Preço definitivo e classificação indicativa |
 | O23 | Lista de ferramentas de exploração |
+| O24 | Validação do requisito Windows 10 22H2+ (engine, renderizador, build exportada) em hardware real |
 
 # 5. Bloqueadas (BLOCKED)
 
