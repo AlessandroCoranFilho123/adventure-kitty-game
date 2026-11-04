@@ -186,6 +186,8 @@ Valores de balanceamento deverão ser fáceis de localizar e ajustar.
 - Validar cenas e recursos após modificações.
 - Evitar referências frágeis entre cenas.
 
+**Plataforma mínima:** não implementar compatibilidade com sistemas operacionais antigos por iniciativa própria. A plataforma mínima oficialmente suportada é **Windows 10 22H2 ou superior** (decisão do criador, 04/11/2026 — ADR-011). Qualquer ampliação de compatibilidade deverá ser aprovada pelo responsável pelo projeto. Não confundir compatibilidade do jogo com suporte de segurança do sistema operacional (fim do suporte geral do Windows 10: 14/10/2025).
+
 Não recriar sistemas nativos da Godot sem justificativa técnica.
 
 # 6. Regras de combate
