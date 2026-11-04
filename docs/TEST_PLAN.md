@@ -26,7 +26,7 @@ Este documento define a estratégia de testes de Adventure Kitty. Toda alteraç�
 1. **Parsing/import:** `godot --headless --import` — projeto importa sem erros.
 2. **Testes unitários:** `godot --headless --script res://tests/run_tests.gd` — regras isoladas.
 3. **Smoke de combate:** `godot --headless --script res://tests/smoke_combat.gd` — executa a arena real e valida a cadeia IA→telegraph→hitbox→resolver→dano e posição válida do jogador.
-4. **Execução headless da cena:** `godot --headless --quit-after 300` — rodar sem nenhum erro de runtime (verificar ausência de `SCRIPT ERROR` no log).
+4. **Execução headless das cenas:** menu (cena principal), cutscene e arena com `--quit-after N` — rodar sem nenhum erro de runtime (verificar ausência de `SCRIPT ERROR` no log).
 5. **Playtest manual:** sensação de combate, leitura visual e áudio — não substituível por automação.
 
 # 3. Casos críticos

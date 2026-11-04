@@ -24,3 +24,8 @@ func _setup_camera_limits() -> void:
 	camera.limit_top = int(-ROOM_HALF_SIZE.y)
 	camera.limit_right = int(ROOM_HALF_SIZE.x)
 	camera.limit_bottom = int(ROOM_HALF_SIZE.y)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().change_scene_to_file("res://scenes/main/main_menu.tscn")
