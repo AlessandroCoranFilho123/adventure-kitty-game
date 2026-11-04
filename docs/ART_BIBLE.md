@@ -94,11 +94,11 @@ Todo asset deve ser registrado em ASSET_REGISTRY.md com origem, ferramenta e con
 
 **Status: CONFIRMED — política para o protótipo técnico**
 
-O protótipo técnico utiliza placeholders programáticos (retângulos coloridos, formas simples) para validar combate e enquadramento. Placeholders:
+O protótipo técnico utiliza **pixel art gerada programaticamente** (sprites paramétricos desenhados por script — gatos com orelhas/focinho/cauda, imp sombrio, tiles de grama/pedra), um nível acima de retângulos coloridos, para validar combate, animação direcional e enquadramento com representação real de personagens. Placeholders:
 
-- Não são assets finais.
-- Não devem ser usados como referência de direção visual.
-- Devem ser substituídos conforme o pipeline de arte produzir sprites reais.
+- Não são assets finais e não definem a identidade visual do produto.
+- Já respeitam 8 direções, pixel grid, paleta restrita e outline — servindo de referência técnica mínima para o pipeline real.
+- Devem ser substituídos conforme o pipeline de arte (IA concept → adaptação) produzir sprites definitivos.
 - Devem permitir avaliar legibilidade de telegraphs, hitboxes e feedback.
 
 # 7. Ferramentas
