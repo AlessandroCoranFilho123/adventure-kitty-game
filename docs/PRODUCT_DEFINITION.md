@@ -1,0 +1,860 @@
+# Adventure Kitty — Product Definition
+
+> **Documento:** Product Definition  
+> **Projeto:** Adventure Kitty  
+> **Status:** Em desenvolvimento  
+> **Versão:** 1.0  
+> **Última atualização:** 04/11/2026  
+> **Tipo:** Definição de produto  
+> **Público:** Desenvolvimento, game design, narrativa, arte e produção.
+
+---
+
+# 1. Visão geral do produto
+
+## 1.1. Identidade
+
+**Adventure Kitty** é um jogo single-player de ação e aventura em 2D, com perspectiva top-down e pixel art detalhada.
+
+O jogador controla Neko, um gato antropomórfico laranja que precisa atravessar dez reinos desconhecidos para encontrar dez sachês místicos capazes de conceder um desejo.
+
+O jogo combina:
+
+- Combate de ação com espada.
+- Sistema de postura e parry.
+- Exploração de cenários interconectados.
+- Puzzles ambientais.
+- Progressão de personagem.
+- Equipamentos e melhorias.
+- Chefes obrigatórios e opcionais.
+- Narrativa de fantasia, mistério e aventura.
+
+A principal característica de gameplay é o combate baseado em precisão, especialmente o sistema de parry e gerenciamento de postura, combinado com exploração e progressão inspiradas em jogos clássicos de ação e aventura.
+
+## 1.2. Premissa oficial
+
+Neko, o gato protagonista dessa história, estava em seu quintal brincando quando, de repente, é teletransportado para um mundo desconhecido.
+
+Após conhecer Sabu, um gato ancião, Neko descobre que precisará se aventurar por dez reinos atrás de dez sachês de gato místicos que, quando combinados, podem conceder um pedido.
+
+Querendo voltar para casa, Neko embarca nessa jornada com Sabu, mas ele não sabe que tem bem menos tempo do que imagina.
+
+## 1.3. Conceito central
+
+A experiência de Adventure Kitty deve transmitir a sensação de uma grande aventura em um mundo fantástico, com exploração recompensadora, combate técnico e uma narrativa que se desenvolve gradualmente.
+
+O jogador deve sentir que está aprendendo a dominar Neko e suas habilidades, descobrindo novos lugares, enfrentando adversários cada vez mais perigosos e compreendendo aos poucos a verdadeira dimensão da ameaça.
+
+---
+
+# 2. Definição do produto
+
+| Característica | Definição |
+|---|---|
+| Nome | Adventure Kitty |
+| Gênero principal | Action-adventure |
+| Gêneros secundários | RPG, exploração e puzzle |
+| Perspectiva | 2D top-down |
+| Estilo visual | Pixel art detalhada |
+| Estrutura | Dez reinos |
+| Modo de jogo | Single-player |
+| Conectividade | Offline |
+| Plataforma inicial | Windows |
+| Distribuição pretendida | Steam |
+| Distribuição alternativa | itch.io |
+| Modelo comercial | Premium |
+| Microtransações | Não haverá |
+| Idioma inicial | Português brasileiro |
+| Dificuldade | Única |
+| Duração desejada | Menos de 30 horas |
+| Orçamento disponível | R$ 0,00 |
+| Prazo de desenvolvimento | Sem prazo definido |
+
+**Status:** CONFIRMED, exceto os elementos explicitamente indicados como aproximados ou pendentes neste documento.
+
+## 2.1. Modelo comercial
+
+Adventure Kitty será um produto premium, vendido como um jogo completo.
+
+Não haverá:
+- Microtransações.
+- Compras de moedas com dinheiro real.
+- Sistemas de monetização baseados em gacha.
+- Conteúdo obrigatório vendido separadamente.
+
+O preço inicial desejado é aproximadamente R$ 10,00, mas esse valor ainda não está definido oficialmente.
+
+A estratégia de publicação deverá considerar os custos e requisitos das plataformas de distribuição, especialmente a taxa de publicação da Steam.
+
+O orçamento de produção disponível é zero. Portanto, o desenvolvimento deverá priorizar ferramentas gratuitas, recursos próprios e serviços sem custos obrigatórios.
+
+---
+
+# 3. Público-alvo
+
+## 3.1. Público principal
+
+O público pretendido inclui:
+
+- Jogadores jovens e adultos.
+- Jogadores casuais interessados em jogos de aventura.
+- Fãs de jogos de ação e exploração.
+- Jogadores que apreciam combate baseado em precisão.
+- Fãs de jogos com pixel art detalhada.
+- Jogadores que gostam de descobrir segredos e explorar cenários.
+
+## 3.2. Referências de público
+
+O posicionamento pretende alcançar jogadores que apreciam experiências encontradas em jogos como:
+
+- The Legend of Zelda: A Link to the Past.
+- Sekiro: Shadows Die Twice.
+- Nine Sols.
+- Eastward.
+
+Essas referências representam diferentes aspectos do produto:
+
+| Referência | Aspecto de inspiração |
+|---|---|
+| The Legend of Zelda: A Link to the Past | Exploração, puzzles, estrutura de aventura e progressão |
+| Sekiro: Shadows Die Twice | Combate baseado em postura, defesa e parry |
+| Nine Sols | Combate técnico, precisão e confrontos contra chefes |
+| Eastward | Densidade visual, composição e riqueza de detalhes na pixel art |
+
+As referências devem orientar decisões de design, não resultar em cópia de personagens, mapas, sprites, sistemas proprietários ou identidade visual.
+
+## 3.3. Posicionamento
+
+Adventure Kitty busca combinar a acessibilidade visual e narrativa de uma aventura protagonizada por um gato com um sistema de combate que exige atenção, precisão e aprendizado.
+
+O jogo não deve ser apresentado como um Soulslike apenas por possuir combate desafiador ou parry.
+
+Seu gênero principal permanece Action-adventure.
+
+---
+
+# 4. Pilares fundamentais do produto
+
+Os pilares abaixo representam os elementos que devem orientar as decisões de desenvolvimento.
+
+## 4.1. Combate técnico e satisfatório
+
+<badge color="success">Pilar principal</badge>
+
+O combate é um dos principais diferenciais de Adventure Kitty.
+
+O jogador deverá dominar:
+- Ataques direcionais.
+- Ataques carregados.
+- Ataques à distância.
+- Bloqueio.
+- Parry.
+- Parry perfeito.
+- Esquiva.
+- Gerenciamento de postura.
+- Leitura dos movimentos inimigos.
+
+A vitória não deve depender apenas de acumular atributos ou pressionar continuamente o botão de ataque.
+
+O domínio das mecânicas de combate deve ter impacto direto no desempenho do jogador.
+
+## 4.2. Exploração recompensadora
+
+Os dez reinos devem oferecer ambientes interessantes para explorar.
+
+A exploração deverá incluir:
+- Caminhos alternativos.
+- Áreas secretas.
+- Baús.
+- Puzzles.
+- NPCs.
+- Lojas.
+- Chefes opcionais.
+- Equipamentos.
+- Melhorias permanentes.
+- Recompensas escondidas.
+
+O jogador deve encontrar motivos para explorar além do caminho obrigatório.
+
+## 4.3. Progressão significativa
+
+A progressão deverá permitir que Neko se torne mais preparado para enfrentar os desafios.
+
+Novas armas, habilidades, equipamentos e ferramentas deverão alterar as possibilidades de combate e exploração.
+
+Melhorias permanentes também deverão permitir evolução dos atributos.
+
+## 4.4. Identidade visual marcante
+
+A direção artística utilizará pixel art com alta densidade de detalhes.
+
+O mundo deverá possuir identidade visual própria, com cenários expressivos, personagens reconhecíveis, animações consistentes e efeitos visuais que reforcem o combate.
+
+A riqueza visual não deverá comprometer a leitura dos elementos importantes durante a ação.
+
+## 4.5. Narrativa progressiva
+
+A história deverá apresentar informações gradualmente.
+
+O jogador começará acreditando que a missão consiste em reunir os dez sachês para voltar para casa.
+
+Com o avanço da campanha, descobrirá que existe uma ameaça muito maior e que Sabu esconde informações importantes.
+
+A narrativa deverá equilibrar aventura, humor, mistério, fantasia e momentos emocionais.
+
+---
+
+# 5. Diferenciais do produto
+
+## 5.1. Protagonista e identidade
+
+Neko é um gato antropomórfico laranja que utiliza uma espada como arma principal.
+
+A identidade do protagonista deve ser reconhecível e consistente em todas as representações visuais.
+
+O nome Adventure Kitty faz referência ao fato de o protagonista ser um gato. A palavra *Neko* também significa gato em japonês.
+
+## 5.2. Sistema de combate baseado em postura
+
+Adventure Kitty terá um sistema de postura para impedir que a defesa passiva seja sempre a estratégia mais eficiente.
+
+O parry perfeito terá uma propriedade específica:
+
+- Não consome a postura de Neko.
+- Reduz a postura do adversário.
+
+Essa mecânica deverá recompensar jogadores que conseguem identificar e responder corretamente aos ataques inimigos.
+
+## 5.3. Dez reinos com identidades próprias
+
+A campanha será estruturada em dez reinos.
+
+Cada reino deverá possuir:
+- Identidade visual.
+- Ambientação.
+- Referências culturais e geográficas.
+- Inimigos.
+- Desafios.
+- Puzzles.
+- Personagens.
+- Um sachê místico.
+
+Os reinos poderão utilizar referências de diferentes países e culturas, mas não serão representações literais desses países.
+
+A pesquisa cultural deverá ser feita com cuidado, evitando estereótipos e o uso descontextualizado de elementos culturais ou religiosos.
+
+## 5.4. Mistério narrativo
+
+A jornada deverá revelar progressivamente:
+- A verdadeira situação do reino de Neko.
+- A razão pela qual Sabu não pode ajudá-lo diretamente.
+- A história dos dez anciões.
+- A origem dos sachês.
+- Os objetivos do antagonista.
+- A ameaça representada pela reunião dos dez sachês.
+
+---
+
+# 6. Universo e narrativa
+
+## 6.1. Protagonista: Neko
+
+**Status:** CONFIRMED
+
+- Espécie: gato antropomórfico.
+- Cor: laranja.
+- Arma principal: espada.
+- Arma futura possível: machado.
+- Origem: seu próprio quintal, em outro reino ou dimensão.
+- Objetivo inicial: retornar para casa.
+- Objetivo durante a campanha: reunir os dez sachês místicos.
+
+Neko possui um potencial extraordinário ainda não despertado.
+
+Sabu consegue sentir esse potencial e reconhece que Neko pode ser a pessoa adequada para salvar o mundo.
+
+Não existe uma conexão familiar ou profecia previamente estabelecida entre os dois.
+
+## 6.2. Sabu
+
+**Status:** CONFIRMED
+
+Sabu é um gato ancião com poderes dimensionais.
+
+Características estabelecidas:
+- Consegue criar portais entre dimensões.
+- Foi responsável por transportar Neko para o mundo desconhecido.
+- Esconde inicialmente seus poderes e sua participação no teletransporte.
+- É o último dos dez anciões ainda vivo.
+- Está vivo há mais de 200 anos.
+- Evitou utilizar seus poderes excessivamente para não acelerar seu envelhecimento.
+- Não possui energia suficiente para reunir os sachês ou enfrentar diretamente a ameaça atual.
+- Esconde de Neko que seu reino está ameaçado de devastação.
+
+O envelhecimento é o custo associado ao uso dos poderes dimensionais.
+
+## 6.3. Os dez anciões
+
+**Status:** CONFIRMED — conceito geral.
+
+Os dez anciões criaram os dez sachês místicos.
+
+Eles utilizaram seus poderes em ocasiões anteriores para salvar o mundo.
+
+O uso intenso desses poderes contribuiu para o envelhecimento dos anciões.
+
+Sabu é o último sobrevivente.
+
+A história, identidade e características dos outros nove anciões ainda precisam ser desenvolvidas.
+
+## 6.4. Os dez sachês místicos
+
+**Status:** CONFIRMED
+
+Os sachês são objetos sagrados e extremamente raros.
+
+Quando reunidos, podem conceder um desejo.
+
+Regras estabelecidas:
+- Existem dez sachês.
+- Cada reino possui exatamente um.
+- A reunião dos dez permite realizar um desejo.
+- Neko precisa reuni-los para conseguir retornar para casa.
+- O antagonista também deseja reuni-los.
+
+O funcionamento detalhado do desejo, além da premissa já estabelecida, não deve receber limitações ou consequências adicionais sem aprovação.
+
+## 6.5. Antagonista
+
+**Status:** CONFIRMED — motivação geral.
+
+O antagonista deseja reunir os dez sachês para pedir a destruição da humanidade.
+
+Sua motivação é baseada em ódio e ganância pelo poder.
+
+Não é obrigatório que exista uma justificativa trágica para suas ações.
+
+Sua identidade, aparência, personalidade detalhada, história e relação com os reinos permanecem em aberto.
+
+## 6.6. Progressão narrativa do antagonista
+
+**Status:** CONFIRMED — estrutura geral.
+
+Durante a história, o antagonista conseguirá reunir três sachês.
+
+Dois estarão protegidos por chefes em dois reinos diferentes, mais difíceis e dominados pelo terror.
+
+Neko precisará derrotar esses dois chefes para recuperar os respectivos sachês.
+
+O terceiro sachê ficará com o antagonista no último reino.
+
+A ordem exata dos acontecimentos e a identidade dos chefes ainda precisam ser definidas.
+
+---
+
+# 7. Estrutura da campanha
+
+## 7.1. Dez reinos
+
+**Status:** CONFIRMED
+
+A campanha será composta por dez reinos.
+
+Cada reino terá um sachê místico.
+
+Os reinos deverão apresentar diferenças relevantes de ambientação, desafios, personagens e identidade visual.
+
+Não devem ser apenas variações estéticas de um mesmo cenário.
+
+## 7.2. Progressão da campanha
+
+A campanha deverá permitir uma progressão gradual de dificuldade e complexidade.
+
+A estrutura geral deverá considerar:
+
+1. Apresentação de Neko e Sabu.
+2. Introdução ao mundo e às regras dos sachês.
+3. Aprendizado das mecânicas de exploração e combate.
+4. Apresentação dos reinos e de suas características.
+5. Crescimento da ameaça do antagonista.
+6. Descoberta de informações escondidas por Sabu.
+7. Confrontos mais difíceis nos reinos dominados pelo terror.
+8. Recuperação dos sachês em posse do antagonista.
+9. Confronto final no último reino.
+10. Conclusão da jornada.
+
+Essa sequência representa uma estrutura de alto nível. A distribuição exata dos acontecimentos entre os dez reinos ainda é uma decisão de design em aberto.
+
+## 7.3. Duração
+
+**Status:** CONFIRMED — objetivo aproximado.
+
+A campanha não deverá ultrapassar 30 horas.
+
+O objetivo é oferecer uma experiência concentrada, sem prolongar artificialmente a duração por meio de atividades repetitivas.
+
+A duração real deverá ser validada por testes de jogo.
+
+---
+
+# 8. Gameplay e sistemas
+
+## 8.1. Combate
+
+**Status:** CONFIRMED — mecânicas fundamentais.
+
+O sistema de combate deverá incluir:
+
+- Ataques básicos.
+- Ataques carregados.
+- Ataques à distância.
+- Bloqueio.
+- Parry.
+- Parry perfeito.
+- Esquiva.
+- Invulnerability frames.
+- Hitboxes e hurtboxes.
+- Tipos de dano.
+- Comportamento de inimigos.
+- Feedback visual e sonoro.
+- Barra de vida.
+- Barra de postura.
+
+Neko poderá atacar em oito direções.
+
+A espada será sua arma principal.
+
+O machado poderá ser considerado em uma expansão futura do sistema de armas.
+
+### Sistema de postura
+
+O sistema deverá incentivar o jogador a alternar entre ataque, defesa e parry.
+
+A defesa passiva não deverá ser uma estratégia dominante.
+
+O parry perfeito não consome a postura de Neko e reduz a postura inimiga.
+
+As regras numéricas de postura, recuperação, quebra e contra-ataques permanecem pendentes de balanceamento.
+
+## 8.2. Progressão
+
+A progressão será dividida em duas categorias.
+
+**Progressão horizontal:**
+- Novas armas.
+- Novas habilidades.
+- Novos equipamentos.
+- Novas ferramentas de exploração.
+- Acesso a áreas anteriormente inacessíveis.
+
+**Progressão vertical:**
+- Aumento de vida.
+- Aumento de dano.
+- Aumento de defesa.
+- Melhorias permanentes.
+
+## 8.3. Chefes opcionais
+
+**Status:** CONFIRMED
+
+Existirão chefes opcionais que concedem melhorias de vida e defesa.
+
+Esses chefes não serão obrigatórios para concluir a campanha.
+
+O balanceamento deverá preservar a viabilidade da campanha mesmo para jogadores que não os enfrentarem.
+
+## 8.4. Economia
+
+**Status:** CONFIRMED
+
+A moeda do jogo será chamada **Kibble**.
+
+Sua representação visual será baseada em grãos de ração.
+
+Fontes de Kibble:
+- Vegetação quebrável.
+- Puzzles.
+- Baús.
+- Missões secundárias.
+- Outras recompensas de exploração.
+
+O jogador poderá utilizar Kibble em lojas para adquirir:
+- Itens.
+- Equipamentos.
+- Melhorias de vida.
+- Mapas.
+
+Existirão lojas nos reinos e vendedores ambulantes.
+
+Alguns itens específicos poderão ser vendidos. Um exemplo é a folha seca coletada ao quebrar vegetação.
+
+## 8.5. Inventário
+
+**Status:** CONFIRMED — estrutura geral.
+
+O inventário não terá um limite fixo de slots.
+
+Cada tipo de item deverá possuir uma única entrada, com quantidades acumuláveis.
+
+Não haverá sistema de crafting.
+
+Não haverá consumíveis inicialmente.
+
+Uma possibilidade futura é introduzir itens temporários inspirados conceitualmente no Açúcar de Gashin de Sekiro, mas essa funcionalidade não está aprovada.
+
+## 8.6. Mapas e exploração
+
+**Status:** CONFIRMED
+
+Os mapas deverão ser comprados para desbloquear a visualização das áreas correspondentes.
+
+A exploração não dependerá da posse do mapa.
+
+O jogador poderá acessar e explorar áreas mesmo sem ter adquirido seus mapas.
+
+O mapa deverá possuir uma opção para exibir a porcentagem de exploração.
+
+## 8.7. Checkpoints e morte
+
+**Status:** CONFIRMED
+
+Os checkpoints serão frequentes.
+
+Ao morrer, Neko perderá uma pequena porcentagem do Kibble acumulado, inicialmente estimada em 5%.
+
+O percentual definitivo dependerá do balanceamento.
+
+Não existe decisão de perda de armas, equipamentos, melhorias permanentes ou sachês.
+
+## 8.8. Fast travel
+
+**Status:** CONFIRMED
+
+Haverá viagem rápida entre os reinos.
+
+O sistema deverá respeitar a progressão da campanha e os desbloqueios realizados pelo jogador.
+
+As condições específicas de desbloqueio dos pontos de viagem ainda precisam ser definidas.
+
+## 8.9. Cura
+
+**Status:** OPEN
+
+O sistema de cura ainda não foi definido.
+
+Não considerar consumíveis, regeneração ou cura por checkpoints como funcionalidades confirmadas.
+
+A escolha deverá considerar o equilíbrio entre combate, dificuldade, exploração e checkpoints.
+
+---
+
+# 9. Direção artística
+
+## 9.1. Estilo visual
+
+**Status:** CONFIRMED
+
+Pixel art 2D com alta densidade de detalhes.
+
+Eastward é a referência de densidade visual, enquanto A Link to the Past representa uma referência para a estrutura e linguagem de aventura.
+
+O objetivo é construir uma identidade visual própria.
+
+## 9.2. Personagens
+
+Os personagens terão animações em oito direções.
+
+Neko deverá manter consistência visual entre todas as animações, cenas e materiais promocionais.
+
+## 9.3. Câmera
+
+**Status:** OPEN — parâmetros técnicos.
+
+A câmera deverá manter o jogador próximo o suficiente para permitir a leitura clara do combate.
+
+Não deverá revelar áreas além dos limites do cenário.
+
+O zoom, viewport, resolução interna e escala dos personagens ainda precisam ser testados.
+
+## 9.4. Produção de assets
+
+**Status:** CONFIRMED
+
+O fluxo de criação será baseado em IA para concept art, seguido de seleção, adaptação e eventuais correções manuais.
+
+A produção final deverá respeitar requisitos técnicos de pixel art e consistência visual.
+
+O uso de IA não elimina a necessidade de revisão dos assets.
+
+---
+
+# 10. Áudio
+
+**Status:** OPEN — especificação detalhada.
+
+A direção sonora deverá acompanhar a identidade dos dez reinos e reforçar a experiência de combate.
+
+O planejamento de áudio deverá contemplar:
+
+- Trilha sonora.
+- Efeitos de combate.
+- Sons de parry.
+- Sons de parry perfeito.
+- Sons de impacto.
+- Sons de inimigos.
+- Ambiência dos reinos.
+- Sons de interação.
+- Sons de interface.
+- Áudio de chefes.
+
+Os efeitos de parry e parry perfeito são especialmente importantes para transmitir precisão e satisfação durante o combate.
+
+Não foram definidos instrumentos, gêneros musicais, compositor ou ferramentas de produção.
+
+O orçamento de áudio é R$ 0,00. Priorizar ferramentas gratuitas e recursos com licença adequada.
+
+---
+
+# 11. Plataforma e tecnologia
+
+## 11.1. Plataforma inicial
+
+**Status:** CONFIRMED
+
+Windows será a primeira plataforma de lançamento.
+
+O jogo será single-player e funcionará offline.
+
+Outras plataformas poderão ser avaliadas futuramente, mas não fazem parte do escopo inicial confirmado.
+
+## 11.2. Engine e linguagem
+
+**Status:** CONFIRMED — decidido pelo criador e verificado no ambiente.
+
+- Engine: Godot 4.7.2 Stable (binário `4.7.2.stable.official` confirmado no ambiente em 04/11/2026).
+- Linguagem: GDScript.
+- Tipagem: estática sempre que apropriado.
+- Renderização: 2D.
+- Plataforma de build inicial: Windows x64.
+
+A configuração real do projeto deve ser mantida nessa versão. Versões beta não deverão ser utilizadas como base de produção.
+
+A escolha técnica prioriza estabilidade, simplicidade de manutenção e ausência de custos de licenciamento.
+
+## 11.3. Requisitos de desempenho
+
+**Status:** PROPOSED
+
+Meta inicial de desempenho: 60 FPS.
+
+O projeto deverá considerar:
+- Pixel-perfect rendering.
+- Nearest-neighbor filtering.
+- Integer scaling, quando aplicável.
+- Consistência de câmera.
+- Otimização de partículas.
+- Gerenciamento eficiente de cenas.
+- Controle de memória.
+- Carregamento de recursos.
+
+Os requisitos definitivos de resolução e desempenho deverão ser validados em hardware real.
+
+---
+
+# 12. Escopo do produto
+
+## 12.1. Funcionalidades previstas
+
+O produto completo deverá contemplar:
+
+| Área | Funcionalidades |
+|---|---|
+| Personagem | Movimento, animações em oito direções e interações |
+| Combate | Espada, ataques, bloqueio, parry, parry perfeito e esquiva |
+| Postura | Postura do jogador e dos inimigos |
+| Inimigos | Comportamentos, ataques e padrões |
+| Chefes | Chefes obrigatórios e opcionais |
+| Exploração | Áreas, caminhos alternativos e segredos |
+| Puzzles | Desafios ambientais e mecanismos |
+| Progressão | Melhorias horizontais e verticais |
+| Inventário | Itens e equipamentos |
+| Economia | Kibble, lojas e vendedores |
+| Mapas | Compra, visualização e porcentagem explorada |
+| Mundo | Dez reinos |
+| Narrativa | Diálogos, personagens e eventos |
+| Missões | Missões principais e secundárias |
+| Salvamento | Sistema local de save/load |
+| Interface | HUD, inventário, mapa, menus e configurações |
+| Áudio | Música, efeitos e ambiência |
+| Viagem | Fast travel entre reinos |
+
+Essa tabela define o escopo pretendido, não significa que todas as funcionalidades já estejam implementadas ou especificadas em nível técnico.
+
+## 12.2. Fora do escopo inicial
+
+Não fazem parte do escopo inicial:
+
+- Multiplayer.
+- Modo cooperativo.
+- PvP.
+- Serviços online obrigatórios.
+- Microtransações.
+- Monetização por anúncios.
+- Crafting.
+- Consumíveis como sistema confirmado.
+- Lançamento simultâneo em múltiplas plataformas.
+- Conteúdo obrigatório pós-campanha.
+
+Funcionalidades adicionais deverão ser avaliadas separadamente.
+
+---
+
+# 13. Restrições de produção
+
+## 13.1. Orçamento
+
+O orçamento disponível é R$ 0,00.
+
+O projeto deve evitar dependências de serviços pagos e recursos que exijam assinaturas.
+
+## 13.2. Prazo
+
+Não existe prazo de entrega definido.
+
+A produção será organizada por etapas e entregáveis verificáveis.
+
+## 13.3. Produção individual assistida por IA
+
+O fluxo prevê utilização de IA para:
+- Apoio à programação.
+- Organização de documentação.
+- Pesquisa.
+- Concept art.
+- Planejamento.
+- Revisão técnica.
+- Apoio ao game design.
+
+A IA não deve tomar decisões criativas definitivas sem aprovação do criador.
+
+Todo código gerado deverá ser revisado, testado e integrado de forma controlada.
+
+## 13.4. Propriedade intelectual
+
+As referências de jogos comerciais devem ser utilizadas como inspiração conceitual.
+
+Não utilizar:
+- Sprites extraídos de outros jogos.
+- Trilhas sonoras protegidas.
+- Personagens copiados.
+- Cenários reproduzidos.
+- Logos de terceiros.
+- Assets sem licença compatível.
+
+Todos os recursos externos devem ser registrados em um inventário de assets e licenças.
+
+---
+
+# 14. Critérios de qualidade do produto
+
+Adventure Kitty deverá atender aos seguintes princípios de qualidade:
+
+## 14.1. Gameplay
+
+- Controles responsivos.
+- Combate legível.
+- Parry satisfatório.
+- Animações coerentes com as hitboxes.
+- Inimigos com comportamentos compreensíveis.
+- Progressão equilibrada.
+- Puzzles que não sejam repetitivos ou excessivamente artificiais.
+
+## 14.2. Narrativa
+
+- Coerência entre os dez reinos.
+- Desenvolvimento gradual da história.
+- Personagens com identidades próprias.
+- Revelações bem posicionadas.
+- Diálogos consistentes.
+- Ausência de contradições narrativas.
+
+## 14.3. Visual
+
+- Identidade visual consistente.
+- Animações em oito direções.
+- Boa legibilidade.
+- Cenários detalhados sem excesso de ruído visual.
+- Interface integrada à direção artística.
+
+## 14.4. Técnico
+
+- Código organizado e sustentável.
+- Ausência de dependências desnecessárias.
+- Sistema de salvamento confiável.
+- Boa estabilidade.
+- Desempenho consistente.
+- Testes das mecânicas fundamentais.
+- Compatibilidade com Windows.
+
+---
+
+# 15. Critérios de sucesso
+
+O produto será considerado bem-sucedido em relação à sua proposta quando:
+
+1. O combate for satisfatório e recompensar domínio do parry.
+2. A postura criar decisões reais entre atacar e defender.
+3. A exploração dos reinos for interessante e recompensadora.
+4. Os dez reinos apresentarem identidades distintas.
+5. A progressão de Neko for perceptível.
+6. Os chefes apresentarem desafios interessantes.
+7. A narrativa mantiver coerência e despertar interesse.
+8. A direção visual apresentar identidade própria.
+9. O jogo puder ser concluído sem depender de chefes opcionais.
+10. A campanha oferecer uma experiência completa sem prolongamento artificial.
+11. O produto funcionar de maneira estável e confiável.
+
+Esses critérios são qualitativos. Métricas quantitativas de desempenho, duração, testes e aceitação poderão ser definidas durante a produção.
+
+---
+
+# 16. Decisões pendentes
+
+As seguintes questões permanecem abertas e não devem ser tratadas como funcionalidades aprovadas.
+
+| Decisão | Status | Prioridade |
+|---|---|---|
+| Sistema de cura | OPEN | Alta |
+| Resolução interna | OPEN | Alta |
+| Resolução de referência | OPEN | Alta |
+| Tile size | OPEN | Alta |
+| Escala dos personagens | OPEN | Alta |
+| Zoom definitivo da câmera | OPEN | Alta |
+| Identidade do antagonista | OPEN | Média |
+| História detalhada dos dez reinos | OPEN | Média |
+| Identidade dos outros nove anciões | OPEN | Média |
+| Distribuição narrativa detalhada dos sachês | OPEN | Alta |
+| Identidade dos dois chefes que protegem sachês | OPEN | Média |
+| Momento da revelação de Sabu | OPEN | Média |
+| Valores de postura e dano | OPEN | Alta |
+| Regras de recuperação de postura | OPEN | Alta |
+| Regras de desbloqueio do fast travel | OPEN | Média |
+| Percentual definitivo de Kibble perdido | OPEN | Média |
+| Direção musical | OPEN | Baixa |
+| Classificação indicativa oficial | OPEN | Baixa |
+| Preço definitivo | OPEN | Baixa |
+
+As prioridades representam o impacto provável sobre o desenvolvimento, não uma obrigação de resolver todas as questões imediatamente.
+
+---
+
+# 17. Diretriz final do produto
+
+Adventure Kitty deverá ser desenvolvido como um jogo de ação e aventura com identidade própria.
+
+O combate técnico, a exploração dos dez reinos, a progressão e a narrativa devem funcionar como partes integradas da mesma experiência.
+
+O projeto não deve crescer artificialmente em complexidade. Cada sistema precisa ter uma função clara dentro do produto.
+
+A prioridade é construir uma experiência jogável, coesa, visualmente consistente e tecnicamente sustentável, respeitando as limitações de orçamento e produção.
+
+**Princípio central: qualidade e consistência antes de quantidade de conteúdo.**

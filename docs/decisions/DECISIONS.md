@@ -1,0 +1,150 @@
+# Adventure Kitty — Central Decision Register
+
+> **Projeto:** Adventure Kitty
+> **Documento:** Registro central de decisões
+> **Versão:** 1.0
+> **Última atualização:** 04/11/2026
+> **Status:** Registro vivo
+> **Fontes:** Prompt mestre, Atualização de GDD/Narrativa/Game Design (04/11/2026), decisões de ambiente
+
+---
+
+# 1. Objetivo
+
+Registro central de todas as decisões do projeto. Nenhuma decisão `PROPOSED` pode ser tratada como confirmada; nenhuma decisão `OPEN` pode receber resposta inventada.
+
+Estados:
+
+| Estado | Significado |
+|---|---|
+| CONFIRMED | Decisão aprovada pelo criador |
+| PROPOSED | Proposta da IA aguardando aprovação |
+| OPEN | Decisão ainda não tomada |
+| BLOCKED | Necessária para avançar em determinada implementação |
+| DEPRECATED | Decisão substituída |
+
+Valores provisórios de protótipo são permitidos apenas quando marcados como tais (prompt mestre, seção 28).
+
+# 2. Decisões confirmadas
+
+## 2.1. Narrativa
+
+| # | Decisão | Fonte |
+|---|---|---|
+| N1 | Premissa oficial (Neko transportado do quintal, Sabu, 10 reinos, 10 sachês, um pedido, menos tempo do que imagina) | Prompt mestre / site |
+| N2 | Sabu escolheu Neko pelo potencial extraordinário não despertado; sem profecia, linhagem ou conexão predestinada | Atualização 2.1 |
+| N3 | O reino de Neko será devastado se a situação não for resolvida; Sabu esconde isso; Sabu não tem energia para resolver sozinho | Atualização 2.2 |
+| N4 | Custo dos poderes dimensionais: envelhecimento; Sabu vive há 200+ anos evitando uso excessivo; os anciões usaram poderes intensamente | Atualização 2.3 |
+| N5 | Antagonista quer destruir a humanidade com o desejo; motivação: ódio, ganância, destruição; sem justificativa trágica obrigatória | Atualização 2.4 |
+| N6 | 10 reinos, 10 sachês, 1 sachê por reino, sem exceções | Atualização 2.5 |
+| N7 | Antagonista reúne 3 sachês; 2 protegidos por 2 chefes em 2 reinos do terror; 3º permanece com o antagonista no último reino | Atualização 2.6 |
+| N8 | Sabu é o último dos dez anciões; os anciões criaram os sachês | Prompt mestre |
+
+## 2.2. Gameplay e combate
+
+| # | Decisão | Fonte |
+|---|---|---|
+| G1 | Espada como arma principal; machado apenas possibilidade futura | Atualização 3.1 |
+| G2 | Sistema de postura confirmado; defesa passiva não pode dominar | Atualização 3.2 |
+| G3 | Parry perfeito: não consome postura de Neko; reduz postura do inimigo | Atualização 3.3 |
+| G4 | Ataques em oito direções | Atualização 3.4 |
+| G5 | Cura: OPEN — nada implementado/documentado como confirmado | Atualização 3.5 |
+| G6 | Chefes opcionais concedem melhorias permanentes de vida e defesa; não obrigatórios | Atualização 3.6 |
+| G7 | Kibble como moeda; perda de ~5% ao morrer; apenas Kibble é perdido | Prompt mestre / Atualização 6.4 |
+| G8 | Dificuldade única | Atualização 6.1 |
+| G9 | Inventário sem limite de slots, uma entrada por item, sem crafting, sem consumíveis iniciais | Prompt mestre |
+
+## 2.3. Mundo e experiência
+
+| # | Decisão | Fonte |
+|---|---|---|
+| M1 | Mapas compráveis desbloqueiam visualização; exploração livre sem mapa; porcentagem de exploração | Atualização 6.2 |
+| M2 | Checkpoints frequentes | Atualização 6.3 |
+| M3 | Fast travel entre reinos, respeitando progressão | Atualização 6.5 |
+| M4 | Estrutura híbrida de mundo (hub + reinos) | Prompt mestre 8.2 (direção geral) |
+
+## 2.4. Direção visual e produção
+
+| # | Decisão | Fonte |
+|---|---|---|
+| V1 | Neko é um gato laranja antropomórfico | Atualização 4.1 |
+| V2 | Câmera próxima para leitura de combate, sem revelar além do cenário (objetivo) | Atualização 4.2 |
+| V3 | Densidade visual referenciada em Eastward | Atualização 4.3 |
+| V4 | Animações em oito direções para personagens | Atualização 4.4 |
+| P1 | Fluxo de arte: IA para concept → seleção → adaptação → correção manual pontual | Atualização 5.1 |
+| P2 | Sem prazo de desenvolvimento | Atualização 5.2 |
+| P3 | Orçamento R$ 0,00 | Atualização 5.3 |
+| T1 | Godot 4.7.2 Stable + GDScript estático (verificado no ambiente: `4.7.2.stable.official`) | Prompt mestre / ADR-001 |
+| T2 | Repositório Git no diretório do projeto (ambiente) | ADR-010 |
+
+# 3. Propostas aguardando aprovação (PROPOSED)
+
+| # | Proposta | Documento |
+|---|---|---|
+| PR1 | Ordem das grandes revelações narrativas (6 estágios) | NARRATIVE.md 6.1 |
+| PR2 | Apresentação indireta do antagonista antes de aparições diretas | NARRATIVE.md 6.2 |
+| PR3 | Ordem sugerida de produção dos reinos (inicial simples → intermediário → terror) | KINGDOMS.md 6 |
+| PR4 | Renderizador Compatibility (GPU mínima do site + 2D) | ADR-003 |
+| PR5 | Resolução interna provisória 640×360 + nearest + escala inteira | ADR-004 |
+| PR6 | Combate por componentes com `CombatResolver` central | ADR-005 |
+| PR7 | FSM explícita por entidade no protótipo | ADR-006 |
+| PR8 | Harness de testes nativo headless | ADR-007 / TEST_PLAN.md |
+| PR9 | Sem autoloads no protótipo | ADR-009 |
+| PR10 | Valores provisórios de balanceamento do protótipo | GAME_BALANCE.md 4 |
+| PR11 | Estrutura de dungeon de referência | LEVEL_DESIGN.md 6 |
+| PR12 | HUD: vida, postura, Kibble, feedback contextual | UI_UX.md 4 |
+| PR13 | Interface do mapa com diferenciação de áreas conhecidas/exploradas | UI_UX.md 5 |
+| PR14 | Arquétipos de inimigos a avaliar | ENEMIES.md 7 |
+| PR15 | Categorias de itens | ITEMS.md 4 |
+| PR16 | Requisitos de acessibilidade adicionais (alto contraste, fonte, daltonismo) | ACCESSIBILITY.md 4 |
+| PR17 | Versionamento semântico de builds | RELEASE_PLAN.md 6 |
+
+# 4. Decisões em aberto (OPEN)
+
+## Bloqueiam ou afetam diretamente o protótipo
+
+| # | Questão | Impacto |
+|---|---|---|
+| O1 | Resolução interna definitiva | Afeta enquadramento e escala (protótipo usa PR5 como provisório) |
+| O2 | Tile size e escala dos personagens | Afeta produção de arte e leitura |
+| O3 | Zoom definitivo da câmera | Afeta legibilidade do combate |
+| O4 | Regras definitivas de quebra/recuperação de postura | Afeta balanceamento central |
+| O5 | Valores de dano, vida, defesa e postura | Afeta todo o combate |
+
+## Podem aguardar fases posteriores
+
+| # | Questão |
+|---|---|
+| O6 | Sistema de cura |
+| O7 | Distribuição narrativa detalhada dos 3 sachês do antagonista (ordem e momento) |
+| O8 | Identidade dos 2 chefes que protegem sachês |
+| O9 | Nome, aparência e história do antagonista |
+| O10 | Detalhamento dos dez reinos (nomes, inspirações, ordem da campanha) |
+| O11 | Identidade dos outros nove anciões |
+| O12 | Momento exato das revelações de Sabu |
+| O13 | Percentual definitivo de Kibble perdido na morte |
+| O14 | Quantidade e distribuição de checkpoints |
+| O15 | Regras de desbloqueio do fast travel |
+| O16 | Critério da porcentagem de exploração |
+| O17 | Mapeamento definitivo de controles |
+| O18 | Direção musical e método de produção de áudio |
+| O19 | Schema definitivo de save e estratégia de carregamento dos reinos |
+| O20 | Slots e modificadores de equipamentos |
+| O21 | Tipo de arma/ferramenta dos ataques à distância |
+| O22 | Preço definitivo e classificação indicativa |
+| O23 | Lista de ferramentas de exploração |
+
+# 5. Bloqueadas (BLOCKED)
+
+Nenhuma decisão atualmente marcada como BLOCKED. O protótipo técnico avança com valores provisórios marcados; as decisões O1–O5 serão propostas para aprovação após os testes de enquadramento e combate.
+
+# 6. Substituídas (DEPRECATED)
+
+Nenhuma decisão substituída até o momento.
+
+# 7. Regras de manutenção
+
+1. Toda nova decisão entra neste registro com data e fonte.
+2. Contradições com decisões anteriores devem registrar a substituição e o impacto.
+3. Decisões do criador em conversa têm precedência sobre este documento (PROJECT_RULES.md 2).
+4. Não mover itens entre estados sem aprovação explícita (exceto PROPOSED → avaliação técnica, que permanece PROPOSED).
