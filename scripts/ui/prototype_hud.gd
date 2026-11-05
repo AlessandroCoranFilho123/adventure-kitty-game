@@ -30,6 +30,8 @@ func _on_health_changed(current: float, maximum: float) -> void:
 func _on_posture_changed(current: float, maximum: float) -> void:
 	var ratio := current / maxf(maximum, 0.001)
 	posture_fill.size = Vector2(BAR_MAX_WIDTH * ratio, posture_fill.size.y)
+	# Barra fica vermelha quando a postura está perto da quebra.
+	posture_fill.color = Color(0.9, 0.3, 0.2) if ratio > 0.7 else Color(0.9, 0.75, 0.25)
 
 
 func show_message(message: String) -> void:

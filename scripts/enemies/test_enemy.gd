@@ -22,10 +22,10 @@ const BAR_WIDTH: float = 28.0
 const CELL: int = 24
 # Linhas da spritesheet (tools/asset_generation/generate_sprites.py):
 const ROW_IDLE: int = 0      # 2 frames
-const ROW_WINDUP: int = 2    # 1 frame
-const ROW_ATTACK: int = 3    # 1 frame
-const ROW_HIT: int = 4       # 1 frame (flinch/stagger)
-const ROW_DEATH: int = 5     # 1 frame
+const ROW_WINDUP: int = 2    # 2 frames (preparação → iminente)
+const ROW_ATTACK: int = 4    # 1 frame
+const ROW_HIT: int = 5       # 1 frame (flinch/stagger)
+const ROW_DEATH: int = 6     # 1 frame
 
 @onready var health: HealthComponent = $Health
 @onready var posture: PostureComponent = $Posture
@@ -112,7 +112,9 @@ func _update_sprite() -> void:
 	match state:
 		State.WINDUP:
 			row = ROW_WINDUP
-			frame = 0
+			# Fase 1: preparação; fase 2: golpe iminente (sinal para o parry).
+			frame = 0 if _state_time < CombatDefaults.ENEMY_WINDUP \
+					* CombatDefaults.ENEMY_WINDUP_DEEP_FRACTION else 1
 		State.ATTACK:
 			row = ROW_ATTACK
 			frame = 0
@@ -149,9 +151,11 @@ func _process_chase(to_player: Vector2) -> void:
 
 
 func _process_windup(to_player: Vector2) -> void:
-	# Telegraph: corpo pulsa em vermelho e acompanha o alvo até se comprometer.
+	# Telegraph em duas fases: acompanha o alvo no início e trava a direção
+	# cedo (ENEMY_WINDUP_TRACK_FRACTION), para que o golpe seja antecipável.
 	velocity = Vector2.ZERO
-	if to_player != Vector2.ZERO:
+	if _state_time < CombatDefaults.ENEMY_WINDUP * CombatDefaults.ENEMY_WINDUP_TRACK_FRACTION \
+			and to_player != Vector2.ZERO:
 		facing = _snap_eight_directions(to_player)
 	var pulse := 0.5 + 0.5 * sin(_state_time * 25.0)
 	visual.modulate = Color(1.0, 1.0 - pulse * 0.7, 1.0 - pulse * 0.7)
@@ -226,9 +230,15 @@ func _process_staggered(delta: float) -> void:
 func receive_hit(attack: AttackData, source_hitbox: Node) -> void:
 	if state == State.DEAD:
 		return
-	var outcome := CombatResolver.resolve_attack(attack, false, CombatResolver.DefenseState.NONE, 0.0)
+	var effective := attack
+	if state == State.STAGGERED:
+		# Postura quebrada: janela de punição — dano ampliado, postura reduzida.
+		effective = attack.duplicate() as AttackData
+		effective.damage = attack.damage * CombatDefaults.STAGGER_DAMAGE_MULT
+		effective.posture_damage = attack.posture_damage * 0.5
+	var outcome := CombatResolver.resolve_attack(effective, false, CombatResolver.DefenseState.NONE, 0.0)
 	var attacker := source_hitbox.get_parent() as Node
-	CombatResolver.apply_outcome(self, attacker, attack, outcome)
+	CombatResolver.apply_outcome(self, attacker, effective, outcome)
 
 
 func _on_died() -> void:
@@ -281,4 +291,15 @@ func _draw() -> void:
 	var posture_ratio := posture.current_posture / maxf(posture.max_posture, 0.001)
 	draw_rect(Rect2(-BAR_WIDTH * 0.5 - 1.0, y - 1.0, BAR_WIDTH + 2.0, 8.0), Color(0.0, 0.0, 0.0, 0.6))
 	draw_rect(Rect2(-BAR_WIDTH * 0.5, y, BAR_WIDTH * health_ratio, 2.0), Color(0.85, 0.25, 0.25))
-	draw_rect(Rect2(-BAR_WIDTH * 0.5, y + 4.0, BAR_WIDTH * posture_ratio, 2.0), Color(0.35, 0.55, 0.95))
+	# Barra de postura pulsa quando perto da quebra.
+	var posture_color := Color(0.35, 0.55, 0.95)
+	if posture_ratio > 0.7:
+		var blink := 0.6 + 0.4 * absf(sin(_anim_clock * 10.0))
+		posture_color = Color(0.95, 0.35, 0.2, blink)
+	draw_rect(Rect2(-BAR_WIDTH * 0.5, y + 4.0, BAR_WIDTH * posture_ratio, 2.0), posture_color)
+	# Telegraph "!" acima da cabeça durante o windup.
+	if state == State.WINDUP:
+		var warn := Color(1.0, 0.84, 0.3)
+		draw_rect(Rect2(-5.0, -34.0, 10.0, 12.0), Color(0.0, 0.0, 0.0, 0.55))
+		draw_rect(Rect2(-1.5, -32.0, 3.0, 6.0), warn)
+		draw_rect(Rect2(-1.5, -25.0, 3.0, 2.0), warn)
