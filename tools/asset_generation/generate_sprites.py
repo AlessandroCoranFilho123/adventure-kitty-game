@@ -169,43 +169,45 @@ def draw_cat(g: Grid, f, kind: str, idx: int, pal: dict, elder: bool = False) ->
         g.ellipse(bx + fx * 2.4, by - 1.0, 2.0, 2.6, pal["cream"])
 
     # cabeça
-    g.circle(hx, hy, 4.4, pal["body"], pal["dark"])
+    g.circle(hx, hy, 5.0, pal["body"], pal["dark"])
 
     # orelhas (topo da cabeça em tela)
     for side in (-1, 1):
-        ex, ey = hx + side * 2.0 + fx * 0.5, hy - 3.0
+        ex, ey = hx + side * 2.2 + fx * 0.5, hy - 3.6
         g.set(ex, ey, pal["body"])
         for o in (-1, 0, 1):
             g.set(ex + o, ey + 1, pal["body"])
         for o in (-1, 0, 1):
             g.set(ex + o, ey + 2, pal["body"])
         g.set(ex, ey + 2, pal["inner"])
+        g.set(ex, ey + 1, pal["inner"])
         g.set(ex + side, ey, pal["body"])
 
     face_visible = fy > -0.3
     if face_visible:
         if abs(fx) >= 0.9:
-            g.set(hx + fx * 2.6, hy - 1, pal["eye"])
-            g.set(hx + fx * 2.6, hy, pal["eye"])
-            g.set(hx + fx * 2.6, hy, pal["pupil"])
+            g.set(hx + fx * 2.8, hy - 1, pal["eye"])
+            g.set(hx + fx * 2.8, hy, pal["eye"])
+            g.set(hx + fx * 2.8, hy, pal["pupil"])
         else:
             for side in (-1, 1):
-                exx, eyy = hx + fx * 1.4 + px_ * side * 1.8, hy + 0.4
+                exx, eyy = hx + fx * 1.4 + px_ * side * 2.2, hy + 0.4
                 g.set(exx, eyy, pal["eye"])
                 g.set(exx, eyy + 1, pal["eye"])
                 g.set(exx, eyy + 1, pal["pupil"])
+                g.set(exx, eyy, pal["eye"])  # brilho no olho
         if elder:
             for side in (-1, 1):
-                g.set(hx + fx * 1.4 + px_ * side * 1.8, hy - 1.2, pal["cream"])
+                g.set(hx + fx * 1.4 + px_ * side * 2.2, hy - 1.4, pal["cream"])
         if fy > 0.4:
-            g.ellipse(hx + fx * 1.8, hy + 1.6, 1.8, 1.4, pal["cream"])
+            g.ellipse(hx + fx * 1.8, hy + 1.8, 2.0, 1.6, pal["cream"])
             if fy > 0.8:
-                g.set(hx + fx * 1.2, hy + 2.2, pal["nose"])
+                g.set(hx + fx * 1.2, hy + 2.4, pal["nose"])
             if elder:
-                g.ellipse(hx + fx * 2.2, hy + 3.4, 1.6, 2.0, pal["cream"])
+                g.ellipse(hx + fx * 2.2, hy + 3.6, 1.8, 2.2, pal["cream"])
                 if kind == "talk" and idx == 1:
-                    g.set(hx + fx * 1.8, hy + 4.4, pal["pupil"])
-                    g.set(hx + fx * 2.4, hy + 4.4, pal["pupil"])
+                    g.set(hx + fx * 1.8, hy + 4.6, pal["pupil"])
+                    g.set(hx + fx * 2.4, hy + 4.6, pal["pupil"])
 
     # espada embutida (ataque/bloqueio)
     if kind == "atk":
@@ -213,8 +215,8 @@ def draw_cat(g: Grid, f, kind: str, idx: int, pal: dict, elder: bool = False) ->
             draw_sword(g, bx + px_ * 2.5 - fx * 2.0, by - 2.0, -fx * 0.5 - px_ * 0.2, -1.0, 8)
         elif idx == 1:
             draw_sword(g, bx + fx * 3.5, by - 1.0, fx, fy, 10)
-            g.set(bx + fx * 12.0, by - 2.0 + fy * 9.0, SWORD["light"])
-            g.set(bx + fx * 11.0, by + 2.0 + fy * 11.0, SWORD["light"])
+            for a, r in ((-0.55, 11.0), (0.0, 12.5), (0.55, 11.0)):
+                g.set(bx + fx * r + px_ * a * 5.0, by - 1.0 + fy * r + py_ * a * 5.0, SWORD["light"])
         else:
             draw_sword(g, bx + fx * 3.0, by, fx * 0.85, fy * 0.85 + 0.45, 8)
     elif kind == "block":
@@ -245,6 +247,80 @@ def _draw_cat_dead(g: Grid, pal: dict, elder: bool) -> None:
     g.set(13.0, 16.4, pal["dark"])
 
 
+def draw_dirt_tile(g: Grid) -> None:
+    rng = random.Random(123)
+    for y in range(16):
+        for x in range(16):
+            g.set(x, y, (152, 126, 88))
+    for _ in range(24):
+        x, y = rng.randrange(16), rng.randrange(16)
+        g.set(x, y, (134, 108, 74))
+    for _ in range(16):
+        x, y = rng.randrange(16), rng.randrange(16)
+        g.set(x, y, (166, 140, 100))
+    for _ in range(5):
+        x, y = rng.randrange(16), rng.randrange(16)
+        g.set(x, y, (122, 112, 106))
+        g.set(x + 1, y, (110, 100, 96))
+
+
+def draw_lantern(g: Grid) -> None:
+    # poste
+    for y in range(10, 26):
+        g.set(7, y, (66, 48, 36))
+        g.set(8, y, (52, 36, 28))
+    g.set(6, 25, (52, 36, 28))
+    g.set(9, 25, (52, 36, 28))
+    # lanterna de papel
+    for x in range(4, 13):
+        for y in range(2, 11):
+            g.set(x, y, (242, 178, 102))
+    for y in (4, 7):
+        for x in range(4, 13):
+            g.set(x, y, (212, 146, 74))
+    for x in range(3, 14):
+        g.set(x, 1, (44, 36, 32))
+        g.set(x, 11, (44, 36, 32))
+    g.set(6, 5, (252, 208, 140))
+    g.set(7, 5, (252, 208, 140))
+    g.set(9, 8, (252, 208, 140))
+
+
+def draw_torii(g: Grid) -> None:
+    verm = (198, 62, 50)
+    verm_shade = (150, 44, 40)
+    dark_wood = (58, 42, 38)
+    stone = (70, 68, 76)
+    # pilares
+    for x0 in (20, 54):
+        for y in range(20, 68):
+            for x in range(x0, x0 + 7):
+                g.set(x, y, verm if x < x0 + 5 else verm_shade)
+        for x in range(x0 - 1, x0 + 8):
+            g.set(x, 68, stone)
+            g.set(x, 69, stone)
+    # kasagi (viga superior) + shimaki
+    for x in range(6, 74):
+        g.set(x, 8, dark_wood)
+        g.set(x, 9, dark_wood)
+        g.set(x, 10, verm)
+        g.set(x, 11, verm)
+        g.set(x, 12, verm_shade)
+    for x in (6, 7, 72, 73):
+        g.set(x, 7, dark_wood)
+    # nuki (viga secundária)
+    for y in (24, 25, 26):
+        for x in range(14, 66):
+            g.set(x, y, verm if y < 26 else verm_shade)
+    # gakuzuka (pilar central entre vigas)
+    for y in range(26, 40):
+        for x in range(38, 42):
+            g.set(x, y, verm_shade if x > 39 else verm)
+    for y in range(13, 20):
+        for x in range(38, 42):
+            g.set(x, y, verm_shade if x > 39 else verm)
+
+
 def px(f):
     return -f[1]
 
@@ -263,9 +339,10 @@ def draw_imp(g: Grid, f, kind: str, idx: int) -> None:
     bob = 0.0 if (kind == "idle" and idx == 0) else (-0.8 if kind == "idle" else 0.0)
     cx, cy = 12.0, 12.0 + bob
     squash = 5.2
+    windup_deep = kind == "windup" and idx >= 1
     if kind == "windup":
-        squash = 4.6
-        cy += 0.5
+        squash = 4.4 if windup_deep else 4.8
+        cy += 1.0 if windup_deep else 0.5
     if kind == "hit":
         squash = 4.2
     if kind == "attack":
@@ -278,7 +355,8 @@ def draw_imp(g: Grid, f, kind: str, idx: int) -> None:
         g.set(15.0, 14.8, IMP["dark"])
         return
 
-    g.ellipse(cx, cy, 5.2, squash, IMP["body"], IMP["dark"])
+    body_col = IMP["light"] if windup_deep else IMP["body"]
+    g.ellipse(cx, cy, 5.2, squash, body_col, IMP["dark"])
 
     # chifres
     for side in (-1, 1):
@@ -468,11 +546,37 @@ def main() -> None:
     write_png(OUT_DIR / "sabu_sheet.png", CELL * COLS, CELL * sabu_rows, sabu_px)
     write_preview(preview_dir / "sabu_preview.png", CELL * COLS, CELL * sabu_rows, sabu_px, 4)
 
-    # Inimigo: idle 2, windup, attack, hit, death = 6 linhas
-    imp_spec = [("idle", 2), ("windup", 1), ("attack", 1), ("hit", 1), ("death", 1)]
+    # Inimigo: idle 2, windup 2, attack, hit, death = 7 linhas
+    imp_spec = [("idle", 2), ("windup", 2), ("attack", 1), ("hit", 1), ("death", 1)]
     imp_px, imp_rows = compose(imp_spec, lambda g, f, k, i: draw_imp(g, f, k, i), IMP["outline"])
     write_png(OUT_DIR / "enemy_sheet.png", CELL * COLS, CELL * imp_rows, imp_px)
     write_preview(preview_dir / "enemy_preview.png", CELL * COLS, CELL * imp_rows, imp_px, 4)
+
+    # Gatos NPC (aldeãos) — idle 2 + walk 4 = 6 linhas
+    npc_specs = [("idle", 2), ("walk", 4)]
+    NPC_WHITE = dict(NEKO, body=(233, 228, 222), light=(247, 244, 240),
+                     dark=(198, 190, 182), inner=(224, 168, 160))
+    NPC_BROWN = dict(NEKO, body=(158, 112, 78), light=(192, 146, 106),
+                     dark=(120, 84, 56), inner=(214, 158, 140))
+    for npc_name, npc_pal in (("npc_cat_white", NPC_WHITE), ("npc_cat_brown", NPC_BROWN)):
+        npc_px, npc_rows = compose(npc_specs,
+                                   lambda g, f, k, i, p=npc_pal: draw_cat(g, f, k, i, p),
+                                   npc_pal["outline"])
+        write_png(OUT_DIR / f"{npc_name}_sheet.png", CELL * COLS, CELL * npc_rows, npc_px)
+
+    # Tiles e props da vila
+    dt = Grid(16, 16)
+    draw_dirt_tile(dt)
+    write_png(OUT_DIR / "tile_dirt.png", 16, 16, dt.pixels)
+    lt = Grid(16, 26)
+    draw_lantern(lt)
+    lt.outline((44, 36, 32))
+    write_png(OUT_DIR / "lantern.png", 16, 26, lt.pixels)
+    tr = Grid(80, 72)
+    draw_torii(tr)
+    tr.outline((34, 26, 24))
+    write_png(OUT_DIR / "torii.png", 80, 72, tr.pixels)
+    write_preview(preview_dir / "props_preview.png", 80, 72, tr.pixels, 4)
 
     # Tiles
     gt = Grid(16, 16)
