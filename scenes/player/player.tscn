@@ -1,10 +1,18 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/core/hitbox.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/core/health_component.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/core/posture_component.gd" id="4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/neko_sheet.png" id="5"]
+[ext_resource type="Script" path="res://scripts/core/sfx_player.gd" id="6"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/swing.wav" id="7"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/block.wav" id="8"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/parry.wav" id="9"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/perfect_parry.wav" id="10"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/posture_break.wav" id="11"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/dodge.wav" id="12"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/enemy_hit.wav" id="13"]
 
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(12, 10)
@@ -54,6 +62,18 @@ script = ExtResource("3")
 
 [node name="Posture" type="Node" parent="."]
 script = ExtResource("4")
+
+[node name="Sfx" type="Node" parent="."]
+script = ExtResource("6")
+sounds = {
+&"swing": ExtResource("7"),
+&"block": ExtResource("8"),
+&"parry": ExtResource("9"),
+&"perfect_parry": ExtResource("10"),
+&"posture_break": ExtResource("11"),
+&"dodge": ExtResource("12"),
+&"hurt": ExtResource("13")
+}
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = false

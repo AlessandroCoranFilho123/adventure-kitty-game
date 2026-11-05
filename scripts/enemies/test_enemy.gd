@@ -11,12 +11,6 @@ signal combat_message(message: String)
 
 enum State { IDLE, CHASE, WINDUP, ATTACK, RECOVER, FLINCHED, STAGGERED, DEAD }
 
-const SFX := {
-	"telegraph": preload("res://assets/audio/sfx/enemy_telegraph.wav"),
-	"posture_break": preload("res://assets/audio/sfx/posture_break.wav"),
-	"death": preload("res://assets/audio/sfx/hit.wav"),
-}
-
 const BAR_WIDTH: float = 28.0
 
 const CELL: int = 24
@@ -31,6 +25,7 @@ const ROW_DEATH: int = 6     # 1 frame
 @onready var posture: PostureComponent = $Posture
 @onready var hitbox: Hitbox = $Hitbox
 @onready var visual: Sprite2D = $Visual
+@onready var sfx: SfxPlayer = $Sfx
 
 var state: State = State.IDLE
 var facing: Vector2 = Vector2.LEFT
@@ -146,7 +141,7 @@ func _process_chase(to_player: Vector2) -> void:
 	facing = _snap_eight_directions(to_player)
 	velocity = to_player.normalized() * CombatDefaults.ENEMY_SPEED
 	if to_player.length() <= CombatDefaults.ENEMY_ATTACK_RANGE and _attack_cooldown_left <= 0.0:
-		_play_sfx("telegraph")
+		sfx.play(&"telegraph")
 		_set_state(State.WINDUP)
 
 
@@ -214,7 +209,7 @@ func _on_posture_broken() -> void:
 	if state == State.DEAD:
 		return
 	hitbox.end_attack()
-	_play_sfx("posture_break")
+	sfx.play(&"posture_break")
 	combat_message.emit("Inimigo: POSTURA QUEBRADA!")
 	_set_state(State.STAGGERED)
 	_flash_visual(Color(0.9, 0.9, 1.0))
@@ -244,7 +239,7 @@ func receive_hit(attack: AttackData, source_hitbox: Node) -> void:
 func _on_died() -> void:
 	if state == State.DEAD:
 		return
-	_play_sfx("death")
+	sfx.play(&"death")
 	state = State.DEAD
 	velocity = Vector2.ZERO
 	hitbox.end_attack()
@@ -271,16 +266,6 @@ func _flash_visual(color: Color) -> void:
 	visual.modulate = color
 	var tween := create_tween()
 	tween.tween_property(visual, "modulate", Color.WHITE, 0.18)
-
-
-func _play_sfx(sfx_name: String) -> void:
-	if not SFX.has(sfx_name):
-		return
-	var player := AudioStreamPlayer.new()
-	player.stream = SFX[sfx_name]
-	add_child(player)
-	player.finished.connect(player.queue_free)
-	player.play()
 
 
 func _draw() -> void:
