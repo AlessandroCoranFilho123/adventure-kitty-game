@@ -53,6 +53,8 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | G7 | Kibble como moeda; perda de ~5% ao morrer; apenas Kibble é perdido | Prompt mestre / Atualização 6.4 |
 | G8 | Dificuldade única | Atualização 6.1 |
 | G9 | Inventário sem limite de slots, uma entrada por item, sem crafting, sem consumíveis iniciais | Prompt mestre |
+| G10 | Ataque no botão esquerdo do mouse (substitui a tecla J no protótipo; demais ações permanecem teclado/analógico) | Criador em conversa (05/11/2026) |
+| G11 | Tutorial de abertura em pop-ups carrossel (mecânicas básicas), pulável a qualquer momento; a barra de comandos fixa do HUD foi removida — o tutorial é a fonte dos comandos em tela | Criador em conversa (05/11/2026) |
 
 ## 2.3. Mundo e experiência
 

@@ -8,6 +8,14 @@
 
 ## 2026-11-05
 
+### Protótipo — atualização 2 (tutorial e controles)
+
+- Ataque remapeado para o botão esquerdo do mouse (substitui a tecla J; action `attack` inalterada — código não muda).
+- Novo tutorial de abertura: carrossel de pop-ups (`TutorialCarousel`) pausando o jogo, navegável (Voltar/Avançar/Enter) e pulável (ESC/botão); abre em jogo novo, não repete em load de save.
+- Textos de comando do tutorial derivam do InputMap — remapear atualiza o tutorial automaticamente.
+- Barra de comandos fixa removida do HUD; cutscene de abertura agora avança também com clique do mouse ("Clique / E / Enter").
+- Decisões G10 e G11 registradas (DECISIONS.md 2.2); tela de tutorial adicionada a UI_UX.md 3.
+
 ### Protótipo
 
 - Preparação para desenvolvimento dirigido por placeholders (conteúdo temporário sem acoplamento):
