@@ -82,3 +82,15 @@ Registro:         data e responsável
 3. Assets de terceiros exigem verificação de licença em THIRD_PARTY_LICENSES.md.
 4. Placeholders devem ser marcados como tal e substituídos antes do lançamento.
 5. Assets não utilizados devem ser removidos ou marcados como obsoletos.
+
+# 5. Convenção de placeholders (desenvolvimento dirigido por placeholders)
+
+Estabelecida em 05/11/2026 para permitir que sistemas de gameplay avancem com conteúdo temporário sem acoplamento a assets definitivos.
+
+1. **Status padrão:** todo asset do repositório é placeholder até ser registrado aqui como definitivo. A seção 2 é o inventário de placeholders — é ela que distingue temporário de definitivo.
+2. **Localização:** conteúdo temporário **novo** entra em `assets/placeholder/` (subpastas `sprites/`, `audio/`). Assets definitivos ficam fora dessa pasta. Placeholders já existentes (seção 2) permanem onde estão até a substituição.
+3. **Atribuição por configuração, não por código:**
+   - Áudio: nó `SfxPlayer` (`scripts/core/sfx_player.gd`) com dicionário `sounds` (nome → AudioStream) definido na cena. Trocar SFX = editar a cena; nome ausente ou stream nulo é ignorado em silêncio (áudio provisório não pode gerar erro em runtime).
+   - Diálogo: `DialogueSequence`/`DialogueLine` com conteúdo em `data/dialogue/*.tres` — roteiro não vive em script.
+4. **Substituição de um placeholder:** (a) registrar o asset definitivo na seção 2; (b) atualizar a referência na cena/`.tres`; (c) remover o arquivo placeholder e atualizar a entrada antiga.
+5. **Folhas de sprite de personagens:** a arquitetura 8 direções × linhas por estado (células 24×24) deve ser preservada na substituição — o mapeamento de linhas vive nas constantes do script da entidade (ex.: `ROW_WALK` em `player.gd`).

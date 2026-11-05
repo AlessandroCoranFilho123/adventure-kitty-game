@@ -6,6 +6,16 @@
 
 ---
 
+## 2026-11-05
+
+### Protótipo
+
+- Preparação para desenvolvimento dirigido por placeholders (conteúdo temporário sem acoplamento):
+  - Áudio data-driven: novo `SfxPlayer` (`scripts/core/sfx_player.gd`); mapeamento nome → stream definido na cena (`player.tscn`, `test_enemy.tscn`); scripts não fazem mais `preload` de WAVs; áudio ausente é ignorado em silêncio.
+  - Diálogo data-driven: `DialogueLine`/`DialogueSequence` (`scripts/dialogue/`); roteiro da cutscene de abertura movido para `data/dialogue/intro_cutscene.tres` (texto provisório preservado; última linha corrigida de "arena de teste" para "vila", refletindo o fluxo real).
+  - Limites de mapa exportados (`room_half_size`) em `village.gd`/`arena.gd` — novos mapas de teste não exigem editar script.
+  - Convenção de placeholders documentada (ASSET_REGISTRY.md 5) e decisão PR18 registrada (DECISIONS.md 3).
+
 ## 2026-11-04
 
 ### Documentação
