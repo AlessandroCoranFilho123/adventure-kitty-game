@@ -9,6 +9,7 @@ extends Node2D
 @onready var player: Player = $Player
 @onready var hud: CanvasLayer = $HUD
 @onready var pause_menu: CanvasLayer = $PauseMenu
+@onready var tutorial: TutorialCarousel = $Tutorial
 @onready var spawn_point: Marker2D = $PlayerSpawn
 
 
@@ -20,7 +21,11 @@ func _ready() -> void:
 			(enemy as TestEnemy).set_player(player)
 			(enemy as TestEnemy).combat_message.connect(hud.show_message)
 	player.player_died.connect(_on_player_died)
+	var is_new_game := SaveManager.pending_load.is_empty()
 	_apply_pending_load()
+	if is_new_game:
+		# Jogo novo: tutorial carrossel (pulável). Loads de save não repetem.
+		tutorial.open()
 	print("[village] Aldeia do Reino 1 carregada. Neko em ", player.global_position)
 
 

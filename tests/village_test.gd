@@ -22,6 +22,20 @@ func _run() -> void:
 	add_child(village)
 	await get_tree().process_frame
 
+	# Tutorial de abertura (jogo novo): carrossel pausa o jogo; fechar despausa.
+	var tutorial := village.get_node("Tutorial") as TutorialCarousel
+	if tutorial == null:
+		_fail("TutorialCarousel ausente na vila")
+		return
+	if not tutorial.visible or not get_tree().paused:
+		_fail("tutorial não abriu/pausou no início de jogo novo")
+		return
+	tutorial.close()
+	await get_tree().process_frame
+	if tutorial.visible or get_tree().paused:
+		_fail("tutorial não despausou ao ser fechado")
+		return
+
 	var player := village.get_node("Player") as Player
 	if player == null:
 		_fail("Player ausente na vila")
@@ -68,6 +82,17 @@ func _run() -> void:
 	if absf(pos.x) > 400.0 or absf(pos.y) > 260.0:
 		_fail("posição de Neko fora dos limites da vila")
 		return
+
+	# Caminho "Continuar": com pending_load, o tutorial NÃO abre.
+	SaveManager.pending_load = {"player": {"x": 0.0, "y": -186.0, "health": 50.0}}
+	var village2: Node = (load("res://scenes/world/village.tscn") as PackedScene).instantiate()
+	add_child(village2)
+	await get_tree().process_frame
+	var tutorial2 := village2.get_node("Tutorial") as TutorialCarousel
+	if tutorial2 == null or tutorial2.visible or get_tree().paused:
+		_fail("tutorial não deveria abrir no caminho de load")
+		return
+	village2.queue_free()
 
 	print("SMOKE OK: vila funcional, spawn seguro, save/load OK, respawn OK.")
 	get_tree().quit(0)

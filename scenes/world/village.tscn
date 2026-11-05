@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://scripts/world/village.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2"]
@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/village/fence_post.png" id="15"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npc_cat_white_sheet.png" id="16"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npc_cat_brown_sheet.png" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tutorial_carousel.tscn" id="18"]
 
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(84, 50)
@@ -238,3 +239,5 @@ position = Vector2(0, -186)
 [node name="HUD" parent="." instance=ExtResource("4")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("5")]
+
+[node name="Tutorial" parent="." instance=ExtResource("18")]

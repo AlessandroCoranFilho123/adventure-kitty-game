@@ -22,6 +22,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+mouse_filter = 2
 color = Color(0.02, 0.02, 0.04, 1)
 
 [node name="TopBar" type="ColorRect" parent="."]
@@ -29,6 +30,7 @@ layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 40.0
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="BottomBar" type="ColorRect" parent="."]
@@ -38,6 +40,7 @@ anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -40.0
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="Portrait" type="TextureRect" parent="."]
@@ -46,6 +49,7 @@ offset_left = 56.0
 offset_top = 120.0
 offset_right = 152.0
 offset_bottom = 216.0
+mouse_filter = 2
 texture = SubResource("1")
 expand_mode = 1
 stretch_mode = 5
@@ -74,6 +78,7 @@ offset_left = 160.0
 offset_top = -100.0
 offset_right = -16.0
 offset_bottom = -52.0
+mouse_filter = 2
 color = Color(0, 0, 0, 0.72)
 
 [node name="TextLabel" type="Label" parent="TextBox"]
@@ -101,5 +106,5 @@ offset_right = -12.0
 offset_bottom = -8.0
 theme_override_colors/font_color = Color(0.5, 0.53, 0.6, 1)
 theme_override_font_sizes/font_size = 10
-text = "J / E / Enter: avançar · ESC: pular"
+text = "Clique / E / Enter: avançar · ESC: pular"
 horizontal_alignment = 2

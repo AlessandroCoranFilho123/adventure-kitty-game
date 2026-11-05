@@ -43,15 +43,3 @@ offset_bottom = 96.0
 theme_override_font_sizes/font_size = 16
 text = ""
 horizontal_alignment = 1
-
-[node name="HintLabel" type="Label" parent="."]
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 0.0
-offset_top = -30.0
-offset_right = 0.0
-offset_bottom = -8.0
-theme_override_font_sizes/font_size = 10
-text = "WASD/Setas: mover · J: atacar · K: bloquear/parry · L: esquiva · ESC: menu"
-horizontal_alignment = 1
