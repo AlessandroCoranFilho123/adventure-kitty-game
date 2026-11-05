@@ -5,7 +5,7 @@ extends Control
 ## apenas na premissa oficial confirmada; NÃO é canon e depende de aprovação
 ## do criador antes de qualquer produção narrativa definitiva.
 
-const ARENA_SCENE: String = "res://scenes/main/prototype_arena.tscn"
+const VILLAGE_SCENE: String = "res://scenes/world/village.tscn"
 const CELL: int = 24
 const TEXT_SPEED: float = 45.0
 
@@ -44,7 +44,7 @@ func _process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		get_tree().change_scene_to_file(ARENA_SCENE)
+		get_tree().change_scene_to_file(VILLAGE_SCENE)
 		return
 	if event.is_action_pressed("interact") or event.is_action_pressed("attack") \
 			or event.is_action_pressed("ui_accept"):
@@ -58,7 +58,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _next_line() -> void:
 	if _line + 1 >= LINES.size():
-		get_tree().change_scene_to_file(ARENA_SCENE)
+		get_tree().change_scene_to_file(VILLAGE_SCENE)
 	else:
 		_show_line(_line + 1)
 
