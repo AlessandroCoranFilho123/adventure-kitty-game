@@ -1,10 +1,14 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/enemies/test_enemy.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/core/hitbox.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/core/health_component.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/core/posture_component.gd" id="4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy_sheet.png" id="5"]
+[ext_resource type="Script" path="res://scripts/core/sfx_player.gd" id="6"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/enemy_telegraph.wav" id="7"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/posture_break.wav" id="8"]
+[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/hit.wav" id="9"]
 
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(12, 12)
@@ -54,3 +58,11 @@ script = ExtResource("3")
 
 [node name="Posture" type="Node" parent="."]
 script = ExtResource("4")
+
+[node name="Sfx" type="Node" parent="."]
+script = ExtResource("6")
+sounds = {
+&"telegraph": ExtResource("7"),
+&"posture_break": ExtResource("8"),
+&"death": ExtResource("9")
+}
