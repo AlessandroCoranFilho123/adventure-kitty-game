@@ -38,9 +38,21 @@ Ferramentas de desenvolvimento não são distribuídas com o jogo, mas estão re
 
 # 4. Assets de terceiros no jogo
 
-**Status: nenhum asset de terceiros no projeto até o momento.**
+## 4.1. Bases usadas para derivação (04/11/2026)
 
-Todos os assets atuais são placeholders gerados programaticamente (ASSET_REGISTRY.md 2.1) ou nós Godot programáticos (ASSET_REGISTRY.md 2.2). Quando assets de terceiros forem adicionados, registrar cada um aqui com:
+Packs baixados pelo criador e usados **apenas como base** para versões derivadas modificadas (ASSET_REGISTRY.md §2.3). **Os packs originais não estão no repositório e não serão distribuídos.**
+
+| Base | Uso | Licença / condição |
+|---|---|---|
+| **32rogues** (Seth Boyles, 2024) | Avaliado; nenhum derivado nesta rodada | Texto da licença no pack: uso comercial e não comercial permitido (exceto NFT/blockchain); **modificar permitido**; **não redistribuir nem revender**; proibido uso em IA/ML |
+| **Cute Fantasy Free** (casa, árvore, cerca, baú) | Base dos derivados recoloridos da vila | Sem arquivo de licença no pack; tratada como **não-redistributiva** conforme orientação do criador |
+| Pixel Crawler Free / Tiny RPG Character Pack (Soldier&Orc) / SuperRetroWorld / packs de UI (FreeUI, UiCozyFree, PastelUIFree, MediavelFree, FreeHorrorUi, FreeDemo, freefantasy) e breakable pots | Avaliados; **não utilizados** nesta rodada | Sem arquivo de licença; tratados como **não-redistributivos** |
+
+**Regra:** antes do lançamento comercial, rever cada base derivada (RELEASE_PLAN.md) — se a licença proibir derivados distribuídos, refazer o asset de forma independente. Nenhum pack original entra no repositório.
+
+## 4.2. Registro para assets futuros
+
+Quando assets de terceiros forem adicionados diretamente ao jogo (sem derivação), registrar cada um aqui com:
 
 ```text
 Asset:            ...

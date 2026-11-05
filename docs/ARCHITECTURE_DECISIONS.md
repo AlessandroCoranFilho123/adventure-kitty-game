@@ -107,7 +107,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 ## ADR-009 — Sem autoloads no protótipo
 
-**Status:** PROPOSED
+**Status:** PROPOSED — revisada em 04/11/2026
 **Data:** 04/11/2026
 
 **Contexto:** TECHNICAL_DESIGN.md 11 recomenda moderação com autoloads.
@@ -115,6 +115,8 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 **Decisão proposta:** nenhum autoload no protótipo; comunicação local por sinais e referências diretas locais. Autoloads (SaveManager, AudioManager etc.) entram quando os sistemas correspondentes existirem.
 
 **Consequências:** menos estado global acidental; aceito revisar na Fase 3.
+
+**Atualização (04/11/2026):** o primeiro autoload entrou — **SaveManager** (persistência local, acessada por menu principal, pausa e vila). Exceção justificada: persistência é intrinsecamente global e multi-cena. A regra de moderação continua valendo para os demais candidatos.
 
 ## ADR-010 — Repositório Git no diretório do projeto
 

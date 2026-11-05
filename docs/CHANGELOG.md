@@ -43,3 +43,26 @@
 - **Sistema de cutscene** provisório (`scenes/cinematics/intro_cutscene.tscn`): sequência de texto com typewriter, retratos, letterbox, avanço (J/E/Enter) e skip (ESC). Roteiro demonstrativo baseado apenas na premissa oficial — não é canon; produção definitiva depende de roteiro aprovado.
 - Fluxo: menu → cutscene (pulável) → arena → ESC volta ao menu.
 - Validação completa reaplicada: import, testes unitários, smoke de combate, runs headless de menu/cutscene/arena — sem erros.
+
+## 2026-11-04 — Atualização 3 (playtest, vila do Reino 1, saves)
+
+### Feedback de playtest do criador — tratado
+
+- **Respawn após morte** (antes o jogo travava sem renascer): volta ao ponto de spawn da vila após 1,5 s, com vida/postura restauradas.
+- **Tela de pausa** (ESC): Continuar / Salvar jogo / Voltar ao menu.
+- **Tela de saves**: 3 slots com local/data, salvar pela pausa e **Continuar** no menu principal (SaveManager, JSON versionado em `user://saves/`, primeiro autoload do projeto — ADR-009 atualizado).
+- **Quebra de postura reforçada**: stagger 1,0 s (Neko, com piscar) / 2,0 s (inimigo), dano recebido ×1,5 durante stagger, barra de postura pulsa perto da quebra (HUD e sobre o inimigo).
+- **Parry e telegraphs legíveis**: janelas ampliadas (parry 0,30 s, perfeito 0,15 s), windup do inimigo em 2 fases de animação + indicador "!" + direção travada nos primeiros 40% — o golpe agora é antecipável pela animação.
+
+### Reino 1 — Aldeia (temática Japão, CONFIRMED pelo criador)
+
+- Novo spawn da campanha (`scenes/world/village.tscn`): torii no portal, casas machiya, cerejeiras, lanternas de papel, caminhos de terra, baú, campo cercado com 3 inimigos e 2 aldeões gatos (NPCs com idle/walk em 8 direções).
+- Fluxo: menu → cutscene → **vila** → (ESC) pausa. Arena mantida como sala de teste.
+- Decisões registradas: M5 (Reino 1 = Japão), O25 (nome do reino).
+
+### Assets
+
+- **Derivação de packs do criador** (`tools/asset_generation/derive_from_packs.py` + `png_io.py`): casa machiya, sakura, cercas e baú recoloridos como versões próprias; packs originais não-redistributivos nunca commitados e pasta temporária excluída (ASSET_REGISTRY §2.3, THIRD_PARTY_LICENSES §4.1).
+- Novos props gerados: tile de terra, lanterna, torii; gatos NPC.
+- Neko refinado (cabeça maior, brilho nos olhos, arco de corte no ataque); inimigo com 2 fases de windup.
+- Validação: import, testes unitários, smoke de combate, **smoke da vila** (spawn seguro, save/load, respawn) e runs headless — sem erros.

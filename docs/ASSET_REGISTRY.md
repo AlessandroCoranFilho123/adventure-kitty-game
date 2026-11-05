@@ -40,9 +40,26 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 | `assets/sprites/neko_sheet.png` | Neko: 8 direções × 13 linhas (idle 2, walk 4, ataque 3, bloqueio, esquiva, dano, morte), células 24×24 | Player |
 | `assets/sprites/sabu_sheet.png` | Sabu: 8 direções × 4 linhas (idle 2, talk 2), células 24×24 | Cutscene (retrato) |
 | `assets/sprites/enemy_sheet.png` | Inimigo de teste: 8 direções × 6 linhas (idle 2, windup, ataque, dano, morte), células 24×24 | TestEnemy |
-| `assets/sprites/tile_grass.png` | Tile 16×16 de grama, sem emenda | Arena (piso) |
+| `assets/sprites/tile_grass.png` | Tile 16×16 de grama, sem emenda | Vila/arena (piso) |
 | `assets/sprites/tile_wall.png` | Tile 16×16 de pedra (tijolos) | Arena (paredes) |
+| `assets/sprites/tile_dirt.png` | Tile 16×16 de terra, sem emenda | Vila (caminhos) |
 | `assets/sprites/rock.png` | Rocha 44×44 | Arena (obstáculos) |
+| `assets/sprites/lantern.png` | Lanterna de papel 16×26 | Vila (decoração) |
+| `assets/sprites/torii.png` | Torii 80×72 | Vila (portal do spawn) |
+| `assets/sprites/npc_cat_white_sheet.png` | Aldeão branco: 8 direções × 6 linhas (idle 2, walk 4) | NPC da vila |
+| `assets/sprites/npc_cat_brown_sheet.png` | Aldeão marrom: 8 direções × 6 linhas (idle 2, walk 4) | NPC da vila |
+
+## 2.3. Derivados de packs fornecidos pelo criador (base não-redistributiva)
+
+**Origem:** packs de assets baixados pelo criador e usados apenas como BASE, conforme sua instrução — recoloração de paleta integral por `tools/asset_generation/derive_from_packs.py`, produzindo versões próprias. **Os packs originais NÃO estão no repositório** (pasta temporária excluída após a derivação). Proibições de redistribuição: ver THIRD_PARTY_LICENSES.md §4. Rever todas as bases antes do lançamento comercial.
+
+| Arquivo | Base | Modificação |
+|---|---|---|
+| `assets/sprites/village/house_machiya.png` (96×128) | Cute Fantasy Free — `House_1_Wood_Base_Blue` | Madeira → escura (machiya); telhado azul/teal → telhas slate; acento azul → vermelho |
+| `assets/sprites/village/tree_sakura.png` (64×80) | Cute Fantasy Free — `Oak_Tree` | Folhagem verde → flor de cerejeira (4 tons de rosa); tronco → madeira escura |
+| `assets/sprites/village/fence.png` (64×64) | Cute Fantasy Free — `Fences` | Madeira → escura |
+| `assets/sprites/village/fence_post.png` / `fence_rail.png` (16×16) | células extraídas de `Fences` | mesmo mapeamento de madeira |
+| `assets/sprites/village/chest.png` (16×16) | Cute Fantasy Free — `Chest` | Madeira → escura; metal → latão |
 
 # 3. Estrutura de registro para assets futuros
 

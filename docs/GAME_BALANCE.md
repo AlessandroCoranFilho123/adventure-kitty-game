@@ -76,11 +76,14 @@ Os valores abaixo existem apenas para tornar o protótipo jogável e testável. 
 | Dano do ataque inimigo | 12 | |
 | Dano de postura do ataque inimigo | 15 | Aplicado em bloqueio também |
 | Bloqueio | Zera dano de vida; transfere pressão de postura | |
-| Parry (janela normal) | 0,25 s | Sem dano de vida; pequeno custo de postura |
-| Parry perfeito (janela) | 0,12 s iniciais da janela de parry | Postura de Neko intacta; dano de postura ao inimigo |
+| Parry (janela normal) | 0,30 s | Ampliado após playtest 04/11/2026 |
+| Parry perfeito (janela) | 0,15 s iniciais da janela de parry | Ampliado após playtest; postura de Neko intacta; dano de postura ao inimigo |
 | Esquiva | 0,30 s, i-frames 0,18 s | Distância ~90 px |
-| Quebra de postura | Stagger temporário + vulnerabilidade | Regras definitivas ainda OPEN |
-| Recuperação de postura | Após 1 s sem dano de postura | Valor provisório |
+| Windup do inimigo | 0,75 s, 2 fases + "!" + direção travada cedo | Antecipação legível (feedback de playtest) |
+| Quebra de postura | Stagger 1,0 s (Neko) / 2,0 s (inimigo); dano recebido ×1,5 durante stagger | Reforçado após playtest |
+| Recuperação de postura | Após 0,8 s sem dano de postura | Ajustado após playtest |
+
+**Revisão 04/11/2026 (playtest do criador):** janelas de parry ampliadas (0,30/0,15), windup do inimigo mais longo e antecipável (2 fases de animação + indicador "!" + direção travada nos primeiros 40%), quebra de postura mais longa e punitiva (dano ×1,5 durante stagger; reset do inimigo para 35%), recuperação de postura mais rápida (0,8 s). Todos os valores seguem PROPOSED até nova rodada de playtest.
 
 Esses valores devem ser ajustados por playtest. O objetivo do protótipo é validar a sensação do combate, não o balanceamento final.
 
