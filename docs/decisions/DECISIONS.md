@@ -100,6 +100,7 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | PR15 | Categorias de itens | ITEMS.md 4 |
 | PR16 | Requisitos de acessibilidade adicionais (alto contraste, fonte, daltonismo) | ACCESSIBILITY.md 4 |
 | PR17 | Versionamento semântico de builds | RELEASE_PLAN.md 6 |
+| PR18 | Conteúdo temporário data-driven: SFX via `SfxPlayer` (mapeamento na cena), diálogo via `DialogueSequence`/`DialogueLine` (`data/dialogue/*.tres`); convenção de placeholders em ASSET_REGISTRY.md 5. Valores de balanceamento permanecem centralizados em `combat_defaults.gd` | Preparação para desenvolvimento dirigido por placeholders (05/11/2026) |
 
 # 4. Decisões em aberto (OPEN)
 
