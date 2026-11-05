@@ -285,7 +285,10 @@ func _on_posture_broken() -> void:
 
 func _process_staggered(delta: float) -> void:
 	velocity = velocity.move_toward(Vector2.ZERO, 800.0 * delta)
+	# Pisca enquanto vulnerável (postura quebrada).
+	visual.modulate.a = 0.55 + 0.45 * absf(sin(_state_time * 18.0))
 	if _state_time >= CombatDefaults.STAGGER_DURATION_PLAYER:
+		visual.modulate.a = 1.0
 		posture.reset(CombatDefaults.POSTURE_RESET_FRACTION_PLAYER)
 		combat_message.emit("Postura recuperada")
 		_set_state(State.IDLE)
@@ -298,8 +301,20 @@ func _on_died() -> void:
 	velocity = Vector2.ZERO
 	hitbox.end_attack()
 	visual.modulate = Color(0.4, 0.4, 0.4)
-	combat_message.emit("Neko caiu... (protótipo: reinicie a cena)")
+	combat_message.emit("Neko caiu...")
 	player_died.emit()
+
+
+## Retorno após morte: restaura vida/postura e reposiciona no ponto de respawn.
+func respawn(pos: Vector2) -> void:
+	health.reset()
+	posture.reset(0.0)
+	visual.modulate = Color.WHITE
+	facing = Vector2.DOWN
+	global_position = pos
+	velocity = Vector2.ZERO
+	_set_state(State.IDLE)
+	combat_message.emit("De volta à vila")
 
 
 # --- Resolução de acerto --------------------------------------------------

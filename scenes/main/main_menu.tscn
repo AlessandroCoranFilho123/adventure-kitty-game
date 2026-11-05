@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/main/main_menu.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/neko_sheet.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/save_slots.tscn" id="3"]
 
 [sub_resource type="AtlasTexture" id="1"]
 atlas = ExtResource("2")
@@ -85,10 +86,18 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Iniciar jornada"
 
+[node name="ContinueButton" type="Button" parent="MenuButtons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Continuar"
+
 [node name="QuitButton" type="Button" parent="MenuButtons"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 18
 text = "Sair"
+
+[node name="SaveSlots" parent="." instance=ExtResource("3")]
+visible = false
 
 [node name="VersionLabel" type="Label" parent="."]
 layout_mode = 1

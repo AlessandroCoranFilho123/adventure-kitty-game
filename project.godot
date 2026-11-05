@@ -15,6 +15,10 @@ config/description="Ação-aventura 2D top-down em pixel art. Protótipo técnic
 run/main_scene="res://scenes/main/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+SaveManager="*res://scripts/save/save_manager.gd"
+
 [display]
 
 window/size/viewport_width=640
