@@ -27,9 +27,12 @@ Este documento define a estrutura dos dez reinos de Adventure Kitty. Nenhum rein
 | Chefes protetores | 2 chefes diferentes protegendo 2 sachês reunidos pelo antagonista |
 | Sachê final | 1 permanece com o antagonista no último reino |
 | Inspiração cultural | Referências de países e regiões reais, sem representação literal |
+| Reino 1 | **Inspiração no Japão** (CONFIRMED pelo criador em 04/11/2026); nome OPEN |
 | Ordem da campanha | OPEN |
 | Nomes dos reinos | OPEN |
-| Inspirações culturais específicas | OPEN |
+| Inspirações culturais específicas (reinos 2–10) | OPEN |
+
+**Protótipo:** a aldeia inicial do Reino 1 (`scenes/world/village.tscn`) já reflete a temática japonesa com placeholders — torii, casas machiya, cerejeiras, lanternas de papel — e serve de spawn da campanha, com NPCs aldeões e inimigos no campo além das cercas.
 
 **Status: PROPOSED — estrutura híbrida de mundo**
 

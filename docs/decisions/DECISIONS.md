@@ -62,6 +62,7 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | M2 | Checkpoints frequentes | Atualização 6.3 |
 | M3 | Fast travel entre reinos, respeitando progressão | Atualização 6.5 |
 | M4 | Estrutura híbrida de mundo (hub + reinos) | Prompt mestre 8.2 (direção geral) |
+| M5 | **Reino 1 tem inspiração no Japão** (nome em aberto); aldeia inicial já como spawn do protótipo | Decisão do criador (04/11/2026) |
 
 ## 2.4. Direção visual e produção
 
@@ -135,6 +136,7 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | O22 | Preço definitivo e classificação indicativa |
 | O23 | Lista de ferramentas de exploração |
 | O24 | Validação do requisito Windows 10 22H2+ (engine, renderizador, build exportada) em hardware real |
+| O25 | Nome do Reino 1 (Japão) e dos demais reinos |
 
 # 5. Bloqueadas (BLOCKED)
 

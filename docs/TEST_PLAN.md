@@ -25,9 +25,10 @@ Este documento define a estratégia de testes de Adventure Kitty. Toda alteraç�
 
 1. **Parsing/import:** `godot --headless --import` — projeto importa sem erros.
 2. **Testes unitários:** `godot --headless --script res://tests/run_tests.gd` — regras isoladas.
-3. **Smoke de combate:** `godot --headless --script res://tests/smoke_combat.gd` — executa a arena real e valida a cadeia IA→telegraph→hitbox→resolver→dano e posição válida do jogador.
-4. **Execução headless das cenas:** menu (cena principal), cutscene e arena com `--quit-after N` — rodar sem nenhum erro de runtime (verificar ausência de `SCRIPT ERROR` no log).
-5. **Playtest manual:** sensação de combate, leitura visual e áudio — não substituível por automação.
+3. **Smoke de combate (arena):** `godot --headless --script res://tests/smoke_combat.gd` — executa a arena real e valida a cadeia IA→telegraph→hitbox→resolver→dano e posição válida do jogador.
+4. **Smoke da vila (cena, com autoloads):** `godot --headless --path . res://tests/village_test.tscn` — valida spawn seguro, NPCs/inimigos, roundtrip de save/load e respawn.
+5. **Execução headless das cenas:** menu (cena principal), cutscene, arena e vila com `--quit-after N` — rodar sem nenhum erro de runtime (verificar ausência de `SCRIPT ERROR` no log).
+6. **Playtest manual:** sensação de combate, leitura visual e áudio — não substituível por automação.
 
 # 3. Casos críticos
 
@@ -109,6 +110,7 @@ Checklist manual do protótipo técnico (SCOPE.md 4.4):
 **Status: implementação acompanhando o protótipo**
 
 - Harness nativo implementado (`tests/`): suíte unitária de postura/vida (dano, quebra única, recuperação com atraso, reset por fração) e suíte de regras de combate (janelas de parry/perfeito, bloqueio, i-frames, não bloqueável/não parryável, aplicação via componentes — incluindo a regra G3 do parry perfeito).
-- Smoke de integração (`tests/smoke_combat.gd`): cadeia completa de combate em cena real, headless.
-- Playtest manual pendente do criador (checklist da seção 4).
-- Casos de inventário/economia/save serão adicionados conforme as fases correspondentes avançem (ROADMAP.md).
+- Smoke de combate (arena, headless) e smoke da vila (`tests/village_test.tscn`, modo normal com autoloads): spawn seguro, NPCs/inimigos, roundtrip de save/load, respawn.
+- **Feedback de playtest do criador (04/11/2026) — registrado e tratado:** respawn inexistente → implementado; falta de tela de saves → 3 slots + Continuar no menu; falta de pausa → menu de pausa; quebra de postura fraca → stagger mais longo/punitivo + feedback visual; parry com timing esquisito → janelas ampliadas + windup antecipável (2 fases + "!" + direção travada); sprites → refinados + derivados de packs.
+- Playtest manual contínuo do criador (checklist da seção 4).
+- Casos de inventário/economia/progresão serão adicionados conforme as fases avançem (ROADMAP.md).
