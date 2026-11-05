@@ -4,7 +4,7 @@ extends Node2D
 ## Spawn da campanha: Neko nasce no torii, com NPCs e inimigos no campo além
 ## das cercas. Responsável por respawn, pausa e coleta de dados de save.
 
-const ROOM_HALF_SIZE := Vector2(400.0, 260.0)
+@export var room_half_size: Vector2 = Vector2(400.0, 260.0)
 
 @onready var player: Player = $Player
 @onready var hud: CanvasLayer = $HUD
@@ -39,10 +39,10 @@ func _apply_pending_load() -> void:
 
 func _setup_camera_limits() -> void:
 	var camera: Camera2D = player.camera
-	camera.limit_left = int(-ROOM_HALF_SIZE.x)
-	camera.limit_top = int(-ROOM_HALF_SIZE.y)
-	camera.limit_right = int(ROOM_HALF_SIZE.x)
-	camera.limit_bottom = int(ROOM_HALF_SIZE.y)
+	camera.limit_left = int(-room_half_size.x)
+	camera.limit_top = int(-room_half_size.y)
+	camera.limit_right = int(room_half_size.x)
+	camera.limit_bottom = int(room_half_size.y)
 
 
 func _unhandled_input(event: InputEvent) -> void:

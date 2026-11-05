@@ -9,16 +9,6 @@ signal player_died
 
 enum State { IDLE, MOVING, ATTACKING, BLOCKING, PARRY_WINDOW, DODGING, HIT, STAGGERED, DEAD }
 
-const SFX := {
-	"swing": preload("res://assets/audio/sfx/swing.wav"),
-	"block": preload("res://assets/audio/sfx/block.wav"),
-	"parry": preload("res://assets/audio/sfx/parry.wav"),
-	"perfect_parry": preload("res://assets/audio/sfx/perfect_parry.wav"),
-	"posture_break": preload("res://assets/audio/sfx/posture_break.wav"),
-	"dodge": preload("res://assets/audio/sfx/dodge.wav"),
-	"hurt": preload("res://assets/audio/sfx/enemy_hit.wav"),
-}
-
 const ACTIONABLE_STATES: Array[State] = [State.IDLE, State.MOVING, State.BLOCKING]
 
 const CELL: int = 24
@@ -36,6 +26,7 @@ const ROW_DEATH: int = 12    # 1 frame
 @onready var hitbox: Hitbox = $Hitbox
 @onready var visual: Sprite2D = $Visual
 @onready var camera: Camera2D = $Camera2D
+@onready var sfx: SfxPlayer = $Sfx
 
 var state: State = State.IDLE
 var facing: Vector2 = Vector2.DOWN
@@ -211,7 +202,7 @@ func _process_attacking() -> void:
 		pass
 	elif _state_time < CombatDefaults.ATTACK_STARTUP + CombatDefaults.ATTACK_ACTIVE:
 		if not hitbox.is_active():
-			_play_sfx("swing")
+			sfx.play(&"swing")
 			hitbox.begin_attack()
 		hitbox.position = facing * CombatDefaults.ATTACK_HITBOX_OFFSET
 		hitbox.rotation = facing.angle()
@@ -236,7 +227,7 @@ func _start_dodge(input_vec: Vector2) -> void:
 	if input_vec != Vector2.ZERO:
 		facing = _snap_eight_directions(input_vec)
 	_dodge_cooldown_left = CombatDefaults.DODGE_COOLDOWN
-	_play_sfx("dodge")
+	sfx.play(&"dodge")
 	_set_state(State.DODGING)
 
 
@@ -255,7 +246,7 @@ func _process_dodging() -> void:
 func on_hit_taken(attack: AttackData, attacker: Node) -> void:
 	if state == State.DEAD:
 		return
-	_play_sfx("hurt")
+	sfx.play(&"hurt")
 	var knockback := Vector2.ZERO
 	if attacker is Node2D:
 		var away := global_position - (attacker as Node2D).global_position
@@ -277,7 +268,7 @@ func _on_posture_broken() -> void:
 	if state == State.DEAD:
 		return
 	hitbox.end_attack()
-	_play_sfx("posture_break")
+	sfx.play(&"posture_break")
 	velocity = Vector2.ZERO
 	combat_message.emit("POSTURA QUEBRADA!")
 	_set_state(State.STAGGERED)
@@ -335,14 +326,14 @@ func _present_combat_result(result: Dictionary) -> void:
 			combat_message.emit("Esquiva!")
 		CombatResolver.Outcome.PERFECT_PARRY:
 			combat_message.emit("PARRY PERFEITO!")
-			_play_sfx("perfect_parry")
+			sfx.play(&"perfect_parry")
 			_flash_visual(Color(1.0, 0.85, 0.3))
 		CombatResolver.Outcome.PARRY:
 			combat_message.emit("Parry!")
-			_play_sfx("parry")
+			sfx.play(&"parry")
 			_flash_visual(Color(0.7, 0.8, 1.0))
 		CombatResolver.Outcome.BLOCK:
-			_play_sfx("block")
+			sfx.play(&"block")
 			_flash_visual(Color(0.75, 0.75, 0.85))
 		_:
 			pass
@@ -400,13 +391,3 @@ func _flash_visual(color: Color) -> void:
 	visual.modulate = color
 	var tween := create_tween()
 	tween.tween_property(visual, "modulate", Color.WHITE, 0.18)
-
-
-func _play_sfx(sfx_name: String) -> void:
-	if not SFX.has(sfx_name):
-		return
-	var player := AudioStreamPlayer.new()
-	player.stream = SFX[sfx_name]
-	add_child(player)
-	player.finished.connect(player.queue_free)
-	player.play()
