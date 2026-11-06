@@ -24,7 +24,7 @@ Este documento define a estrutura dos dez reinos de Adventure Kitty. Nenhum rein
 | Reinos com dois sachês | Não existem |
 | Reinos sem sachê | Não existem |
 | Reinos dominados pelo terror | 2, mais difíceis, sob controle do antagonista |
-| Chefes protetores | 2 chefes diferentes protegendo 2 sachês reunidos pelo antagonista |
+| Chefes protetores | 2 chefes diferentes protegendo 2 sachês reunidos pelo antagonista — **servos leais a Ryco** (N22) |
 | Sachê final | 1 permanece com o antagonista no último reino |
 | Inspiração cultural | Referências de países e regiões reais, sem representação literal |
 | Reino 1 | **Inspiração no Japão** (CONFIRMED pelo criador em 04/11/2026); nome OPEN |

@@ -335,15 +335,15 @@ Sua identidade, aparência, personalidade detalhada, história e relação com o
 
 ## 6.6. Progressão narrativa do antagonista
 
-**Status:** CONFIRMED — estrutura geral.
+**Status:** CONFIRMED — estrutura geral (N22).
 
-Durante a história, o antagonista conseguirá reunir três sachês.
+Neko recupera sete sachês ao longo da jornada.
 
-Dois estarão protegidos por chefes em dois reinos diferentes, mais difíceis e dominados pelo terror.
+Dois estarão protegidos por dois chefes diferentes — servos leais ao antagonista — em dois reinos distintos, mais difíceis e dominados pelo terror.
 
 Neko precisará derrotar esses dois chefes para recuperar os respectivos sachês.
 
-O terceiro sachê ficará com o antagonista no último reino.
+O décimo sachê ficará com o antagonista no último reino, obtido no confronto final.
 
 A ordem exata dos acontecimentos e a identidade dos chefes ainda precisam ser definidas.
 
