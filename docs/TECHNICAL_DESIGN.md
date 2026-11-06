@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty  
 > **Documento:** Technical Design  
-> **Versão:** 1.0  
-> **Última atualização:** 04/11/2026  
+> **Versão:** 2.0 (migração 3D — ADR-012)  
+> **Última atualização:** 05/11/2026  
 > **Status:** Baseline técnica proposta  
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, SCOPE.md, PROJECT_RULES.md
 
@@ -42,7 +42,7 @@ Motivos:
 - Gratuita.
 - Open source.
 - Licença MIT.
-- Adequada para jogos 2D.
+- Adequada para jogos 2D e 3D.
 - Suporte a GDScript.
 - Sistema de cenas e nós.
 - Recursos de animação.
@@ -61,9 +61,9 @@ Não utilizar versões beta ou nightly como base de produção.
 Exemplo:
 
 ```gdscript
-extends CharacterBody2D
+extends CharacterBody3D
 
-@export var movement_speed: float = 120.0
+@export var movement_speed: float = 4.6
 
 var is_alive: bool = true
 
@@ -90,9 +90,8 @@ Regras:
 | GDScript | Programação |
 | Git | Versionamento |
 | GitHub | Repositório remoto |
-| Aseprite ou alternativa gratuita | Pixel art |
+| Blender ou alternativa gratuita | Modelagem, rigging e animação 3D (a definir com o estilo — O26) |
 | Audacity | Edição de áudio |
-| Blender | Recursos 3D auxiliares, se necessários |
 | draw.io | Diagramas técnicos |
 | VS Code ou editor compatível | Edição de código |
 
@@ -163,7 +162,7 @@ Regras:
 
 # 4. Estrutura de diretórios
 
-Estrutura inicial proposta:
+Estrutura atual (após a migração 3D — ADR-012):
 
 ```text
 AdventureKitty/
@@ -171,57 +170,33 @@ AdventureKitty/
 ├── project.godot
 │
 ├── scenes/
-│   ├── main/
-│   │   ├── main_menu.tscn
-│   │   └── game_root.tscn
-│   │
-│   ├── actors/
-│   │   ├── player/
-│   │   ├── enemies/
-│   │   ├── bosses/
-│   │   └── npcs/
-│   │
-│   ├── world/
-│   │   ├── kingdoms/
-│   │   ├── dungeons/
-│   │   └── environments/
-│   │
-│   ├── objects/
-│   ├── interactables/
-│   ├── ui/
-│   └── effects/
+│   └── prototype3d/          # protótipo 3D atual (arena, player, enemy)
 │
 ├── scripts/
-│   ├── core/
-│   ├── gameplay/
-│   ├── world/
-│   ├── systems/
-│   └── utilities/
-│
-├── resources/
-│   ├── actors/
-│   ├── enemies/
-│   ├── items/
-│   ├── equipment/
-│   ├── abilities/
-│   └── combat/
-│
-├── assets/
-│   ├── sprites/
-│   ├── animations/
-│   ├── tilesets/
-│   ├── backgrounds/
-│   ├── audio/
-│   ├── fonts/
-│   └── shaders/
+│   ├── core/                 # combate agnóstico de dimensão (resolver, componentes)
+│   ├── prototype3d/          # sistemas espaciais 3D (player, câmera, lock-on, inimigo)
+│   ├── dialogue/             # resources de diálogo (conteúdo narrativo)
+│   └── save/                 # SaveManager (autoload)
 │
 ├── data/
+│   └── dialogue/             # roteiros provisórios em .tres
+│
+├── assets/
+│   └── audio/sfx/            # placeholders de áudio (reutilizados do 2D)
 │
 ├── tests/
-│
+├── tools/asset_generation/   # geração de placeholders (SFX ainda ativo)
 ├── docs/
-│
-└── addons/
+└── .agents/skills/
+```
+
+Estrutura 3D futura (conforme o jogo crescer — não criar pastas vazias):
+
+```text
+scenes/actors/{player,enemies,bosses,npcs} · scenes/world/{kingdoms,environments}
+scenes/ui · scenes/effects
+resources/{actors,enemies,items,equipment,combat}
+assets/{models,animations,materials,audio,fonts,shaders}
 ```
 
 A estrutura poderá ser ajustada conforme o projeto crescer.
@@ -287,25 +262,24 @@ Não transformar cada objeto visual simples em uma cena independente sem necessi
 
 O jogador deverá concentrar os componentes necessários para controlar Neko, sem centralizar toda a lógica do jogo em um único script.
 
-Estrutura conceitual:
+Estrutura conceitual (protótipo 3D atual — `scenes/prototype3d/player_3d.tscn`):
 
 ```text
-Player
+Player3D (CharacterBody3D)
 ├── Visual
-│   ├── AnimatedSprite2D
-│   └── AnimationPlayer
+│   ├── Body (MeshInstance3D — placeholder)
+│   └── WeaponPivot (Swing procedural até pipeline de animação)
 │
-├── CollisionShape2D
-├── Hurtbox
-├── Hitbox
-├── AttackOrigin
-├── Camera2D
+├── CollisionShape3D
+├── Hurtbox (Area3D)
+├── Hitbox (Area3D — Hitbox3D)
+├── CameraRig (Node3D, top_level)
+│   └── SpringArm3D → Camera3D (colisão de câmera nativa)
+├── LockOn (LockOnComponent)
+├── Sfx (SfxPlayer)
 └── Components
-    ├── Movement
-    ├── Combat
-    ├── Posture
-    ├── Health
-    └── StateMachine
+    ├── Health (HealthComponent)
+    └── Posture (PostureComponent)
 ```
 
 Os nomes são ilustrativos. A árvore definitiva dependerá da implementação.
@@ -718,29 +692,18 @@ O sistema deverá permitir:
 
 Não espalhar verificações de teclas físicas por toda a lógica do jogo.
 
-# 16. Pixel art e renderização
+# 16. Renderização 3D
 
-A renderização deverá preservar a identidade visual pixel art.
+**Migração 2D→3D (ADR-012):** os requisitos de pixel art (nearest-neighbor, escalonamento inteiro, grid de pixels) eram específicos do protótipo 2D e foram aposentados junto com ele. A direção visual 3D definitiva está em aberto (O26) e definirá requisitos de renderização.
 
-Princípios:
-- Filtragem nearest-neighbor.
-- Evitar interpolação que cause borramento.
-- Testar escalonamento inteiro.
-- Evitar desalinhamento de pixels.
-- Manter consistência entre sprites e cenário.
-- Testar diferentes resoluções.
-- Validar movimento de câmera.
+Princípios atuais:
+- Renderizador Compatibility (ADR-003) suporta 3D; reavaliar com a direção visual e validação em hardware (O24).
+- Câmera third-person com colisão nativa via `SpringArm3D`.
+- Iluminação e sombras configuradas na arena de protótipo (DirectionalLight3D + Environment).
+- Validar desempenho: draw calls, sombras e densidade de geometria conforme o estilo for definido.
+- UI permanece em camadas 2D (`CanvasLayer`) sobre a cena 3D.
 
-A resolução interna ainda não está definida.
-
-Ela deverá ser escolhida após testes com:
-- Tamanho dos personagens.
-- Leitura do combate.
-- Distância da câmera.
-- Quantidade de cenário visível.
-- Densidade visual.
-
-Não definir resolução interna apenas por preferência ou conveniência.
+Parâmetros finais de câmera (distância, FOV, sensibilidade, inversão) dependem de playtest.
 
 # 17. Áudio
 
@@ -843,12 +806,13 @@ As seguintes decisões deverão ser tomadas conforme o desenvolvimento avançar:
 | Decisão | Estado |
 |---|---|
 | Versão definitiva da Godot | CONFIRMED (ADR-001: 4.7.2 Stable, verificada no ambiente) |
-| Renderizador do projeto | PROPOSED (ADR-003: Compatibility) |
-| Resolução interna | OPEN (protótipo usa valor provisório — ADR-004) |
+| Migração 2D→3D | CONFIRMED (ADR-012) |
+| Renderizador do projeto | PROPOSED (ADR-003: Compatibility — reavaliar para 3D com O24/O26) |
+| Direção visual 3D (estilo, pipeline de modelos/animação) | OPEN (O26) |
+| Parâmetros finais da câmera (distância, FOV, sensibilidade) | OPEN (O28 + playtest) |
+| Navegação 3D (NavigationAgent3D/navmesh) | OPEN — entra com geometria de mundo real |
+| Animação definitiva (AnimationTree, estados) | OPEN — entra com modelos reais (O26) |
 | Validação do requisito Windows 10 22H2+ em hardware real | OPEN (requisito pretendido — ADR-011) |
-| Tamanho dos tiles | OPEN |
-| Escala dos personagens | OPEN |
-| Estrutura definitiva da câmera | OPEN |
 | Implementação definitiva da máquina de estados | OPEN |
 | Framework de testes | OPEN |
 | Schema definitivo de save | OPEN |

@@ -3,8 +3,8 @@
 > **Documento:** Product Definition  
 > **Projeto:** Adventure Kitty  
 > **Status:** Em desenvolvimento  
-> **Versão:** 1.0  
-> **Última atualização:** 04/11/2026  
+> **Versão:** 2.0 (migração 3D — ADR-012)  
+> **Última atualização:** 05/11/2026  
 > **Tipo:** Definição de produto  
 > **Público:** Desenvolvimento, game design, narrativa, arte e produção.
 
@@ -14,7 +14,7 @@
 
 ## 1.1. Identidade
 
-**Adventure Kitty** é um jogo single-player de ação e aventura em 2D, com perspectiva top-down e pixel art detalhada.
+**Adventure Kitty** é um jogo single-player de ação e aventura em 3D, com câmera em terceira pessoa atrás de Neko e combate técnico com foco em postura e parry perfeito (migração definida pelo criador em 05/11/2026 — ADR-012).
 
 O jogador controla Neko, um gato antropomórfico laranja que precisa atravessar dez reinos desconhecidos para encontrar dez sachês místicos capazes de conceder um desejo.
 
@@ -54,8 +54,8 @@ O jogador deve sentir que está aprendendo a dominar Neko e suas habilidades, de
 | Nome | Adventure Kitty |
 | Gênero principal | Action-adventure |
 | Gêneros secundários | RPG, exploração e puzzle |
-| Perspectiva | 2D top-down |
-| Estilo visual | Pixel art detalhada |
+| Perspectiva | 3D, terceira pessoa (câmera atrás de Neko, com lock-on em combate) |
+| Estilo visual | 3D — direção visual definitiva em definição (DECISIONS.md O26) |
 | Estrutura | Dez reinos |
 | Modo de jogo | Single-player |
 | Conectividade | Offline |
@@ -101,7 +101,7 @@ O público pretendido inclui:
 - Jogadores casuais interessados em jogos de aventura.
 - Fãs de jogos de ação e exploração.
 - Jogadores que apreciam combate baseado em precisão.
-- Fãs de jogos com pixel art detalhada.
+- Fãs de jogos de ação-aventura em 3D com combate técnico.
 - Jogadores que gostam de descobrir segredos e explorar cenários.
 
 ## 3.2. Referências de público
@@ -120,9 +120,9 @@ Essas referências representam diferentes aspectos do produto:
 | The Legend of Zelda: A Link to the Past | Exploração, puzzles, estrutura de aventura e progressão |
 | Sekiro: Shadows Die Twice | Combate baseado em postura, defesa e parry |
 | Nine Sols | Combate técnico, precisão e confrontos contra chefes |
-| Eastward | Densidade visual, composição e riqueza de detalhes na pixel art |
+| Eastward | Densidade de detalhes, composição de cenários e riqueza visual (referência conceitual) |
 
-As referências devem orientar decisões de design, não resultar em cópia de personagens, mapas, sprites, sistemas proprietários ou identidade visual.
+As referências devem orientar decisões de design, não resultar em cópia de personagens, mapas, modelos, sistemas proprietários ou identidade visual.
 
 ## 3.3. Posicionamento
 
@@ -187,7 +187,7 @@ Melhorias permanentes também deverão permitir evolução dos atributos.
 
 ## 4.4. Identidade visual marcante
 
-A direção artística utilizará pixel art com alta densidade de detalhes.
+A direção artística será 3D, com identidade própria e densidade de detalhes como objetivo de qualidade (estilo definitivo em definição — DECISIONS.md O26).
 
 O mundo deverá possuir identidade visual própria, com cenários expressivos, personagens reconhecíveis, animações consistentes e efeitos visuais que reforcem o combate.
 
@@ -421,7 +421,7 @@ O sistema de combate deverá incluir:
 - Barra de vida.
 - Barra de postura.
 
-Neko poderá atacar em oito direções.
+Neko atacará na direção em que estiver voltado (facing contínuo em 3D).
 
 A espada será sua arma principal.
 
@@ -553,29 +553,27 @@ A escolha deverá considerar o equilíbrio entre combate, dificuldade, exploraç
 
 ## 9.1. Estilo visual
 
-**Status:** CONFIRMED
+**Status:** CONFIRMED — identidade própria; OPEN — estilo 3D definitivo (DECISIONS.md O26).
 
-Pixel art 2D com alta densidade de detalhes.
+Jogo 3D com identidade visual própria e densidade de detalhes como objetivo de qualidade. O estilo definitivo (realista, low-poly, estilizado ou outro) não foi decidido e não deve ser presumido.
 
-Eastward é a referência de densidade visual, enquanto A Link to the Past representa uma referência para a estrutura e linguagem de aventura.
-
-O objetivo é construir uma identidade visual própria.
+Eastward permanece referência conceitual de densidade e composição; A Link to the Past permanece referência de estrutura e linguagem de aventura; Sekiro é a referência de experiência de câmera e combate (ADR-012).
 
 ## 9.2. Personagens
 
-Os personagens terão animações em oito direções.
+Os personagens serão modelos 3D com animação esquelética (`Skeleton3D` + `AnimationPlayer`/`AnimationTree`), com facing contínuo.
 
 Neko deverá manter consistência visual entre todas as animações, cenas e materiais promocionais.
 
 ## 9.3. Câmera
 
-**Status:** OPEN — parâmetros técnicos.
+**Status:** CONFIRMED — terceira pessoa com controle livre e lock-on (ADR-012); OPEN — parâmetros finais.
 
-A câmera deverá manter o jogador próximo o suficiente para permitir a leitura clara do combate.
-
-Não deverá revelar áreas além dos limites do cenário.
-
-O zoom, viewport, resolução interna e escala dos personagens ainda precisam ser testados.
+- Câmera third-person posicionada atrás de Neko, com follow suavizado.
+- Controle livre de câmera durante a exploração; lock-on nos combates mantendo o inimigo legível e enquadrado.
+- Colisão da câmera com geometria (paredes, obstáculos, passagens estreitas, arenas de chefe).
+- Sensibilidade e inversão eventualmente configuráveis (DECISIONS.md O28).
+- Distância, FOV e parâmetros finais permanecem abertos até playtest em hardware real.
 
 ## 9.4. Produção de assets
 
@@ -583,7 +581,7 @@ O zoom, viewport, resolução interna e escala dos personagens ainda precisam se
 
 O fluxo de criação será baseado em IA para concept art, seguido de seleção, adaptação e eventuais correções manuais.
 
-A produção final deverá respeitar requisitos técnicos de pixel art e consistência visual.
+A produção final deverá respeitar os requisitos da direção visual 3D (modelos, materiais, animação) e a consistência visual. O pipeline 3D definitivo depende da decisão de estilo (O26).
 
 O uso de IA não elimina a necessidade de revisão dos assets.
 
@@ -637,7 +635,7 @@ O orçamento de áudio é R$ 0,00. Priorizar ferramentas gratuitas e recursos co
 - Engine: Godot 4.7.2 Stable (binário `4.7.2.stable.official` confirmado no ambiente em 04/11/2026).
 - Linguagem: GDScript.
 - Tipagem: estática sempre que apropriado.
-- Renderização: 2D.
+- Renderização: 3D (interface em camadas 2D). Migração definida em 05/11/2026 (ADR-012).
 - Plataforma de build inicial: Windows x64.
 
 A configuração real do projeto deve ser mantida nessa versão. Versões beta não deverão ser utilizadas como base de produção.
@@ -651,14 +649,12 @@ A escolha técnica prioriza estabilidade, simplicidade de manutenção e ausênc
 Meta inicial de desempenho: 60 FPS.
 
 O projeto deverá considerar:
-- Pixel-perfect rendering.
-- Nearest-neighbor filtering.
-- Integer scaling, quando aplicável.
-- Consistência de câmera.
+- Consistência de câmera (terceira pessoa, colisão, lock-on).
 - Otimização de partículas.
-- Gerenciamento eficiente de cenas.
+- Gerenciamento eficiente de cenas e draw calls.
 - Controle de memória.
 - Carregamento de recursos.
+- Desempenho do renderizador em GPUs compatíveis (Compatibility).
 
 Os requisitos definitivos de resolução e desempenho deverão ser validados em hardware real.
 
@@ -672,7 +668,7 @@ O produto completo deverá contemplar:
 
 | Área | Funcionalidades |
 |---|---|
-| Personagem | Movimento, animações em oito direções e interações |
+| Personagem | Movimento 3D, animações e interações |
 | Combate | Espada, ataques, bloqueio, parry, parry perfeito e esquiva |
 | Postura | Postura do jogador e dos inimigos |
 | Inimigos | Comportamentos, ataques e padrões |
@@ -783,8 +779,8 @@ Adventure Kitty deverá atender aos seguintes princípios de qualidade:
 ## 14.3. Visual
 
 - Identidade visual consistente.
-- Animações em oito direções.
-- Boa legibilidade.
+- Animações fluidas e legíveis.
+- Boa legibilidade de combate a partir da câmera third-person.
 - Cenários detalhados sem excesso de ruído visual.
 - Interface integrada à direção artística.
 
@@ -827,11 +823,11 @@ As seguintes questões permanecem abertas e não devem ser tratadas como funcion
 | Decisão | Status | Prioridade |
 |---|---|---|
 | Sistema de cura | OPEN | Alta |
-| Resolução interna | OPEN | Alta |
-| Resolução de referência | OPEN | Alta |
-| Tile size | OPEN | Alta |
-| Escala dos personagens | OPEN | Alta |
-| Zoom definitivo da câmera | OPEN | Alta |
+| Direção visual 3D definitiva (estilo/pipeline) | OPEN | Alta |
+| Parâmetros finais da câmera (distância, FOV) | OPEN | Alta |
+| Mecânicas de traversal 3D (pulo/escalada/natação) | OPEN | Alta |
+| Mapeamento definitivo de controles (incl. câmera e lock-on) | OPEN | Alta |
+| Resolução de referência e modo de janela | OPEN | Média |
 | Identidade do antagonista | OPEN | Média |
 | História detalhada dos dez reinos | OPEN | Média |
 | Identidade dos outros nove anciões | OPEN | Média |

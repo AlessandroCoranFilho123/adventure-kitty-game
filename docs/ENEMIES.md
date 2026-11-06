@@ -126,3 +126,7 @@ O catálogo de inimigos (por reino) será construído durante a produção de co
 1. Novos inimigos exigem ficha completa antes da implementação.
 2. Alterações em regras de postura/parry devem verificar impacto em todos os inimigos existentes (PROJECT_RULES.md 8.1).
 3. Não duplicar lógica de resolução de combate entre inimigos.
+
+## 8.1. Nota da migração 3D (05/11/2026 — ADR-012)
+
+O inimigo de teste agora é 3D (`scenes/prototype3d/enemy_3d.tscn`): perseguição direta no plano (NavigationAgent3D entra com geometria de navegação real), telegraph "!" em Label3D + pulso emissivo no corpo, barras de vida/postura em billboards e hitbox espacial (Area3D). Estados e regras de combate são os mesmos da seção 8. Telegraphs devem permanecer legíveis a partir da câmera third-person e com lock-on ativo — validação em playtest.

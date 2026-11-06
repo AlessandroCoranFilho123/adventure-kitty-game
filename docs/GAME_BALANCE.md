@@ -114,3 +114,11 @@ Esses valores devem ser ajustados por playtest. O objetivo do protótipo é vali
 - Percentual definitivo de perda de Kibble.
 - Recompensas numéricas dos chefes opcionais.
 - Diferenças numéricas entre armas (espada agora; machado futuro).
+
+# 8. Valores de movimento/câmera do protótipo 3D
+
+**Adicionado em 05/11/2026 (ADR-012) — PROPOSED, provisórios**
+
+Com a migração 3D, `scripts/core/combat_defaults.gd` recebeu valores provisórios de movimento, câmera e lock-on (seção "Protótipo 3D"): velocidade/aceleração de Neko, velocidade e alcance do inimigo, offset de hitbox, pivot/distância/limites de pitch da câmera, sensibilidade e faixa de lock-on. Os tempos de combate (startup/active/recovery, janelas de parry, staggers) foram preservados do protótipo 2D — as regras não mudaram.
+
+Todos seguem a mesma política da seção 4: provisórios, centralizados, ajustáveis e nunca definitivos sem sessão de testes documentada.

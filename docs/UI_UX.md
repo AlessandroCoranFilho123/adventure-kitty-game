@@ -32,7 +32,7 @@ Este documento define os requisitos de interface de Adventure Kitty. Os layouts 
 |---|---|
 | Splash | Identidade do jogo / estúdio |
 | Menu principal | Novo jogo, continuar, configurações |
-| Tutorial de abertura | Carrossel de pop-ups com as mecânicas básicas; pulável; substitui dicas fixas de comandos na tela (implementado no protótipo) |
+| Tutorial de abertura | Carrossel de pop-ups com as mecânicas básicas; pulável; substitui dicas fixas de comandos na tela (implementado no protótipo 2D; a recriar na fundação 3D com os controles novos) |
 | Seleção de save | Slots de salvamento |
 | HUD | Informação em jogo |
 | Inventário | Itens e quantidades |

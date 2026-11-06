@@ -223,7 +223,7 @@ Para assets gerados por IA:
 - Utilizar referências visuais consistentes.
 - Validar dimensões.
 - Validar transparência.
-- Validar pixel grid.
+- Validar proporções e escala.
 - Validar paleta.
 - Validar orientação.
 - Validar legibilidade.

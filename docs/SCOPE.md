@@ -91,8 +91,8 @@ O protótipo deverá responder principalmente a uma pergunta:
 | Sistema | Funcionalidade |
 |---|---|
 | Player | Neko controlável |
-| Movimento | Oito direções |
-| Câmera | Top-down |
+| Movimento | 3D relativo à câmera |
+| Câmera | Third-person com lock-on (ADR-012) |
 | Colisão | Colisão com cenário |
 | Animação | Idle e movimentação |
 | Combate | Ataque básico com espada |
@@ -131,7 +131,7 @@ Não fazem parte do primeiro protótipo:
 
 O protótipo será considerado concluído quando:
 
-1. Neko se movimentar corretamente em oito direções.
+1. Neko se movimentar corretamente de forma relativa à câmera.
 2. A câmera apresentar enquadramento adequado.
 3. Os ataques funcionarem corretamente.
 4. As hitboxes corresponderem às animações.
@@ -236,8 +236,8 @@ A versão comercial inicial deverá conter os sistemas necessários para entrega
 **Status: IN SCOPE**
 
 - Neko como personagem jogável.
-- Movimento em oito direções.
-- Animações em oito direções.
+- Movimento 3D relativo à câmera.
+- Animações 3D por esqueleto (quando o pipeline de modelos entrar).
 - Espada como arma principal.
 - Ataques básicos.
 - Ataques carregados.
@@ -543,6 +543,21 @@ Toda nova funcionalidade deverá ser avaliada considerando:
 | Machado | P3 |
 | New Game Plus | P3 |
 | Multiplayer | OUT OF SCOPE |
+
+## 10.3. Riscos da migração 3D (ADR-012)
+
+Registrados em 05/11/2026 — a migração para 3D amplia riscos de produção sem ampliar o escopo de conteúdo:
+
+| Risco | Impacto | Mitigação |
+|---|---|---|
+| Produção de modelos/ambientes 3D com orçamento zero | Alto | Estilo definitivo em aberto (O26); placeholders legíveis; ferramentas gratuitas (Blender); IA assistindo concept |
+| Animação 3D (rigging + conjunto de animações) | Alto | Foco em animações essenciais de combate primeiro; AnimationTree só com modelos reais |
+| Câmera third-person com qualidade (colisão, legibilidade, conforto) | Médio | SpringArm3D nativo; playtest obrigatório; parâmetros configuráveis |
+| Leitura de telegraphs a partir da câmera 3D | Médio | Validar em playtest com múltiplos ângulos e lock-on |
+| Desempenho 3D em GPUs antigas (Compatibility) | Médio | ADR-003 reavaliado com O24/O26; protótipo medirá custo |
+| Reaprendizado de ferramentas (desenvolvedor individual) | Médio | Sem prazo; fases com entregáveis verificáveis |
+
+A quantidade de conteúdo planejada (dez reinos, duração, chefes) **não muda** com a migração — apenas o custo unitário por asset aumenta.
 
 # 11. Controle de mudanças
 

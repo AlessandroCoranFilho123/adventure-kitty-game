@@ -15,50 +15,43 @@ Este documento define a direção de arte de Adventure Kitty. As decisões de di
 
 # 2. Direção visual geral
 
-**Status: CONFIRMED**
+**Status: CONFIRMED — migração 3D (ADR-012, 05/11/2026); OPEN — estilo 3D definitivo (DECISIONS.md O26)**
 
-- Perspectiva 2D top-down.
-- Pixel art com **alta densidade de detalhes**.
-- Referência de densidade visual: **Eastward** — não A Link to the Past.
+- Jogo **3D** com câmera em terceira pessoa atrás de Neko.
+- O **estilo 3D definitivo não foi decidido** (realista, low-poly, estilizado, outra técnica) — nenhum estilo deve ser presumido como canon.
+- Referência de experiência de câmera e combate: **Sekiro: Shadows Die Twice** — terceira pessoa com lock-on, preservando identidade própria.
+- Referência conceitual de densidade de detalhes: **Eastward** — não como estilo, mas como objetivo de riqueza e composição.
 - Referência de estrutura e linguagem de aventura: The Legend of Zelda: A Link to the Past.
-- O criador pretende investir fortemente em detalhes visuais: cenários ricos, tilesets interessantes, elementos decorativos, variações de iluminação, efeitos ambientais, animações expressivas e boa composição.
-- A quantidade de detalhes **não pode** prejudicar a leitura do cenário, a identificação dos inimigos ou a visibilidade dos ataques.
-- A referência é de densidade, não de identidade: não copiar sprites, cenários, tilesets ou recursos protegidos de Eastward ou Zelda.
+- O criador pretende investir fortemente em detalhes visuais: cenários ricos, elementos decorativos, variações de iluminação, efeitos ambientais, animações expressivas e boa composição.
+- A quantidade de detalhes **não pode** prejudicar a leitura do cenário, a identificação dos inimigos ou a visibilidade dos ataques a partir da câmera third-person.
+- A identidade de Neko (gato antropomórfico laranja) e do mundo deve ser preservada na transição para 3D.
 
 # 3. Requisitos confirmados de representação
 
-**Status: CONFIRMED**
-
 | Requisito | Definição |
 |---|---|
-| Animações | Personagens animados em **oito direções** |
+| Animações | Personagens 3D animados por esqueleto (`Skeleton3D` + `AnimationPlayer`/`AnimationTree`), com facing contínuo |
 | Aplicação | Movimento, ataques, defesa, parry, esquiva, dano, morte, interações; chefes e NPCs quando aplicável |
 | Neko | Gato antropomórfico laranja, identidade consistente em todas as representações |
-| Câmera | Enquadramento próximo o suficiente para ler ataques, parrys, parrys perfeitos, movimentos inimigos e impactos; sem revelar áreas além dos limites do cenário |
+| Câmera | Third-person: atrás de Neko, controle livre na exploração, lock-on no combate; o inimigo travado permanece legível e enquadrado; colisão com geometria |
 
-**Status: OPEN — parâmetros técnicos**
+**Status: OPEN — parâmetros técnicos (3D)**
 
-- Resolução interna e resolução de referência.
-- Tamanho dos tiles.
-- Escala e dimensões dos sprites.
-- Contagem de quadros por animação.
-- Paletas definitivas.
-- Zoom definitivo da câmera.
-- Regras de outline, iluminação e sombras.
+- Estilo visual 3D definitivo e pipeline de modelos/materiais (O26).
+- Proporções e escala dos personagens 3D.
+- Rig e conjunto de animações por personagem.
+- Paletas e materiais definitivos.
+- Distância/FOV definitivos da câmera; sensibilidade padrão (O28).
+- Regras de iluminação, sombras e pós-processamento.
 - Tipografia e aparência da UI.
 
-Esses valores devem ser escolhidos testando enquadramentos com placeholders. O critério principal é a legibilidade do combate aliada à exploração. Não escolher valores definitivos por conveniência.
+Esses valores devem ser escolhidos testando enquadramentos com placeholders 3D. O critério principal é a legibilidade do combate aliada à exploração. Não escolher valores definitivos por conveniência.
 
-# 4. Regras de pixel art
+# 4. Requisitos técnicos de renderização
 
-**Status: CONFIRMED — princípios**
+**Status: aposentado junto com a pixel art (ADR-012) — substituído por TECHNICAL_DESIGN.md 16**
 
-- Renderização pixel-perfect: filtragem nearest-neighbor, sem interpolação ou blur.
-- Não aplicar blur à pixel art, exceto por efeito visual aprovado especificamente.
-- Alinhamento consistente ao pixel grid.
-- Consistência entre sprites, cenário e animação.
-- Transparência adequada e ausência de halos.
-- Escalonamento inteiro quando prático; snap da câmera a ser avaliado na resolução definitiva.
+As regras de pixel art (nearest-neighbor, pixel grid, escalonamento inteiro) eram específicas da direção 2D e foram removidas com ela. Novos requisitos técnicos de renderização 3D serão definidos com a decisão de estilo (O26).
 
 # 5. Fluxo de produção de assets
 
@@ -66,24 +59,21 @@ Esses valores devem ser escolhidos testando enquadramentos com placeholders. O c
 
 1. Gerar concept art com IA.
 2. Avaliar e selecionar os conceitos.
-3. Adaptar os conceitos à direção artística do jogo.
+3. Adaptar os conceitos à direção artística do jogo (modelos 3D, materiais, animação).
 4. Edição manual somente quando necessário, especialmente para correção de detalhes.
 
-A IA acelera a concepção visual; ela não elimina validação. Uma imagem gerada não é automaticamente um asset final.
+A IA acelera a concepção visual; ela não elimina validação. Uma imagem ou modelo gerado não é automaticamente um asset final.
 
 ## 5.1. Validação obrigatória de assets
 
 Todo asset final precisa respeitar:
 
-- Dimensões consistentes com o padrão do projeto.
-- Transparência adequada.
-- Paleta de cores do projeto.
-- Proporções e perspectiva coerentes.
-- Direções de animação (oito direções para personagens).
-- Alinhamento ao pixel grid.
-- Consistência entre quadros.
-- Requisitos técnicos da Godot (importação, filtros, tilesets).
-- Viabilidade de animação.
+- Proporções e escala coerentes com o padrão do projeto.
+- Materiais e paleta consistentes com a direção visual.
+- Direções de animação coerentes (esqueleto compartilhável quando aplicável).
+- Consistência entre quadros/frames de animação.
+- Requisitos técnicos da Godot (importação de modelos, materiais, sombras).
+- Viabilidade de animação e desempenho (polycount/triângulos conforme o estilo definido).
 - Direitos de uso comercial da ferramenta geradora.
 
 ## 5.2. Registro
@@ -92,21 +82,20 @@ Todo asset deve ser registrado em ASSET_REGISTRY.md com origem, ferramenta e con
 
 # 6. Placeholders do protótipo
 
-**Status: CONFIRMED — política para o protótipo técnico**
+**Status: CONFIRMED — política do protótipo 3D**
 
-O protótipo técnico utiliza **pixel art gerada programaticamente** (sprites paramétricos desenhados por script — gatos com orelhas/focinho/cauda, imp sombrio, tiles de grama/pedra), um nível acima de retângulos coloridos, para validar combate, animação direcional e enquadramento com representação real de personagens. Placeholders:
+O protótipo 3D utiliza **primitivas legíveis** (cápsulas com orelhas cone para Neko, cápsula inimiga, espada em caixa com arco de golpe procedural, telegraph "!" em Label3D, barras de vida/postura em billboards) para validar movimento, câmera, lock-on, combate, proporções e colisão. Placeholders:
 
 - Não são assets finais e não definem a identidade visual do produto.
-- Já respeitam 8 direções, pixel grid, paleta restrita e outline — servindo de referência técnica mínima para o pipeline real.
-- Devem ser substituídos conforme o pipeline de arte (IA concept → adaptação) produzir sprites definitivos.
-- Devem permitir avaliar legibilidade de telegraphs, hitboxes e feedback.
+- Devem ser suficientemente legíveis para validar leitura de telegraphs, facing, lock-on e feedback (requisito da migração).
+- Devem ser substituídos quando o pipeline 3D (IA concept → modelo → animação) produzir modelos definitivos (O26).
+- Os placeholders 2D do protótipo anterior foram removidos junto com a implementação 2D (histórico Git).
 
 # 7. Ferramentas
 
-**Status: CONFIRMED — preferência por gratuitas**
+**Status: CONFIRMED — preferência por gratuitas; pipeline 3D definitivo depende de O26**
 
-- Aseprite (pago) ou LibreSprite / Krita (gratuitas) para pixel art.
-- Inkscape para vetores auxiliares.
+- Blender (gratuito) como candidato principal para modelagem, rigging e animação 3D.
 - Ferramentas de geração de imagem para concept art.
 - Orçamento é R$ 0,00: nenhuma ferramenta paga é dependência obrigatória; ferramentas pagas podem ser citadas como alternativa opcional.
 

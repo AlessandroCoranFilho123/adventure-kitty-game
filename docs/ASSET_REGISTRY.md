@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Asset Registry
-> **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Versão:** 2.0 (migração 3D — ADR-012)
+> **Última atualização:** 05/11/2026
 > **Status:** Registro vivo
 > **Referências:** ART_BIBLE.md, THIRD_PARTY_LICENSES.md
 
@@ -31,35 +31,22 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 | `assets/audio/sfx/enemy_telegraph.wav` | Aviso ascendente | Telegraph de ataque inimigo |
 | `assets/audio/sfx/enemy_hit.wav` | Impacto pesado | Acerto inimigo em Neko |
 
-## 2.2. Visual — pixel art gerada programaticamente
+## 2.2. Visual — placeholders 3D (primitivas)
 
-**Origem:** gerada por `tools/asset_generation/generate_sprites.py` (Python stdlib, desenho pixel a pixel, sem conteúdo de terceiros), 04/11/2026. Placeholders de qualidade para o protótipo — **não** são a direção visual final (ART_BIBLE.md seção 6).
+**Origem:** primitivas da Godot (`MeshInstance3D`: cápsulas, cones, caixas) definidas diretamente nas cenas do protótipo 3D, 05/11/2026. Sem arquivo de asset — a "arte" é a própria cena. Substituir quando o pipeline 3D for definido (DECISIONS.md O26).
 
-| Arquivo | Descrição | Uso |
+| Representação | Descrição | Uso |
 |---|---|---|
-| `assets/sprites/neko_sheet.png` | Neko: 8 direções × 13 linhas (idle 2, walk 4, ataque 3, bloqueio, esquiva, dano, morte), células 24×24 | Player |
-| `assets/sprites/sabu_sheet.png` | Sabu: 8 direções × 4 linhas (idle 2, talk 2), células 24×24 | Cutscene (retrato) |
-| `assets/sprites/enemy_sheet.png` | Inimigo de teste: 8 direções × 6 linhas (idle 2, windup, ataque, dano, morte), células 24×24 | TestEnemy |
-| `assets/sprites/tile_grass.png` | Tile 16×16 de grama, sem emenda | Vila/arena (piso) |
-| `assets/sprites/tile_wall.png` | Tile 16×16 de pedra (tijolos) | Arena (paredes) |
-| `assets/sprites/tile_dirt.png` | Tile 16×16 de terra, sem emenda | Vila (caminhos) |
-| `assets/sprites/rock.png` | Rocha 44×44 | Arena (obstáculos) |
-| `assets/sprites/lantern.png` | Lanterna de papel 16×26 | Vila (decoração) |
-| `assets/sprites/torii.png` | Torii 80×72 | Vila (portal do spawn) |
-| `assets/sprites/npc_cat_white_sheet.png` | Aldeão branco: 8 direções × 6 linhas (idle 2, walk 4) | NPC da vila |
-| `assets/sprites/npc_cat_brown_sheet.png` | Aldeão marrom: 8 direções × 6 linhas (idle 2, walk 4) | NPC da vila |
+| Cápsula laranja + orelhas cone | Neko placeholder (facing em -Z) | Player3D |
+| Espada em caixa com arco procedural | Golpe legível durante a janela ativa | Player3D |
+| Cápsula vermelho-escuro | Inimigo de teste placeholder | Enemy3D |
+| Label3D "!" + pulso emissivo | Telegraph de windup | Enemy3D |
+| Quads billboard (vida/postura) | Barras sobre o inimigo | Enemy3D |
+| Cápsulas/caixas cinza | Piso, paredes e obstáculos da arena | Arena3D |
 
-## 2.3. Derivados de packs fornecidos pelo criador (base não-redistributiva)
+## 2.3. Removidos com o protótipo 2D (histórico)
 
-**Origem:** packs de assets baixados pelo criador e usados apenas como BASE, conforme sua instrução — recoloração de paleta integral por `tools/asset_generation/derive_from_packs.py`, produzindo versões próprias. **Os packs originais NÃO estão no repositório** (pasta temporária excluída após a derivação). Proibições de redistribuição: ver THIRD_PARTY_LICENSES.md §4. Rever todas as bases antes do lançamento comercial.
-
-| Arquivo | Base | Modificação |
-|---|---|---|
-| `assets/sprites/village/house_machiya.png` (96×128) | Cute Fantasy Free — `House_1_Wood_Base_Blue` | Madeira → escura (machiya); telhado azul/teal → telhas slate; acento azul → vermelho |
-| `assets/sprites/village/tree_sakura.png` (64×80) | Cute Fantasy Free — `Oak_Tree` | Folhagem verde → flor de cerejeira (4 tons de rosa); tronco → madeira escura |
-| `assets/sprites/village/fence.png` (64×64) | Cute Fantasy Free — `Fences` | Madeira → escura |
-| `assets/sprites/village/fence_post.png` / `fence_rail.png` (16×16) | células extraídas de `Fences` | mesmo mapeamento de madeira |
-| `assets/sprites/village/chest.png` (16×16) | Cute Fantasy Free — `Chest` | Madeira → escura; metal → latão |
+**Em 05/11/2026 (ADR-012), os placeholders 2D abaixo saíram da árvore ativa junto com a implementação 2D.** Estão recuperáveis no histórico Git (comits anteriores a `47961bc`): `neko_sheet.png`, `sabu_sheet.png`, `enemy_sheet.png`, tiles (grama/pedra/terra), `rock.png`, `lantern.png`, `torii.png`, folhas de NPC e os derivados de packs (`assets/sprites/village/`). Os packs de base (não-redistributivos) nunca estiveram no repositório; a nota de §4 de THIRD_PARTY_LICENSES permanece válida para quaisquer derivados futuros.
 
 # 3. Estrutura de registro para assets futuros
 
@@ -93,4 +80,4 @@ Estabelecida em 05/11/2026 para permitir que sistemas de gameplay avancem com co
    - Áudio: nó `SfxPlayer` (`scripts/core/sfx_player.gd`) com dicionário `sounds` (nome → AudioStream) definido na cena. Trocar SFX = editar a cena; nome ausente ou stream nulo é ignorado em silêncio (áudio provisório não pode gerar erro em runtime).
    - Diálogo: `DialogueSequence`/`DialogueLine` com conteúdo em `data/dialogue/*.tres` — roteiro não vive em script.
 4. **Substituição de um placeholder:** (a) registrar o asset definitivo na seção 2; (b) atualizar a referência na cena/`.tres`; (c) remover o arquivo placeholder e atualizar a entrada antiga.
-5. **Folhas de sprite de personagens:** a arquitetura 8 direções × linhas por estado (células 24×24) deve ser preservada na substituição — o mapeamento de linhas vive nas constantes do script da entidade (ex.: `ROW_WALK` em `player.gd`).
+5. **Modelos 3D:** quando o pipeline 3D (O26) produzir modelos definitivos, o placeholder correspondente é removido da cena e o modelo entra com rig/animação conforme ART_BIBLE.md 5.1.

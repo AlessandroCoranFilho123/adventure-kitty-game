@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty  
 > **Documento:** Development Roadmap  
-> **Versão:** 1.0  
-> **Última atualização:** 04/11/2026  
+> **Versão:** 2.0 (migração 3D — ADR-012)  
+> **Última atualização:** 05/11/2026  
 > **Status:** Planejamento  
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, SCOPE.md, PROJECT_RULES.md
 
@@ -97,53 +97,59 @@ Preparar a estrutura de desenvolvimento antes da implementação de sistemas com
 
 # 5. Fase 1 — Core Prototype
 
+**Atualização 05/11/2026 (ADR-012):** a fase foi executada no espaço 3D. O protótipo 2D original validou as regras de combate em 04/11/2026 e permanece no histórico Git. O protótipo 3D (`scenes/prototype3d/`) revalidou as mesmas regras com movimento/câmera third-person — smoke test headless com 8 verificações (`tests/smoke_proto3d.gd`). Playtest manual de sensação de combate/câmera permanece pendente.
+
 ## Objetivo
 
-Validar o movimento e o combate de Neko.
+Validar o movimento, a câmera e o combate de Neko em 3D third-person.
 
 Esta é a fase de maior prioridade técnica.
 
 ## Tarefas
 
-### Movimento
-- [ ] Movimento em oito direções.
-- [ ] Normalização diagonal.
-- [ ] Colisões.
-- [ ] Controle de velocidade.
-- [ ] Animações direcionais.
+### Movimento e câmera (3D)
+- [x] Movimento relativo à câmera (CharacterBody3D).
+- [x] Normalização de vetores de input.
+- [x] Colisões com cenário.
+- [x] Controle de velocidade (aceleração/desaceleração responsivas).
+- [x] Rotação responsiva do personagem (facing contínuo).
+- [x] Câmera third-person com follow suavizado.
+- [x] Colisão de câmera (SpringArm3D).
+- [x] Lock-on: adquirir, trocar alvo, soltar.
+- [ ] Polimento de câmera por playtest (sensibilidade, distância, conforto).
 
 ### Combate
-- [ ] Ataque básico.
-- [ ] Hitboxes.
-- [ ] Hurtboxes.
-- [ ] Sistema de dano.
-- [ ] Bloqueio.
-- [ ] Parry.
-- [ ] Parry perfeito.
-- [ ] Esquiva.
-- [ ] I-frames.
-- [ ] Sistema de postura.
-- [ ] Recuperação de postura.
-- [ ] Quebra de postura.
-- [ ] Stagger.
+- [x] Ataque básico.
+- [x] Hitboxes (Area3D).
+- [x] Hurtboxes (Area3D).
+- [x] Sistema de dano.
+- [x] Bloqueio.
+- [x] Parry.
+- [x] Parry perfeito (regra G3 preservada).
+- [x] Esquiva.
+- [x] I-frames.
+- [x] Sistema de postura.
+- [x] Recuperação de postura.
+- [x] Quebra de postura.
+- [x] Stagger.
 
-### Inimigo de teste
-- [ ] Movimento básico.
-- [ ] Detecção do jogador.
-- [ ] Telegraph.
-- [ ] Ataque.
-- [ ] Recebimento de dano.
-- [ ] Recebimento de parry.
-- [ ] Quebra de postura.
-- [ ] Morte.
+### Inimigo de teste (3D)
+- [x] Movimento básico (perseguição direta; NavigationAgent3D entra com mundo real).
+- [x] Detecção do jogador.
+- [x] Telegraph ("!" em Label3D + pulso emissivo).
+- [x] Ataque com hitbox espacial.
+- [x] Recebimento de dano.
+- [x] Recebimento de parry.
+- [x] Quebra de postura.
+- [x] Morte.
 
 ### Feedback
-- [ ] Efeitos de impacto.
-- [ ] Feedback de bloqueio.
-- [ ] Feedback de parry.
-- [ ] Feedback de parry perfeito.
-- [ ] Feedback de quebra de postura.
-- [ ] Efeitos sonoros básicos.
+- [x] Efeitos de impacto (flash de material — placeholders).
+- [x] Feedback de bloqueio.
+- [x] Feedback de parry.
+- [x] Feedback de parry perfeito.
+- [x] Feedback de quebra de postura.
+- [x] Efeitos sonoros básicos (SFX placeholders reutilizados).
 
 ## Critérios de conclusão
 

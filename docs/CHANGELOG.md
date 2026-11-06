@@ -84,3 +84,23 @@
 - Novos props gerados: tile de terra, lanterna, torii; gatos NPC.
 - Neko refinado (cabeça maior, brilho nos olhos, arco de corte no ataque); inimigo com 2 fases de windup.
 - Validação: import, testes unitários, smoke de combate, **smoke da vila** (spawn seguro, save/load, respawn) e runs headless — sem erros.
+
+## 2026-11-05 — Migração 2D→3D (ADR-012)
+
+### Decisão
+
+- O criador definiu definitivamente: Adventure Kitty é um **jogo 3D de ação-aventura em terceira pessoa**, com câmera atrás de Neko, controle livre de câmera e lock-on nos combates. Referência de experiência: Sekiro, com identidade própria. Engine, linguagem, plataforma, orçamento e modelo de distribuição permanecem (G12, ADR-012).
+
+### Protótipo
+
+- Nova fundação 3D jogável (`scenes/prototype3d/`): `Player3D` (movimento relativo à câmera com aceleração, FSM de combate preservada), `CameraRig3D` (SpringArm3D + mouse + enquadramento de lock-on), `LockOnComponent` (adquirir/trocar/soltar), `Enemy3D` (telegraph Label3D, barras billboard, postura), `Hitbox3D` (Area3D), `Arena3D` e HUD.
+- Regras de combate reutilizadas sem alteração: CombatResolver, Health/Posture, AttackData, tempos de combate — regra G3 (parry perfeito) intacta.
+- Remapeamento: ataque = botão esquerdo do mouse; bloqueio = K ou botão direito; lock-on = Q/botão do meio; troca de alvo = Tab; câmera no mouse.
+- Implementação 2D removida da árvore ativa (cenas, scripts, sprites, smokes) — preservada no histórico Git.
+- Smoke test 3D (`tests/smoke_proto3d.gd`): 8 verificações headless passando (movimento, câmera, lock-on, detecção espacial, G3, i-frames, quebra de postura, cadeia de IA).
+
+### Documentação
+
+- PRODUCT_DEFINITION, GDD, TECHNICAL_DESIGN, SCOPE, ROADMAP, ART_BIBLE, LEVEL_DESIGN, ENEMIES, BOSSES, GAME_BALANCE, UI_UX, ACCESSIBILITY, TEST_PLAN, ASSET_REGISTRY, PROJECT_RULES (via AGENTS.md), README e SKILL.md atualizados para 3D.
+- DECISIONS.md: G12 (migração) CONFIRMED; O26/O27/O28 abertos; G4/V4/O2 movidas para DEPRECATED com justificativa.
+- ARCHITECTURE_DECISIONS.md: ADR-012 adicionado.
