@@ -18,8 +18,7 @@ const ACTIONABLE_STATES: Array[State] = [State.IDLE, State.MOVING, State.BLOCKIN
 @onready var hitbox: Hitbox3D = $Hitbox
 @onready var camera_rig: CameraRig3D = $CameraRig
 @onready var lock_on: LockOnComponent = $LockOn
-@onready var body_mesh: MeshInstance3D = $Visual/Body
-@onready var weapon_pivot: Node3D = $Visual/WeaponPivot
+@onready var visual: PlayerVisual3D = $Visual
 @onready var sfx: SfxPlayer = $Sfx
 
 var state: State = State.IDLE
@@ -32,8 +31,7 @@ var _attack_buffer_left: float = 0.0
 var _dodge_buffer_left: float = 0.0
 var _block_buffer_left: float = 0.0
 var _current_attack: AttackData
-var _body_material: StandardMaterial3D
-var _base_albedo := Color(0.85, 0.5, 0.15)
+var _marked_target: Node3D
 
 
 func _ready() -> void:
@@ -46,15 +44,12 @@ func _ready() -> void:
 	health.died.connect(_on_died)
 	posture.posture_broken.connect(_on_posture_broken)
 
-	_body_material = StandardMaterial3D.new()
-	_body_material.albedo_color = _base_albedo
-	body_mesh.material_override = _body_material
-
 	_current_attack = _build_basic_attack()
 	hitbox.attack = _current_attack
 	hitbox.end_attack()
 
 	camera_rig.lock_on = lock_on
+	lock_on.target_changed.connect(_on_lock_target_changed)
 
 
 func _physics_process(delta: float) -> void:
@@ -107,7 +102,29 @@ func _physics_process(delta: float) -> void:
 			_process_staggered(delta)
 
 	move_and_slide()
-	_update_weapon()
+	visual.tick(delta, state, _state_time, _is_moving(), _look_point())
+
+
+## Estado para a camada visual (animação apenas apresenta, nunca decide).
+func _is_moving() -> bool:
+	if state == State.MOVING:
+		return true
+	return Vector3(velocity.x, 0.0, velocity.z).length() > 0.5
+
+
+func _look_point() -> Vector3:
+	var target := _locked_target()
+	return target.global_position if target != null else Vector3.ZERO
+
+
+## Marcador de lock-on: um único alvo marcado por vez.
+func _on_lock_target_changed(target: Node3D) -> void:
+	if _marked_target != null and is_instance_valid(_marked_target) \
+			and _marked_target != target and _marked_target.has_method("set_lock_marker"):
+		_marked_target.set_lock_marker(false)
+	_marked_target = target
+	if target != null and target.has_method("set_lock_marker"):
+		target.set_lock_marker(true)
 
 
 # --- Movimento ------------------------------------------------------------
@@ -276,26 +293,6 @@ func _process_attacking() -> void:
 				_set_state(State.IDLE)
 
 
-## Arco de golpe da arma placeholder (feedback visual procedural).
-func _update_weapon() -> void:
-	var swing := 0.0
-	if state == State.ATTACKING:
-		var active_start := CombatDefaults.ATTACK_STARTUP
-		var active_end := active_start + CombatDefaults.ATTACK_ACTIVE
-		if _state_time < active_start:
-			swing = -1.2 * (_state_time / maxf(active_start, 0.001))
-		elif _state_time < active_end:
-			var t := (_state_time - active_start) / CombatDefaults.ATTACK_ACTIVE
-			swing = lerpf(-1.2, 0.7, t)
-		else:
-			swing = 0.7 * maxf(0.0, 1.0 - (_state_time - active_end) / maxf(total_swing_recovery(), active_end))
-	weapon_pivot.rotation.x = swing
-
-
-func total_swing_recovery() -> float:
-	return CombatDefaults.ATTACK_RECOVERY
-
-
 # --- Esquiva --------------------------------------------------------------
 
 func _start_dodge(input_vec: Vector2) -> void:
@@ -339,7 +336,7 @@ func on_hit_taken(attack: AttackData, attacker: Node) -> void:
 	velocity.x = knockback.x
 	velocity.z = knockback.z
 	_set_state(State.HIT)
-	_flash_visual(Color(1.0, 0.35, 0.35))
+	visual.flash(Color(1.0, 0.35, 0.35))
 
 
 func _process_hit(delta: float) -> void:
@@ -375,7 +372,7 @@ func _on_died() -> void:
 	velocity.z = 0.0
 	hitbox.end_attack()
 	lock_on.clear()
-	_body_material.albedo_color = Color(0.4, 0.4, 0.4)
+	visual.set_dead()
 	combat_message.emit("Neko caiu...")
 	player_died.emit()
 
@@ -384,7 +381,7 @@ func _on_died() -> void:
 func respawn(pos: Vector3) -> void:
 	health.reset()
 	posture.reset(0.0)
-	_body_material.albedo_color = _base_albedo
+	visual.reset()
 	global_position = pos
 	velocity = Vector3.ZERO
 	_set_state(State.IDLE)
@@ -410,16 +407,25 @@ func _present_combat_result(result: Dictionary) -> void:
 		CombatResolver.Outcome.PERFECT_PARRY:
 			combat_message.emit("PARRY PERFEITO!")
 			sfx.play(&"perfect_parry")
-			_flash_visual(Color(1.0, 0.85, 0.3))
+			visual.deflect(true)
+			var contact := _contact_point()
+			CombatFx3D.burst(get_parent(), contact, Color(1.0, 0.85, 0.3), 12, 3.2)
+			CombatFx3D.ring(get_parent(), contact, Color(1.0, 0.85, 0.3))
 		CombatResolver.Outcome.PARRY:
 			combat_message.emit("Parry!")
 			sfx.play(&"parry")
-			_flash_visual(Color(0.7, 0.8, 1.0))
+			visual.deflect(false)
+			CombatFx3D.burst(get_parent(), _contact_point(), Color(0.65, 0.8, 1.0), 7, 2.4)
 		CombatResolver.Outcome.BLOCK:
 			sfx.play(&"block")
-			_flash_visual(Color(0.75, 0.75, 0.85))
+			CombatFx3D.burst(get_parent(), _contact_point(), Color(0.8, 0.8, 0.85), 5, 1.8, 0.04)
 		_:
 			pass
+
+
+## Ponto aproximado de contato (à frente da guarda de Neko).
+func _contact_point() -> Vector3:
+	return global_position + Vector3.UP * 1.0 + facing() * 0.55
 
 
 # --- Utilitários ----------------------------------------------------------
@@ -440,9 +446,3 @@ func _dampen_planar(delta: float) -> void:
 func _set_state(new_state: State) -> void:
 	state = new_state
 	_state_time = 0.0
-
-
-func _flash_visual(color: Color) -> void:
-	_body_material.albedo_color = color
-	var tween := create_tween()
-	tween.tween_property(_body_material, "albedo_color", _base_albedo, 0.18)
