@@ -4,12 +4,14 @@ Instruções práticas para qualquer agente de IA trabalhando neste projeto. As 
 
 ## Identidade do projeto
 
-- **Adventure Kitty** — jogo comercial de ação-aventura 2D top-down em pixel art, single-player, offline.
+- **Adventure Kitty** — jogo comercial de ação-aventura **3D em terceira pessoa**, single-player, offline (migração definitiva 2D→3D em 05/11/2026 — ADR-012; DECISIONS.md G12).
 - **Engine:** Godot 4.7.2 Stable (verificada: `4.7.2.stable.official`). **Linguagem:** GDScript com tipagem estática.
 - **Plataforma:** Windows x64. **Idioma inicial:** pt-BR. **Orçamento:** R$ 0,00. **Prazo:** nenhum.
-- **Protagonista:** Neko (gato laranja antropomórfico, espada, combate em 8 direções).
-- **Mecânica central:** postura + parry perfeito (parry perfeito não consome a postura de Neko e reduz a do inimigo).
+- **Protagonista:** Neko (gato laranja antropomórfico, espada, facing contínuo em 3D).
+- **Câmera:** third-person atrás de Neko, controle livre na exploração, lock-on nos combates (referência de experiência: Sekiro, com identidade própria).
+- **Mecânica central:** postura + parry perfeito (parry perfeito não consome a postura de Neko e reduz a do inimigo — regra preservada da migração).
 - **Estrutura:** 10 reinos, 10 sachês místicos (1 por reino), 2 reinos do terror, antagonista no último reino.
+- **Estilo visual 3D:** em aberto (O26) — não presumir estilo; placeholders 3D legíveis durante o desenvolvimento.
 
 ## Hierarquia de documentos
 
@@ -37,7 +39,8 @@ Divergência entre documentos: registrar, não resolver silenciosamente (PROJECT
 
 - Tipar variáveis, parâmetros e retornos; sem números mágicos; valores de balanceamento centralizados.
 - Composição antes de herança; sinais para eventos desacoplados; sem autoloads desnecessários; sem scripts gigantes.
-- Combate: regras compartilhadas no `CombatResolver`; nunca duplicar a regra do parry perfeito por entidade.
+- Combate: regras compartilhadas no `CombatResolver` (agnóstico de dimensão); nunca duplicar a regra do parry perfeito por entidade.
+- Espacialidade 3D: `CharacterBody3D` para personagens, `Area3D` para hitbox/hurtbox (`Hitbox3D`), `Camera3D` + `SpringArm3D` para a câmera, movimento relativo à câmera; usar capacidades nativas da Godot antes de sistemas próprios.
 - Não recriar sistemas nativos da Godot sem justificativa.
 
 ## Validação obrigatória
@@ -45,11 +48,11 @@ Divergência entre documentos: registrar, não resolver silenciosamente (PROJECT
 ```bash
 # 1. Import/parsing (do diretório do projeto)
 godot --headless --path . --import
-# 2. Testes unitários
+# 2. Testes unitários (regras de combate/postura — agnósticas de dimensão)
 godot --headless --path . --script res://tests/run_tests.gd
-# 3. Smoke de combate (cadeia completa em cena real)
-godot --headless --path . --script res://tests/smoke_combat.gd
-# 4. Execução headless da cena principal (verificar AUSENCIA de "SCRIPT ERROR" no log)
+# 3. Smoke do protótipo 3D (movimento, câmera, lock-on, combate espacial)
+godot --headless --path . --script res://tests/smoke_proto3d.gd
+# 4. Execução headless da cena principal (arena 3D; verificar AUSENCIA de "SCRIPT ERROR" no log)
 godot --headless --path . --quit-after 300
 ```
 
@@ -64,9 +67,11 @@ Não afirmar que algo foi testado sem executar. Playtest manual continua obrigat
 ## Proibições rápidas
 
 - Não reescrever arquivos inteiros sem necessidade; não deletar trabalho válido; não refatorar fora do escopo da tarefa.
-- Não implementar mecânicas não aprovadas (cura, consumíveis, machado, crafting, postura final sem protótipo).
-- Não produzir chefes/reinos antes da validação do combate (gates do ROADMAP.md).
+- Não implementar mecânicas não aprovadas (cura, consumíveis, machado, crafting, postura final sem protótipo, traversal 3D — O27).
+- Não decidir o estilo visual 3D nem produzir arte final sem decisão do criador (O26); placeholders legíveis apenas.
+- Não produzir chefes/reinos antes da validação do combate 3D (gates do ROADMAP.md).
 - Não adicionar dependências pagas ou sem avaliação de licença (orçamento zero).
+- Não reanimar a implementação 2D: ela é referência histórica (histórico Git), não código ativo.
 
 ## Ao terminar uma tarefa
 

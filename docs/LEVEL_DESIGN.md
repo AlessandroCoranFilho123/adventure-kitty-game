@@ -22,7 +22,17 @@ Este documento define as diretrizes de level design de Adventure Kitty. Nenhum n
 - O jogador deve aprender mecânicas antes de ser exigido a dominá-las.
 - Puzzles devem ser compreensíveis, criativos e variados.
 - A dificuldade deve progredir gradualmente dentro de cada reino e entre reinos.
-- A densidade visual alta (referência Eastward) nunca deve comprometer a leitura dos elementos de gameplay.
+- A densidade visual alta (referência conceitual Eastward) nunca deve comprometer a leitura dos elementos de gameplay.
+
+## 2.1. Considerações de 3D (ADR-012, 05/11/2026)
+
+Com a câmera third-person, o level design ganha responsabilidades novas:
+
+- **Espaço de câmera:** corredores e áreas internas precisam de volume suficiente para a câmera orbitar sem clipping excessivo (SpringArm3D resolve colisão, mas o enquadramento precisa ser jogável).
+- **Visibilidade vertical:** paredes/elevações ocultam o que a câmera atrás de Neko não vê; telegraphs e inimigos devem permanecer legíveis.
+- **Arenas de combate:** espaço para lock-on, flanqueio e i-frames de esquiva; sem becos sem saída que punam a esquiva.
+- **Navegação:** inimigos usam movimento direto no protótipo; NavigationAgent3D/navmesh entram com geometria real — layouts devem ser navegáveis sem degraus implícitos não resolvidos (traversal como pulo/escalada permanece OPEN — O27).
+- **Village 2D aposentada:** a aldeia do Reino 1 (temática Japão — M5) foi removida com o protótipo 2D; o spawn 3D da campanha será projetado conforme LEVEL_DESIGN quando a fundação estiver validada.
 
 # 3. Elementos de exploração
 
