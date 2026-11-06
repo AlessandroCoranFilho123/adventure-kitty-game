@@ -671,7 +671,7 @@ O produto completo deverá contemplar:
 | Chefes | Chefes obrigatórios e opcionais |
 | Exploração | Áreas, caminhos alternativos e segredos |
 | Puzzles | Desafios ambientais e mecanismos |
-| Progressão | Melhorias horizontais e verticais |
+| Progressão | Melhorias horizontais e verticais, experiência (XP) e árvore de habilidades |
 | Inventário | Itens e equipamentos |
 | Economia | Kibble, lojas e vendedores |
 | Mapas | Compra, visualização e porcentagem explorada |

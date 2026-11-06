@@ -2,7 +2,7 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Characters
-> **Versão:** 1.1 (canon de Zephyros/Sorypez/Ryco/anciões — N9–N14)
+> **Versão:** 1.2 (canon N9–N24: mundo, mitologia das posições, final oficial, nove futuros sábios)
 > **Última atualização:** 06/11/2026
 > **Status:** Fichas de personagens
 > **Referências:** NARRATIVE.md, PRODUCT_DEFINITION.md, ART_BIBLE.md
@@ -32,10 +32,11 @@ Cada ficha separa fatos confirmados, informações em aberto e propostas pendent
 | Objetivo inicial | Retornar para casa |
 | Objetivo durante a campanha | Reunir os dez sachês místicos |
 | Potencial | Extraordinário, ainda não despertado; percebido por Sabu |
+| Defeitos | Dificuldade para expressar seus sentimentos; medo de perder pessoas importantes |
 
 ## 2.2. Regras do personagem
 
-- A identidade visual de Neko deve ser reconhecível mesmo em sprites pequenos.
+- A identidade visual de Neko deve ser reconhecível mesmo em representações pequenas.
 - Neko deve permanecer consistente entre sprites, animações, retratos, cutscenes, concept art e materiais promocionais.
 - Não alterar arbitrariamente sua aparência entre documentos ou artes.
 - O combate de Neko é baseado em espada, com ataques na direção do facing (3D), bloqueio, parry, parry perfeito e esquiva (ver GDD.md).
@@ -45,10 +46,34 @@ Cada ficha separa fatos confirmados, informações em aberto e propostas pendent
 **Status: OPEN**
 
 - Personalidade detalhada e voz do personagem.
-- História pessoal além da premissa oficial.
+- História pessoal anterior à jornada.
 - Character sheet visual definitivo (proporções, cores exatas, vestimentas, marcações).
-- Manifestação concreta do seu potencial extraordinário.
+- Manifestação concreta do seu potencial extraordinário (como se manifesta visualmente e sua origem).
 - Idade aparente e detalhes físicos.
+- A posição e o poder correspondente que Neko receberá como novo sábio (respeitará a mitologia das posições — N14).
+
+## 2.4. Evolução na campanha
+
+**Status: CONFIRMED — criador (06/11/2026)**
+
+- Torna-se mais maduro ao longo da jornada.
+- Conhece pessoas importantes e desenvolve vínculos com elas.
+- A morte de Sabu é uma perda importante para Neko.
+- Gradualmente, desenvolve uma relação mais profunda com Zephyros — sem perceber claramente o que está mudando — até reconhecer o mundo como seu lar no final (NARRATIVE.md 3.10).
+
+## 2.5. Potencial e destino
+
+**Status: CONFIRMED — criador (06/11/2026)**
+
+Potencial extraordinário:
+- Capacidade excepcional de aprender e evoluir.
+- Potencial físico e de combate acima do normal.
+- Reflexos extremamente velozes.
+- Capacidade de superar limites que outras pessoas não conseguem superar.
+
+Destino:
+- É escolhido pelo destino como um dos dez novos sábios após a morte de Sabu (NARRATIVE.md 3.8).
+- Abre mão do desejo de voltar para Sorypez e decide permanecer em Zephyros (NARRATIVE.md 3.10).
 
 # 3. Sabu — guia e último ancião
 
@@ -67,6 +92,10 @@ Cada ficha separa fatos confirmados, informações em aberto e propostas pendent
 | Envolvimento | Transportou Neko para o mundo desconhecido |
 | Custo dos poderes | Envelhecimento |
 | Estratégia | Evitou usar seus poderes em excesso para não acelerar seu envelhecimento |
+| Limitações | Abrir os portais necessários para procurar e recuperar os sachês seria suficiente para matá-lo; a maioria dos sachês está protegida por chefes que ele não tem energia para derrotar (N20) |
+| Personalidade | Senhor reservado; possui senso de humor; extremamente inteligente e cuidadoso; cuida de Neko como uma figura paterna ou de avô; mentor de Neko |
+| Participação | Ensina as mecânicas iniciais no primeiro reino; aparece nos tutoriais por meio de pop-ups ilustrados com sua representação visual; não acompanha Neko continuamente nos dez reinos; reaparece em momentos importantes para transmitir informações ou orientações |
+| Arco final | Ajuda Neko durante o arco final utilizando o restante de seu poder; sacrifica a própria vida para proteger Neko, **antes do confronto contra Ryco** (N19) |
 
 ## 3.2. Segredos mantidos de Neko
 
@@ -87,7 +116,7 @@ Sabu inicialmente esconde **de Neko** (o jogador pode saber destes fatos pela cu
 - Personalidade detalhada, tom de fala e humor.
 - Limites exatos de seus poderes.
 - Se possui segredos adicionais além dos listados.
-- Participação na jornada: acompanha Neko diretamente, atua à distância ou em ambos os modos conforme o momento da história (decisão de design em aberto).
+- Como exatamente ocorre seu sacrifício — qual ataque o provoca e detalhes da cena (NARRATIVE.md 3.8).
 
 # 4. Antagonista
 
@@ -103,8 +132,12 @@ Sabu inicialmente esconde **de Neko** (o jogador pode saber destes fatos pela cu
 | Objetivo | Reunir os dez sachês e pedir a destruição da humanidade |
 | Motivação | Ódio pela humanidade, ganância pelo poder, desejo de destruição |
 | Justificativa trágica | Não é obrigatória; pode ser genuinamente cruel, egoísta e perigoso |
-| Progressão | Reúne três sachês durante a história (estrutura confirmada) |
+| Progressão | Reúne três sachês durante a história — os dois dos chefes servos e o próprio, guardado até o confronto final (N22) |
 | Posse final | Mantém o terceiro sachê consigo no último reino |
+| Personalidade | Frio e arrogante; gosta de intimidar seus inimigos; subestima Neko; sente prazer em demonstrar sua superioridade |
+| Seguidores | Possui seguidores; os dois chefes que protegem os sachês nos reinos dominados pelo terror são **servos leais a ele** (N22) |
+| Conhecimento | Sabe da existência de Zephyros e Sorypez; sabe que a humanidade existe nos dois mundos; descobriu o outro mundo conversando com um antigo sábio da geração de Sabu (já morto, sem o poder dos portais), em uma época em que ainda fingia ser uma pessoa do bem (N21) |
+| Objetivo espacial | Destruir Zephyros e, depois, partir para Sorypez — que não possui sábios (N21) |
 | Apresentação inicial | Parcial e misteriosa — não explicar história, motivação ou personalidade completas na abertura (OPENING_CUTSCENE.md, CENA 6) |
 
 ## 4.2. Em aberto
@@ -137,8 +170,25 @@ Propostas concretas para essas dimensões devem ser apresentadas ao criador ante
 - Os nomes dos dez anciões da geração atual: **Sabu, Kaj, Bipo, Coby, Auri, Equi, Fabu, Geti, Hiku, Joup** (N13).
 - Utilizaram seus poderes em ocasiões anteriores para salvar o mundo; o uso intenso contribuiu para seu envelhecimento e para a situação atual.
 - Nove morreram em diferentes batalhas ao longo do tempo, pelo desgaste de seus poderes; **Sabu é o único sobrevivente** — fato público ao jogador desde a cutscene de abertura (decisão do criador, 06/11/2026).
+- Após a morte de Sabu, o destino escolherá **Neko e os nove personagens importantes** como a nova geração de sábios (N16/N19 — NARRATIVE.md 3.8).
 
 **OPEN:** histórias individuais, personalidades e papel histórico detalhado dos nove anciões mortos. Podem aparecer como figuras históricas e lendárias, com destaque para suas batalhas e seus poderes (poderes ilustrativos como fogo e gelo são permitidos; não inventar um sistema completo de habilidades).
+
+## 5.1. A próxima geração — os nove futuros sábios
+
+**Status: CONFIRMED — conceito coletivo (N23); fichas individuais não criadas**
+
+- São nove personagens importantes, conhecidos individualmente por Neko durante a campanha.
+- Cada um é associado a um dos nove reinos diferentes e **permanece em seu próprio reino**.
+- Possuem bom caráter, honra e qualidades próprias que justificam a escolha como sábios; cada um tem um ponto forte relevante.
+- Cada um terá sua própria história revelada, incluindo profissão e vida pessoal, a serem desenvolvidas.
+- Ajudam Neko em momentos importantes da passagem por seus reinos; **não são meros NPCs secundários** — sua contribuição é essencial para que Neko consiga enfrentar Ryco.
+- No arco final, reúnem-se com Neko e ajudam a reunir os dez sachês.
+- Após a morte de Sabu, são escolhidos pelo destino para ocupar as nove posições restantes, ao lado de Neko (NARRATIVE.md 3.8).
+
+Exemplos ilustrativos mencionados pelo autor (sem atribuir a personagens ou reinos específicos): um excepcionalmente habilidoso com arco; um especialista em combate com espada que ensina Neko a aprimorar suas técnicas — este último é o personagem do **segundo reino visitado** que desbloqueia a árvore de habilidades (GDD.md 8.4).
+
+**OPEN:** nomes, espécies, profissões, aparências, habilidades e histórias individuais; qual personagem ocupará qual posição.
 
 # 6. Chefes dos reinos dominados pelo terror
 
@@ -146,6 +196,7 @@ Propostas concretas para essas dimensões devem ser apresentadas ao criador ante
 
 - São dois chefes diferentes, cada um protegendo um sachê reunido pelo antagonista.
 - Atuam em dois reinos distintos, mais difíceis e dominados pelo terror.
+- São **servos leais a Ryco** (N22).
 - Neko precisa derrotá-los para recuperar os sachês.
 - Identidade, aparência, padrões de combate e relação com o antagonista: indefinidos.
 

@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Narrative Design
-> **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Versão:** 1.1 (final oficial, ciclo dos sábios, transferência dos sachês, nove futuros sábios — N16–N24)
+> **Última atualização:** 06/11/2026
 > **Status:** Narrativa estabelecida + questões em aberto
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, decisions/DECISIONS.md
 
@@ -50,6 +50,8 @@ A premissa também está publicada no site oficial do projeto e deve ser preserv
   - Buscar os dez sachês sozinho.
   - Enfrentar diretamente as forças responsáveis pela ameaça.
   - Resolver a situação por meio de seus poderes dimensionais.
+- A maioria dos sachês está protegida pelos chefes a serviço do antagonista; recuperá-los exigiria derrotá-los.
+- A quantidade de portais que Sabu precisaria abrir para procurar e recuperar os sachês seria suficiente para matá-lo (N20).
 - A jornada de Neko é, portanto, necessária.
 - O jogador não deve conhecer toda a verdade imediatamente.
 - **OPEN:** o momento exato da revelação sobre o estado do reino de Neko. Ver proposta em 6.1.
@@ -72,6 +74,10 @@ A premissa também está publicada no site oficial do projeto e deve ser preserv
 - Sua motivação é: ódio pela humanidade, ganância pelo poder e desejo de destruição.
 - A história **não** depende de uma justificativa trágica: ele pode ser genuinamente cruel, egoísta e perigoso.
 - Não inventar história de redenção, trauma ou justificativa moral sem aprovação.
+- **Ryco sabe da existência de dois mundos: Zephyros e Sorypez. A humanidade existe nos dois mundos** (N21).
+- Descobriu o outro mundo por meio de uma conversa com um antigo sábio da mesma geração de Sabu, já morto — um sábio que **não possuía o poder dos portais**, mas sabia da existência de outro mundo (N21).
+- A conversa ocorreu em uma época na qual Ryco ainda **fingia ser uma pessoa do bem** e não era considerado maligno (N21).
+- Pretende **destruir Zephyros e, depois, partir para Sorypez** — que não possui sábios (N21).
 - **Tarefa de design em aberto:** desenvolver sua personalidade, presença, comportamento, métodos, ambições e influência sobre os reinos. Um antagonista pode ter profundidade sem ser moralmente justificável. Ver CHARACTERS.md.
 
 ## 3.5. Distribuição dos sachês
@@ -84,13 +90,13 @@ A premissa também está publicada no site oficial do projeto e deve ser preserv
 
 ## 3.6. Progressão da ameaça do antagonista
 
-**Status: CONFIRMED — estrutura geral**
+**Status: CONFIRMED — estrutura geral (N22)**
 
-1. O antagonista consegue reunir três sachês ao longo da história.
-2. Dois desses sachês ficam sob proteção de dois chefes diferentes, em dois reinos distintos.
-3. Esses dois reinos são mais difíceis e estão dominados pelo terror.
-4. Neko precisará derrotar os dois chefes para recuperar os respectivos sachês.
-5. O terceiro sachê permanece com o próprio antagonista no último reino.
+1. Neko recupera **sete sachês** ao longo da jornada.
+2. **Dois sachês** estão protegidos por dois chefes diferentes, em dois reinos distintos dominados pelo terror — os chefes são **servos leais a Ryco**.
+3. Neko precisa derrotá-los para recuperar os respectivos sachês.
+4. **O décimo sachê** está com o próprio antagonista no último reino; Neko o enfrenta para obtê-lo.
+5. Esses dois reinos são mais difíceis e estão dominados pelo terror.
 
 **OPEN:** detalhes exatos da distribuição, ordem dos acontecimentos e identidade dos dois chefes. A estrutura dos dez reinos deve permitir que a ameaça cresça gradualmente, em vez de apresentar o antagonista apenas no final.
 
@@ -101,13 +107,50 @@ A premissa também está publicada no site oficial do projeto e deve ser preserv
 - Desde os tempos mais antigos existem **dez posições permanentes** de sábios responsáveis por proteger a paz do mundo.
 - Os **dez primeiros sábios criaram os dez sachês místicos** — cada um criou um sachê para armazenar o próprio poder (refina N8).
 - Os poderes são **permanentes e associados às posições**, não às características individuais de quem as ocupa.
-- Quando uma posição fica vaga, o **destino escolhe um novo sábio** para ocupá-la — a escolha considera a natureza, o coração e o potencial do escolhido.
+- Quando uma posição fica vaga, o **destino escolhe um novo sábio** para ocupá-la — a escolha considera a natureza, o coração e o potencial do escolhido. O momento da escolha obedece à regra do ciclo: as posições são preenchidas quando a geração anterior se encerra por completo (3.8/N16).
 - O novo sábio **herda o poder associado à posição** de seu antecessor; o destino escolhe os sucessores, mas não determina os poderes que receberão.
 - Os portadores mudam ao longo das gerações; **"sábios" designa a instituição e suas gerações; "os dez anciões" designa a geração atual** (Sabu, Kaj, Bipo, Coby, Auri, Equi, Fabu, Geti, Hiku, Joup — N13).
-- **Quando um sábio morre, seu sachê permanece fisicamente com ele** — o objeto não é transferido automaticamente ao sucessor (N15).
-- O sucessor recebe o poder da posição vaga; o sachê permanece com o antigo portador até que alguém o recupere (N15).
-- Os sachês podem ser **protegidos, roubados ou encontrados independentemente dos sábios** — a sucessão dos poderes e a localização dos sachês são processos independentes (N15). Consequência: Ryco pode reunir os dez objetos sem derrotar os dez sábios atuais.
+- **Durante a vigência de uma geração**, quando um sábio morre, seu sachê permanece fisicamente com ele — o objeto não é transferido automaticamente ao sucessor (N15). É por isso que os sachês da geração de Sabu encontram-se espalhados, protegidos, roubados ou perdidos pelo mundo.
+- O sucessor de uma posição vaga recebe o poder da posição; durante a geração, a sucessão dos poderes e a localização dos sachês são processos independentes (N15). Consequência: Ryco pôde reunir sachês sem precisar derrotar sábios vivos.
+- **No encerramento de uma geração a regra muda:** quando o último sábio morre e o destino estabelece a nova geração, **os dez sachês são automaticamente encaminhados aos respectivos novos sábios** — cada um ao portador correspondente à sua posição (N17). Ver 3.8 e 3.9.
 - O destino escolhe os sábios das posições — **não Neko**. A escolha de Neko é de Sabu, por potencial percebido (3.1/N2 permanecem).
+
+## 3.8. O ciclo dos sábios e o encerramento de uma geração
+
+**Status: CONFIRMED (N16/N19, criador 06/11/2026)**
+
+- O destino escolhe os novos sábios **apenas quando todos os integrantes da geração anterior morreram**. Não existem gerações simultâneas, nem integrantes de gerações diferentes ocupando as dez posições ao mesmo tempo.
+- **Nenhum sábio escolhe seu sucessor** — a escolha é sempre do destino.
+- Nove integrantes da geração de Sabu morreram antes dos acontecimentos finais; **Sabu é o último integrante vivo dessa geração**.
+- Durante os acontecimentos finais, **Sabu sacrifica a própria vida para proteger Neko** — sua morte ocorre **antes do confronto contra Ryco**. Ele também ajuda Neko no arco final, utilizando o restante de seu poder.
+- A morte de Sabu encerra completamente a geração anterior e **reinicia o ciclo**.
+- O destino então escolhe os dez novos sábios: **Neko e os nove personagens importantes** conhecidos ao longo da campanha (CHARACTERS.md 5.1).
+- Neko se torna um sábio nesse momento, **próximo ao final do jogo, mas antes da luta contra Ryco**.
+- **OPEN:** como exatamente ocorre o sacrifício de Sabu, qual ataque o provoca e detalhes da cena. Não estabelecer sem aprovação.
+
+## 3.9. O desejo e o destino dos sachês
+
+**Status: CONFIRMED — regra geral (N17, criador 06/11/2026)**
+
+- Os dez sachês reunidos permitem realizar um desejo.
+- **Quando um desejo é efetivamente realizado**, os sachês são lançados magicamente aos ares, espalhando-se aleatoriamente em diferentes direções pelo mundo. Permanecem adormecidos até encontrarem novos sábios. Teoricamente, se forem reunidos novamente, outro desejo poderá ser realizado.
+- **No final oficial de Adventure Kitty o desejo NÃO é realizado** (ver 3.10) — portanto os sachês não são espalhados dessa maneira e **permanecem com seus novos portadores**.
+- Não foi estabelecido nenhum mecanismo adicional de transferência além do documentado nesta seção e em 3.7.
+
+## 3.10. Final oficial
+
+**Status: CONFIRMED — único final (N18, criador 06/11/2026)**
+
+- A história terá um **único final oficial**. Não haverá finais alternativos.
+- Neko começa a jornada querendo retornar para Sorypez.
+- Ao longo dos dez reinos, desenvolve vínculos com personagens importantes e passa por experiências que modificam gradualmente sua relação com Zephyros — uma transformação que acontece **sem que ele perceba claramente o que está mudando**.
+- No confronto final, depois de derrotar Ryco, Neko finalmente tem a oportunidade de realizar um desejo com os dez sachês reunidos.
+- Nesse momento, ele se lembra de tudo o que viveu, de Sabu e dos amigos que conheceu.
+- Neko percebe que **Zephyros se tornou seu verdadeiro lar** e abre mão do desejo de voltar para Sorypez, decidindo permanecer em Zephyros.
+- Como o desejo não é realizado, os sachês não são espalhados (3.9).
+- Após a sucessão dos sábios, Neko **entrega os sachês aos respectivos novos portadores**.
+- Neko parte para o reino de temática inspirada no Brasil e decide **construir uma família** nesse lugar.
+- **OPEN:** a identidade de sua futura família, acontecimentos posteriores e detalhes de sua vida nesse reino.
 
 # 4. Mistérios narrativos em aberto
 
@@ -122,7 +165,11 @@ As perguntas abaixo permanecem sem resposta oficial e devem ser mantidas no regi
 7. Como cada sachê chegou à sua localização atual nos reinos — **mecanismo macro definido (N15):** os sachês permanecem onde seus portadores morreram e podem ser protegidos, roubados ou encontrados independentemente dos sábios. O histórico específico de cada um dos dez permanece em aberto.
 8. Qual é a relação entre os reinos e os dez anciões?
 9. Qual é o momento exato de cada revelação de Sabu?
-10. Existem finais alternativos?
+10. Finais alternativos — **RESOLVIDO (N18):** a história terá um único final oficial; não haverá finais alternativos (3.10).
+11. Como exatamente ocorre o sacrifício de Sabu — qual ataque o provoca e detalhes da cena (3.8).
+12. Identidade, histórias, profissões e as posições/poderes específicos dos nove futuros sábios (CHARACTERS.md 5.1).
+13. A posição e o poder correspondente que Neko receberá como novo sábio (respeitará a mitologia das posições — N14).
+14. Detalhes de experiência e da árvore de habilidades (GDD.md 8.4): fórmulas, custos, níveis, interface.
 
 # 5. Tom narrativo
 
@@ -142,6 +189,8 @@ Diretrizes:
 As propostas abaixo são estruturas de referência `PROPOSED`, criadas para avaliar coerência. Nenhum item é canon até aprovação.
 
 **Atualização (06/11/2026):** por decisão do criador, a informação de que **Sabu é o último sobrevivente da geração atual** deixou de ser revelação do fim da campanha — é apresentada na cutscene de abertura (OPENING_CUTSCENE.md). O segredo de que **Sabu transportou Neko** permanece preservado e não deve ser revelado na abertura.
+
+**Atualização (06/11/2026 — eventos fixos confirmados):** independentemente da ordem de revelações proposta abaixo, os seguintes eventos são fixos e confirmados: a morte de Sabu ocorre **antes** do confronto contra Ryco (3.8); Neko e os nove personagens importantes tornam-se os novos sábios nesse ponto (3.8); os sachês transferem-se automaticamente à nova geração (3.9); o final é único e Neko abre mão do desejo (3.10).
 
 ## 6.1. Ordem proposta das grandes revelações
 
