@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="Adventure Kitty"
-config/description="Ação-aventura 2D top-down em pixel art. Protótipo técnico."
-run/main_scene="res://scenes/main/main_menu.tscn"
+config/description="Ação-aventura 3D em terceira pessoa. Protótipo técnico."
+run/main_scene="res://scenes/prototype3d/arena_3d.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
@@ -67,6 +67,7 @@ attack={
 block={
 "deadzone": 0.5,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":75,"key_label":0,"unicode":107,"location":0,"echo":false,"script":null)
+, Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":2,"canceled":false,"pressed":false,"double_click":false,"script":null)
 , Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":1,"pressure":0.0,"pressed":true,"script":null)
 ]
 }
@@ -88,16 +89,27 @@ pause={
 , Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":6,"pressure":0.0,"pressed":true,"script":null)
 ]
 }
+lock_on={
+"deadzone": 0.5,
+"events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":3,"canceled":false,"pressed":false,"double_click":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":81,"key_label":0,"unicode":113,"location":0,"echo":false,"script":null)
+]
+}
+switch_target={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":4194306,"physical_keycode":0,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
 
 [layer_names]
 
-2d_physics/layer_1="world"
-2d_physics/layer_2="player_body"
-2d_physics/layer_3="enemy_body"
-2d_physics/layer_4="player_hurtbox"
-2d_physics/layer_5="enemy_hurtbox"
-2d_physics/layer_6="player_hitbox"
-2d_physics/layer_7="enemy_hitbox"
+3d_physics/layer_1="world"
+3d_physics/layer_2="player_body"
+3d_physics/layer_3="enemy_body"
+3d_physics/layer_4="player_hurtbox"
+3d_physics/layer_5="enemy_hurtbox"
+3d_physics/layer_6="player_hitbox"
+3d_physics/layer_7="enemy_hitbox"
 
 [rendering]
 
