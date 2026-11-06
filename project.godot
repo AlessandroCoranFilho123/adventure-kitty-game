@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Adventure Kitty"
 config/description="Ação-aventura 3D em terceira pessoa. Protótipo técnico."
-run/main_scene="res://scenes/prototype3d/arena_3d.tscn"
+run/main_scene="res://scenes/cinematics3d/opening_cutscene_3d.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]

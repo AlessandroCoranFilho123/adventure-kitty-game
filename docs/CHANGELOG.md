@@ -132,3 +132,12 @@
 
 - **N15 (novo, criador):** quando um sábio morre, seu sachê permanece fisicamente com ele; o sucessor recebe apenas o poder da posição vaga; os sachês podem ser protegidos, roubados ou encontrados independentemente dos sábios; Ryco pode reuni-los sem derrotar os sábios atuais. Sucessão de poderes e localização dos sachês são processos independentes.
 - Registrado em NARRATIVE.md 3.7 e no mistério 4 (§4) — mecanismo macro da distribuição definido; histórico específico de cada sachê permanece em aberto.
+
+## 2026-11-06 — Implementação da cutscene de abertura (protótipo 3D)
+
+- Nova cutscene 3D jogável (`scenes/cinematics3d/opening_cutscene_3d.tscn`) implementando o roteiro OPENING_CUTSCENE.md v1.1: 8 atos construídos proceduralmente (preto/poeira, voo sobre dois reinos, mural dos sábios, guerras, geração dos anciões, Ryco, decisão de Sabu com a visão dimensional, estrela + título).
+- Diretor cinematográfico por código (`opening_cutscene_3d.gd`): câmera com movimentos scriptados, humor visual por ato (ambiente/luz), narração sincronizada via `DialogueSequence` (`data/dialogue/opening_narration.tres` — padrão PR18).
+- Interface "Barra do Cronista" (`narrator_bar.gd` — SUGESTÃO aguardando aprovação): barra dourada com revelação palavra a palavra, fades, cartela de título e dica de controles.
+- Controles: E/Enter/clique aceleram o bloco; ESC pula tudo; ao terminar, transição para a arena do protótipo. **Cena principal do projeto agora é a cutscene** (flow: abertura → arena).
+- SFX cinematográficos sintéticos (`generate_cinematic_sfx.py`: bell, bell_deep, drone_dark, whoosh_long, chime, thud) registrados no ASSET_REGISTRY; trilha musical continua OPEN (O18) — nenhum tema implementado.
+- Smoke test `tests/smoke_cutscene3d.gd`: cutscene completa os 8 atos em velocidade acelerada sem erros de runtime.
