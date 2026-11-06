@@ -1,0 +1,201 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/prototype3d/arena_3d.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/prototype3d/player_3d.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/prototype3d/enemy_3d.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/prototype3d/hud_3d.gd" id="4"]
+
+[sub_resource type="Environment" id="1"]
+background_mode = 1
+background_color = Color(0.12, 0.14, 0.18, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.52, 0.6, 1)
+ambient_light_energy = 1.0
+
+[sub_resource type="BoxShape3D" id="2"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="StandardMaterial3D" id="3"]
+albedo_color = Color(0.32, 0.4, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="4"]
+material = SubResource("3")
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxShape3D" id="5"]
+size = Vector3(40, 3, 1)
+
+[sub_resource type="BoxShape3D" id="6"]
+size = Vector3(1, 3, 40)
+
+[sub_resource type="StandardMaterial3D" id="7"]
+albedo_color = Color(0.38, 0.38, 0.42, 1)
+
+[sub_resource type="BoxMesh" id="8"]
+material = SubResource("7")
+size = Vector3(40, 3, 1)
+
+[sub_resource type="BoxMesh" id="9"]
+material = SubResource("7")
+size = Vector3(1, 3, 40)
+
+[sub_resource type="BoxMesh" id="10"]
+material = SubResource("7")
+size = Vector3(2, 3, 2)
+
+[sub_resource type="BoxMesh" id="11"]
+material = SubResource("7")
+size = Vector3(3, 1.5, 3)
+
+[sub_resource type="BoxShape3D" id="12"]
+size = Vector3(2, 3, 2)
+
+[sub_resource type="BoxShape3D" id="13"]
+size = Vector3(3, 1.5, 3)
+
+[node name="Arena3D" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.85, -0.5, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+position = Vector3(0, -0.5, 0)
+shape = SubResource("2")
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.5, 0)
+mesh = SubResource("4")
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="WallN" type="StaticBody3D" parent="Walls"]
+position = Vector3(0, 1.5, -20)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/WallN"]
+shape = SubResource("5")
+
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallN"]
+mesh = SubResource("8")
+
+[node name="WallS" type="StaticBody3D" parent="Walls"]
+position = Vector3(0, 1.5, 20)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/WallS"]
+shape = SubResource("5")
+
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallS"]
+mesh = SubResource("8")
+
+[node name="WallE" type="StaticBody3D" parent="Walls"]
+position = Vector3(20, 1.5, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/WallE"]
+shape = SubResource("6")
+
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallE"]
+mesh = SubResource("9")
+
+[node name="WallW" type="StaticBody3D" parent="Walls"]
+position = Vector3(-20, 1.5, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Walls/WallW"]
+shape = SubResource("6")
+
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallW"]
+mesh = SubResource("9")
+
+[node name="Obstacles" type="Node3D" parent="."]
+
+[node name="Pillar" type="StaticBody3D" parent="Obstacles"]
+position = Vector3(5, 1.5, -4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacles/Pillar"]
+shape = SubResource("12")
+
+[node name="Mesh" type="MeshInstance3D" parent="Obstacles/Pillar"]
+mesh = SubResource("10")
+
+[node name="Block" type="StaticBody3D" parent="Obstacles"]
+position = Vector3(-7, 0.75, 2)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacles/Block"]
+shape = SubResource("13")
+
+[node name="Mesh" type="MeshInstance3D" parent="Obstacles/Block"]
+mesh = SubResource("11")
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector3(0, 0.4, 8)
+
+[node name="EnemyA" parent="." instance=ExtResource("3")]
+position = Vector3(-4, 0.4, -2)
+
+[node name="EnemyB" parent="." instance=ExtResource("3")]
+position = Vector3(4, 0.4, -4)
+
+[node name="EnemyC" parent="." instance=ExtResource("3")]
+position = Vector3(0, 0.4, -10)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4")
+
+[node name="HealthBackground" type="ColorRect" parent="HUD"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 218.0
+offset_bottom = 22.0
+color = Color(0, 0, 0, 0.55)
+
+[node name="HealthFill" type="ColorRect" parent="HUD"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 216.0
+offset_bottom = 20.0
+color = Color(0.85, 0.3, 0.3, 1)
+
+[node name="PostureBackground" type="ColorRect" parent="HUD"]
+offset_left = 8.0
+offset_top = 26.0
+offset_right = 218.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 0.55)
+
+[node name="PostureFill" type="ColorRect" parent="HUD"]
+offset_left = 10.0
+offset_top = 28.0
+offset_right = 216.0
+offset_bottom = 38.0
+color = Color(0.9, 0.75, 0.25, 1)
+
+[node name="MessageLabel" type="Label" parent="HUD"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = 56.0
+offset_right = 160.0
+offset_bottom = 96.0
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1

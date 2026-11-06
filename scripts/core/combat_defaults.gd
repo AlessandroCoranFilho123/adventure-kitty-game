@@ -62,5 +62,31 @@ const ENEMY_POSTURE_RECOVERY_RATE: float = 12.0
 ## Morte e respawn (feedback de playtest)
 const RESPAWN_DELAY: float = 1.5
 
+## Protótipo 3D — movimento, câmera e mira (provisórios; ADR-012).
+## Tempos de combate (startup/active/recovery, janelas, staggers) permanecem
+## os mesmos do protótipo 2D — as regras são preservadas na migração.
+const PLAYER_SPEED_3D: float = 4.6
+const PLAYER_ACCEL_3D: float = 40.0
+const PLAYER_TURN_SPEED_3D: float = 14.0
+const DODGE_SPEED_3D: float = 9.5
+const GRAVITY_3D: float = 18.0
+const PLAYER_ATTACK_OFFSET_3D: float = 1.0
+
+const CAMERA_PIVOT_HEIGHT: float = 1.5
+const CAMERA_DISTANCE: float = 4.5
+const CAMERA_FOLLOW_SPEED: float = 12.0
+const CAMERA_PITCH_MIN: float = -1.1
+const CAMERA_PITCH_MAX: float = 0.5
+const CAMERA_SENSITIVITY: float = 0.0032
+const CAMERA_LOCKON_LERP: float = 8.0
+
+const LOCKON_RANGE: float = 11.0
+const LOCKON_BREAK_FACTOR: float = 1.25
+
+const ENEMY_SPEED_3D: float = 3.4
+const ENEMY_ATTACK_RANGE_3D: float = 2.0
+const ENEMY_ATTACK_OFFSET_3D: float = 1.1
+const ENEMY_DETECT_RADIUS_3D: float = 9.0
+
 ## Economia (referência futura — confirmada como aproximada)
 const KIBBLE_LOSS_ON_DEATH: float = 0.05
