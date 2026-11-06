@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="DialogueSequence" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_sequence.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="1"]
+script = ExtResource("2")
+speaker = ""
+portrait = &""
+text = "Há muito, muito tempo atrás..."
+
+[sub_resource type="Resource" id="2"]
+script = ExtResource("2")
+speaker = ""
+portrait = &""
+text = "Existia um mundo chamado Zephyros. Dez nações teciam suas vidas sobre ele — cada uma com seu ritmo, seu sabor, sua maneira de celebrar. E juntas mantinham uma promessa antiga: que a paz seria de todos."
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+speaker = ""
+portrait = &""
+text = "Mas a paz não se vigia sozinha. Desde os primórdios, dez posições de sábios guardam o mundo — e o destino escolhe quem as ocupará, lendo em cada um a natureza, o coração e um potencial à altura do mundo. Os dez primeiros criaram os sachês místicos: cada um forjou o seu para guardar o próprio poder. E todo sábio que partia deixava sua posição — e seu poder — a um sucessor."
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+speaker = ""
+portrait = &""
+text = "Dizem que, reunidos, os dez sachês realizam um desejo. Talvez por isso a paz de Zephyros nunca tenha sido completa. Vieram as guerras. E, quando elas estouravam, os sábios se erguiam — pagando cada milagre com um pouco de si mesmos."
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+speaker = ""
+portrait = &""
+text = "O tempo, porém, cobra até dos guardiões. Esta foi a última geração: dez anciões, escolhidos como todos os anteriores. Kaj. Bipo. Coby. Auri. Equi. Fabu. Geti. Hiku. Joup. Um a um, apagaram-se — não por falta de coragem, mas pelo peso dos próprios poderes. Restou um. Sabu. O último dos anciões."
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+speaker = ""
+portrait = &""
+text = "E o mundo ainda guardava um nome que nenhuma lenda ousava contar. Chamavam-no Ryco. Ninguém sabia o que ele buscava. Sabia-se apenas que, para o que ele queria, os dez sachês não seriam muitos."
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+speaker = ""
+portrait = &""
+text = "Sabu conhecia as histórias — e conhecia o preço. Um velho sozinho contra uma tempestade dessas: nem todos os anos que lhe restam bastariam. Foi então que, muito além do céu de Zephyros, ele sentiu outra história acontecendo. Um fio tênue entre mundos. E, do outro lado, um coração comum — com algo raro adormecido nele. Não era um herói. Ainda não. Mas era exatamente o que o mundo precisava: alguém com tudo por despertar."
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+speaker = ""
+portrait = &""
+text = "As lendas de Zephyros param aqui. Mas numa noite qualquer, num mundo distante disso tudo, uma estrela cruzou o céu de Sorypez — e ninguém soube dizer de onde ela veio."
+
+[resource]
+script = ExtResource("1")
+lines = [SubResource("1"), SubResource("2"), SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8")]
