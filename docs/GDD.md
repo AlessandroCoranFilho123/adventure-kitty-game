@@ -653,6 +653,26 @@ Essas recompensas deverão aumentar a capacidade de sobrevivência sem tornar os
 
 A campanha deverá ser concluível sem derrotar todos os chefes opcionais.
 
+## 8.4. Experiência e árvore de habilidades
+
+**Status: CONFIRMED — sistema (N24); detalhes OPEN**
+
+Experiência (XP):
+
+- Todos os monstros concedem experiência ao morrer.
+- A experiência é contabilizada diretamente no jogador no momento da morte do monstro — **não existe item físico de experiência, orbe ou objeto que precise ser coletado**.
+- A quantidade recebida é indicada por um número que aparece acima do monstro derrotado (exemplo visual: `+500 EXP`).
+- A experiência é acumulada desde o início do jogo, **mesmo quando a árvore de habilidades ainda está bloqueada**.
+
+Árvore de habilidades:
+
+- O jogo terá uma árvore de habilidades, que começa **bloqueada**.
+- Durante o **segundo reino visitado**, Neko conhece um personagem importante — que posteriormente será um dos novos sábios (CHARACTERS.md 5.1) — muito habilidoso no combate com espada.
+- Esse personagem ensina Neko a aprimorar suas técnicas de combate com espada; esse acontecimento **desbloqueia a árvore de habilidades**.
+- Neko já terá acumulado experiência desde o começo do jogo, mesmo antes do desbloqueio.
+
+**OPEN:** quantidade de XP necessária para habilidades, fórmula de XP, níveis do jogador, quantidade de habilidades, categorias ou ramificações da árvore, custo de cada habilidade, interface da árvore, limite de nível, se o XP é utilizado exclusivamente na árvore, tipos de habilidades (passivas, ativas ou especiais).
+
 ---
 
 # 9. Economia
@@ -1647,7 +1667,7 @@ As seguintes decisões ainda precisam ser tomadas:
 - Duração da esquiva.
 - Quantidade de vida inicial.
 - Quantidade de postura inicial.
-- Sistema de habilidades.
+- Sistema de habilidades — existência, gatilho de desbloqueio e acúmulo de XP confirmados (8.4); fórmulas, custos, níveis, categorias e interface permanecem em aberto.
 
 ## Equipamentos
 - Categorias definitivas.

@@ -141,3 +141,11 @@
 - Controles: E/Enter/clique aceleram o bloco; ESC pula tudo; ao terminar, transição para a arena do protótipo. **Cena principal do projeto agora é a cutscene** (flow: abertura → arena).
 - SFX cinematográficos sintéticos (`generate_cinematic_sfx.py`: bell, bell_deep, drone_dark, whoosh_long, chime, thud) registrados no ASSET_REGISTRY; trilha musical continua OPEN (O18) — nenhum tema implementado.
 - Smoke test `tests/smoke_cutscene3d.gd`: cutscene completa os 8 atos em velocidade acelerada sem erros de runtime.
+
+## 2026-11-06 — Atualização narrativa: final oficial, ciclo dos sábios, XP e árvore
+
+- **DECISIONS.md:** N16–N24 registrados (ciclo dos sábios, transferência dos sachês no encerramento da geração, final oficial único, sacrifício de Sabu, limitações de Sabu, Ryco e os dois mundos, estrutura 7+2+1 da campanha, nove futuros sábios, XP e árvore de habilidades); O30–O32 abertos; N15 anotado como válido para vagas durante a geração.
+- **NARRATIVE.md:** §3.2 (limitações), §3.4 (dois mundos), §3.6 (7+2+1, chefes servos), §3.7 (regra de transferência atualizada), novas seções 3.8 (ciclo/encerramento de geração e sacrifício de Sabu), 3.9 (desejo e dispersão dos sachês) e 3.10 (final oficial único); mistérios atualizados (10 resolvido; 11–14 novos); eventos fixos anotados em 6.1.
+- **CHARACTERS.md:** Neko (defeitos, evolução, potencial detalhado, destino — 2.4/2.5); Sabu (personalidade, participação, arco final com sacrifício); Ryco (personalidade, seguidores, conhecimento dos dois mundos); nova seção 5.1 (os nove futuros sábios, conceito coletivo); chefes como servos leais (§6).
+- **GDD.md:** nova seção 8.4 (experiência e árvore de habilidades — CONFIRMED; detalhes OPEN); §26 atualizado.
+- **PRODUCT_DEFINITION.md:** escopo de progressão atualizado (12.1).
