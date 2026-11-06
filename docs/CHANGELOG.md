@@ -104,3 +104,14 @@
 - PRODUCT_DEFINITION, GDD, TECHNICAL_DESIGN, SCOPE, ROADMAP, ART_BIBLE, LEVEL_DESIGN, ENEMIES, BOSSES, GAME_BALANCE, UI_UX, ACCESSIBILITY, TEST_PLAN, ASSET_REGISTRY, PROJECT_RULES (via AGENTS.md), README e SKILL.md atualizados para 3D.
 - DECISIONS.md: G12 (migração) CONFIRMED; O26/O27/O28 abertos; G4/V4/O2 movidas para DEPRECATED com justificativa.
 - ARCHITECTURE_DECISIONS.md: ADR-012 adicionado.
+
+## 2026-11-06 — Camada visual e de animação do protótipo 3D
+
+### Protótipo
+
+- Rigs placeholder articulados e animação 100% procedural (ART_BIBLE 6): poses de guarda alta (janela de parry), guarda de bloqueio com agachamento, golpe em três fases (antecipação → corte com rastro → follow-through), flick de deflexão em parry/perfeito, rolamento de esquiva, cambalheota de postura quebrada, quedas de morte, corrida e idle com cauda; cabeça de Neko acompanha o alvo travado.
+- Inimigo com windup legível reforçado: garra erguida com pulso emissivo além do "!" em Label3D; arco de golpe; flinch, stagger e desmoronamento.
+- Efeitos one-shot (`CombatFx3D`): faíscas de parry (dourado/perfeito, azul/normal, cinza/bloqueio), anel de choque do parry perfeito e impactos.
+- Marcador de lock-on ("▼" dourado) sobre o alvo travado, controlado pelo LockOnComponent.
+- Arena ambientada com o tema do Reino 1 (Japão — M5): torii vermelho no spawn, lanternas de pedra emissivas, caminho de terra, tufos de grama, sol mais quente.
+- FSMs, tempos de combate e regras inalterados — a camada visual apenas apresenta o estado (smoke 3D com 8 verificações segue passando, agora sem nenhum erro de runtime).

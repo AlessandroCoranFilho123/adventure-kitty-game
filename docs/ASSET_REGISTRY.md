@@ -31,18 +31,21 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 | `assets/audio/sfx/enemy_telegraph.wav` | Aviso ascendente | Telegraph de ataque inimigo |
 | `assets/audio/sfx/enemy_hit.wav` | Impacto pesado | Acerto inimigo em Neko |
 
-## 2.2. Visual — placeholders 3D (primitivas)
+## 2.2. Visual — placeholders 3D (rigs articulados procedurais)
 
-**Origem:** primitivas da Godot (`MeshInstance3D`: cápsulas, cones, caixas) definidas diretamente nas cenas do protótipo 3D, 05/11/2026. Sem arquivo de asset — a "arte" é a própria cena. Substituir quando o pipeline 3D for definido (DECISIONS.md O26).
+**Origem:** primitivas da Godot (`MeshInstance3D`: cápsulas, esferas, cones, caixas) organizadas em rigs articulados nas cenas do protótipo 3D, animados por código (`player_visual_3d.gd`, `enemy_visual_3d.gd`) — 05/11/2026. Sem arquivo de asset externo; substituir por modelos com esqueleto quando o pipeline 3D for definido (DECISIONS.md O26).
 
 | Representação | Descrição | Uso |
 |---|---|---|
-| Cápsula laranja + orelhas cone | Neko placeholder (facing em -Z) | Player3D |
-| Espada em caixa com arco procedural | Golpe legível durante a janela ativa | Player3D |
-| Cápsula vermelho-escuro | Inimigo de teste placeholder | Enemy3D |
-| Label3D "!" + pulso emissivo | Telegraph de windup | Enemy3D |
-| Quads billboard (vida/postura) | Barras sobre o inimigo | Enemy3D |
-| Cápsulas/caixas cinza | Piso, paredes e obstáculos da arena | Arena3D |
+| Rig de Neko (torso, cabeça com orelhas/focinho/olhos, cauda em 2 segmentos, braços, pernas, espada com lâmina/pegas/punho) | Placeholder legível com facing em -Z | `player_3d.tscn` |
+| Poses procedurais de combate | Guarda alta de parry, guarda de bloqueio, golpe em 3 fases com rastro, flick de deflexão, rolamento de esquiva, cambalheota de stagger, queda de morte, corrida/idle | `player_visual_3d.gd` |
+| Rig do inimigo (torso, cabeça com chifres/olhos emissivos, garra, pernas) | Placeholder do inimigo de teste | `enemy_3d.tscn` |
+| Telegraph reforçado | "!" em Label3D + garra erguida com pulso emissivo no windup | `enemy_visual_3d.gd` |
+| Barras de vida/postura | Quads billboard sobre o inimigo | `enemy_3d.tscn` |
+| Marcador de lock-on | "▼" dourado sobre o alvo travado | `enemy_3d.tscn` |
+| Efeitos one-shot | Faíscas de parry/bloqueio/impacto e anel de choque do parry perfeito (nós efêmeros) | `combat_fx_3d.gd` |
+| Primitivas cinza/café | Piso, paredes, pilares e blocos da arena | `arena_3d.tscn` |
+| Torii vermelho, lanternas de pedra com janela emissiva, caminho de terra, tufos de grama | Ambientação do Reino 1 (temática Japão — M5) construída com primitivas | `arena_3d.tscn` |
 
 ## 2.3. Removidos com o protótipo 2D (histórico)
 

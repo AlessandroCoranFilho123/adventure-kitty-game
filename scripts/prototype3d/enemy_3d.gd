@@ -16,10 +16,8 @@ enum State { IDLE, CHASE, WINDUP, ATTACK, RECOVER, FLINCHED, STAGGERED, DEAD }
 @onready var health: HealthComponent = $Health
 @onready var posture: PostureComponent = $Posture
 @onready var hitbox: Hitbox3D = $Hitbox
-@onready var body_mesh: MeshInstance3D = $Visual/Body
 @onready var telegraph_label: Label3D = $TelegraphLabel
-@onready var health_bar: MeshInstance3D = $Bars/HealthBar
-@onready var posture_bar: MeshInstance3D = $Bars/PostureBar
+@onready var visual: EnemyVisual3D = $Visual
 @onready var sfx: SfxPlayer = $Sfx
 
 var state: State = State.IDLE
@@ -28,8 +26,6 @@ var _state_time: float = 0.0
 var _attack_cooldown_left: float = 0.0
 var _player: Node3D
 var _attack: AttackData
-var _body_material: StandardMaterial3D
-var _base_albedo := Color(0.6, 0.2, 0.2)
 
 
 func _ready() -> void:
@@ -40,20 +36,14 @@ func _ready() -> void:
 	posture.recovery_delay = CombatDefaults.POSTURE_RECOVERY_DELAY
 
 	health.died.connect(_on_died)
-	health.health_changed.connect(_update_bars)
 	posture.posture_broken.connect(_on_posture_broken)
-	posture.posture_changed.connect(_update_bars)
-
-	_body_material = StandardMaterial3D.new()
-	_body_material.albedo_color = _base_albedo
-	body_mesh.material_override = _body_material
 
 	_attack = _build_attack()
 	hitbox.attack = _attack
 	hitbox.end_attack()
 
 	telegraph_label.visible = false
-	_update_bars()
+	visual.setup(self)
 
 
 func set_player(player: Node3D) -> void:
@@ -72,6 +62,11 @@ func _build_attack() -> AttackData:
 ## Contrato do LockOnComponent.
 func is_lockable() -> bool:
 	return state != State.DEAD
+
+
+## Marcador de mira travada (controlado pelo Player3D via LockOnComponent).
+func set_lock_marker(on: bool) -> void:
+	visual.set_lock_marker(on)
 
 
 func _physics_process(delta: float) -> void:
@@ -108,6 +103,7 @@ func _physics_process(delta: float) -> void:
 			_process_staggered(delta)
 
 	move_and_slide()
+	visual.tick(delta, state, _state_time)
 
 
 # --- Estados --------------------------------------------------------------
@@ -146,10 +142,8 @@ func _process_windup(to_player: Vector3) -> void:
 	if _state_time < CombatDefaults.ENEMY_WINDUP * CombatDefaults.ENEMY_WINDUP_TRACK_FRACTION \
 			and to_player.length() > 0.001:
 		_face_direction(to_player, 1.0)
-	var pulse := 0.5 + 0.5 * sin(_state_time * 25.0)
-	_body_material.albedo_color = Color(_base_albedo.r, _base_albedo.g * (1.0 - pulse * 0.7), _base_albedo.b * (1.0 - pulse * 0.7))
+	# Pulso emissivo do telegraph é responsabilidade da camada visual.
 	if _state_time >= CombatDefaults.ENEMY_WINDUP:
-		_body_material.albedo_color = _base_albedo
 		hitbox.begin_attack()
 		_set_state(State.ATTACK)
 
@@ -180,13 +174,14 @@ func on_attack_parried(perfect: bool) -> void:
 		velocity.x = 0.0
 		velocity.z = 0.0
 		_set_state(State.FLINCHED)
-		_flash_visual(Color(1.0, 0.9, 0.4))
+		visual.flash(Color(1.0, 0.9, 0.4))
 
 
 func on_hit_taken(attack: AttackData, attacker: Node) -> void:
 	if state == State.DEAD:
 		return
-	_flash_visual(Color(1.0, 0.5, 0.5))
+	visual.flash(Color(1.0, 0.5, 0.5))
+	CombatFx3D.burst(get_parent(), global_position + Vector3.UP * 0.9, Color(1.0, 0.4, 0.3), 6, 2.0, 0.04)
 	if attacker is Node3D:
 		var away := global_position - (attacker as Node3D).global_position
 		away.y = 0.0
@@ -211,7 +206,7 @@ func _on_posture_broken() -> void:
 	sfx.play(&"posture_break")
 	combat_message.emit("Inimigo: POSTURA QUEBRADA!")
 	_set_state(State.STAGGERED)
-	_flash_visual(Color(0.9, 0.9, 1.0))
+	visual.flash(Color(0.9, 0.9, 1.0))
 
 
 func _process_staggered(delta: float) -> void:
@@ -244,11 +239,10 @@ func _on_died() -> void:
 	hitbox.end_attack()
 	velocity.x = 0.0
 	velocity.z = 0.0
-	_body_material.albedo_color = Color(0.35, 0.35, 0.35)
+	visual.set_dead()
 	# Recompensa única de morte será concedida pelo sistema de economia futuro;
 	# o sinal existe para esse propósito e deve disparar uma única vez.
 	enemy_died.emit()
-	_update_bars(0.0, health.max_health)
 
 
 # --- Utilitários ----------------------------------------------------------
@@ -271,20 +265,3 @@ func _set_state(new_state: State) -> void:
 	_state_time = 0.0
 	# Telegraph "!" apenas no windup (mesma leitura do protótipo 2D).
 	telegraph_label.visible = new_state == State.WINDUP
-
-
-func _flash_visual(color: Color) -> void:
-	_body_material.albedo_color = color
-	var tween := create_tween()
-	tween.tween_property(_body_material, "albedo_color", _base_albedo, 0.18)
-
-
-func _update_bars(_current: float = -1.0, _maximum: float = -1.0) -> void:
-	if state == State.DEAD:
-		health_bar.scale.x = 0.001
-		posture_bar.scale.x = 0.001
-		return
-	var health_ratio := health.current_health / maxf(health.max_health, 0.001)
-	var posture_ratio := posture.current_posture / maxf(posture.max_posture, 0.001)
-	health_bar.scale.x = maxf(health_ratio, 0.001)
-	posture_bar.scale.x = maxf(posture_ratio, 0.001)
