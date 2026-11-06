@@ -115,3 +115,20 @@
 - Marcador de lock-on ("▼" dourado) sobre o alvo travado, controlado pelo LockOnComponent.
 - Arena ambientada com o tema do Reino 1 (Japão — M5): torii vermelho no spawn, lanternas de pedra emissivas, caminho de terra, tufos de grama, sol mais quente.
 - FSMs, tempos de combate e regras inalterados — a camada visual apenas apresenta o estado (smoke 3D com 8 verificações segue passando, agora sem nenhum erro de runtime).
+
+## 2026-11-06 — Roteiro da cutscene de abertura (documentação)
+
+- Criado `docs/narrative/OPENING_CUTSCENE.md` (v1.0, aguardando aprovação): roteiro narrativo e cinematográfico completo em 6 partes (conceito, 8 cenas detalhadas com direção de câmera/trilha/interface, narração contínua, sugestões pendentes, contradições e avaliação crítica). Nada implementado no Godot.
+- Canon novo do criador registrado em DECISIONS.md: Zephyros e Sorypez (N9), Ryco e próteses (N10), aparência de Sabu (N11), mitologia dos sábios em gerações sucessivas (N12), nomes dos dez anciões (N13). Contradição N8×N12 registrada como O29.
+
+## 2026-11-06 — Resolução das contradições da cutscene (decisões do criador)
+
+- **N14 (novo):** mitologia oficial das posições — dez posições permanentes de sábios; os dez primeiros criaram os dez sachês (um por sábio, armazenando o próprio poder); poderes permanentes vinculados às posições, herdados pelos sucessores escolhidos pelo destino; o destino escolhe sábios, não Neko. **Encerra O29** (contradição N8×N12); N8 atualizado com o texto refinado.
+- **NARRATIVE.md:** nova seção 3.7 (instituição dos sábios); mistério 4 reformulado (fate macro dos nove anciões é público desde a abertura); proposta 6.1 revisada — "Sabu é o último ancião" deixou de ser revelação do fim da campanha (apresentada na cutscene); o segredo do transporte de Neko permanece.
+- **PRODUCT_DEFINITION.md 6.3 e CHARACTERS.md:** criação dos sachês atribuída aos dez primeiros sábios; nomes dos dez anciões; aparência de Sabu (N11) e apresentação de Ryco (N10) absorvidas nas fichas; origem de Neko = Sorypez (N9).
+- **OPENING_CUTSCENE.md v1.1:** narração da CENA 3 reescrita (criação + herança das posições); frase final da CENA 8 reformulada (sem predestinação de Neko); Parte V com as três contradições marcadas como resolvidas. Duração estimada: ≈4:30.
+
+## 2026-11-06 — N15: destino dos sachês após a morte do sábio
+
+- **N15 (novo, criador):** quando um sábio morre, seu sachê permanece fisicamente com ele; o sucessor recebe apenas o poder da posição vaga; os sachês podem ser protegidos, roubados ou encontrados independentemente dos sábios; Ryco pode reuni-los sem derrotar os sábios atuais. Sucessão de poderes e localização dos sachês são processos independentes.
+- Registrado em NARRATIVE.md 3.7 e no mistério 4 (§4) — mecanismo macro da distribuição definido; histórico específico de cada sachê permanece em aberto.
