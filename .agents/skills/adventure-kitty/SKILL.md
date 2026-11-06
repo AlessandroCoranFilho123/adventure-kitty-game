@@ -1,6 +1,6 @@
 ---
 name: adventure-kitty
-description: Conhecimento especializado para desenvolver Adventure Kitty — jogo de ação-aventura 2D top-down em Godot 4.7.2/GDScript com combate de postura e parry perfeito. Usar ao implementar qualquer sistema, cena ou conteúdo do projeto.
+description: Conhecimento especializado para desenvolver Adventure Kitty — jogo de ação-aventura 3D em terceira pessoa em Godot 4.7.2/GDScript com combate de postura e parry perfeito, câmera third-person e lock-on. Usar ao implementar qualquer sistema, cena ou conteúdo do projeto.
 ---
 
 # Skill: Adventure Kitty Development
@@ -9,25 +9,26 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 
 ## 1. Identidade e filosofia
 
-- Ação-aventura 2D top-down, pixel art de alta densidade (referência Eastward), 10 reinos, combate técnico com espada.
+- Ação-aventura **3D em terceira pessoa** (migração definitiva 2D→3D — ADR-012), 10 reinos, combate técnico com espada, câmera atrás de Neko com controle livre e lock-on.
 - Filosofia: qualidade > quantidade; validar mecânicas antes de produzir conteúdo; escopo controlado; acessibilidade sem remover domínio.
-- Referências são para princípios, nunca para cópia de conteúdo (Zelda LTTP: exploração; Sekiro/Nine Sols: postura/parry; Eastward: densidade visual).
+- Referências são para princípios, nunca para cópia de conteúdo (Zelda LTTP: exploração; Sekiro/Nine Sols: postura/parry e câmera de combate; Eastward: densidade visual conceitual).
 
 ## 2. Convenções Godot do projeto
 
 - Godot 4.7.2 Stable, GDScript tipado. Não usar beta. Não migrar versão sem avaliação.
-- Renderizador Compatibility (ADR-003, PROPOSED); resolução provisória 640×360 com nearest + stretch `canvas_items` + escala inteira (ADR-004, provisório).
-- Sem autoloads no protótipo (ADR-009). Comunicação local por sinais; referências diretas apenas locais e previsíveis.
-- Nomes de actions do Input Map: `move_up/down/left/right`, `attack`, `charge_attack`, `ranged_attack`, `block` (bloqueio/parry), `dodge`, `interact`, `open_inventory`, `open_map`, `pause`.
+- Renderizador Compatibility (ADR-003, PROPOSED — reavaliar para 3D com ADR-012/O26). UI em `CanvasLayer` com stretch `canvas_items`; a cena 3D renderiza em resolução de janela.
+- Autoloads com moderação (ADR-009): só SaveManager hoje. Comunicação local por sinais; referências diretas apenas locais e previsíveis.
+- Nomes de actions do Input Map: `move_up/down/left/right`, `attack` (LMB), `charge_attack`, `ranged_attack`, `block` (K/RMB — bloqueio/parry), `dodge`, `lock_on` (Q/MMB), `switch_target` (Tab), `interact`, `open_inventory`, `open_map`, `pause`. Mapeamento provisório — definitivo é OPEN (O17/O28).
 - IDs estáveis para dados: `item_dry_leaf`, `weapon_iron_sword`, `enemy_...`, `kingdom_01_map`.
 
 ## 3. Arquitetura de combate (padrões obrigatórios)
 
 ### 3.1. Componentes
 
-- `HealthComponent` (vida, dano, morte) e `PostureComponent` (postura, dano de postura, recuperação com atraso, quebra, reset) — reutilizáveis entre Neko, inimigos e chefes.
-- Hitbox/hurtbox como `Area2D` com layers/masks dedicados; hitbox desabilitada fora da janela ativa.
+- `HealthComponent` (vida, dano, morte) e `PostureComponent` (postura, dano de postura, recuperação com atraso, quebra, reset) — agnósticos de dimensão, reutilizáveis entre Neko, inimigos e chefes.
+- Hitbox/hurtbox como `Area3D` (`Hitbox3D`) com layers/masks dedicados (mesma numeração semântica do 2D: world/player_body/enemy_body/hurtboxes/hitboxes); hitbox desabilitada fora da janela ativa.
 - `CombatResolver` centraliza a resolução de interações. A regra do parry perfeito existe **uma única vez**, no resolver.
+- Personagens: `CharacterBody3D`; câmera: rig dedicado (`CameraRig3D`) com `SpringArm3D` para colisão; lock-on: `LockOnComponent` (adquirir/trocar/soltar); facing = -Z local (padrão Godot).
 
 ### 3.2. Ordem de resolução de um acerto (invariante do projeto)
 
@@ -40,25 +41,27 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 
 ### 3.3. Estados
 
-- Neko (protótipo): `IDLE, MOVING, ATTACKING, BLOCKING, PARRYING, DODGING, HIT, STAGGERED, DEAD`.
-- Inimigo: `IDLE, CHASE, WINDUP, ATTACK, RECOVER, STAGGERED, DEAD`.
+- Neko (protótipo 3D): `IDLE, MOVING, ATTACKING, BLOCKING, PARRYING, DODGING, HIT, STAGGERED, DEAD` — FSM preservada da migração.
+- Inimigo: `IDLE, CHASE, WINDUP, ATTACK, RECOVER, FLINCHED, STAGGERED, DEAD`.
 - FSM explícita por entidade no protótipo (ADR-006); framework genérico só com necessidade real.
 - A lógica determina validade de ações; animação apenas sinaliza eventos (TECHNICAL_DESIGN.md 7.3). Feedback visual nunca contradiz o resultado mecânico (PROJECT_RULES.md 6).
+- Movimento: relativo à câmera, com aceleração; lock-on muda o facing para o alvo (strafe).
 
 ### 3.4. Telegraphs
 
-- Todo ataque inimigo tem windup legível antes da janela ativa; recuperação punível; ataques não bloqueáveis (quando existirem) com telegraph distinto.
+- Todo ataque inimigo tem windup legível antes da janela ativa, legível a partir da câmera third-person e com lock-on ativo; recuperação punível; ataques não bloqueáveis (quando existirem) com telegraph distinto.
 
 ## 4. Valores de balanceamento
 
-- Todos os valores provisórios vivem em `scripts/core/combat_defaults.gd` — nunca espalhar números por scripts.
-- Valores atuais são PROPOSTED/provisórios (GAME_BALANCE.md 4); ajustar lá e documentar.
+- Todos os valores provisórios vivem em `scripts/core/combat_defaults.gd` — nunca espalhar números por scripts. Tempos de combate preservados do protótipo 2D; movimento/câmera/lock-on 3D têm seção própria.
+- Valores atuais são PROPOSED/provisórios (GAME_BALANCE.md 4 e 8); ajustar lá e documentar.
 
-## 5. Pixel art e animação
+## 5. Visual e animação 3D
 
-- Filtro nearest, sem blur; animações de personagens em **oito direções** (decisão confirmada) — arquitetura de spritesheets e de seleção de animação deve nascer 8-dir, não 4-dir "por enquanto".
-- Hitboxes acompanham a animação; dano só na janela ativa; sem hitbox genérica sempre ligada.
-- Placeholders programáticos são provisórios e registrados (ART_BIBLE.md 6, ASSET_REGISTRY.md).
+- Estilo visual 3D definitivo é OPEN (O26) — não presumir estilo; placeholders legíveis (primitivas) são a política atual (ART_BIBLE.md 6).
+- Modelos reais usarão `Skeleton3D` + `AnimationPlayer`/`AnimationTree` com facing contínuo; no protótipo, feedback visual é procedural (arco de arma, flashes de material, Label3D de telegraph, barras billboard).
+- Hitboxes acompanham a janela ativa da ação; dano só na janela ativa; sem hitbox genérica sempre ligada.
+- Placeholders são provisórios e registrados (ART_BIBLE.md 6, ASSET_REGISTRY.md).
 
 ## 6. Áudio
 
@@ -72,9 +75,9 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 
 ## 8. Testes
 
-- Harness nativo headless: `godot --headless --path . --script res://tests/run_tests.gd`.
-- Regras críticas testadas: ordem de resolução da seção 3.2, postura (quebra/recuperação/reset), dano único por ataque, i-frames.
-- Playtest manual para sensação de combate é irredutível.
+- Harness nativo headless: `godot --headless --path . --script res://tests/run_tests.gd` (regras) e `godot --headless --path . --script res://tests/smoke_proto3d.gd` (integração 3D: movimento, câmera, lock-on, combate espacial).
+- Regras críticas testadas: ordem de resolução da seção 3.2, postura (quebra/recuperação/reset), dano único por ataque, i-frames, regra G3 em contexto 3D.
+- Playtest manual para sensação de combate/câmera é irredutível.
 
 ## 9. Workflow
 

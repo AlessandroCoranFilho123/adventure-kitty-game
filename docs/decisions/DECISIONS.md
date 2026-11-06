@@ -55,6 +55,7 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | G9 | Inventário sem limite de slots, uma entrada por item, sem crafting, sem consumíveis iniciais | Prompt mestre |
 | G10 | Ataque no botão esquerdo do mouse (substitui a tecla J no protótipo; demais ações permanecem teclado/analógico) | Criador em conversa (05/11/2026) |
 | G11 | Tutorial de abertura em pop-ups carrossel (mecânicas básicas), pulável a qualquer momento; a barra de comandos fixa do HUD foi removida — o tutorial é a fonte dos comandos em tela | Criador em conversa (05/11/2026) |
+| G12 | **Migração definitiva para jogo 3D de ação-aventura em terceira pessoa**: câmera atrás de Neko com controle livre e lock-on nos combates; movimento relativo à câmera; referência de experiência Sekiro, com identidade própria. Regras de combate preservadas (G1–G3, G6–G9). Detalhes em ADR-012 | Criador (05/11/2026) |
 
 ## 2.3. Mundo e experiência
 
@@ -140,6 +141,9 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | O23 | Lista de ferramentas de exploração |
 | O24 | Validação do requisito Windows 10 22H2+ (engine, renderizador, build exportada) em hardware real |
 | O25 | Nome do Reino 1 (Japão) e dos demais reinos |
+| O26 | Direção visual 3D definitiva (estilo: realista / low-poly / estilizado / outra; pipeline de modelos, materiais e animação) — aberta pela migração ADR-012 |
+| O27 | Mecânicas de traversal 3D (pulo, escalada, natação e outras) — permanecem fora do protótipo até decisão |
+| O28 | Sensibilidade/inversão da câmera: valores padrão e faixas (configuração entra com o sistema de opções) |
 
 # 5. Bloqueadas (BLOCKED)
 
@@ -147,7 +151,13 @@ Nenhuma decisão atualmente marcada como BLOCKED. O protótipo técnico avança 
 
 # 6. Substituídas (DEPRECATED)
 
-Nenhuma decisão substituída até o momento.
+Consequências diretas da migração 3D (G12/ADR-012, decisão definitiva do criador em 05/11/2026) — registradas aqui para transparência, sem reinterpretação de regras:
+
+| # | Decisão original | Motivo da substituição |
+|---|---|---|
+| G4 | Ataques em oito direções (2D) | Em 3D o ataque acompanha o facing contínuo de Neko (gira livremente); a restrição de 8 setores era específica do grid 2D |
+| V4 | Animações de personagens em oito direções (spritesheets 2D) | 3D usa esqueleto/AnimationPlayer com facing contínuo; spritesheets 8-dir eram específicos de pixel art |
+| O2 | Tile size e escala dos personagens (2D) | Escala 3D passa a fazer parte da direção visual (O26) |
 
 # 7. Regras de manutenção
 

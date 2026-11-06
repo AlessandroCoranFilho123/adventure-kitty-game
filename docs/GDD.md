@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty  
 > **Documento:** Game Design Document  
-> **Versão:** 1.0  
-> **Última atualização:** 04/11/2026  
+> **Versão:** 2.0 (migração 3D — ADR-012)  
+> **Última atualização:** 05/11/2026  
 > **Status:** Em desenvolvimento  
 > **Gênero:** Action-adventure  
 > **Engine de referência:** Godot 4.7.2 Stable  
@@ -52,7 +52,7 @@ Não transforme uma proposta em requisito confirmado sem aprovação.
 
 **Status: CONFIRMED**
 
-Adventure Kitty é um jogo de ação e aventura em 2D, com perspectiva top-down e pixel art detalhada.
+Adventure Kitty é um jogo de ação e aventura em 3D, com câmera em terceira pessoa atrás de Neko, controle livre de câmera e lock-on nos combates (decisão definitiva do criador, 05/11/2026 — ADR-012).
 
 Seus elementos principais são:
 - Combate com espada.
@@ -110,7 +110,7 @@ Neko é um gato antropomórfico laranja.
 Características:
 - Protagonista controlável.
 - Utiliza uma espada como arma principal.
-- Pode atacar em oito direções.
+- Ataca na direção em que estiver voltado (facing contínuo em 3D).
 - Possui sistema de vida.
 - Possui sistema de postura.
 - Pode bloquear, executar parrys e esquivar.
@@ -124,7 +124,7 @@ Neko possui um potencial extraordinário ainda não despertado, percebido por Sa
 O controle deve ser responsivo e previsível.
 
 O jogador precisa conseguir:
-- Movimentar Neko em oito direções.
+- Movimentar Neko em 3D, com movimento relativo à câmera.
 - Alterar a direção do personagem.
 - Atacar.
 - Bloquear.
@@ -138,28 +138,23 @@ O jogador precisa conseguir:
 
 ### Direções de movimento
 
-**Status: CONFIRMED**
+**Status: CONFIRMED — direção 3D (ADR-012)**
 
-O movimento deverá suportar oito direções:
+O movimento é tridimensional, relativo à orientação da câmera:
 
-| Direção | Orientação |
-|---|---|
-| Norte | Cima |
-| Nordeste | Cima e direita |
-| Leste | Direita |
-| Sudeste | Baixo e direita |
-| Sul | Baixo |
-| Sudoeste | Baixo e esquerda |
-| Oeste | Esquerda |
-| Noroeste | Cima e esquerda |
+- A direção de input é interpretada a partir da câmera (para frente = afastar-se da câmera; para os lados = orbitar Neko).
+- Vetores de movimento normalizados para impedir vantagem diagonal.
+- Aceleração e desaceleração responsivas.
+- Neko rotaciona suavemente para a direção de movimento.
+- Com lock-on ativo, Neko encara o alvo e o movimento passa a ser strafe.
 
-O movimento diagonal deverá ser normalizado para não proporcionar velocidade superior à movimentação horizontal ou vertical.
+Mecânicas de traversal 3D (pulo, escalada, natação e outras) permanecem `OPEN` (DECISIONS.md O27) e fora do protótipo.
 
 ## 3.3. Animações
 
-**Status: CONFIRMED**
+**Status: CONFIRMED — esqueleto 3D com facing contínuo**
 
-Os personagens terão animações em oito direções.
+Os personagens serão modelos 3D animados por esqueleto (`Skeleton3D` + `AnimationPlayer`/`AnimationTree`), sem restrição de setores de direção.
 
 Neko deverá possuir, conforme a necessidade de cada ação:
 - Idle.
@@ -1396,41 +1391,32 @@ O jogador deverá conseguir aprender os padrões dos inimigos e melhorar sua exe
 
 ## 22.1. Perspectiva
 
-**Status: CONFIRMED**
+**Status: CONFIRMED (ADR-012)**
 
-Perspectiva 2D top-down.
+Jogo 3D com câmera em terceira pessoa atrás de Neko.
 
-## 22.2. Pixel art
+## 22.2. Direção visual 3D
 
-**Status: CONFIRMED**
+**Status: OPEN — estilo definitivo (DECISIONS.md O26); CONFIRMED — identidade própria**
 
-Pixel art com alta densidade de detalhes, utilizando Eastward como referência de densidade visual.
+O jogo é 3D. O estilo definitivo (realista, low-poly, estilizado, outra técnica) não foi decidido e não deve ser presumido. A identidade de Neko e do mundo (cores, formas, personalidade) deve ser preservada na transição. Eastward permanece referência conceitual de densidade e composição.
 
 ## 22.3. Câmera
 
-**Status: CONFIRMED — objetivo**
+**Status: CONFIRMED — third-person com lock-on (ADR-012); OPEN — parâmetros finais**
 
-A câmera deverá permitir leitura clara do combate, especialmente parrys e movimentos inimigos.
-
-Não deverá revelar áreas além dos limites do cenário.
-
-**Status técnico: OPEN**
-
-Ainda precisam ser definidos:
-- Resolução interna.
-- Resolução de referência.
-- Tile size.
-- Escala dos sprites.
-- Zoom.
-- Dimensões do viewport.
+- Câmera atrás de Neko com follow suavizado; pivote acompanha o personagem.
+- Controle livre por mouse na exploração.
+- Lock-on durante o combate: o inimigo selecionado permanece legível e enquadrado; troca de alvo disponível.
+- Colisão de câmera resolvida com `SpringArm3D` (paredes, obstáculos, passagens estreitas, arenas de chefes).
+- A câmera deve permitir leitura clara dos telegraphs e parrys.
+- Ainda em aberto: distância definitiva, FOV, sensibilidade padrão e inversão (DECISIONS.md O28).
 
 ## 22.4. Animações
 
-**Status: CONFIRMED**
+**Status: CONFIRMED — esqueleto 3D**
 
-Personagens terão animações em oito direções.
-
-O sistema deverá ser preparado para acomodar spritesheets e estados de animação compatíveis com essa exigência.
+Personagens serão animados por esqueleto (`Skeleton3D` + `AnimationPlayer`/`AnimationTree`) com facing contínuo; hitboxes devem sincronizar com as janelas ativas das animações. No protótipo atual, os placeholders usam transformações procedurais até a definição do pipeline de modelos (O26).
 
 ---
 
@@ -1469,40 +1455,42 @@ Não criar uma classe ou singleton para cada linha da tabela automaticamente. A 
 
 # 24. Protótipo inicial de gameplay
 
-O primeiro protótipo deverá validar as mecânicas mais importantes antes da produção de conteúdo.
+## 24.0. Histórico
 
-## 24.1. Funcionalidades obrigatórias
+O protótipo 2D top-down (validado em 04/11/2026) estabeleceu e testou as regras de combate — ordem de resolução, postura, parry perfeito, telegraphs. Com a migração (ADR-012), ele foi removido da árvore ativa e permanece no histórico Git como referência das regras.
 
-1. Neko controlável.
-2. Movimento em oito direções.
-3. Câmera top-down.
+## 24.1. Protótipo 3D — funcionalidades obrigatórias
+
+**Status: implementado no protótipo atual (`scenes/prototype3d/`), pendente de playtest manual.**
+
+1. Neko controlável (placeholder 3D) com movimento relativo à câmera.
+2. Câmera third-person com controle livre e colisão.
+3. Lock-on com troca de alvo.
 4. Colisão com cenário.
-5. Animação de movimentação.
-6. Ataque básico com espada.
-7. Hitbox e hurtbox.
-8. Inimigo de teste.
-9. Ataque inimigo com telegraph.
-10. Bloqueio.
-11. Parry.
-12. Parry perfeito.
-13. Barra de postura de Neko.
-14. Barra de postura do inimigo.
-15. Esquiva.
-16. Invulnerability frames.
-17. Aplicação de dano.
-18. Feedback visual e sonoro básico.
-19. Arena de testes.
+5. Ataque básico com espada (hitbox espacial).
+6. Inimigo de teste com navegação direta.
+7. Ataque inimigo com telegraph legível da câmera third-person.
+8. Bloqueio.
+9. Parry.
+10. Parry perfeito (regra G3 preservada).
+11. Barra de postura de Neko.
+12. Barra de postura do inimigo.
+13. Esquiva com i-frames.
+14. Aplicação de dano.
+15. Feedback visual e sonoro básico.
+16. Arena de testes 3D.
 
 ## 24.2. Critérios de aprovação
 
-O protótipo será considerado funcional quando:
+O protótipo 3D será considerado funcional quando:
 
-- Neko se movimentar corretamente nas oito direções.
-- A câmera mantiver o enquadramento adequado.
-- Os ataques atingirem somente quando suas hitboxes estiverem ativas.
-- Os inimigos apresentarem sinais compreensíveis antes dos ataques.
+- Neko se movimentar corretamente de forma relativa à câmera, com rotação responsiva.
+- A câmera mantiver o enquadramento adequado, sem cortar geometria, e o lock-on mantiver o inimigo legível.
+- Os ataques atingirem somente quando suas hitboxes estiverem ativas (detecção espacial 3D).
+- Os inimigos apresentarem sinais compreensíveis antes dos ataques a partir da câmera third-person.
 - O bloqueio funcionar de forma consistente.
 - O parry perfeito puder ser diferenciado do bloqueio normal.
+- A regra G3 (parry perfeito sem custo de postura de Neko, reduzindo a do inimigo) permanecer intacta.
 - O parry perfeito não consumir postura de Neko.
 - O parry perfeito reduzir a postura inimiga.
 - A esquiva evitar ataques durante seus i-frames.

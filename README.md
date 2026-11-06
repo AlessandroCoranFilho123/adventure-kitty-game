@@ -1,6 +1,6 @@
 # Adventure Kitty
 
-Jogo de ação-aventura 2D top-down em pixel art, single-player e offline. Neko, um gato antropomórfico laranja, atravessa dez reinos em busca de dez sachês místicos capazes de conceder um desejo — em uma jornada com combate baseado em postura e parry perfeito, inspiração de exploração em Zelda: A Link to the Past e densidade visual referenciada em Eastward.
+Jogo de ação-aventura 3D em terceira pessoa, single-player e offline, com câmera atrás de Neko, controle livre de câmera e lock-on em combate (ADR-012). Neko, um gato antropomórfico laranja, atravessa dez reinos em busca de dez sachês místicos capazes de conceder um desejo — em uma jornada com combate baseado em postura e parry perfeito, inspiração de exploração em Zelda: A Link to the Past e densidade visual referenciada em Eastward.
 
 > **Status:** pré-produção / protótipo técnico. Em desenvolvimento, sem prazo definido.
 

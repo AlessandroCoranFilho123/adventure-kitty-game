@@ -38,7 +38,7 @@ Cada ficha separa fatos confirmados, informações em aberto e propostas pendent
 - A identidade visual de Neko deve ser reconhecível mesmo em sprites pequenos.
 - Neko deve permanecer consistente entre sprites, animações, retratos, cutscenes, concept art e materiais promocionais.
 - Não alterar arbitrariamente sua aparência entre documentos ou artes.
-- O combate de Neko é baseado em espada, com ataques em oito direções, bloqueio, parry, parry perfeito e esquiva (ver GDD.md).
+- O combate de Neko é baseado em espada, com ataques na direção do facing (3D), bloqueio, parry, parry perfeito e esquiva (ver GDD.md).
 
 ## 2.3. Em aberto
 

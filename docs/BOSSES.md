@@ -101,3 +101,7 @@ Fichas de chefes serão criadas conforme os reinos forem desenvolvidos. Estrutur
 1. Alterações nas regras de postura/parry devem verificar impacto nos chefes definidos.
 2. A identidade dos dois chefes protetores depende da definição dos reinos dominados pelo terror (KINGDOMS.md).
 3. Não definir valores numéricos de chefes sem playtest.
+
+## Nota da migração 3D (05/11/2026 — ADR-012)
+
+Arenas de chefe em 3D devem considerar: espaço para a câmera third-person orbitar sem clipping (SpringArm3D), legibilidade de telegraphs com lock-on ativo, distâncias de ataque coerentes com o enquadramento e posicionamento que permita flanquear. Nenhuma ficha de chefe é criada antes da validação do protótipo 3D de combate (gate mantido).
