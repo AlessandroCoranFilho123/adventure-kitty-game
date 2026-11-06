@@ -17,7 +17,7 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 
 ## 2.1. Áudio — placeholders do protótipo
 
-**Origem:** gerados programaticamente por script Python (stdlib `wave`/`math`), 2026-11-04. Sem conteúdo de terceiros. Uso: apenas feedback provisório do protótipo técnico; não são a identidade sonora final.
+**Origem:** gerados programaticamente por script Python (stdlib `wave`/`math`), 2026-11-04 (combate) e `tools/asset_generation/generate_cinematic_sfx.py`, 06/11/2026 (cinemática). Sem conteúdo de terceiros. Uso: apenas feedback provisório do protótipo; não são a identidade sonora final (direção musical OPEN — O18).
 
 | Arquivo | Descrição | Uso |
 |---|---|---|
@@ -30,6 +30,12 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 | `assets/audio/sfx/dodge.wav` | Whoosh | Esquiva |
 | `assets/audio/sfx/enemy_telegraph.wav` | Aviso ascendente | Telegraph de ataque inimigo |
 | `assets/audio/sfx/enemy_hit.wav` | Impacto pesado | Acerto inimigo em Neko |
+| `assets/audio/sfx/cinematic/bell.wav` | Sino grave sintético | Cutscene de abertura (morte dos anciões) |
+| `assets/audio/sfx/cinematic/bell_deep.wav` | Sino profundo sintético | Cutscene de abertura |
+| `assets/audio/sfx/cinematic/drone_dark.wav` | Drone grave dissonante | Atmosfera das cenas 1 e 6 |
+| `assets/audio/sfx/cinematic/whoosh_long.wav` | Whoosh longo | Transições de voo e a estrela (CENA 8) |
+| `assets/audio/sfx/cinematic/chime.wav` | Sineta brilhante | Beams de luz, visão dimensional, título |
+| `assets/audio/sfx/cinematic/thud.wav` | Impacto grave | Guerras (CENA 4) e demonstração de Ryco (CENA 6) |
 
 ## 2.2. Visual — placeholders 3D (rigs articulados procedurais)
 
