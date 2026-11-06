@@ -38,7 +38,14 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | N5 | Antagonista quer destruir a humanidade com o desejo; motivação: ódio, ganância, destruição; sem justificativa trágica obrigatória | Atualização 2.4 |
 | N6 | 10 reinos, 10 sachês, 1 sachê por reino, sem exceções | Atualização 2.5 |
 | N7 | Antagonista reúne 3 sachês; 2 protegidos por 2 chefes em 2 reinos do terror; 3º permanece com o antagonista no último reino | Atualização 2.6 |
-| N8 | Sabu é o último dos dez anciões; os anciões criaram os sachês | Prompt mestre |
+| N8 | Sabu é o último dos dez anciões; **os dez primeiros sábios criaram os dez sachês** — um por sábio, para armazenar o próprio poder (refinado pelo criador em 06/11/2026; texto original do prompt mestre dizia apenas "os anciões criaram os sachês") | Prompt mestre / Criador (06/11/2026) |
+| N9 | Mundo do jogo: **Zephyros**; mundo natal de Neko: **Sorypez** | Criador (06/11/2026, solicitação da cutscene de abertura) |
+| N10 | Antagonista: **Ryco** — gato antropomórfico azul, design parcialmente robótico; perdeu braço direito e pé esquerdo em batalhas, substituídos por próteses de alta tecnologia desenvolvidas por ele mesmo; apresentação inicial parcial e misteriosa | Criador (06/11/2026) |
+| N11 | Aparência de Sabu: gato antropomórfico preto; manto de mago roxo; cinta verde com espaços para poções; cajado antigo usado também como bengala | Criador (06/11/2026) |
+| N12 | Mitologia dos sábios: desde os primórdios, sábios zelam pela paz em **sistema de sucessão** — periodicamente o destino escolhe dez novos sábios (natureza, coração e potencial); cada sábio possui um poder especial e guarda um sachê místico; gerações antigas ≠ geração atual | Criador (06/11/2026) |
+| N13 | Os dez anciões da geração atual: **Sabu, Kaj, Bipo, Coby, Auri, Equi, Fabu, Geti, Hiku, Joup**; nove morreram em batalhas pelo desgaste dos poderes; Sabu é o único vivo; não é necessário desenvolver os nove (figuras históricas/lendárias) | Criador (06/11/2026) |
+| N14 | **Mitologia das posições (encerra O29):** dez posições permanentes de sábios protegem a paz desde os tempos mais antigos; os dez primeiros sábios criaram os dez sachês, cada um para armazenar o próprio poder; os poderes são permanentes e associados às **posições**, não aos indivíduos; quando uma posição fica vaga, o destino escolhe o sucessor, que recebe o poder da posição de seu antecessor; o destino escolhe os sábios — não Neko (N2 permanece: a escolha de Neko é de Sabu, por potencial percebido) | Criador (06/11/2026, resolução da contradição N8×N12) |
+| N15 | **Destino do sachê após a morte do sábio:** o sachê permanece fisicamente com o portador morto — não é transferido automaticamente ao sucessor. O sucessor recebe apenas o poder associado à posição vaga. Os sachês podem ser protegidos, roubados ou encontrados independentemente dos sábios; Ryco pode reunir os dez objetos sem precisar derrotar os dez sábios atuais. Sucessão dos poderes e localização dos sachês são **processos independentes** | Criador (06/11/2026) |
 
 ## 2.2. Gameplay e combate
 

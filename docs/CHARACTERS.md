@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Characters
-> **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Versão:** 1.1 (canon de Zephyros/Sorypez/Ryco/anciões — N9–N14)
+> **Última atualização:** 06/11/2026
 > **Status:** Fichas de personagens
 > **Referências:** NARRATIVE.md, PRODUCT_DEFINITION.md, ART_BIBLE.md
 
@@ -28,7 +28,7 @@ Cada ficha separa fatos confirmados, informações em aberto e propostas pendent
 | Papel | Protagonista controlável |
 | Arma principal | Espada |
 | Arma futura possível | Machado (PROPOSED) |
-| Origem | Seu próprio quintal, em outro reino ou dimensão |
+| Origem | Seu próprio quintal, no mundo de **Sorypez** (N9) |
 | Objetivo inicial | Retornar para casa |
 | Objetivo durante a campanha | Reunir os dez sachês místicos |
 | Potencial | Extraordinário, ainda não despertado; percebido por Sabu |
@@ -59,6 +59,7 @@ Cada ficha separa fatos confirmados, informações em aberto e propostas pendent
 | Atributo | Definição |
 |---|---|
 | Espécie | Gato ancião |
+| Cor / aparência | **Gato preto**; manto de mago roxo cobrindo o corpo; cinta verde com espaços próprios para carregar poções; cajado antigo utilizado também como bengala (N11) |
 | Papel | Companheiro de jornada de Neko |
 | Poderes | Criação de portais entre dimensões |
 | Identidade | Último sobrevivente dos dez anciões |
@@ -69,7 +70,7 @@ Cada ficha separa fatos confirmados, informações em aberto e propostas pendent
 
 ## 3.2. Segredos mantidos de Neko
 
-Sabu inicialmente esconde:
+Sabu inicialmente esconde **de Neko** (o jogador pode saber destes fatos pela cutscene de abertura — o segredo é sobre o que Neko sabe):
 
 - Que possui poderes dimensionais.
 - Que foi responsável pelo teletransporte de Neko.
@@ -82,7 +83,7 @@ Sabu inicialmente esconde:
 **Status: OPEN**
 
 - Por que sentiu que Neko tinha o potencial necessário (além do motivo macro confirmado).
-- Aparência visual definitiva.
+- Representação 3D definitiva no estilo do jogo (O26) — a descrição de aparência está confirmada.
 - Personalidade detalhada, tom de fala e humor.
 - Limites exatos de seus poderes.
 - Se possui segredos adicionais além dos listados.
@@ -92,21 +93,25 @@ Sabu inicialmente esconde:
 
 ## 4.1. Fatos confirmados
 
-**Status: CONFIRMED — motivação**
+**Status: CONFIRMED — motivação e apresentação**
 
 | Atributo | Definição |
 |---|---|
+| Nome | **Ryco** (N10) |
+| Espécie / aparência | Gato antropomórfico **azul**, com design parcialmente robótico (N10) |
+| Próteses | Perdeu o braço direito e o pé esquerdo em batalhas; substituídos por próteses robóticas de alta tecnologia **desenvolvidas por ele mesmo** (N10) |
 | Objetivo | Reunir os dez sachês e pedir a destruição da humanidade |
 | Motivação | Ódio pela humanidade, ganância pelo poder, desejo de destruição |
 | Justificativa trágica | Não é obrigatória; pode ser genuinamente cruel, egoísta e perigoso |
 | Progressão | Reúne três sachês durante a história (estrutura confirmada) |
 | Posse final | Mantém o terceiro sachê consigo no último reino |
+| Apresentação inicial | Parcial e misteriosa — não explicar história, motivação ou personalidade completas na abertura (OPENING_CUTSCENE.md, CENA 6) |
 
 ## 4.2. Em aberto
 
 **Status: OPEN**
 
-- Nome, espécie, aparência e história.
+- História completa e personalidade definitiva (a apresentação inicial permanece parcial).
 - Relação com os anciões e com os sachês.
 - Como obteve os três sachês.
 - Método de ação nos reinos dominados pelo terror.
@@ -125,14 +130,15 @@ Propostas concretas para essas dimensões devem ser apresentadas ao criador ante
 
 # 5. Os dez anciões
 
-**Status: CONFIRMED — conceito geral**
+**Status: CONFIRMED — conceito geral, mitologia e nomes (N12/N13/N14)**
 
-- Os dez anciões criaram os dez sachês místicos.
-- Utilizaram seus poderes em ocasiões anteriores para salvar o mundo.
-- O uso intenso contribuiu para seu envelhecimento e para a situação atual.
-- Sabu é o único sobrevivente.
+- Dez **posições permanentes** de sábios protegem a paz desde os tempos mais antigos; os poderes pertencem às posições e são herdados pelos sucessores escolhidos pelo destino (N14).
+- Os **dez primeiros sábios criaram os dez sachês** — cada um, para armazenar o próprio poder (N8/N14).
+- Os nomes dos dez anciões da geração atual: **Sabu, Kaj, Bipo, Coby, Auri, Equi, Fabu, Geti, Hiku, Joup** (N13).
+- Utilizaram seus poderes em ocasiões anteriores para salvar o mundo; o uso intenso contribuiu para seu envelhecimento e para a situação atual.
+- Nove morreram em diferentes batalhas ao longo do tempo, pelo desgaste de seus poderes; **Sabu é o único sobrevivente** — fato público ao jogador desde a cutscene de abertura (decisão do criador, 06/11/2026).
 
-**OPEN:** identidade, nomes, espécies, histórias e papel histórico dos outros nove anciões. Qualquer detalhe sobre eles permanece em aberto até aprovação.
+**OPEN:** histórias individuais, personalidades e papel histórico detalhado dos nove anciões mortos. Podem aparecer como figuras históricas e lendárias, com destaque para suas batalhas e seus poderes (poderes ilustrativos como fogo e gelo são permitidos; não inventar um sistema completo de habilidades).
 
 # 6. Chefes dos reinos dominados pelo terror
 

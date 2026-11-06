@@ -298,15 +298,11 @@ O envelhecimento é o custo associado ao uso dos poderes dimensionais.
 
 **Status:** CONFIRMED — conceito geral.
 
-Os dez anciões criaram os dez sachês místicos.
+Os **dez primeiros sábios** criaram os dez sachês místicos — cada um criou um sachê para armazenar o próprio poder. Os poderes são permanentes e pertencem às **posições** de sábio, herdadas por sucessores escolhidos pelo destino (DECISIONS.md N12/N14).
 
-Eles utilizaram seus poderes em ocasiões anteriores para salvar o mundo.
+Os dez anciões da geração atual utilizaram seus poderes em ocasiões anteriores para salvar o mundo. O uso intenso desses poderes contribuiu para o envelhecimento dos anciões.
 
-O uso intenso desses poderes contribuiu para o envelhecimento dos anciões.
-
-Sabu é o último sobrevivente.
-
-A história, identidade e características dos outros nove anciões ainda precisam ser desenvolvidas.
+Sabu é o último sobrevivente. Os nomes dos dez anciões estão registrados em DECISIONS.md (N13); as histórias individuais dos outros nove permanecem em aberto.
 
 ## 6.4. Os dez sachês místicos
 

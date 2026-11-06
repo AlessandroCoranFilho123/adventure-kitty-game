@@ -94,6 +94,21 @@ A premissa também está publicada no site oficial do projeto e deve ser preserv
 
 **OPEN:** detalhes exatos da distribuição, ordem dos acontecimentos e identidade dos dois chefes. A estrutura dos dez reinos deve permitir que a ameaça cresça gradualmente, em vez de apresentar o antagonista apenas no final.
 
+## 3.7. A instituição dos sábios
+
+**Status: CONFIRMED — mitologia oficial (N12/N14, criador 06/11/2026)**
+
+- Desde os tempos mais antigos existem **dez posições permanentes** de sábios responsáveis por proteger a paz do mundo.
+- Os **dez primeiros sábios criaram os dez sachês místicos** — cada um criou um sachê para armazenar o próprio poder (refina N8).
+- Os poderes são **permanentes e associados às posições**, não às características individuais de quem as ocupa.
+- Quando uma posição fica vaga, o **destino escolhe um novo sábio** para ocupá-la — a escolha considera a natureza, o coração e o potencial do escolhido.
+- O novo sábio **herda o poder associado à posição** de seu antecessor; o destino escolhe os sucessores, mas não determina os poderes que receberão.
+- Os portadores mudam ao longo das gerações; **"sábios" designa a instituição e suas gerações; "os dez anciões" designa a geração atual** (Sabu, Kaj, Bipo, Coby, Auri, Equi, Fabu, Geti, Hiku, Joup — N13).
+- **Quando um sábio morre, seu sachê permanece fisicamente com ele** — o objeto não é transferido automaticamente ao sucessor (N15).
+- O sucessor recebe o poder da posição vaga; o sachê permanece com o antigo portador até que alguém o recupere (N15).
+- Os sachês podem ser **protegidos, roubados ou encontrados independentemente dos sábios** — a sucessão dos poderes e a localização dos sachês são processos independentes (N15). Consequência: Ryco pode reunir os dez objetos sem derrotar os dez sábios atuais.
+- O destino escolhe os sábios das posições — **não Neko**. A escolha de Neko é de Sabu, por potencial percebido (3.1/N2 permanecem).
+
 # 4. Mistérios narrativos em aberto
 
 As perguntas abaixo permanecem sem resposta oficial e devem ser mantidas no registro de decisões:
@@ -101,10 +116,10 @@ As perguntas abaixo permanecem sem resposta oficial e devem ser mantidas no regi
 1. Por que Sabu escolheu Neko? (motivo macro confirmado; detalhes do potencial em aberto)
 2. Qual é o custo exato do uso dos poderes dimensionais?
 3. Por que Sabu não pode simplesmente enviar Neko de volta? (motivo macro confirmado; limites dos poderes em aberto)
-4. O que aconteceu com os outros nove anciões?
+4. Os detalhes das batalhas e das mortes individuais dos nove anciões (o destino macro — morte pelo desgaste dos poderes — tornou-se público na cutscene de abertura, N13; as histórias individuais permanecem em aberto).
 5. O que causou o ódio do antagonista à humanidade? (sem resposta por decisão do criador — não é obrigatório justificar)
 6. Como o antagonista obteve três sachês?
-7. Por que os sachês estão distribuídos entre os reinos?
+7. Como cada sachê chegou à sua localização atual nos reinos — **mecanismo macro definido (N15):** os sachês permanecem onde seus portadores morreram e podem ser protegidos, roubados ou encontrados independentemente dos sábios. O histórico específico de cada um dos dez permanece em aberto.
 8. Qual é a relação entre os reinos e os dez anciões?
 9. Qual é o momento exato de cada revelação de Sabu?
 10. Existem finais alternativos?
@@ -126,6 +141,8 @@ Diretrizes:
 
 As propostas abaixo são estruturas de referência `PROPOSED`, criadas para avaliar coerência. Nenhum item é canon até aprovação.
 
+**Atualização (06/11/2026):** por decisão do criador, a informação de que **Sabu é o último sobrevivente da geração atual** deixou de ser revelação do fim da campanha — é apresentada na cutscene de abertura (OPENING_CUTSCENE.md). O segredo de que **Sabu transportou Neko** permanece preservado e não deve ser revelado na abertura.
+
 ## 6.1. Ordem proposta das grandes revelações
 
 **Status: PROPOSED**
@@ -134,7 +151,7 @@ As propostas abaixo são estruturas de referência `PROPOSED`, criadas para aval
 2. **Primeiros reinos:** Neko percebe que Sabu aparece e desaparece em momentos estranhos; pequenas pistas de que ele sabe mais do que diz.
 3. **Meio da campanha:** descoberta de que o antagonista já reuniu três sachês e de que dois deles estão protegidos por chefes em reinos dominados pelo terror — senso de urgência.
 4. **Reinos do terror:** Neko descobre que o reino dele será devastado; o motivo real da urgência fica claro. Sabu admite que sabia.
-5. **Fase final:** revelação de que Sabu transportou Neko, de que ele é o último ancião e do custo do uso de seus poderes.
+5. **Fase final:** revelação de que Sabu transportou Neko e da profundidade do custo do uso de seus poderes. *(A revelação de que Sabu é o último ancião saiu deste item — tornou-se pública na abertura; ver atualização acima.)*
 6. **Confronto final:** Neko enfrenta o antagonista pelo último sachê.
 
 **Observação:** esta ordem deve ser avaliada contra a dificuldade e o ritmo dos dez reinos. A revelação sobre o estado do reino de Neko (item 4) é candidata a ocorrer antes da entrada nos reinos do terror, pois justifica a urgência de enfrentá-los.
