@@ -19,14 +19,22 @@ func _ready() -> void:
 	var player := get_parent() as Node3D
 	if player != null:
 		global_position = player.global_position + Vector3(0.0, CombatDefaults.CAMERA_PIVOT_HEIGHT, 0.0)
+		# A câmera nunca colide com o próprio Neko (evita render dentro do corpo).
+		spring.add_excluded_object(player.get_rid())
 	spring.rotation.x = _pitch
 
+
+## Sessões com janela (Movie Maker, captura inicial do SO) podem entregar
+## um delta gigante de mouse — ignorar para não girar/enquadrar errado.
+const MAX_TRUSTED_DELTA: float = 500.0
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		if lock_on != null and lock_on.has_target():
 			return # Enquadrado no alvo: mouse não orbita (ajuste fino futuro).
 		var motion := event as InputEventMouseMotion
+		if motion.relative.length() > MAX_TRUSTED_DELTA:
+			return
 		var invert := -1.0 if GameSettings.get_invert_y() else 1.0
 		rotation.y -= motion.relative.x * CombatDefaults.CAMERA_SENSITIVITY * GameSettings.get_sensitivity()
 		_pitch = clampf(
