@@ -176,3 +176,9 @@
 - **Arena expandida** (40→55): platô elevado com rampa, 10 rochas, 14 árvores, 26 tufos, caminho de terra — distribuição determinística (semente fixa) evitando spawn/combate.
 - **Tema de UI centralizado** (`UiTheme`): painéis, botões e tipografia padronizados em todos os menus e caixas.
 - Smoke de fluxo novo (`tests/smoke_flow3d.tscn`): menu, saves v2, casa/diálogo, morte+colisão, inventário, valores O5. Suíte completa verde (unit 2/2, smoke 9/9, cutscene 8/8, fluxo, headless).
+
+## 2026-11-06 — Correção do fluxo de Novo Jogo (adendo crítico)
+
+- **Causa raiz do crash no Novo Jogo:** em `main_menu.gd`, o `SaveSlotsUi` (CanvasLayer) era atribuído a uma variável tipada `Control` — erro de tipo em runtime abortava o handler e a troca de cena nunca ocorria. Corrigido na origem (tipagem correta) e varrido o projeto: nenhum outro ponto com o mesmo padrão.
+- Teste de aceitação do fluxo completo (`tests/smoke_newgame_flow.tscn`): menu → Novo Jogo → slot → cutscene → **casa com Sabu fisicamente presente** (manto roxo nomeado na cena) → diálogo começa/avança/finaliza → arena com controle ao jogador → reinício volta ao menu → **Continuar** restaura posição/corações/XP do slot 1 e os slots permanecem independentes. 12 verificações passando.
+- Nodes da casa nomeados (Robe/Head/Sash/Staff/Body/Head) para inspeção e testes.
