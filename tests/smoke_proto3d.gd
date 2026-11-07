@@ -160,8 +160,77 @@ func _run() -> void:
 		return
 	print("9. Cadeia de IA OK: inimigo detectou, perseguiu, telegraphou e acertou Neko")
 
+	# 10. Esquiva/dash (G19): direções, sem direção, cooldown e postura.
+	player.respawn(Vector3(0.0, 0.4, 8.0))
+	await physics_frame
+	await physics_frame
+	var posture0 := player.posture.current_posture
+
+	# Frente (câmera yaw 0 → -Z).
+	var d_start := player.global_position
+	player._start_dodge(Vector2(0, -1))
+	for i in 20:
+		await physics_frame
+	var d_moved := player.global_position - d_start
+	if not (d_moved.z < -1.0 and absf(d_moved.x) < 0.3):
+		_fail("esquiva frontal não moveu em -Z (dz=%.2f dx=%.2f)" % [d_moved.z, d_moved.x])
+		return
+	print("   esquiva frontal: dz=%.2f" % d_moved.z)
+	await _dodge_cooldown_wait(player)
+
+	# Direita (+X) e diagonal frente-direita.
+	d_start = player.global_position
+	player._start_dodge(Vector2(1, 0))
+	for i in 20:
+		await physics_frame
+	d_moved = player.global_position - d_start
+	if not d_moved.x > 1.0:
+		_fail("esquiva à direita não moveu em +X")
+		return
+	await _dodge_cooldown_wait(player)
+	d_start = player.global_position
+	player._start_dodge(Vector2(1, -1))
+	for i in 20:
+		await physics_frame
+	d_moved = player.global_position - d_start
+	if not (d_moved.x > 0.8 and d_moved.z < -0.8):
+		_fail("esquiva diagonal não moveu em +X/-Z")
+		return
+	await _dodge_cooldown_wait(player)
+
+	# Sem direção: segue a orientação atual de Neko (facing -Z).
+	d_start = player.global_position
+	player._start_dodge(Vector2.ZERO)
+	for i in 20:
+		await physics_frame
+	d_moved = player.global_position - d_start
+	if not d_moved.z < -1.0:
+		_fail("esquiva sem direção não seguiu o facing")
+		return
+
+	# Cooldown: segunda esquiva imediata é ignorada.
+	var before := player.global_position
+	player._start_dodge(Vector2(1, 0))
+	for i in 6:
+		await physics_frame
+	if not (player.state == Player3D.State.DODGING or player.global_position.distance_to(before) < 0.4):
+		_fail("cooldown não limitou a repetição da esquiva")
+		return
+
+	# Postura não é consumida pela esquiva.
+	if player.posture.current_posture > posture0 + 0.001:
+		_fail("esquiva consumiu postura (deveria ser isenta)")
+		return
+	print("10. Esquiva/dash OK: direções, facing, cooldown e isenção de postura (G19)")
+
 	print("SMOKE OK: fundação 3D funcional (movimento, câmera, lock-on, combate espacial).")
 	quit(0)
+
+
+func _dodge_cooldown_wait(player: Player3D) -> void:
+	# Aguarda o cooldown da esquiva expirar (0,5 s + margem).
+	for i in 36:
+		await physics_frame
 
 
 func _fail(reason: String) -> void:
