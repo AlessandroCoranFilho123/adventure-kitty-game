@@ -13,6 +13,8 @@ signal combat_message(message: String)
 
 enum State { IDLE, CHASE, WINDUP, ATTACK, RECOVER, FLINCHED, STAGGERED, DEAD }
 
+const CORPSE_LIFETIME: float = 6.0
+
 @onready var health: HealthComponent = $Health
 @onready var posture: PostureComponent = $Posture
 @onready var hitbox: Hitbox3D = $Hitbox
@@ -240,6 +242,11 @@ func _on_died() -> void:
 	velocity.x = 0.0
 	velocity.z = 0.0
 	visual.set_dead()
+	# O corpo não interfere mais no mundo: sem colisão física e sem
+	# detecção por hitboxes — o jogador atravessa a posição do corpo.
+	collision_layer = 0
+	collision_mask = 0
+	$Hurtbox.monitorable = false
 	# XP contabilizado diretamente no jogador no instante da morte (N24).
 	if _player != null and is_instance_valid(_player) and _player.has_method("add_xp"):
 		_player.add_xp(CombatDefaults.ENEMY_XP)
@@ -247,6 +254,36 @@ func _on_died() -> void:
 	# Recompensa única de morte será concedida pelo sistema de economia futuro;
 	# o sinal existe para esse propósito e deve disparar uma única vez.
 	enemy_died.emit()
+	# Remoção controlada do corpo após um período apropriado.
+	get_tree().create_timer(CORPSE_LIFETIME).timeout.connect(_fade_corpse)
+
+
+## Desvanece o corpo e o remove sem erros nem vazamentos.
+func _fade_corpse() -> void:
+	if not is_instance_valid(self) or not is_inside_tree():
+		return
+	for mesh in _collect_meshes(visual):
+		var mat := (mesh as MeshInstance3D).material_override as StandardMaterial3D
+		if mat == null:
+			continue
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		var tween := create_tween()
+		tween.tween_property(mat, "albedo_color:a", 0.0, 1.5)
+	await get_tree().create_timer(1.6).timeout
+	if is_instance_valid(self):
+		queue_free()
+
+
+func _collect_meshes(root: Node) -> Array[MeshInstance3D]:
+	var result: Array[MeshInstance3D] = []
+	var stack: Array[Node] = [root]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		if node is MeshInstance3D:
+			result.append(node as MeshInstance3D)
+		for child in node.get_children():
+			stack.append(child)
+	return result
 
 
 ## Indicador flutuante "+N EXP" acima do monstro derrotado (N24).

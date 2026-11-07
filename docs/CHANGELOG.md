@@ -165,3 +165,14 @@
 - Inimigo de teste com 30 HP (O5); dano do ataque inimigo reescalado para 4 meios-corações (PROPOSTO — O5 não define dano inimigo).
 - XP (N24): morte de monstro contabiliza XP diretamente no jogador (`Player3D.add_xp`) com indicador flutuante "+500 EXP" acima do derrotado (valor PROPOSTO); árvore de habilidades permanece bloqueada — XP só acumula.
 - Smoke do protótipo ampliado para 9 verificações (XP + valores do O5). GAME_BALANCE atualizado (§4 alinhado; §7 nota de alinhamento).
+
+## 2026-11-06 — Sessão intensiva: menu, saves v2, casa, diálogos, morte de inimigos, inventário
+
+- **Menu principal** com fundo 3D (torii, lanternas, Neko ao entardecer) e botões funcionais: Novo Jogo, Continuar (habilita com save existente), Selecionar Jogo, Configurações (sensibilidade/inversão Y persistidas em settings.cfg, aplicadas ao CameraRig) e Sair.
+- **Saves v2** (SaveManager): 3 slots com metadados (personagem, localização, progresso, tempo de jogo, data), playtime por sessão, has_any_save/most_recent_slot, migração v1→v2.
+- **Fluxo completo:** Menu → Novo Jogo (slot) → cutscene → **casa de Sabu** (interior 3D procedural com móveis, janela, vela e os dois personagens) → **primeiro diálogo Neko↔Sabu** (10 falas provisórias via DialogueBox compartilhada) → arena. Continuar → arena com estado restaurado (posição, corações, XP).
+- **Morte de inimigos corrigida (§8):** colisão física e detecção desativadas na morte (o jogador atravessa o corpo), corpo permanece 6 s e desvanece com remoção controlada; garra do inimigo ganhou material próprio (brilho de telegraph agora funciona).
+- **Inventário (I)** funcional: grade 4×3, seleção por teclado/mouse, descrição, estado vazio legível, pausa o jogo; `Inventory` component com add/remove/roundtrip de save. **Resumo** (via pausa): corações, XP, tempo, localização, progresso, itens, inimigos derrotados. **Pausa (ESC)**: Retomar/Resumo/Salvar no slot da sessão/Menu Principal.
+- **Arena expandida** (40→55): platô elevado com rampa, 10 rochas, 14 árvores, 26 tufos, caminho de terra — distribuição determinística (semente fixa) evitando spawn/combate.
+- **Tema de UI centralizado** (`UiTheme`): painéis, botões e tipografia padronizados em todos os menus e caixas.
+- Smoke de fluxo novo (`tests/smoke_flow3d.tscn`): menu, saves v2, casa/diálogo, morte+colisão, inventário, valores O5. Suíte completa verde (unit 2/2, smoke 9/9, cutscene 8/8, fluxo, headless).

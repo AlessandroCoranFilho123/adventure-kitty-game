@@ -1,0 +1,188 @@
+class_name SaveSlotsUi
+extends CanvasLayer
+
+## Seleção dos três slots de save. Modos:
+## - NEW: escolher slot para um novo jogo (ocupado exige confirmação).
+## - LOAD: carregar um slot existente (vazios desabilitados).
+## - MANAGE: gerenciar — carregar ou excluir com confirmação.
+##
+## Emite slot_chosen(slot) ao concluir ou canceled ao voltar.
+
+enum Mode { NEW, LOAD, MANAGE }
+
+signal slot_chosen(slot: int)
+signal canceled
+
+var mode: Mode = Mode.LOAD
+
+var _box: VBoxContainer
+var _panels: Array[PanelContainer] = []
+var _confirm: PanelContainer
+var _confirm_label: Label
+var _pending_action: Callable
+
+
+func _ready() -> void:
+	var root := Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.theme = UiTheme.get_theme()
+	add_child(root)
+	UiTheme.make_dim(root)
+
+	var title := UiTheme.make_title("Jogos Salvos", 28)
+	title.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	title.anchor_left = 0.5
+	title.anchor_right = 0.5
+	title.offset_left = -220
+	title.offset_right = 220
+	title.offset_top = 34
+	title.offset_bottom = 74
+	root.add_child(title)
+
+	_box = VBoxContainer.new()
+	_box.set_anchors_preset(Control.PRESET_CENTER)
+	_box.anchor_left = 0.5
+	_box.anchor_right = 0.5
+	_box.anchor_top = 0.5
+	_box.anchor_bottom = 0.5
+	_box.offset_left = -250
+	_box.offset_right = 250
+	_box.offset_top = -150
+	_box.offset_bottom = 150
+	_box.add_theme_constant_override("separation", 12)
+	root.add_child(_box)
+
+	_rebuild_slots()
+
+	var back := Button.new()
+	back.text = "Voltar"
+	back.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	back.anchor_left = 0.5
+	back.anchor_right = 0.5
+	back.anchor_top = 1.0
+	back.anchor_bottom = 1.0
+	back.offset_left = -70
+	back.offset_right = 70
+	back.offset_top = -64
+	back.offset_bottom = -24
+	back.pressed.connect(func() -> void: canceled.emit())
+	root.add_child(back)
+	back.grab_focus()
+
+	_confirm = _make_confirm(root)
+
+
+func _rebuild_slots() -> void:
+	for panel in _panels:
+		panel.queue_free()
+	_panels.clear()
+	for slot in SaveManager.SLOT_COUNT:
+		var panel := _make_slot_panel(slot)
+		_box.add_child(panel)
+		_panels.append(panel)
+
+
+func _make_slot_panel(slot: int) -> PanelContainer:
+	var info := SaveManager.slot_info(slot)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(0, 86)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 2)
+	panel.add_child(vbox)
+	var header := Label.new()
+	header.text = "Slot %d" % (slot + 1)
+	header.add_theme_color_override("font_color", UiTheme.GOLD)
+	header.add_theme_font_size_override("font_size", 15)
+	vbox.add_child(header)
+	var body := Label.new()
+	if info.get("exists", false):
+		body.text = "%s · %s · %s\nTempo de jogo: %s · Salvo em %s" % [
+			str(info["character"]), str(info["location"]), str(info["progress"]),
+			str(info["playtime"]), str(info["saved_at"]),
+		]
+	else:
+		body.text = "Vazio"
+		body.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
+	body.add_theme_font_size_override("font_size", 12)
+	vbox.add_child(body)
+
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 8)
+	vbox.add_child(actions)
+	var can_load: bool = info.get("exists", false)
+	var main_button := Button.new()
+	main_button.disabled = (mode == Mode.LOAD and not can_load)
+	main_button.pressed.connect(_choose.bind(slot))
+	actions.add_child(main_button)
+	match mode:
+		Mode.NEW:
+			main_button.text = "Iniciar novo jogo neste slot"
+		Mode.LOAD:
+			main_button.text = "Carregar"
+		Mode.MANAGE:
+			main_button.text = "Carregar"
+			var delete_button := Button.new()
+			delete_button.text = "Excluir"
+			delete_button.disabled = not can_load
+			delete_button.pressed.connect(_confirm_delete.bind(slot))
+			actions.add_child(delete_button)
+	return panel
+
+
+func _choose(slot: int) -> void:
+	if mode == Mode.NEW and SaveManager.slot_info(slot).get("exists", false):
+		_show_confirm("Este slot já tem um jogo salvo. Sobrescrever?",
+				func() -> void: slot_chosen.emit(slot))
+		return
+	slot_chosen.emit(slot)
+
+
+func _confirm_delete(slot: int) -> void:
+	_show_confirm("Excluir definitivamente o jogo do Slot %d?" % (slot + 1),
+			func() -> void:
+				SaveManager.delete_slot(slot)
+				_rebuild_slots())
+
+
+func _make_confirm(parent: Control) -> PanelContainer:
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.anchor_left = 0.5
+	panel.anchor_right = 0.5
+	panel.anchor_top = 0.5
+	panel.anchor_bottom = 0.5
+	panel.offset_left = -220
+	panel.offset_right = 220
+	panel.offset_top = -70
+	panel.offset_bottom = 70
+	panel.visible = false
+	parent.add_child(panel)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 10)
+	panel.add_child(vbox)
+	_confirm_label = Label.new()
+	_confirm_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_confirm_label.custom_minimum_size = Vector2(380, 0)
+	vbox.add_child(_confirm_label)
+	var buttons := HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	buttons.add_theme_constant_override("separation", 12)
+	vbox.add_child(buttons)
+	var yes := Button.new()
+	yes.text = "Confirmar"
+	yes.pressed.connect(func() -> void:
+		panel.visible = false
+		if _pending_action.is_valid():
+			_pending_action.call())
+	buttons.add_child(yes)
+	var no := Button.new()
+	no.text = "Cancelar"
+	no.pressed.connect(func() -> void: panel.visible = false)
+	buttons.add_child(no)
+	return panel
+
+
+func _show_confirm(text: String, action: Callable) -> void:
+	_confirm_label.text = text
+	_pending_action = action
+	_confirm.visible = true
