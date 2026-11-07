@@ -39,3 +39,12 @@ func reset() -> void:
 	is_dead = false
 	current_health = max_health
 	health_changed.emit(current_health, max_health)
+
+
+## Aumenta a vida máxima (ex.: coração de miniboss — O5) e cura o acréscimo.
+func increase_max(amount: float) -> void:
+	if amount <= 0.0 or is_dead:
+		return
+	max_health += amount
+	current_health = minf(current_health + amount, max_health)
+	health_changed.emit(current_health, max_health)

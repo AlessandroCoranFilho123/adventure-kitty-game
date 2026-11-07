@@ -1,16 +1,29 @@
 extends CanvasLayer
 
-## HUD provisória do protótipo 3D (port de prototype_hud.gd, ADR-012).
-## Mostra vida, postura de Neko e mensagens contextuais de combate.
+## HUD provisória do protótipo 3D. Vida em corações com metades (O5):
+## cada coração é desenhado como dois retângulos (meios), em grade
+## reconstruída a cada mudança. Postura permanece em barra (máxima 60 — O5).
 
 const BAR_MAX_WIDTH: float = 206.0
 const MESSAGE_DURATION: float = 0.9
+const HALF_SIZE := Vector2(7, 14)
+const HEART_GAP: float = 2.0
+const HEART_FILLED := Color(0.85, 0.25, 0.25)
+const HEART_EMPTY := Color(0.16, 0.16, 0.16, 0.8)
 
-@onready var health_fill: ColorRect = $HealthFill
 @onready var posture_fill: ColorRect = $PostureFill
 @onready var message_label: Label = $MessageLabel
 
 var _message_tween: Tween
+var _hearts_root: Control
+
+
+func _ready() -> void:
+	_hearts_root = Control.new()
+	_hearts_root.name = "Hearts"
+	_hearts_root.position = Vector2(8, 8)
+	_hearts_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_hearts_root)
 
 
 func setup(player: Player3D) -> void:
@@ -22,9 +35,22 @@ func setup(player: Player3D) -> void:
 	_on_posture_changed(player.posture.current_posture, player.posture.max_posture)
 
 
+## Reconstrói a grade de corações (O5): a vida é medida em meios-corações;
+## coração cheio = 2 metades vermelhas; coração vazio = metades escuras.
 func _on_health_changed(current: float, maximum: float) -> void:
-	var ratio := current / maxf(maximum, 0.001)
-	health_fill.size = Vector2(BAR_MAX_WIDTH * ratio, health_fill.size.y)
+	for child in _hearts_root.get_children():
+		child.queue_free()
+	var total_hearts := int(round(maximum / 2.0))
+	var filled_halves := int(floor(current))
+	for i in total_hearts:
+		for half in 2:
+			var rect := ColorRect.new()
+			rect.size = HALF_SIZE
+			rect.position = Vector2(
+				i * (HALF_SIZE.x * 2.0 + HEART_GAP) + half * HALF_SIZE.x, 0)
+			rect.color = HEART_FILLED if i * 2 + half < filled_halves else HEART_EMPTY
+			rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_hearts_root.add_child(rect)
 
 
 func _on_posture_changed(current: float, maximum: float) -> void:
