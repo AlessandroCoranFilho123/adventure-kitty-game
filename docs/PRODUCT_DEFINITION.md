@@ -357,7 +357,7 @@ A ordem exata dos acontecimentos e a identidade dos chefes ainda precisam ser de
 
 A campanha será composta por dez reinos.
 
-Cada reino terá um sachê místico.
+Os dez sachês distribuem-se conforme a estrutura narrativa (N25 — Skalheim abriga dois).
 
 Os reinos deverão apresentar diferenças relevantes de ambientação, desafios, personagens e identidade visual.
 

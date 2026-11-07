@@ -43,7 +43,7 @@ func _ready() -> void:
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 12)
 	panel.add_child(vbox)
-	vbox.add_child(UiTheme.make_title("Inventário", 24))
+	vbox.add_child(UiTheme.make_title("Inventário", 24, true))
 
 	_grid = GridContainer.new()
 	_grid.columns = GRID_COLUMNS
@@ -52,9 +52,11 @@ func _ready() -> void:
 	_grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	vbox.add_child(_grid)
 
+	var selected_overlay: TextureRect = null
 	for i in GRID_COLUMNS * GRID_ROWS:
 		var slot := PanelContainer.new()
 		slot.custom_minimum_size = Vector2(56, 56)
+		slot.add_theme_stylebox_override("panel", UiTheme._slot_wood())
 		var center := CenterContainer.new()
 		slot.add_child(center)
 		var swatch := ColorRect.new()
@@ -64,16 +66,28 @@ func _ready() -> void:
 		center.add_child(swatch)
 		var count := Label.new()
 		count.add_theme_font_size_override("font_size", 11)
-		count.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
+		count.add_theme_color_override("font_color", UiTheme.WOOD_TEXT)
 		center.add_child(count)
+		if i == 0:
+			# Overlays de seleção (Selected.png): cantos em colchetes.
+			selected_overlay = TextureRect.new()
+			selected_overlay.texture = load(UiTheme.TEX_SELECTED)
+			selected_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+			selected_overlay.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			selected_overlay.stretch_mode = TextureRect.STRETCH_SCALE
+			selected_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			slot.add_child(selected_overlay)
 		slot.set_meta("swatch", swatch)
 		slot.set_meta("count", count)
+		slot.set_meta("selected", selected_overlay)
 		slot.mouse_filter = Control.MOUSE_FILTER_STOP
 		slot.gui_input.connect(_on_slot_input.bind(i))
 		_grid.add_child(slot)
 
 	var description_panel := PanelContainer.new()
 	description_panel.custom_minimum_size = Vector2(0, 84)
+	description_panel.add_theme_stylebox_override("panel",
+			UiTheme._wood_texture(UiTheme.TEX_MENU_BUTTON2, 30.0, 20.0, 30.0, 26.0))
 	vbox.add_child(description_panel)
 	var desc_box := VBoxContainer.new()
 	description_panel.add_child(desc_box)
@@ -81,11 +95,12 @@ func _ready() -> void:
 	_description.text = "Nenhum item."
 	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_description.add_theme_font_size_override("font_size", 12)
+	_description.add_theme_color_override("font_color", UiTheme.WOOD_TEXT)
 	desc_box.add_child(_description)
 
 	var hint := Label.new()
-	hint.text = "I / ESC: fechar · setas ou clique: selecionar"
-	hint.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
+	hint.text = "R / ESC: fechar · setas ou clique: selecionar"
+	hint.add_theme_color_override("font_color", UiTheme.WOOD_TEXT_DIM)
 	hint.add_theme_font_size_override("font_size", 11)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(hint)
@@ -167,10 +182,9 @@ func _refresh() -> void:
 		else:
 			swatch.visible = false
 			count.text = ""
-		if i == _selected:
-			slot.add_theme_stylebox_override("panel", UiTheme._focus_style())
-		else:
-			slot.remove_theme_stylebox_override("panel")
+		var overlay: TextureRect = slot.get_meta("selected")
+		if overlay != null:
+			overlay.visible = i == _selected
 	if _selected >= 0 and _selected < _items.size():
 		var item: Dictionary = _items[_selected]
 		_description.text = "%s ×%d\n%s" % [item["name"], item["count"], item["description"]]

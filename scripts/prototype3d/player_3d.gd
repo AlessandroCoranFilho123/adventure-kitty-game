@@ -9,6 +9,7 @@ extends CharacterBody3D
 signal combat_message(message: String)
 signal player_died
 signal xp_gained(amount: float)
+signal kibble_changed(amount: float)
 
 enum State { IDLE, MOVING, ATTACKING, BLOCKING, PARRY_WINDOW, DODGING, HIT, STAGGERED, DEAD }
 
@@ -30,6 +31,10 @@ var state: State = State.IDLE
 ## Experiência acumulada desde o início (N24) — a árvore de habilidades
 ## permanece bloqueada até o arco de As Terras de Ourobor.
 var xp_total: float = 0.0
+
+## Kibble acumulado (G23): toda fonte de XP concede Kibble = XP × 2,
+## creditado automaticamente; na morte, perde exatamente 5% do carregado.
+var kibble_total: float = 0.0
 
 var _state_time: float = 0.0
 var _parry_window_elapsed: float = 0.0
@@ -384,6 +389,7 @@ func _on_died() -> void:
 	hitbox.end_attack()
 	lock_on.clear()
 	visual.set_dead()
+	_apply_kibble_death_penalty()
 	combat_message.emit("Neko caiu...")
 	player_died.emit()
 
@@ -409,7 +415,29 @@ func grant_heart() -> void:
 ## do monstro (N24) — sem item físico e sem coleta.
 func add_xp(amount: float) -> void:
 	xp_total += amount
+	add_kibble(amount * 2.0)
 	xp_gained.emit(amount)
+
+
+## G23: Kibble recebido = XP recebido × 2, creditado automaticamente.
+func add_kibble(amount: float) -> void:
+	kibble_total += amount
+	kibble_changed.emit(kibble_total)
+
+
+## Gasto de Kibble (lojas futuras). Retorna false se o saldo for insuficiente.
+func spend_kibble(amount: float) -> bool:
+	if kibble_total < amount:
+		return false
+	kibble_total -= amount
+	kibble_changed.emit(kibble_total)
+	return true
+
+
+## G23: na morte, perde exatamente 5% do Kibble total carregado.
+func _apply_kibble_death_penalty() -> void:
+	kibble_total *= 0.95
+	kibble_changed.emit(kibble_total)
 
 
 # --- Resolução de acerto (contrato CombatResolver preservado) -------------
