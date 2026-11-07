@@ -82,23 +82,25 @@ A premissa também está publicada no site oficial do projeto e deve ser preserv
 
 ## 3.5. Distribuição dos sachês
 
-**Status: CONFIRMED**
+**Status: CONFIRMED — distribuição definitiva (N25, 07/11/2026)**
 
-- Existem dez reinos e dez sachês.
-- Cada reino possui exatamente um sachê.
-- Não existem reinos com dois sachês nem reinos sem sachê.
+- Existem dez sachês no total, distribuídos conforme os portadores da estrutura narrativa:
+  - **Grupo de Neko (7):** um sachê que estava com Sabu + seis sachês encontrados nos reinos.
+  - **Grupo de Ryco (3):** um com o primeiro chefe subordinado (Phra-Siam), um com o segundo chefe subordinado (Skalheim) e um com o próprio Ryco (Skalheim).
+- **Não existe mais correspondência obrigatória de um sachê por reino** (N6 deprecada): o reino final, Fiordes de Skalheim, possui dois sachês (o do segundo chefe e o de Ryco).
+- Neko precisará recuperar também os três sachês do grupo de Ryco para completar a reunião dos dez.
 
 ## 3.6. Progressão da ameaça do antagonista
 
-**Status: CONFIRMED — estrutura geral (N22)**
+**Status: CONFIRMED — estrutura geral (N22/N25/N26)**
 
-1. Neko recupera **sete sachês** ao longo da jornada.
-2. **Dois sachês** estão protegidos por dois chefes diferentes, em dois reinos distintos dominados pelo terror — os chefes são **servos leais a Ryco**.
+1. Neko recupera **sete sachês** ao longo da jornada (o de Sabu + seis de reinos).
+2. **Dois sachês** estão protegidos por dois chefes diferentes nos **dois últimos reinos**, dominados pelo terror — Phra-Siam (9º) e Skalheim (10º). Os chefes são **servos leais a Ryco** e animais antropomórficos caninos (N27).
 3. Neko precisa derrotá-los para recuperar os respectivos sachês.
-4. **O décimo sachê** está com o próprio antagonista no último reino; Neko o enfrenta para obtê-lo.
-5. Esses dois reinos são mais difíceis e estão dominados pelo terror.
+4. **O décimo sachê** está com o próprio antagonista em Skalheim; Neko o enfrenta para obtê-lo.
+5. **Revelação (N26):** após o sexto sachê, uma cutscene na transição de reino mostra Sabu descobrindo os três sachês de Ryco e indicando o próximo objetivo; existe backtracking antes de entrar nos dois últimos reinos, nos quais Neko precisa estar mais forte.
 
-**OPEN:** detalhes exatos da distribuição, ordem dos acontecimentos e identidade dos dois chefes. A estrutura dos dez reinos deve permitir que a ameaça cresça gradualmente, em vez de apresentar o antagonista apenas no final.
+**OPEN:** detalhes de cena, ordem interna de obtenção e identidade dos dois chefes.
 
 ## 3.7. A instituição dos sábios
 
@@ -114,6 +116,8 @@ A premissa também está publicada no site oficial do projeto e deve ser preserv
 - O sucessor de uma posição vaga recebe o poder da posição; durante a geração, a sucessão dos poderes e a localização dos sachês são processos independentes (N15). Consequência: Ryco pôde reunir sachês sem precisar derrotar sábios vivos.
 - **No encerramento de uma geração a regra muda:** quando o último sábio morre e o destino estabelece a nova geração, **os dez sachês são automaticamente encaminhados aos respectivos novos sábios** — cada um ao portador correspondente à sua posição (N17). Ver 3.8 e 3.9.
 - O destino escolhe os sábios das posições — **não Neko**. A escolha de Neko é de Sabu, por potencial percebido (3.1/N2 permanecem).
+- **Posse física ≠ posição/poder (N30):** uma pessoa pode possuir um sachê sem ser sábia; um sábio pode emprestar temporariamente seu sachê sem perder a posição; quem recebe temporariamente não se torna sábio.
+- **Resistência à transferência (N30):** no encerramento de uma geração a transferência mágica dos sachês aos novos portadores pode ser **resistida** por portador com força suficiente — pode entregar voluntariamente, ser morto, ser derrotado a ponto de não resistir, ou impedir a transferência se for poderoso o bastante. **A resistência impede a entrega do objeto; não cancela a sucessão do poder.** Ryco resiste à transferência do seu sachê após a morte de Sabu.
 
 ## 3.8. O ciclo dos sábios e o encerramento de uma geração
 
@@ -126,7 +130,8 @@ A premissa também está publicada no site oficial do projeto e deve ser preserv
 - A morte de Sabu encerra completamente a geração anterior e **reinicia o ciclo**.
 - O destino então escolhe os dez novos sábios: **Neko e os nove personagens importantes** conhecidos ao longo da campanha (CHARACTERS.md 5.1).
 - Neko se torna um sábio nesse momento, **próximo ao final do jogo, mas antes da luta contra Ryco**.
-- **OPEN:** como exatamente ocorre o sacrifício de Sabu, qual ataque o provoca e detalhes da cena. Não estabelecer sem aprovação.
+- **Detalhes confirmados (N29):** Sabu usa todo o poder restante **abrindo um portal em uma situação na qual sabe que morrerá**; **Neko presencia diretamente a morte**; a apresentação é uma cena cinematográfica mais longa com diálogo entre Neko e Sabu.
+- **OPEN:** como exatamente ocorre o sacrifício, qual ataque o provoca e o conteúdo do diálogo. Não estabelecer sem aprovação.
 
 ## 3.9. O desejo e o destino dos sachês
 
@@ -162,10 +167,10 @@ As perguntas abaixo permanecem sem resposta oficial e devem ser mantidas no regi
 3. Por que Sabu não pode simplesmente enviar Neko de volta? (motivo macro confirmado; limites dos poderes em aberto)
 4. Os detalhes das batalhas e das mortes individuais dos nove anciões (o destino macro — morte pelo desgaste dos poderes — tornou-se público na cutscene de abertura, N13; as histórias individuais permanecem em aberto).
 5. O que causou o ódio do antagonista à humanidade? (sem resposta por decisão do criador — não é obrigatório justificar)
-6. Como o antagonista obteve três sachês?
+6. Como o antagonista obteve os três sachês sob seu controle? (a distribuição está definida — N25; o método permanece aberto)
 7. Como cada sachê chegou à sua localização atual nos reinos — **mecanismo macro definido (N15):** os sachês permanecem onde seus portadores morreram e podem ser protegidos, roubados ou encontrados independentemente dos sábios. O histórico específico de cada um dos dez permanece em aberto.
 8. Qual é a relação entre os reinos e os dez anciões?
-9. Qual é o momento exato de cada revelação de Sabu?
+9. Momentos já confirmados (O12/N28): 'último ancião' na abertura; 'é um sábio' + 'transportou Neko' no fim do arco de Ourobor. Demais revelações (reino devastado, custo dos poderes em profundidade) permanecem em aberto.
 10. Finais alternativos — **RESOLVIDO (N18):** a história terá um único final oficial; não haverá finais alternativos (3.10).
 11. Como exatamente ocorre o sacrifício de Sabu — qual ataque o provoca e detalhes da cena (3.8).
 12. Identidade, histórias, profissões e as posições/poderes específicos dos nove futuros sábios (CHARACTERS.md 5.1).
@@ -201,7 +206,8 @@ As propostas abaixo são estruturas de referência `PROPOSED`, criadas para aval
 2. **Primeiros reinos:** Neko percebe que Sabu aparece e desaparece em momentos estranhos; pequenas pistas de que ele sabe mais do que diz.
 3. **Meio da campanha:** descoberta de que o antagonista já reuniu três sachês e de que dois deles estão protegidos por chefes em reinos dominados pelo terror — senso de urgência.
 4. **Reinos do terror:** Neko descobre que o reino dele será devastado; o motivo real da urgência fica claro. Sabu admite que sabia.
-5. **Fase final:** revelação de que Sabu transportou Neko e da profundidade do custo do uso de seus poderes. *(A revelação de que Sabu é o último ancião saiu deste item — tornou-se pública na abertura; ver atualização acima.)*
+5. **Fim do arco de Ourobor (2º reino):** Neko conversa com um amigo, descobre mais sobre os sábios e questiona Sabu — que revela **ser um sábio** e **ter transportado Neko** (N28). *(Movido para cá pela atualização de 07/11/2026 — antes estava na fase final.)*
+5a. **Fase final:** a profundidade do custo do uso dos poderes e demais verdades permanecem para os reinos finais.
 6. **Confronto final:** Neko enfrenta o antagonista pelo último sachê.
 
 **Observação:** esta ordem deve ser avaliada contra a dificuldade e o ritmo dos dez reinos. A revelação sobre o estado do reino de Neko (item 4) é candidata a ocorrer antes da entrada nos reinos do terror, pois justifica a urgência de enfrentá-los.

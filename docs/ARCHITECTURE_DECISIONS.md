@@ -156,3 +156,16 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 6. Visual 3D definitivo permanece OPEN (estilos realista/low-poly/estilizado não decididos — DECISIONS.md O26). Placeholders legíveis (primitivas 3D com indicação de facing, telegraph e barras) durante o desenvolvimento.
 
 **Consequências:** prioridade de produção passa a ser a fundação 3D (movimento, câmera, combate) antes de qualquer conteúdo em escala. ADR-004 (resolução/stretch orientados a 2D) será reavaliado junto com a direção visual. Modelos/ambientes 3D exigem pipeline de arte novo — riscos registrados em SCOPE.md. Animação real usará `AnimationPlayer`/`AnimationTree` + `Skeleton3D` (placeholders usam transformações procedurais). `NavigationAgent3D` entra quando houver geometria de navegação real (arena plana usa movimento direto). Sensibilidade/inversão de câmera serão configuráveis (ACCESSIBILITY.md/UI_UX.md).
+
+## ADR-013 — Resolução nativa do monitor e escala humana (deprecia PR5)
+
+**Status:** CONFIRMED — decisão do criador (07/11/2026, G14)
+
+**Contexto:** com a migração 3D (ADR-012), a configuração herdada do protótipo 2D (resolução interna 640×360, filtragem nearest, escala inteira — ADR-004/PR5) deixou de fazer sentido: o jogo é 3D convencional e Neko tem escala humana (~1,80 m).
+
+**Decisão:**
+1. Renderização 3D convencional em **resolução nativa do monitor**.
+2. **PR5 e a configuração 640×360 do protótipo 2D ficam DEPRECATED.** A configuração atual do `project.godot` (stretch `canvas_items` 640×360) permanece temporariamente até a tarefa de implementação alinhar a janela/renderização; a UI deve ser revalidada nesse momento.
+3. Escala de referência: Neko ≈1,80 m, proporções humanas com características felinas.
+
+**Consequências:** UI e HUD precisam ser revalidadas em resolução nativa (legibilidade e tamanhos); cinemáticas e câmera não dependem da mudança; a configuração provisória atual é aceita apenas enquanto a migração de renderização não for executada.
