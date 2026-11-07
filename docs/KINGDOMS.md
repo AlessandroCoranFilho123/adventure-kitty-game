@@ -23,9 +23,9 @@ Este documento define a estrutura dos dez reinos de Adventure Kitty. Nenhum rein
 | Sachês místicos | 10, um por reino |
 | Reinos com dois sachês | Não existem |
 | Reinos sem sachê | Não existem |
-| Reinos dominados pelo terror | 2, mais difíceis, sob controle do antagonista |
-| Chefes protetores | 2 chefes diferentes protegendo 2 sachês reunidos pelo antagonista — **servos leais a Ryco** (N22) |
-| Sachê final | 1 permanece com o antagonista no último reino (Fiordes de Skalheim) |
+| Reinos dominados pelo terror | 2 — os **dois últimos**: Domínio de Phra-Siam (9º) e Fiordes de Skalheim (10º), sob controle do antagonista (N25) |
+| Chefes protetores | 2 chefes caninos antropomórficos (**pitbull preto** em Phra-Siam; **pinscher marrom-claro** em Skalheim), servos leais a Ryco (N27) |
+| Sachê final | Ryco possui seu próprio sachê em Skalheim (10º reino) — **que também abriga o sachê do segundo chefe: dois sachês no reino final** (N25) |
 | Inspiração cultural | Referências de países e regiões reais, sem representação literal |
 
 ## 2.1. Nomes e ordem oficial de exploração (O25 — CONFIRMED, 06/11/2026)
@@ -80,9 +80,11 @@ Os reinos devem ser distintos mecanicamente e visualmente, não apenas variaçõ
 
 **Status: CONFIRMED — conceito; detalhes OPEN**
 
-- Dois reinos apresentam maior dificuldade e estão dominados pelo terror.
-- Cada um abriga um chefe diferente protegendo um sachê que estava em posse do antagonista.
-- Derrotar esses chefes é a única forma de recuperar esses dois sachês.
+- Os dois últimos reinos apresentam maior dificuldade e estão dominados pelo terror: **Domínio de Phra-Siam (9º)** e **Fiordes de Skalheim (10º)**.
+- Cada um abriga um chefe canino antropomórfico subordinado a Ryco, protegendo um sachê (N27): pitbull preto em Phra-Siam; pinscher marrom-claro em Skalheim.
+- Skalheim abriga **dois sachês**: o do segundo chefe e o próprio sachê de Ryco (N25).
+- Derrotar esses chefes e Ryco é a única forma de reunir os dez sachês.
+- **Backtracking:** existe preparação/backtracking antes de entrar nos dois últimos reinos (N26).
 - Os demais reinos não devem depender desses dois para a progressão básica da campanha.
 
 # 5. Pesquisa cultural

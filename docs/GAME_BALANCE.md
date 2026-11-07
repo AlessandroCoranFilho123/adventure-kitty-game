@@ -35,7 +35,11 @@ Este documento centraliza as regras de balanceamento de Adventure Kitty. Valores
 | Dificuldade | Única; recompensa aprendizado, observação, domínio do combate e exploração |
 | Checkpoints | Frequentes; reduzem frustração sem eliminar o valor de sobreviver aos encontros |
 | Mapas | Compráveis; a ausência de mapa não pode impedir a progressão obrigatória |
-| Cura | **OPEN** — sistema indefinido (alternativas em GDD.md 6.2) |
+| Cura | Item principal com **cargas limitadas** (G18); cargas restauradas nos pontos de descanso; uso em combate com vulnerabilidade; nome/cargas/valores OPEN |
+| Esquiva/dash | **Shift**; direção relativa à câmera; janela de i-frames curta e independente da duração; **sem custo de postura e sem stamina**; repetição limitada (G19) — valores provisórios |
+| Recuperação de postura | Automática fora de combate; **segurar defesa também recupera**; ao derrotar inimigo, dano acumulado reduzido em **50%** (G16) |
+| Quebra de postura de Neko | Cair de joelhos, vulnerável; levantamento acelerável por botão ou automático (G17) |
+| Kibble | **Kibble = XP × 2** para toda fonte de recompensa (G23) |
 
 Não confundir dificuldade única com dificuldade excessiva.
 
@@ -47,12 +51,18 @@ O projeto deve documentar e testar:
 - Vida e dano de Neko (a postura é fixa — O5; não existe atributo de defesa).
 - Vida, dano e postura dos inimigos e chefes.
 - Dano de postura de ataques, parrys e parrys perfeitos.
-- Recuperação de postura (jogador e inimigos).
+- Recuperação de postura (jogador e inimigos) e **redução de 50% do acumulado por abate**.
 - Duração de janelas: parry, parry perfeito, esquiva, i-frames.
+- **Esquiva: duração, distância, velocidade e cooldown** (provisórios — G19).
 - Duração de ataques (startup, active, recovery).
 - Knockback e stun.
 - Ataques não bloqueáveis e não parryáveis.
 - Dano residual (se houver) em bloqueios imperfeitos — **OPEN** (O5).
+- **Cura: quantidade de cargas e vida restaurada** — OPEN (G18).
+
+**Progressão**
+- XP por fonte (inimigos, chefes, desafios, segredos), fórmula de nível e custos de habilidade — OPEN (G22/G24).
+- Kibble recebido = XP × 2 (exato — G23).
 
 **Economia**
 - Recompensas de Kibble por fonte (vegetação, puzzles, baús, missões).
@@ -137,9 +147,9 @@ Esses valores devem ser ajustados por playtest. O objetivo do protótipo é vali
 
 **Status: OPEN**
 
-- Sistema de cura e seu custo no balanceamento.
+- Fórmula de XP, níveis, custos e quantidade de habilidades (O32).
 - Valores definitivos de todas as variáveis da seção 3.
-- Percentual definitivo de perda de Kibble.
+- Quantidade de cargas da cura e vida restaurada (G18).
 - Recompensas numéricas dos chefes opcionais.
 - Diferenças numéricas entre armas (espada agora; machado futuro).
 

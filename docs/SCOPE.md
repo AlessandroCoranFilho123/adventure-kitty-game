@@ -541,6 +541,11 @@ Toda nova funcionalidade deverá ser avaliada considerando:
 | Dez reinos | P1 |
 | Campanha narrativa | P1 |
 | Chefes opcionais | P1 |
+| Esquiva/dash (Shift) | Implementada no protótipo (G19) |
+| Item de cura com cargas | P0 — sistema confirmado (G18) |
+| Pontos de descanso e fast travel | P0 — sistema confirmado (G25–G27) |
+| XP, níveis e árvore de habilidades | P0 — sistema confirmado (G22/G24); detalhes OPEN |
+| Traversal (pulo/escalada/natação) | P1 — confirmado (G32), não implementado |
 | Machado | P3 |
 | New Game Plus | P3 |
 | Multiplayer | OUT OF SCOPE |

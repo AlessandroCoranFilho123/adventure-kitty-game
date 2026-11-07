@@ -148,7 +148,7 @@ O movimento é tridimensional, relativo à orientação da câmera:
 - Neko rotaciona suavemente para a direção de movimento.
 - Com lock-on ativo, Neko encara o alvo e o movimento passa a ser strafe.
 
-Mecânicas de traversal 3D (pulo, escalada, natação e outras) permanecem `OPEN` (DECISIONS.md O27) e fora do protótipo.
+**Confirmado (G32):** traversal com caminhar, correr, pular, escalar e nadar; exploração vertical moderada; dano de queda somente em quedas muito altas. Mecânicas adicionais de traversal permanecem OPEN. *(Pulo/escalada/natação ainda não implementados no protótipo.)*
 
 ## 3.3. Animações
 
@@ -261,6 +261,8 @@ Não estabeleça que todo ataque carregado deverá interromper inimigos ou quebr
 
 ## 4.5. Ataques à distância
 
+**Confirmado (G20/O21):** o **arco** é a ferramenta de ataque à distância de Neko; ferramentas possuem uso ilimitado com tempo de recarga relativamente alto; o arco não substitui a espada.
+
 **Status: CONFIRMED**
 
 O sistema contemplará ataques à distância.
@@ -298,6 +300,8 @@ A mecânica deverá considerar:
 **PROPOSTA:** ataques bloqueados podem causar pressão na postura de Neko, enquanto ataques não bloqueáveis exigem esquiva ou outra resposta específica.
 
 **Confirmado (O5):** o bloqueio mantido consome **6** pontos de postura de Neko. O dano residual em bloqueios imperfeitos permanece `OPEN` — nenhuma porcentagem foi definida pelo autor.
+
+**Confirmado (G16):** segurar o botão de defesa também permite **recuperar postura** (além da recuperação automática fora de combate).
 
 Os demais valores e comportamentos definitivos permanecem `OPEN`.
 
@@ -351,21 +355,18 @@ Essa reação não deve ser confundida com uma quebra automática de postura. O 
 - Quantidade de postura removida.
 - Possíveis efeitos de contra-ataque.
 
-## 4.9. Esquiva
+## 4.9. Esquiva/dash
 
-**Status: CONFIRMED**
+**Status: CONFIRMED — mecânica implementada (G19, 07/11/2026)**
 
-Neko poderá executar esquivas.
-
-A esquiva deverá permitir evitar ataques, especialmente aqueles que não podem ser bloqueados.
-
-O sistema deverá considerar:
-- Direção.
-- Duração.
-- Distância percorrida.
-- Invulnerability frames.
-- Tempo de recuperação.
-- Possíveis limitações durante ataques.
+- Tecla **Shift** (teclado); mapeamento equivalente de gamepad: OPEN.
+- Direção **relativa à câmera** e à direção pressionada, em **8 direções**; sem direção pressionada, segue a orientação atual de Neko.
+- **Pequena janela de invulnerabilidade** independente da duração total da esquiva.
+- **Sem consumo de postura** e **sem sistema de stamina**.
+- **Repetição limitada** (tempo mínimo entre esquivas) contra spam.
+- Não cancela indiscriminadamente ataques/animções: respeita o estado atual e o compromisso de combate.
+- Não atravessa paredes ou obstáculos sólidos.
+- Valores de duração/distância/i-frames: **provisórios**, centralizados em `combat_defaults.gd`.
 
 A esquiva deve ser útil, mas não tornar o jogador invulnerável de forma excessiva.
 
@@ -466,6 +467,8 @@ O sistema deverá considerar:
 
 **Confirmado (O5):** a postura máxima de Neko é **60**, fixa durante todo o jogo — sem progressão de postura e **sem atributo de defesa separado** (não haverá sistema de armaduras; a sobrevivência depende de vida, postura, parry e bloqueio).
 
+**Confirmado (G16):** a postura recupera automaticamente quando Neko não está recebendo ataques; **segurar o botão de defesa também permite recuperar postura**; ao derrotar qualquer inimigo (incluindo chefes), o **dano acumulado na postura é reduzido em 50%** (sobre o acumulado — ex.: máx 60, acumulado 40 → após abate, 40 disponíveis).
+
 Os demais valores e regras permanecem `OPEN`.
 
 ## 5.3. Postura dos inimigos
@@ -481,30 +484,24 @@ A postura deverá funcionar de maneira coerente entre inimigos comuns e chefes, 
 
 ## 5.4. Quebra de postura
 
-**Status: OPEN**
+**Status: CONFIRMED (G17, 07/11/2026)**
 
-A condição exata de quebra de postura ainda não foi aprovada.
+Quando a postura de Neko é completamente preenchida:
+- Neko sofre uma **quebra de postura** e **cai de joelhos**.
+- Fica **vulnerável durante alguns segundos**.
+- A recuperação possui **animação própria**.
+- O jogador pode **pressionar qualquer botão de ação para acelerar o levantamento**; sem interação, Neko levanta automaticamente ao fim da animação.
 
-**PROPOSTA:**
-- Ao atingir o limite de postura, o personagem entra em um estado de vulnerabilidade.
-- Esse estado permite uma oportunidade de ataque especial.
-- Após a oportunidade, a postura pode ser reiniciada ou parcialmente recuperada, conforme o tipo de personagem.
-
-Não assuma que a quebra de postura sempre causa morte ou dano máximo.
-
-Chefes podem precisar de regras específicas para evitar que sejam derrotados por uma única sequência.
+Duração exata e efeitos de dano durante a animação: ajuste de balanceamento. Chefes podem precisar de regras específicas para evitar derrotas por sequência única.
 
 ## 5.5. Recuperação de postura
 
-**Status: OPEN**
+**Status: CONFIRMED (G16)**
 
-A recuperação de postura deverá ser definida em conjunto com o ritmo do combate.
-
-Uma possibilidade é permitir recuperação gradual quando o personagem não está sob pressão.
-
-Outra possibilidade é utilizar condições específicas de recuperação.
-
-Essas opções devem ser testadas em protótipo antes da definição final.
+- Recuperação **automática** quando Neko não está recebendo ataques.
+- **Segurar o botão de defesa também permite recuperar postura.**
+- Ao **derrotar qualquer inimigo** (incluindo chefes), o dano acumulado na postura de Neko é **reduzido em 50%** (aplicado sobre o dano acumulado — ex.: máx 60, acumulado 40 → 20; Neko passa a ter 40 pontos disponíveis).
+- Taxas de recuperação e atraso: provisórios em `combat_defaults.gd`.
 
 ---
 
@@ -529,16 +526,15 @@ A vida também deverá ser considerada no balanceamento de:
 
 ## 6.2. Cura
 
-**Status: OPEN**
+**Status: CONFIRMED — sistema (G18, 07/11/2026)**
 
-O funcionamento da cura ainda não foi decidido.
+A cura utiliza um **item principal com cargas limitadas**, seguindo como referência funcional a cabaça de Sekiro:
+- Quantidade **limitada de utilizações**.
+- Cargas **restauradas nos pontos de descanso**.
+- Pode ser **utilizado durante o combate**.
+- A utilização possui **animação**; Neko fica **vulnerável** durante o uso.
 
-Não considerar como aprovados:
-- Poções.
-- Consumíveis.
-- Regeneração automática.
-- Cura por descanso.
-- Cura por habilidades.
+**OPEN:** nome, aparência, quantidade de cargas, quantidade de vida restaurada e momento de aquisição. Não considerar outros sistemas de cura como aprovados.
 - Cargas limitadas.
 
 ### Alternativas para avaliação
@@ -608,6 +604,8 @@ Não deve ser apenas uma espada com valores diferentes.
 Neko poderá adquirir equipamentos.
 
 **Confirmado (O5):** não haverá sistema de armaduras nem equipamentos defensivos que alterem atributos — a sobrevivência é determinada por vida, postura, parry e bloqueio.
+
+**Confirmado (G20/G21):** equipamentos organizados em **Armas** (espadas, alteram o dano), **Ferramentas** (arco; uso ilimitado com recarga alta) e **Acessórios** (item principal de cura).
 
 Eles poderão ser:
 - Comprados em lojas.
@@ -684,6 +682,8 @@ Experiência (XP):
 - Neko já terá acumulado experiência desde o começo do jogo, mesmo antes do desbloqueio.
 
 A decisão de não criar objetos físicos de XP também considera simplicidade de implementação e otimização (N24).
+
+**Confirmado (G22/G23/G24):** fontes de XP — inimigos, chefes, desafios e exploração/segredos; o XP **aumenta o nível de Neko** e o level-up concede **pontos de habilidade**; a árvore é dividida em **Técnicas de espada, Postura, Movimentação e Habilidades especiais**; **todas as habilidades podem ser desbloqueadas em uma única campanha, sem redefinição**; habilidades aumentam dano/eficiência, desbloqueiam técnicas/movimentos e concedem passivas.
 
 **OPEN:** quantidade de XP necessária para habilidades, fórmula de XP, níveis do jogador, quantidade de habilidades, categorias ou ramificações da árvore, custo de cada habilidade, interface da árvore, limite de nível, se o XP é utilizado exclusivamente na árvore, tipos de habilidades (passivas, ativas ou especiais).
 
@@ -1322,7 +1322,11 @@ A especificação musical completa deverá ficar em `AUDIO_BIBLE.md`.
 
 # 19. Salvamento e persistência
 
-**Status: PROPOSED — baseline técnico**
+**Status: CONFIRMED — política (G30, 07/11/2026); implementação em evolução**
+
+**Confirmado:** três slots independentes; salvamento **automático nos pontos de descanso**; salvamento manual **somente** via **Salvar e Sair** (persistir → verificar gravação → encerrar a sessão); sobrescrita exige confirmação explícita; nunca sobrescrever outro slot automaticamente. Persistir: posição, vida, Kibble, inventário, equipamentos, progresso dos reinos, sachês, chefes derrotados, habilidades, pontos de descanso, tempo de jogo e exploração.
+
+**Baseline técnico (implementação atual):** 3 slots em `user://saves/slot_N.json` com versionamento e tratamento de corrompidos.
 
 O jogo deverá possuir salvamento local.
 
@@ -1353,7 +1357,9 @@ As regras específicas de salvamento automático e manual ainda precisam ser def
 
 # 20. Acessibilidade e controles
 
-**Status: OPEN — especificação detalhada**
+**Status: CONFIRMED — teclado/mouse (G29); gamepad e especificação detalhada OPEN**
+
+**Mapeamento confirmado (teclado/mouse):** WASD mover · Mouse câmera · Botão esquerdo atacar · Botão direito defender · Q lock-on · Shift esquiva/dash · Espaço pular · E interagir · R inventário · M mapa · Tab resumo · Esc pausa. O **resumo não usa Esc** — Esc abre o menu de pausa, que possui **Salvar e Sair**. Mapeamento equivalente de gamepad: OPEN.
 
 O jogo deverá considerar:
 - Remapeamento de controles, se viável.
@@ -1445,7 +1451,8 @@ O jogo é 3D. O estilo definitivo (realista, low-poly, estilizado, outra técnic
 - Lock-on durante o combate: o inimigo selecionado permanece legível e enquadrado; troca de alvo disponível.
 - Colisão de câmera resolvida com `SpringArm3D` (paredes, obstáculos, passagens estreitas, arenas de chefes).
 - A câmera deve permitir leitura clara dos telegraphs e parrys.
-- Ainda em aberto: distância definitiva, FOV, sensibilidade padrão e inversão (DECISIONS.md O28).
+- **Confirmado (G15):** sensibilidade horizontal/vertical e inversão horizontal/vertical configuráveis **separadamente** (implementadas em `GameSettings`).
+- Ainda em aberto: distância definitiva, FOV, valores padrão e faixas de sensibilidade.
 
 ## 22.4. Animações
 

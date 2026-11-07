@@ -40,7 +40,9 @@ Este documento define os requisitos de interface de Adventure Kitty. Os layouts 
 | Mapa | Visualização de áreas, exploração, fast travel |
 | Log de missões | Objetivos e progresso |
 | Diálogo | Conversas com NPCs e eventos |
-| Pausa | Acesso rápido a opções |
+| Pausa | Acesso rápido a opções — inclui **Salvar e Sair** (G30) e Resumo (G29: Tab) |
+| Resumo do jogador | Vida, XP, tempo de jogo, progresso, itens e abates — aberto via Tab/pausa (G29) |
+| Inventário | Grade por categorias (G21), aberto via R/I (G29) |
 | Configurações | Áudio, vídeo, controles, acessibilidade |
 | Game over | Retorno ao checkpoint |
 | Créditos | Créditos e licenças |

@@ -189,3 +189,9 @@
 - **Redesign do menu principal** com composição em terços: título/subtítulo e coluna de botões à esquerda; cenário respirando à direita (torii, caminho, lanternas em postes com luz, Neko em 3/4 com respiração). Iterado por capturas até o enquadramento.
 - **Infraestrutura de assets de UI:** `assets/ui/fonts/` (main.ttf/title.ttf aplicados automaticamente pelo `UiTheme` se presentes) e `assets/ui/` para texturas de interface — o criador pode soltar fontes próprias sem tocar em código.
 - Removido o scaffolding de diagnóstico da arena; `build/` ignorado pelo Git.
+
+## 2026-11-07 — Consolidação de decisões (N25–N30, G14–G34) e esquiva/dash
+
+- **DECISIONS.md:** N25 (distribuição definitiva dos 10 sachês; N6 deprecada), N26 (revelação dos 3 de Ryco após o 6º sachê), N27 (chefes caninos: pitbull preto/Phra-Siam, pinscher marrom-claro/Skalheim), N28 (revelação de Sabu no fim do arco de Ourobor), N29 (sacrifício detalhado), N30 (posição/poder/sachê independentes + resistência à transferência); G14–G34 (resolução nativa + escala 1,80 m, câmera, postura com redução de 50% por abate e recuperação segurando defesa, quebra de postura, cura com cargas, esquiva/dash, arco, categorias de inventário, XP/níveis/pontos, Kibble=XP×2 e 5% na morte, árvore em 4 ramos, pontos de descanso=fast travel, exploração por categorias, controles, saves, direção visual, traversal, música, distribuição paga); O1–O4/O6/O9–O13/O15/O16/O18/O21/O26–O28 encerrados ou atualizados; PR5 deprecada (ADR-013).
+- **Documentos atualizados:** NARRATIVE, CHARACTERS, KINGDOMS, GAME_BALANCE, GDD, ITEMS, ENEMIES, LEVEL_DESIGN, UI_UX, TEST_PLAN, SCOPE, PRODUCT_DEFINITION, ARCHITECTURE_DECISIONS (ADR-013), OPENING_CUTSCENE, SKILL.md.
+- **Implementação:** esquiva/dash remapeada para **Shift** (G19) com suíte de testes no smoke do protótipo.
