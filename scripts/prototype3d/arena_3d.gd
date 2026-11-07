@@ -38,12 +38,19 @@ func _ready() -> void:
 	inventory_ui.closed.connect(func() -> void: _mouse_captured = true)
 	summary_ui = SummaryUi.new()
 	add_child(summary_ui)
+	summary_ui.closed.connect(_on_summary_closed)
 	_apply_pending_load()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	print("[arena3d] Protótipo 3D carregado. Neko em ", player.global_position)
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("open_summary") and not pause_menu.visible 			and not inventory_ui.visible:
+		summary_ui.open(_summary_data())
+		get_tree().paused = true
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("open_inventory"):
 		if not pause_menu.visible and not summary_ui.visible:
 			_mouse_captured = false
@@ -320,8 +327,17 @@ func _apply_pending_load() -> void:
 	hud.show_message("Jogo carregado")
 
 
-func _open_summary() -> void:
-	summary_ui.open({
+func _on_summary_closed() -> void:
+	# Fechado por Tab/Esc durante o gameplay: retoma. Aberto pela pausa:
+	# a pausa continua visível por baixo.
+	if not pause_menu.visible:
+		get_tree().paused = false
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		_mouse_captured = true
+
+
+func _summary_data() -> Dictionary:
+	return {
 		"hearts_current": int(player.health.current_health / 2.0),
 		"hearts_max": int(player.health.max_health / 2.0),
 		"xp": player.xp_total,
@@ -330,7 +346,11 @@ func _open_summary() -> void:
 		"progress": "%d inimigos derrotados" % enemies_defeated,
 		"items": player.inventory.total_items(),
 		"enemies_defeated": enemies_defeated,
-	})
+	}
+
+
+func _open_summary() -> void:
+	summary_ui.open(_summary_data())
 
 
 func _format_playtime(seconds: float) -> String:

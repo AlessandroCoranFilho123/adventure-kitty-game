@@ -62,6 +62,15 @@ func open(data: Dictionary) -> void:
 	visible = true
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if event.is_action_pressed("open_summary") or event.is_action_pressed("ui_cancel"):
+		visible = false
+		closed.emit()
+		get_viewport().set_input_as_handled()
+
+
 func _add_stat(label_text: String, value: String) -> void:
 	var row := HBoxContainer.new()
 	var label := Label.new()
