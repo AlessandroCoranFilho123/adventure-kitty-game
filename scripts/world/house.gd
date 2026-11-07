@@ -162,6 +162,7 @@ func _build_figures() -> void:
 	robe_mesh.top_radius = 0.24
 	robe_mesh.bottom_radius = 0.4
 	robe_mesh.height = 1.1
+	robe.name = "Robe"
 	robe.mesh = robe_mesh
 	robe.position = Vector3(0, 0.55, 0)
 	robe.material_override = _mat(Color(0.32, 0.18, 0.45))
@@ -170,6 +171,7 @@ func _build_figures() -> void:
 	var head_mesh := SphereMesh.new()
 	head_mesh.radius = 0.17
 	head_mesh.height = 0.34
+	head.name = "Head"
 	head.mesh = head_mesh
 	head.position = Vector3(0, 1.28, -0.02)
 	head.material_override = _mat(Color(0.1, 0.1, 0.12))
@@ -189,6 +191,7 @@ func _build_figures() -> void:
 	var sash_mesh := TorusMesh.new()
 	sash_mesh.inner_radius = 0.3
 	sash_mesh.outer_radius = 0.37
+	sash.name = "Sash"
 	sash.mesh = sash_mesh
 	sash.position = Vector3(0, 0.72, 0)
 	sash.scale = Vector3(1, 0.5, 1)
@@ -199,6 +202,7 @@ func _build_figures() -> void:
 	staff_mesh.top_radius = 0.03
 	staff_mesh.bottom_radius = 0.045
 	staff_mesh.height = 1.7
+	staff.name = "Staff"
 	staff.mesh = staff_mesh
 	staff.position = Vector3(0.42, 0.85, -0.1)
 	staff.rotation.z = -0.12
@@ -214,6 +218,7 @@ func _build_figures() -> void:
 	var body_mesh := CapsuleMesh.new()
 	body_mesh.radius = 0.26
 	body_mesh.height = 0.85
+	body.name = "Body"
 	body.mesh = body_mesh
 	body.position = Vector3(0, 0.58, 0)
 	body.material_override = _mat(Color(0.85, 0.52, 0.16))
@@ -222,6 +227,7 @@ func _build_figures() -> void:
 	var neko_head_mesh := SphereMesh.new()
 	neko_head_mesh.radius = 0.16
 	neko_head_mesh.height = 0.32
+	neko_head.name = "Head"
 	neko_head.mesh = neko_head_mesh
 	neko_head.position = Vector3(0, 1.16, -0.02)
 	neko_head.material_override = _mat(Color(0.88, 0.56, 0.2))

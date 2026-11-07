@@ -217,7 +217,7 @@ func _on_quit() -> void:
 
 
 func _open_slots(mode: int) -> void:
-	var slots_ui: Control = (load(SAVE_SLOTS_SCENE) as PackedScene).instantiate()
+	var slots_ui: SaveSlotsUi = (load(SAVE_SLOTS_SCENE) as PackedScene).instantiate()
 	slots_ui.mode = mode
 	_ui.add_child(slots_ui)
 	slots_ui.canceled.connect(_refresh_continue)
