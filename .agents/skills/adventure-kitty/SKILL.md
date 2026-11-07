@@ -18,7 +18,7 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 - Godot 4.7.2 Stable, GDScript tipado. Não usar beta. Não migrar versão sem avaliação.
 - Renderizador Compatibility (ADR-003, PROPOSED — reavaliar para 3D com ADR-012/O26). UI em `CanvasLayer` com stretch `canvas_items`; a cena 3D renderiza em resolução de janela.
 - Autoloads com moderação (ADR-009): só SaveManager hoje. Comunicação local por sinais; referências diretas apenas locais e previsíveis.
-- Nomes de actions do Input Map: `move_up/down/left/right`, `attack` (LMB), `charge_attack`, `ranged_attack`, `block` (K/RMB — bloqueio/parry), `dodge`, `lock_on` (Q/MMB), `switch_target` (Tab), `interact`, `open_inventory`, `open_map`, `pause`. Mapeamento provisório — definitivo é OPEN (O17/O28).
+- Nomes de actions do Input Map (G29 — teclado/mouse confirmados; gamepad OPEN): `move_up/down/left/right` (WASD), `attack` (LMB), `block` (RMB — bloqueio/parry), `dodge` (Shift), `lock_on` (Q), `switch_target` (Tab), `interact` (E), `open_inventory` (R), `open_map` (M), `resumo` (Tab), `pause` (Esc), `jump` (Espaço — pulo ainda não implementado).
 - IDs estáveis para dados: `item_dry_leaf`, `weapon_iron_sword`, `enemy_...`, `kingdom_01_map`.
 
 ## 3. Arquitetura de combate (padrões obrigatórios)
