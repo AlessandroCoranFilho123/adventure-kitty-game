@@ -240,9 +240,30 @@ func _on_died() -> void:
 	velocity.x = 0.0
 	velocity.z = 0.0
 	visual.set_dead()
+	# XP contabilizado diretamente no jogador no instante da morte (N24).
+	if _player != null and is_instance_valid(_player) and _player.has_method("add_xp"):
+		_player.add_xp(CombatDefaults.ENEMY_XP)
+		_spawn_xp_label()
 	# Recompensa única de morte será concedida pelo sistema de economia futuro;
 	# o sinal existe para esse propósito e deve disparar uma única vez.
 	enemy_died.emit()
+
+
+## Indicador flutuante "+N EXP" acima do monstro derrotado (N24).
+func _spawn_xp_label() -> void:
+	var label := Label3D.new()
+	label.text = "+%d EXP" % int(CombatDefaults.ENEMY_XP)
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.modulate = Color(0.6, 0.9, 1.0)
+	label.font_size = 40
+	label.outline_size = 10
+	label.pixel_size = 0.01
+	add_child(label)
+	label.position = Vector3(0, 1.6, 0)
+	var tween := label.create_tween().set_parallel(true)
+	tween.tween_property(label, "position:y", 2.6, 1.2)
+	tween.tween_property(label, "modulate:a", 0.0, 1.2)
+	tween.chain().tween_callback(label.queue_free)
 
 
 # --- Utilitários ----------------------------------------------------------

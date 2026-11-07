@@ -5,23 +5,31 @@ extends RefCounted
 ## Estes valores NÃO são balanceamento final: existem para tornar o protótipo
 ## testável. Ajustar aqui e documentar alterações em GAME_BALANCE.md.
 
-## Jogador
-const PLAYER_MAX_HEALTH: float = 100.0
-const PLAYER_MAX_POSTURE: float = 100.0
+## Jogador — vida em MEIOS-CORAÇÕES e postura confirmados (O5, 06/11/2026)
+## Inicial: 10 meios (5 corações). Máxima: 40 meios (20 corações, via
+## itens de miniboss). Postura fixa em 60 durante todo o jogo.
+const PLAYER_MAX_HEALTH: float = 10.0
+const PLAYER_MAX_HEALTH_MAX: float = 40.0
+const PLAYER_MAX_POSTURE: float = 60.0
 const PLAYER_POSTURE_RECOVERY_RATE: float = 25.0
 const POSTURE_RECOVERY_DELAY: float = 0.8
 
+## Custos defensivos confirmados (O5): parry imperfeito e bloqueio mantido
+## consomem 6 de postura cada — custo fixo, independente do ataque.
+const PARRY_POSTURE_COST: float = 6.0
+const BLOCK_POSTURE_COST: float = 6.0
+
 ## Ataque básico de Neko (fases: startup → active → recovery)
+## Dano da espada inicial confirmado: 10 (O5).
 const ATTACK_STARTUP: float = 0.10
 const ATTACK_ACTIVE: float = 0.12
 const ATTACK_RECOVERY: float = 0.23
 const ATTACK_DAMAGE: float = 10.0
 const ATTACK_POSTURE_DAMAGE: float = 10.0
 
-## Defesa (bloqueio / parry / parry perfeito) — ampliado após playtest 04/11/2026
+## Defesa (bloqueio / parry / parry perfeito) — janelas ampliado após playtest 04/11/2026
 const PARRY_WINDOW: float = 0.30
 const PERFECT_PARRY_WINDOW: float = 0.15
-const PARRY_POSTURE_COST: float = 5.0
 const PERFECT_PARRY_ENEMY_POSTURE_DAMAGE: float = 20.0
 const ENEMY_FLINCH_DURATION: float = 0.35
 
@@ -41,9 +49,12 @@ const KNOCKBACK_STRENGTH: float = 140.0
 const HIT_REACTION_DURATION: float = 0.15
 
 ## Inimigo de teste — windup mais longo e legível (feedback de playtest)
-const ENEMY_MAX_HEALTH: float = 40.0
+## HP 30 confirmado para inimigos fracos iniciais (O5). Dano do ataque
+## inimigo em meios-corações (2 corações por acerto) é PROPOSTO — o autor
+## não definiu o dano dos ataques inimigos.
+const ENEMY_MAX_HEALTH: float = 30.0
 const ENEMY_MAX_POSTURE: float = 80.0
-const ENEMY_ATTACK_DAMAGE: float = 12.0
+const ENEMY_ATTACK_DAMAGE: float = 4.0
 const ENEMY_ATTACK_POSTURE_DAMAGE: float = 15.0
 const ENEMY_WINDUP: float = 0.75
 const ENEMY_WINDUP_TRACK_FRACTION: float = 0.4
@@ -83,3 +94,7 @@ const ENEMY_DETECT_RADIUS_3D: float = 9.0
 
 ## Economia (referência futura — confirmada como aproximada)
 const KIBBLE_LOSS_ON_DEATH: float = 0.05
+
+## Experiência (N24 — contabilização direta, sem item físico). Valor por
+## inimigo PROPOSTO (exemplo do autor: +500 EXP); fórmulas permanecem OPEN.
+const ENEMY_XP: float = 500.0

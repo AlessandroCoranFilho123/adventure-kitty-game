@@ -157,3 +157,11 @@
 - **N18 complementado:** Neko pode visitar Sorypez após o final — um dos novos sábios herdou o poder dos portais (identidade OPEN).
 - Atualizados: DECISIONS (O5/O25 movidos para CONFIRMED; G6 sem defesa; M5/M6; N18/N24), GDD (4.6/4.7/4.8, 5.2, 6.1, 7.3, 8.4, 26), GAME_BALANCE (§2/§3 reformulados; nova §7 valores confirmados com nota de divergência do protótipo), KINGDOMS (§2.1 tabela oficial), NARRATIVE (3.10), CHARACTERS (2.5/5.1), PRODUCT_DEFINITION (8.2/8.3/6.6/16), SCOPE, BOSSES, UI_UX (corações no HUD), OPENING_CUTSCENE (pendência de nomes resolvida).
 - Auditoria global de consistência executada (resíduos de "defesa"/"armadura"/"barra de vida"/nomes de reinos OPEN: zero após correções).
+
+## 2026-11-06 — Protótipo alinhado ao O5 + sistema de XP
+
+- Vida de Neko migrada para corações (10 meios iniciais = 5 corações; máxima 40 meios = 20 corações via `HealthComponent.increase_max`, pronto para itens de miniboss); HUD redesenhada em grade de corações com metades.
+- Postura de Neko fixa em 60 (O5); parry imperfeito e bloqueio mantido passam a consumir custo fixo de 6 (O5) — `CombatResolver` atualizado e testes unitários ajustados ao novo comportamento documentado.
+- Inimigo de teste com 30 HP (O5); dano do ataque inimigo reescalado para 4 meios-corações (PROPOSTO — O5 não define dano inimigo).
+- XP (N24): morte de monstro contabiliza XP diretamente no jogador (`Player3D.add_xp`) com indicador flutuante "+500 EXP" acima do derrotado (valor PROPOSTO); árvore de habilidades permanece bloqueada — XP só acumula.
+- Smoke do protótipo ampliado para 9 verificações (XP + valores do O5). GAME_BALANCE atualizado (§4 alinhado; §7 nota de alinhamento).

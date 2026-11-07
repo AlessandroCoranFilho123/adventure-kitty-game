@@ -133,7 +133,7 @@ static func _test_parry_block_hit_application(failures: Array[String]) -> void:
 	var blocker := _make_defender()
 	CombatResolverScript.apply_outcome(blocker, null, attack, CombatResolverScript.Outcome.BLOCK)
 	_check(failures, "bloqueio: sem dano de vida", is_equal_approx(blocker.health.current_health, 100.0))
-	_check(failures, "bloqueio: pressão de postura transferida", is_equal_approx(blocker.posture.current_posture, attack.posture_damage))
+	_check(failures, "bloqueio: custo fixo de postura (O5)", is_equal_approx(blocker.posture.current_posture, CombatDefaults.BLOCK_POSTURE_COST))
 	blocker.free()
 
 	var victim := _make_defender()

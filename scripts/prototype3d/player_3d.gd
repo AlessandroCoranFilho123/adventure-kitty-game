@@ -8,6 +8,7 @@ extends CharacterBody3D
 
 signal combat_message(message: String)
 signal player_died
+signal xp_gained(amount: float)
 
 enum State { IDLE, MOVING, ATTACKING, BLOCKING, PARRY_WINDOW, DODGING, HIT, STAGGERED, DEAD }
 
@@ -22,6 +23,10 @@ const ACTIONABLE_STATES: Array[State] = [State.IDLE, State.MOVING, State.BLOCKIN
 @onready var sfx: SfxPlayer = $Sfx
 
 var state: State = State.IDLE
+
+## Experiência acumulada desde o início (N24) — a árvore de habilidades
+## permanece bloqueada até o arco de As Terras de Ourobor.
+var xp_total: float = 0.0
 
 var _state_time: float = 0.0
 var _parry_window_elapsed: float = 0.0
@@ -386,6 +391,19 @@ func respawn(pos: Vector3) -> void:
 	velocity = Vector3.ZERO
 	_set_state(State.IDLE)
 	combat_message.emit("De volta à arena")
+
+
+## Concede um coração permanente (item de miniboss — O5): +2 meios-corações.
+func grant_heart() -> void:
+	health.increase_max(2.0)
+	combat_message.emit("Coração extra!")
+
+
+## Experiência é contabilizada diretamente no jogador no instante da morte
+## do monstro (N24) — sem item físico e sem coleta.
+func add_xp(amount: float) -> void:
+	xp_total += amount
+	xp_gained.emit(amount)
 
 
 # --- Resolução de acerto (contrato CombatResolver preservado) -------------

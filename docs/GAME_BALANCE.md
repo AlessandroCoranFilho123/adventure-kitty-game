@@ -73,16 +73,16 @@ Nenhum valor definitivo deve ser atribuído sem testes.
 
 Os valores abaixo existem apenas para tornar o protótipo jogável e testável. Estão centralizados em `scripts/core/combat_defaults.gd` e são fáceis de ajustar.
 
-| Parâmetro | Valor provisório | Observação |
+| Parâmetro | Valor atual | Observação |
 |---|---|---|
-| Vida de Neko | 100 | |
-| Postura de Neko | 100 | Recuperação contínua fora de pressão |
-| Vida do inimigo de teste | 40 | |
-| Postura do inimigo de teste | 80 | |
-| Dano do ataque básico | 10 | Espada |
-| Dano de postura do ataque | 10 | |
-| Dano do ataque inimigo | 12 | |
-| Dano de postura do ataque inimigo | 15 | Aplicado em bloqueio também |
+| Vida de Neko | 10 meios-corações (5 corações) | **Alinhado ao O5**; máxima 40 meios (20 corações) via minibosses |
+| Postura de Neko | 60 | **Alinhado ao O5** (fixa); recuperação contínua fora de pressão |
+| Vida do inimigo de teste | 30 | **Alinhado ao O5** (inimigo fraco inicial) |
+| Postura do inimigo de teste | 80 | PROPOSTO (O5 não define postura de inimigos) |
+| Dano do ataque básico | 10 | Espada — **confirmado (O5)** |
+| Dano de postura do ataque | 10 | PROPOSTO |
+| Dano do ataque inimigo | 4 meios-corações (2 corações) | PROPOSTO — O5 não define dano dos ataques inimigos |
+| Dano de postura do ataque inimigo | 15 | Sem efeito no bloqueio (custo fixo 6 — O5); mantido para referência |
 | Bloqueio | Zera dano de vida; transfere pressão de postura | |
 | Parry (janela normal) | 0,30 s | Ampliado após playtest 04/11/2026 |
 | Parry perfeito (janela) | 0,15 s iniciais da janela de parry | Ampliado após playtest; postura de Neko intacta; dano de postura ao inimigo |
@@ -129,7 +129,7 @@ Esses valores devem ser ajustados por playtest. O objetivo do protótipo é vali
 | Dano da espada inicial | 10 |
 | HP de inimigos fracos iniciais | 30 |
 
-**Divergência com o protótipo:** `scripts/core/combat_defaults.gd` ainda contém os valores provisórios do protótipo (vida 100, postura 100, custo de parry 5, inimigo de teste 40 HP etc.), que continuam válidos **apenas para o protótipo** até a implementação alinhar os sistemas aos valores confirmados (corações, postura 60, custos 6). Nenhum código foi alterado nesta consolidação documental.
+**Alinhamento (06/11/2026):** o protótipo 3D foi alinhado aos valores confirmados — corações (10 meios iniciais/40 máximos, HUD em corações), postura 60 fixa, parry imperfeito e bloqueio 6, espada 10, inimigo fraco 30 HP, XP direto (+500 EXP flutuante, valor PROPOSTO). Permanecem provisórios: postura do inimigo (80), dano do ataque inimigo (4 meios — PROPOSTO), dano de postura do parry perfeito (20) e fórmulas de XP (O32).
 
 **Dano residual em bloqueios imperfeitos: OPEN** — o autor não definiu porcentagem; nenhuma recomendação técnica deve ser registrada como canon (qualquer proposta futura será `PROPOSED`, considerando balanceamento de inimigos, dano dos ataques e frequência de bloqueios).
 

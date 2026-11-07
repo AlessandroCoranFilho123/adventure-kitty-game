@@ -131,7 +131,23 @@ func _run() -> void:
 		return
 	print("7. Quebra de postura OK: inimigo vulnerável (stagger)")
 
-	# 8. Cadeia de IA completa: detectar → perseguir → telegraph → ataque → dano.
+	# 8. XP (N24): a morte do monstro contabiliza XP diretamente no jogador;
+	# valores confirmados de O5 (5 corações iniciais, postura 60).
+	var other := get_nodes_in_group("enemies")[1] as Enemy3D
+	var xp_before := player.xp_total
+	other.health.take_damage(other.health.current_health)
+	if player.xp_total < xp_before + CombatDefaults.ENEMY_XP:
+		_fail("XP não contabilizado na morte do monstro")
+		return
+	if player.health.max_health != CombatDefaults.PLAYER_MAX_HEALTH:
+		_fail("vida máxima de Neko deveria ser 10 meios-corações (5 corações)")
+		return
+	if player.posture.max_posture != CombatDefaults.PLAYER_MAX_POSTURE:
+		_fail("postura máxima de Neko deveria ser 60")
+		return
+	print("8. XP/O5 OK: +%.0f EXP na morte; 5 corações iniciais; postura 60" % CombatDefaults.ENEMY_XP)
+
+	# 9. Cadeia de IA completa: detectar → perseguir → telegraph → ataque → dano.
 	player.respawn(Vector3(0.0, 0.4, 8.0))
 	enemy.global_position = Vector3(0.0, 0.4, 2.0)
 	var player_hp_start := player.health.current_health
@@ -142,7 +158,7 @@ func _run() -> void:
 	if player.health.current_health >= player_hp_start:
 		_fail("cadeia de IA não causou dano ao player (perseguição/telegraph/ataque)")
 		return
-	print("8. Cadeia de IA OK: inimigo detectou, perseguiu, telegraphou e acertou Neko")
+	print("9. Cadeia de IA OK: inimigo detectou, perseguiu, telegraphou e acertou Neko")
 
 	print("SMOKE OK: fundação 3D funcional (movimento, câmera, lock-on, combate espacial).")
 	quit(0)
