@@ -38,6 +38,26 @@ Ferramentas de desenvolvimento não são distribuídas com o jogo, mas estão re
 
 # 4. Assets de terceiros no jogo
 
+## 4.1. Fontes
+
+| Item | Definição |
+|---|---|
+| Componente | **Cinzel** (Bold — títulos) |
+| Uso | Tipografia de títulos, logo e cabeçalhos de interface |
+| Licença | SIL Open Font License 1.1 (OFL.txt incluído em `assets/fontes/Cinzel/`) |
+| Copyright | Copyright © 2011–2023 Natanael Gama (cinnamon strokes) |
+| Fonte | https://fonts.google.com/specimen/Cinzel |
+| Obrigação de distribuição | Incluir a licença OFL e o aviso de copyright no produto distribuído; não vender as fontes isoladamente |
+
+| Item | Definição |
+|---|---|
+| Componente | **Nunito Sans** (Variable — textos) |
+| Uso | Tipografia de textos corridos, botões, diálogos, HUD e descrições |
+| Licença | SIL Open Font License 1.1 (OFL.txt incluído em `assets/fontes/Cinzel,Nunito_Sans/Nunito_Sans/`) |
+| Copyright | Copyright © 2014–presente The Nunito Sans Project Authors |
+| Fonte | https://fonts.google.com/specimen/Nunito+Sans |
+| Obrigação de distribuição | Incluir a licença OFL e o aviso de copyright no produto distribuído; não vender as fontes isoladamente |
+
 ## 4.1. Bases usadas para derivação (04/11/2026)
 
 Packs baixados pelo criador e usados **apenas como base** para versões derivadas modificadas (ASSET_REGISTRY.md §2.3). **Os packs originais não estão no repositório e não serão distribuídos.**

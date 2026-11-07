@@ -28,13 +28,13 @@ func _ready() -> void:
 	panel.anchor_bottom = 0.5
 	panel.offset_left = -230
 	panel.offset_right = 230
-	panel.offset_top = -200
-	panel.offset_bottom = 200
+	panel.offset_top = -172
+	panel.offset_bottom = 172
 	_root.add_child(panel)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 10)
 	panel.add_child(vbox)
-	vbox.add_child(UiTheme.make_title("Resumo do Jogador", 24))
+	vbox.add_child(UiTheme.make_title("Resumo do Jogador", 24, true))
 	_stats = VBoxContainer.new()
 	_stats.add_theme_constant_override("separation", 6)
 	vbox.add_child(_stats)
@@ -76,7 +76,7 @@ func _add_stat(label_text: String, value: String) -> void:
 	var label := Label.new()
 	label.text = label_text
 	label.custom_minimum_size = Vector2(230, 0)
-	label.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
+	label.add_theme_color_override("font_color", UiTheme.WOOD_TEXT_DIM)
 	row.add_child(label)
 	var value_label := Label.new()
 	value_label.text = value
