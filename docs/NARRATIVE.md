@@ -149,7 +149,8 @@ A premissa também está publicada no site oficial do projeto e deve ser preserv
 - Neko percebe que **Zephyros se tornou seu verdadeiro lar** e abre mão do desejo de voltar para Sorypez, decidindo permanecer em Zephyros.
 - Como o desejo não é realizado, os sachês não são espalhados (3.9).
 - Após a sucessão dos sábios, Neko **entrega os sachês aos respectivos novos portadores**.
-- Neko parte para o reino de temática inspirada no Brasil e decide **construir uma família** nesse lugar.
+- Neko parte para a **Selva de Brasa-Verde**, reino de temática brasileira (terceiro na ordem — O25), e decide **construir uma família** nesse lugar.
+- **Neko pode visitar Sorypez quando quiser**: um dos novos sábios herdou o poder dos portais e concorda em abrir um portal para ele quando solicitado (N18). A identidade desse sábio permanece **OPEN**.
 - **OPEN:** a identidade de sua futura família, acontecimentos posteriores e detalhes de sua vida nesse reino.
 
 # 4. Mistérios narrativos em aberto

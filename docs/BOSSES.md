@@ -63,7 +63,7 @@ Todo chefe deve definir:
 **Status: CONFIRMED**
 
 - Existirão chefes opcionais.
-- Recompensas: melhorias permanentes de vida e defesa.
+- Recompensas: melhorias permanentes de vida (corações — O5). *(Sem atributo de defesa.)*
 - Não são obrigatórios para concluir a campanha.
 - Balanceamento (GAME_BALANCE.md): quem os enfrenta deve ser recompensado; quem os ignora ainda conclui o jogo; a dificuldade não pode exigir as melhorias opcionais; as recompensas não podem tornar o restante da campanha trivial.
 - **OPEN:** quantidade, locação e valores das recompensas.

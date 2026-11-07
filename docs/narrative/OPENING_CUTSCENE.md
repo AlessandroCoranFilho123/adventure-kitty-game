@@ -246,7 +246,7 @@ Todas as informações abaixo foram **propostas por esta versão** e não são c
 
 **Pendências de definição (não bloqueiam a aprovação do roteiro):**
 
-- Nomes dos dois reinos exemplificados (Japão e Brasil — O25); se o reino brasileiro será um dos dez canon (O10).
+- ~~Nomes dos dois reinos exemplificados (Japão e Brasil — O25)~~ **Resolvido (O25, 06/11/2026):** Domínio de Kirigakure (Japão, 1º) e Selva de Brasa-Verde (Brasil, 3º); o reino brasileiro é canon (M6). Detalhes de ambientação de cada reino permanecem sem criação.
 - Direção musical e método de produção (O18) — toda nota musical deste roteiro é intenção.
 - Aparência visual definitiva dos personagens em 3D (O26) — os placeholders precisarão representar manto roxo/cinta verde/cajado de Sabu e azul/próteses de Ryco quando estas cenas forem produzidas.
 - Texto final de interface (fonte, tamanhos) — depende de UI_UX (layout OPEN).

@@ -48,13 +48,13 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | N15 | **Destino do sachê após a morte do sábio:** o sachê permanece fisicamente com o portador morto — não é transferido automaticamente ao sucessor. O sucessor recebe apenas o poder associado à posição vaga. Os sachês podem ser protegidos, roubados ou encontrados independentemente dos sábios; Ryco pode reunir os dez objetos sem precisar derrotar os dez sábios atuais. Sucessão dos poderes e localização dos sachês são **processos independentes**. *(Válido para vagas durante a vigência de uma geração — ver N17 para o encerramento da geração)* | Criador (06/11/2026) |
 | N16 | **Ciclo dos sábios:** o destino escolhe os novos sábios apenas quando todos os integrantes da geração anterior morreram; não existem gerações simultâneas nem integrantes de gerações diferentes nas dez posições; nenhum sábio escolhe seu sucessor — a escolha é sempre do destino | Criador (06/11/2026) |
 | N17 | **Transferência dos sachês no encerramento da geração (atualiza N15):** quando Sabu morre e a nova geração é estabelecida, os sachês são automaticamente encaminhados aos respectivos novos sábios, cada um ao portador correspondente à sua posição. **Regra geral do desejo realizado:** os sachês são lançados magicamente aos ares, espalhando-se aleatoriamente pelo mundo, adormecidos até encontrarem novos sábios; reunidos novamente, outro desejo pode ser realizado. No final oficial o desejo não é realizado, portanto os sachês permanecem com seus novos portadores | Criador (06/11/2026) |
-| N18 | **Final oficial único:** não haverá finais alternativos. Neko começa querendo voltar para Sorypez; ao longo dos dez reinos desenvolve vínculos e muda sua relação com Zephyros sem perceber; após derrotar Ryco, abre mão do desejo ao lembrar de tudo o que viveu, percebendo Zephyros como seu verdadeiro lar; após a sucessão, entrega os sachês aos novos portadores; parte para o reino de inspiração no Brasil e decide construir uma família nesse lugar | Criador (06/11/2026) |
+| N18 | **Final oficial único:** não haverá finais alternativos. Neko começa querendo voltar para Sorypez; ao longo dos dez reinos desenvolve vínculos e muda sua relação com Zephyros sem perceber; após derrotar Ryco, abre mão do desejo ao lembrar de tudo o que viveu, percebendo Zephyros como seu verdadeiro lar; após a sucessão, entrega os sachês aos novos portadores; parte para a **Selva de Brasa-Verde** (reino de inspiração brasileira) e decide construir uma família nesse lugar. **Neko pode visitar Sorypez quando quiser**: um dos novos sábios herdou o poder dos portais e concorda em abrir um portal quando solicitado (identidade desse sábio em aberto) | Criador (06/11/2026) |
 | N19 | **Sacrifício de Sabu:** durante os acontecimentos finais, Sabu sacrifica a própria vida para proteger Neko; a morte ocorre antes do confronto contra Ryco; encerra a geração anterior e reinicia o ciclo; o destino escolhe Neko e os nove personagens importantes como os dez novos sábios; Neko se torna sábio antes da luta contra Ryco; Sabu também ajuda Neko no arco final com o restante de seu poder | Criador (06/11/2026) |
 | N20 | **Limitações de Sabu:** a quantidade de portais necessária para procurar e recuperar os sachês seria suficiente para matá-lo; a maioria dos sachês está protegida por chefes que ele não tem energia para derrotar | Criador (06/11/2026) |
 | N21 | **Ryco e os dois mundos:** sabe da existência de Zephyros e Sorypez; a humanidade existe nos dois; descobriu o outro mundo em conversa com um antigo sábio da geração de Sabu (já morto, sem o poder dos portais), quando ainda fingia ser uma pessoa do bem; pretende destruir Zephyros e depois partir para Sorypez; Sorypez não possui sábios | Criador (06/11/2026) |
 | N22 | **Estrutura da campanha:** Neko recupera sete sachês na jornada; dois protegidos por dois chefes diferentes nos reinos do terror, servos leais a Ryco; o décimo com Ryco no último reino | Criador (06/11/2026) |
 | N23 | **Os nove futuros sábios:** nove personagens importantes conhecidos na campanha, um associado a cada um dos nove reinos; honrados, de bom coração, com qualidades e pontos fortes próprios; permanecem em seus reinos e ajudam Neko em momentos importantes; contribuição essencial contra Ryco; no arco final reúnem-se com Neko e ajudam a reunir os sachês; após a morte de Sabu são escolhidos como os novos sábios. Exemplos ilustrativos: arqueiro excepcional; especialista em espada que ensina Neko (segundo reino). Sem fichas individuais ainda | Criador (06/11/2026) |
-| N24 | **Experiência e árvore de habilidades:** todos os monstros concedem XP ao morrer, contabilizado diretamente no jogador (sem item físico/orbe), com número flutuante acima do monstro (ex.: +500 EXP); XP acumulado desde o início; a árvore de habilidades começa bloqueada e é desbloqueada no segundo reino visitado, quando um personagem importante (futuro sábio, especialista em espada) ensina Neko a aprimorar suas técnicas | Criador (06/11/2026) |
+| N24 | **Experiência e árvore de habilidades:** todos os monstros concedem XP ao morrer, contabilizado diretamente no jogador (sem item físico/orbe — decisão que também considera simplicidade de implementação e otimização), com número flutuante acima do monstro (ex.: +500 EXP); XP acumulado desde o início; a árvore de habilidades começa bloqueada e é desbloqueada no segundo reino visitado, **As Terras de Ourobor (Austrália)**, quando um personagem importante (futuro sábio, especialista em espada) ensina Neko a aprimorar suas técnicas | Criador (06/11/2026) |
 
 ## 2.2. Gameplay e combate
 
@@ -65,7 +65,8 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | G3 | Parry perfeito: não consome postura de Neko; reduz postura do inimigo | Atualização 3.3 |
 | G4 | Ataques em oito direções | Atualização 3.4 |
 | G5 | Cura: OPEN — nada implementado/documentado como confirmado | Atualização 3.5 |
-| G6 | Chefes opcionais concedem melhorias permanentes de vida e defesa; não obrigatórios | Atualização 3.6 |
+| G6 | Chefes opcionais concedem melhorias permanentes de **vida** (corações); não obrigatórios. *(Sem atributo de defesa — ver O5)* | Atualização 3.6 / Criador (06/11/2026) |
+| G13 | **Vida, postura e defesa (O5 CONFIRMED):** Neko começa com 5 corações (10 meios-corações); vida máxima 20 corações (40 meios); melhorias permanentes via itens de +1 coração de minibosses (reinos 1–5: dois minibosses por reino; reinos 6–10: um por reino — 15 corações ao chegar ao 5º reino, 20 no final); espada inicial causa 10 de dano; inimigos fracos iniciais têm 30 HP; postura máxima de Neko fixa em 60 durante todo o jogo (sem progressão); parry imperfeito e bloqueio mantido consomem 6 de postura cada; **sem sistema de armaduras e sem atributo de defesa separado** — sobrevivência depende de vida, postura, parry e bloqueio; dano residual em bloqueios imperfeitos permanece OPEN | Criador (06/11/2026) |
 | G7 | Kibble como moeda; perda de ~5% ao morrer; apenas Kibble é perdido | Prompt mestre / Atualização 6.4 |
 | G8 | Dificuldade única | Atualização 6.1 |
 | G9 | Inventário sem limite de slots, uma entrada por item, sem crafting, sem consumíveis iniciais | Prompt mestre |
@@ -81,7 +82,8 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | M2 | Checkpoints frequentes | Atualização 6.3 |
 | M3 | Fast travel entre reinos, respeitando progressão | Atualização 6.5 |
 | M4 | Estrutura híbrida de mundo (hub + reinos) | Prompt mestre 8.2 (direção geral) |
-| M5 | **Reino 1 tem inspiração no Japão** (nome em aberto); aldeia inicial já como spawn do protótipo | Decisão do criador (04/11/2026) |
+| M5 | **Reino 1: Domínio de Kirigakure**, inspiração no Japão (nome e ordem oficial em O25) | Decisão do criador (04/11/2026; nome 06/11/2026) |
+| M6 | **O25 CONFIRMED — nomes e ordem oficial dos dez reinos:** 1º Domínio de Kirigakure (Japão), 2º As Terras de Ourobor (Austrália), 3º Selva de Brasa-Verde (Brasil), 4º Oásis de Zuleida (Marrocos), 5º Cordilharia de Kazlora (Chile), 6º Sultanato de Khem-Amun (Egito), 7º Ilha de Elderglen (Irlanda), 8º Mirante de Veridia (Costa Rica), 9º Domínio de Phra-Siam (Tailândia), 10º Fiordes de Skalheim (Noruega). O país é referência cultural; o nome oficial é o da ordem de exploração. Detalhes de arquitetura/clima/fauna/flora/culinária/costumes/habitantes permanecem sem criação. Tabela completa em KINGDOMS.md §2.1 | Criador (06/11/2026) |
 
 ## 2.4. Direção visual e produção
 
@@ -131,7 +133,7 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | O2 | Tile size e escala dos personagens | Afeta produção de arte e leitura |
 | O3 | Zoom definitivo da câmera | Afeta legibilidade do combate |
 | O4 | Regras definitivas de quebra/recuperação de postura | Afeta balanceamento central |
-| O5 | Valores de dano, vida, defesa e postura | Afeta todo o combate |
+| O5 | ~~Valores de dano, vida, defesa e postura~~ **CONFIRMED** — movido para §2.2 (G13, 06/11/2026) | Afeta todo o combate |
 
 ## Podem aguardar fases posteriores
 
@@ -156,7 +158,7 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | O22 | Preço definitivo e classificação indicativa |
 | O23 | Lista de ferramentas de exploração |
 | O24 | Validação do requisito Windows 10 22H2+ (engine, renderizador, build exportada) em hardware real |
-| O25 | Nome do Reino 1 (Japão) e dos demais reinos |
+| O25 | ~~Nome do Reino 1 (Japão) e dos demais reinos~~ **CONFIRMED** — movido para §2.3 (M6, 06/11/2026) | KINGDOMS.md §2.1 |
 | O26 | Direção visual 3D definitiva (estilo: realista / low-poly / estilizado / outra; pipeline de modelos, materiais e animação) — aberta pela migração ADR-012 |
 | O27 | Mecânicas de traversal 3D (pulo, escalada, natação e outras) — permanecem fora do protótipo até decisão |
 | O28 | Sensibilidade/inversão da câmera: valores padrão e faixas (configuração entra com o sistema de opções) |
@@ -166,7 +168,7 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 
 # 5. Bloqueadas (BLOCKED)
 
-Nenhuma decisão atualmente marcada como BLOCKED. O protótipo técnico avança com valores provisórios marcados; as decisões O1–O5 serão propostas para aprovação após os testes de enquadramento e combate.
+Nenhuma decisão atualmente marcada como BLOCKED. O protótipo técnico avança com valores provisórios marcados. **O5 (vida/postura/parry/bloqueio) e O25 (nomes e ordem dos reinos) foram confirmados em 06/11/2026**; O1–O4 (resolução interna, tile/escala 2D, zoom de câmera, quebra/recuperação de postura) permanecem pendentes de proposta após os testes de enquadramento e combate.
 
 # 6. Substituídas (DEPRECATED)
 
