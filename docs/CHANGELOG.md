@@ -182,3 +182,10 @@
 - **Causa raiz do crash no Novo Jogo:** em `main_menu.gd`, o `SaveSlotsUi` (CanvasLayer) era atribuído a uma variável tipada `Control` — erro de tipo em runtime abortava o handler e a troca de cena nunca ocorria. Corrigido na origem (tipagem correta) e varrido o projeto: nenhum outro ponto com o mesmo padrão.
 - Teste de aceitação do fluxo completo (`tests/smoke_newgame_flow.tscn`): menu → Novo Jogo → slot → cutscene → **casa com Sabu fisicamente presente** (manto roxo nomeado na cena) → diálogo começa/avança/finaliza → arena com controle ao jogador → reinício volta ao menu → **Continuar** restaura posição/corações/XP do slot 1 e os slots permanecem independentes. 12 verificações passando.
 - Nodes da casa nomeados (Robe/Head/Sash/Staff/Body/Head) para inspeção e testes.
+
+## 2026-11-07 — Captura visual do jogo e redesign do menu principal
+
+- **Movie Maker como ferramenta de visão:** o jogo agora pode ser capturado em frames PNG (`--write-movie`) e inspecionado — descobriu-se assim que a arena renderizava vermelho no run com janela: burst inicial de mouse girava a câmera e o SpringArm empurrava a câmera para dentro do corpo do Neko. Corrigido no `CameraRig` (delta gigante ignorado; player excluído da colisão da mola).
+- **Redesign do menu principal** com composição em terços: título/subtítulo e coluna de botões à esquerda; cenário respirando à direita (torii, caminho, lanternas em postes com luz, Neko em 3/4 com respiração). Iterado por capturas até o enquadramento.
+- **Infraestrutura de assets de UI:** `assets/ui/fonts/` (main.ttf/title.ttf aplicados automaticamente pelo `UiTheme` se presentes) e `assets/ui/` para texturas de interface — o criador pode soltar fontes próprias sem tocar em código.
+- Removido o scaffolding de diagnóstico da arena; `build/` ignorado pelo Git.

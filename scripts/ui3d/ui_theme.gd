@@ -15,7 +15,19 @@ const TEXT := Color(0.92, 0.9, 0.85)
 const TEXT_DIM := Color(0.58, 0.6, 0.68)
 const ACCENT := Color(0.91, 0.53, 0.18)
 
+## Fontes opcionais: solte um .ttf em assets/ui/fonts/ e ele é aplicado a
+## toda a UI automaticamente (main.ttf = textos; title.ttf = títulos).
+const FONT_MAIN_PATH := "res://assets/ui/fonts/main.ttf"
+const FONT_TITLE_PATH := "res://assets/ui/fonts/title.ttf"
+
 static var _cached: Theme
+static var _title_font: Font
+
+
+static func get_title_font() -> Font:
+	if _title_font == null and ResourceLoader.exists(FONT_TITLE_PATH):
+		_title_font = load(FONT_TITLE_PATH)
+	return _title_font
 
 
 static func get_theme() -> Theme:
@@ -23,6 +35,8 @@ static func get_theme() -> Theme:
 		return _cached
 	var theme := Theme.new()
 	theme.default_font_size = 14
+	if ResourceLoader.exists(FONT_MAIN_PATH):
+		theme.default_font = load(FONT_MAIN_PATH)
 
 	theme.set_stylebox("panel", "PanelContainer", _panel_style(PANEL_BG))
 	theme.set_stylebox("panel", "Panel", _panel_style(PANEL_BG))
@@ -100,6 +114,8 @@ static func make_title(text: String, size: int = 34) -> Label:
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", size)
+	if get_title_font() != null:
+		label.add_theme_font_override("font", get_title_font())
 	label.add_theme_color_override("font_color", GOLD)
 	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	label.add_theme_constant_override("outline_size", 6)
