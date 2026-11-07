@@ -149,3 +149,11 @@
 - **CHARACTERS.md:** Neko (defeitos, evolução, potencial detalhado, destino — 2.4/2.5); Sabu (personalidade, participação, arco final com sacrifício); Ryco (personalidade, seguidores, conhecimento dos dois mundos); nova seção 5.1 (os nove futuros sábios, conceito coletivo); chefes como servos leais (§6).
 - **GDD.md:** nova seção 8.4 (experiência e árvore de habilidades — CONFIRMED; detalhes OPEN); §26 atualizado.
 - **PRODUCT_DEFINITION.md:** escopo de progressão atualizado (12.1).
+
+## 2026-11-06 — Consolidação documental: O5 e O25 confirmados
+
+- **O5 CONFIRMED (G13):** vida em corações (inicial 5 = 10 meios; máxima 20 = 40 meios) com itens de +1 coração de minibosses (reinos 1–5: dois por reino; 6–10: um por reino — 15 corações no 5º reino, 20 no final); espada inicial 10 de dano; inimigos fracos iniciais 30 HP; postura máxima de Neko fixa em 60 (sem progressão); parry imperfeito e bloqueio consomem 6 de postura; parry perfeito sem custo de postura e sem dano de vida; **sem armaduras e sem atributo de defesa separado**; dano residual em bloqueios permanece OPEN.
+- **O25 CONFIRMED (M6):** nomes e ordem oficial dos dez reinos (Kirigakure/Japão → Ourobor/Austrália → Brasa-Verde/Brasil → Zuleida/Marrocos → Kazlora/Chile → Khem-Amun/Egito → Elderglen/Irlanda → Veridia/Costa Rica → Phra-Siam/Tailândia → Skalheim/Noruega).
+- **N18 complementado:** Neko pode visitar Sorypez após o final — um dos novos sábios herdou o poder dos portais (identidade OPEN).
+- Atualizados: DECISIONS (O5/O25 movidos para CONFIRMED; G6 sem defesa; M5/M6; N18/N24), GDD (4.6/4.7/4.8, 5.2, 6.1, 7.3, 8.4, 26), GAME_BALANCE (§2/§3 reformulados; nova §7 valores confirmados com nota de divergência do protótipo), KINGDOMS (§2.1 tabela oficial), NARRATIVE (3.10), CHARACTERS (2.5/5.1), PRODUCT_DEFINITION (8.2/8.3/6.6/16), SCOPE, BOSSES, UI_UX (corações no HUD), OPENING_CUTSCENE (pendência de nomes resolvida).
+- Auditoria global de consistência executada (resíduos de "defesa"/"armadura"/"barra de vida"/nomes de reinos OPEN: zero após correções).

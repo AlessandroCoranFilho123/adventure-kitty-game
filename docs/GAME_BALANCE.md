@@ -19,11 +19,18 @@ Este documento centraliza as regras de balanceamento de Adventure Kitty. Valores
 
 | Regra | Definição |
 |---|---|
-| Parry perfeito | Não consome a postura de Neko; reduz a postura do inimigo |
+| Parry perfeito | Não consome a postura de Neko; **não causa dano à vida de Neko**; reduz a postura do inimigo |
+| Parry imperfeito | Consome **6** pontos de postura de Neko |
+| Bloqueio mantido | Consome **6** pontos de postura de Neko; mecânica distinta do parry perfeito |
+| Vida de Neko | Em **corações**: inicial 5 corações (10 meios-corações); máxima **20 corações** (40 meios) — O5 |
+| Melhorias de vida | Itens permanentes de **+1 coração** obtidos de minibosses em áreas específicas (reinos 1–5: dois minibosses por reino; reinos 6–10: um por reino; 15 corações ao chegar ao 5º reino, 20 no final) — referência: sistema de Sekiro, com item concedendo um coração completo |
+| Dano inicial | Espada inicial de Neko causa **10** de dano; inimigos fracos das áreas iniciais possuem **30 HP** — O5 |
+| Postura de Neko | Máxima fixa em **60** durante todo o jogo; sem progressão de postura; **sem atributo de defesa separado e sem sistema de armaduras** — a sobrevivência depende de vida, postura, parry e bloqueio (O5) |
+| Dano residual em bloqueios | **OPEN** — o autor não definiu porcentagem; nada registrado como canon (ver §7) |
 | Postura | Mecânica central do combate, presente em Neko e inimigos; defesa passiva não pode ser a estratégia dominante |
 | Perda de Kibble ao morrer | Aproximadamente **5%** do Kibble acumulado (valor ajustável em balanceamento) |
 | Penalidade de morte | Afeta apenas Kibble; nunca armas, equipamentos, melhorias permanentes ou sachês |
-| Chefes opcionais | Concedem melhorias permanentes de vida e defesa |
+| Chefes opcionais | Concedem melhorias permanentes de **vida** (corações); sem atributo de defesa (O5) |
 | Campanha sem opcionais | Deve permanecer concluível sem os chefes opcionais |
 | Dificuldade | Única; recompensa aprendizado, observação, domínio do combate e exploração |
 | Checkpoints | Frequentes; reduzem frustração sem eliminar o valor de sobreviver aos encontros |
@@ -37,7 +44,7 @@ Não confundir dificuldade única com dificuldade excessiva.
 O projeto deve documentar e testar:
 
 **Combate**
-- Vida, dano e defesa de Neko.
+- Vida e dano de Neko (a postura é fixa — O5; não existe atributo de defesa).
 - Vida, dano e postura dos inimigos e chefes.
 - Dano de postura de ataques, parrys e parrys perfeitos.
 - Recuperação de postura (jogador e inimigos).
@@ -45,6 +52,7 @@ O projeto deve documentar e testar:
 - Duração de ataques (startup, active, recovery).
 - Knockback e stun.
 - Ataques não bloqueáveis e não parryáveis.
+- Dano residual (se houver) em bloqueios imperfeitos — **OPEN** (O5).
 
 **Economia**
 - Recompensas de Kibble por fonte (vegetação, puzzles, baús, missões).
@@ -54,7 +62,7 @@ O projeto deve documentar e testar:
 - Ritmo de acúmulo versus progressão de preços.
 
 **Progressão**
-- Ganhos de vida e defesa por melhorias permanentes e chefes opcionais.
+- Ganhos de vida (corações) por melhorias permanentes e minibosses/chefes opcionais.
 - Impacto das melhorias opcionais sobre a dificuldade do restante da campanha.
 
 Nenhum valor definitivo deve ser atribuído sem testes.
@@ -105,7 +113,27 @@ Esses valores devem ser ajustados por playtest. O objetivo do protótipo é vali
 3. Validar por playtest e pelos testes automatizados aplicáveis.
 4. Não considerar um valor definitivo sem sessão de testes documentada.
 
-# 7. Em aberto
+# 7. Valores confirmados pelo autor (O5 — 06/11/2026)
+
+**Status: CONFIRMED — canon; divergem dos provisórios do protótipo**
+
+| Parâmetro | Valor confirmado |
+|---|---|
+| Vida inicial de Neko | 5 corações (10 meios-corações) |
+| Vida máxima de Neko | 20 corações (40 meios-corações) |
+| Melhorias de vida | Itens de +1 coração completo, de minibosses (reinos 1–5: dois por reino; reinos 6–10: um por reino) |
+| Postura máxima de Neko | 60, fixa durante todo o jogo |
+| Parry imperfeito | Consome 6 de postura |
+| Bloqueio mantido | Consome 6 de postura |
+| Parry perfeito | Sem custo de postura e sem dano de vida |
+| Dano da espada inicial | 10 |
+| HP de inimigos fracos iniciais | 30 |
+
+**Divergência com o protótipo:** `scripts/core/combat_defaults.gd` ainda contém os valores provisórios do protótipo (vida 100, postura 100, custo de parry 5, inimigo de teste 40 HP etc.), que continuam válidos **apenas para o protótipo** até a implementação alinhar os sistemas aos valores confirmados (corações, postura 60, custos 6). Nenhum código foi alterado nesta consolidação documental.
+
+**Dano residual em bloqueios imperfeitos: OPEN** — o autor não definiu porcentagem; nenhuma recomendação técnica deve ser registrada como canon (qualquer proposta futura será `PROPOSED`, considerando balanceamento de inimigos, dano dos ataques e frequência de bloqueios).
+
+# 8. Em aberto
 
 **Status: OPEN**
 
@@ -115,7 +143,7 @@ Esses valores devem ser ajustados por playtest. O objetivo do protótipo é vali
 - Recompensas numéricas dos chefes opcionais.
 - Diferenças numéricas entre armas (espada agora; machado futuro).
 
-# 8. Valores de movimento/câmera do protótipo 3D
+# 9. Valores de movimento/câmera do protótipo 3D
 
 **Adicionado em 05/11/2026 (ADR-012) — PROPOSED, provisórios**
 

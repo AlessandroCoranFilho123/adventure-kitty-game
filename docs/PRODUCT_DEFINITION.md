@@ -414,7 +414,7 @@ O sistema de combate deverá incluir:
 - Tipos de dano.
 - Comportamento de inimigos.
 - Feedback visual e sonoro.
-- Barra de vida.
+- Vida em corações com metades (O5).
 - Barra de postura.
 
 Neko atacará na direção em que estiver voltado (facing contínuo em 3D).
@@ -445,16 +445,17 @@ A progressão será dividida em duas categorias.
 - Acesso a áreas anteriormente inacessíveis.
 
 **Progressão vertical:**
-- Aumento de vida.
+- Aumento de vida (corações — O5).
 - Aumento de dano.
-- Aumento de defesa.
 - Melhorias permanentes.
+
+*(Não existe atributo de defesa nem progressão de postura — O5.)*
 
 ## 8.3. Chefes opcionais
 
 **Status:** CONFIRMED
 
-Existirão chefes opcionais que concedem melhorias de vida e defesa.
+Existirão chefes opcionais que concedem melhorias permanentes de vida (corações — O5). Sem atributo de defesa.
 
 Esses chefes não serão obrigatórios para concluir a campanha.
 
@@ -830,7 +831,8 @@ As seguintes questões permanecem abertas e não devem ser tratadas como funcion
 | Distribuição narrativa detalhada dos sachês | OPEN | Alta |
 | Identidade dos dois chefes que protegem sachês | OPEN | Média |
 | Momento da revelação de Sabu | OPEN | Média |
-| Valores de postura e dano | OPEN | Alta |
+| Valores de vida (corações) e dano base | CONFIRMED (O5) — ver GAME_BALANCE.md 7 |
+| Dano residual em bloqueios imperfeitos | OPEN | Alta |
 | Regras de recuperação de postura | OPEN | Alta |
 | Regras de desbloqueio do fast travel | OPEN | Média |
 | Percentual definitivo de Kibble perdido | OPEN | Média |

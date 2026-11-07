@@ -25,14 +25,29 @@ Este documento define a estrutura dos dez reinos de Adventure Kitty. Nenhum rein
 | Reinos sem sachê | Não existem |
 | Reinos dominados pelo terror | 2, mais difíceis, sob controle do antagonista |
 | Chefes protetores | 2 chefes diferentes protegendo 2 sachês reunidos pelo antagonista — **servos leais a Ryco** (N22) |
-| Sachê final | 1 permanece com o antagonista no último reino |
+| Sachê final | 1 permanece com o antagonista no último reino (Fiordes de Skalheim) |
 | Inspiração cultural | Referências de países e regiões reais, sem representação literal |
-| Reino 1 | **Inspiração no Japão** (CONFIRMED pelo criador em 04/11/2026); nome OPEN |
-| Ordem da campanha | OPEN |
-| Nomes dos reinos | OPEN |
-| Inspirações culturais específicas (reinos 2–10) | OPEN |
 
-**Protótipo:** a aldeia inicial do Reino 1 (`scenes/world/village.tscn`) já reflete a temática japonesa com placeholders — torii, casas machiya, cerejeiras, lanternas de papel — e serve de spawn da campanha, com NPCs aldeões e inimigos no campo além das cercas.
+## 2.1. Nomes e ordem oficial de exploração (O25 — CONFIRMED, 06/11/2026)
+
+O país representa a **referência cultural** utilizada no desenvolvimento do reino; o **nome oficial** dentro de Zephyros é o da terceira coluna. Não traduzir, substituir ou modificar os nomes.
+
+| Ordem de visita | País de referência | Nome do reino em Zephyros |
+|---:|---|---|
+| 1 | Japão | Domínio de Kirigakure |
+| 2 | Austrália | As Terras de Ourobor |
+| 3 | Brasil | Selva de Brasa-Verde |
+| 4 | Marrocos | Oásis de Zuleida |
+| 5 | Chile | Cordilharia de Kazlora |
+| 6 | Egito | Sultanato de Khem-Amun |
+| 7 | Irlanda | Ilha de Elderglen |
+| 8 | Costa Rica | Mirante de Veridia |
+| 9 | Tailândia | Domínio de Phra-Siam |
+| 10 | Noruega | Fiordes de Skalheim |
+
+**OPEN (não criar sem aprovação do autor):** detalhes de arquitetura, clima, fauna, flora, culinária, costumes e habitantes de cada reino. A ordem de **produção** dos reinos permanece como proposta (§6/PR3) — a ordem confirmada acima é a de exploração na campanha.
+
+**Protótipo:** a aldeia inicial do Reino 1 (`scenes/world/village.tscn`) já refletia a temática japonesa com placeholders e foi **removida com o protótipo 2D** (ADR-012); o spawn 3D da campanha será projetado conforme LEVEL_DESIGN quando a fundação estiver validada.
 
 **Status: PROPOSED — estrutura híbrida de mundo**
 

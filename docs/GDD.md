@@ -297,7 +297,9 @@ A mecânica deverá considerar:
 
 **PROPOSTA:** ataques bloqueados podem causar pressão na postura de Neko, enquanto ataques não bloqueáveis exigem esquiva ou outra resposta específica.
 
-Os valores e comportamentos definitivos permanecem `OPEN`.
+**Confirmado (O5):** o bloqueio mantido consome **6** pontos de postura de Neko. O dano residual em bloqueios imperfeitos permanece `OPEN` — nenhuma porcentagem foi definida pelo autor.
+
+Os demais valores e comportamentos definitivos permanecem `OPEN`.
 
 ## 4.7. Parry
 
@@ -318,16 +320,19 @@ O sistema deverá considerar:
 
 É importante distinguir o bloqueio normal do parry e do parry perfeito.
 
+**Confirmado (O5):** o parry imperfeito consome **6** pontos de postura de Neko.
+
 ## 4.8. Parry perfeito
 
 <badge color="success">Regra confirmada</badge>
 
 **Status: CONFIRMED**
 
-O parry perfeito possui duas propriedades obrigatórias:
+O parry perfeito possui três propriedades obrigatórias:
 
 1. Não consome a postura de Neko.
-2. Reduz a postura do inimigo.
+2. **Não causa dano à vida de Neko** (O5).
+3. Reduz a postura do inimigo.
 
 A mecânica deve recompensar precisão.
 
@@ -459,6 +464,8 @@ O sistema deverá considerar:
 
 **Regra confirmada:** parry perfeito não consome a postura de Neko.
 
+**Confirmado (O5):** a postura máxima de Neko é **60**, fixa durante todo o jogo — sem progressão de postura e **sem atributo de defesa separado** (não haverá sistema de armaduras; a sobrevivência depende de vida, postura, parry e bloqueio).
+
 Os demais valores e regras permanecem `OPEN`.
 
 ## 5.3. Postura dos inimigos
@@ -505,9 +512,13 @@ Essas opções devem ser testadas em protótipo antes da definição final.
 
 ## 6.1. Vida
 
-Neko terá uma barra de vida.
+**Confirmado (O5):** a vida de Neko é medida em **corações**:
 
-O atributo poderá ser aumentado por melhorias permanentes.
+- Neko começa com **5 corações** — cada coração possui duas metades (10 meios-corações).
+- A vida máxima é de **20 corações** (40 meios-corações).
+- Melhorias permanentes: itens de **+1 coração completo** obtidos ao derrotar **minibosses** em áreas específicas — referência de funcionamento: sistema de melhorias de vida de Sekiro, com a diferença de que cada item concede um coração completo (estilo Heart Container).
+- Distribuição: **reinos 1–5, dois minibosses por reino** (ao chegar ao 5º reino, Neko terá 15 corações); **reinos 6–10, um miniboss por reino** (ao final, até os 20 corações máximos).
+- Não existem outros meios de aumentar a vida.
 
 A vida também deverá ser considerada no balanceamento de:
 - Inimigos.
@@ -596,6 +607,8 @@ Não deve ser apenas uma espada com valores diferentes.
 
 Neko poderá adquirir equipamentos.
 
+**Confirmado (O5):** não haverá sistema de armaduras nem equipamentos defensivos que alterem atributos — a sobrevivência é determinada por vida, postura, parry e bloqueio.
+
 Eles poderão ser:
 - Comprados em lojas.
 - Encontrados durante a exploração.
@@ -637,17 +650,16 @@ A progressão deverá incentivar exploração e descoberta.
 A progressão vertical melhora atributos já existentes.
 
 Inclui:
-- Aumento de vida.
+- Aumento de vida (corações — O5).
 - Aumento de dano.
-- Aumento de defesa.
 
-As melhorias deverão ser permanentes.
+As melhorias deverão ser permanentes. *(Não existe atributo de defesa nem progressão de postura — O5.)*
 
 ## 8.3. Melhorias por chefes opcionais
 
 **Status: CONFIRMED**
 
-Chefes opcionais concederão melhorias de vida e defesa.
+Chefes opcionais concederão melhorias permanentes de vida (corações — O5). Sem atributo de defesa.
 
 Essas recompensas deverão aumentar a capacidade de sobrevivência sem tornar os chefes obrigatórios.
 
@@ -667,9 +679,11 @@ Experiência (XP):
 Árvore de habilidades:
 
 - O jogo terá uma árvore de habilidades, que começa **bloqueada**.
-- Durante o **segundo reino visitado**, Neko conhece um personagem importante — que posteriormente será um dos novos sábios (CHARACTERS.md 5.1) — muito habilidoso no combate com espada.
+- Durante o **segundo reino visitado — As Terras de Ourobor (Austrália)** —, Neko conhece um personagem importante — que posteriormente será um dos novos sábios (CHARACTERS.md 5.1) — muito habilidoso no combate com espada.
 - Esse personagem ensina Neko a aprimorar suas técnicas de combate com espada; esse acontecimento **desbloqueia a árvore de habilidades**.
 - Neko já terá acumulado experiência desde o começo do jogo, mesmo antes do desbloqueio.
+
+A decisão de não criar objetos físicos de XP também considera simplicidade de implementação e otimização (N24).
 
 **OPEN:** quantidade de XP necessária para habilidades, fórmula de XP, níveis do jogador, quantidade de habilidades, categorias ou ramificações da árvore, custo de cada habilidade, interface da árvore, limite de nível, se o XP é utilizado exclusivamente na árvore, tipos de habilidades (passivas, ativas ou especiais).
 
@@ -1062,7 +1076,7 @@ Cada chefe deverá possuir:
 - História ou contexto.
 - Padrões próprios.
 - Ataques distintos.
-- Barra de vida.
+- Vida em corações com metades (O5).
 - Postura.
 - Telegraphs.
 - Fases, quando necessário.
@@ -1084,8 +1098,9 @@ Sua dificuldade deverá ser compatível com a progressão esperada do jogador.
 Existirão chefes opcionais.
 
 Recompensas:
-- Aumento de vida.
-- Aumento de defesa.
+- Aumento de vida (corações — O5).
+
+*(Sem atributo de defesa — O5.)*
 
 Não será necessário derrotar todos os chefes opcionais para concluir a campanha.
 
@@ -1235,7 +1250,7 @@ A interface não deverá ocupar espaço desnecessário nem prejudicar a leitura 
 **PROPOSTA**
 
 Elementos principais:
-- Barra de vida.
+- Vida de Neko em corações com metades (O5 — representação visual detalhada OPEN).
 - Barra de postura.
 - Indicador de Kibble.
 - Indicadores de recursos, se aprovados.
@@ -1652,14 +1667,14 @@ As seguintes decisões ainda precisam ser tomadas:
 
 ## Combate
 - Janela de parry perfeito.
-- Valores de dano.
-- Valores de postura.
+- Valores de dano e postura — base confirmada (O5: espada 10, inimigos fracos 30 HP, postura de Neko 60 fixa, parry imperfeito/bloqueio 6); demais valores em aberto.
 - Recuperação de postura.
 - Condições de quebra de postura.
 - Efeitos da quebra de postura.
 - Tipos de dano definitivos.
 - Funcionamento dos ataques à distância.
 - Sistema de cura.
+- Dano residual em bloqueios imperfeitos (OPEN — O5).
 
 ## Personagem
 - Velocidade de movimento.
