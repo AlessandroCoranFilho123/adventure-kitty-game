@@ -33,10 +33,13 @@ const PERFECT_PARRY_WINDOW: float = 0.15
 const PERFECT_PARRY_ENEMY_POSTURE_DAMAGE: float = 20.0
 const ENEMY_FLINCH_DURATION: float = 0.35
 
-## Esquiva e buffers de entrada
+## Esquiva/dash (G19 — Shift; 8 direções relativas à câmera; sem direção
+## = orientação atual; sem custo de postura; sem stamina). Valores
+## PROVISÓRIOS até balanceamento.
 const DODGE_DURATION: float = 0.30
 const DODGE_IFRAMES: float = 0.18
 const DODGE_COOLDOWN: float = 0.50
+const DODGE_IFRAME_GRACE: int = 2
 const INPUT_BUFFER_WINDOW: float = 0.15
 
 ## Estados de dano / postura quebrada — reforçados após playtest 04/11/2026
