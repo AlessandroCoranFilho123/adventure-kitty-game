@@ -944,7 +944,7 @@ O sistema deverá respeitar a progressão da campanha.
 
 Existirão dez reinos.
 
-Cada reino terá exatamente um sachê místico.
+Os dez sachês místicos distribuem-se conforme a estrutura narrativa (N25): seis recuperados em reinos comuns, dois protegidos por chefes subordinados nos dois reinos do terror e um com Ryco no reino final (Skalheim abriga dois).
 
 ## 12.2. Identidade dos reinos
 

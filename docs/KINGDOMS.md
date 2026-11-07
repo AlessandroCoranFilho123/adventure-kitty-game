@@ -20,7 +20,7 @@ Este documento define a estrutura dos dez reinos de Adventure Kitty. Nenhum rein
 | Regra | Definição |
 |---|---|
 | Quantidade de reinos | 10 |
-| Sachês místicos | 10, um por reino |
+| Sachês místicos | 10 no total, distribuídos conforme N25 (Skalheim abriga dois: do 2º chefe e de Ryco) |
 | Reinos com dois sachês | Não existem |
 | Reinos sem sachê | Não existem |
 | Reinos dominados pelo terror | 2 — os **dois últimos**: Domínio de Phra-Siam (9º) e Fiordes de Skalheim (10º), sob controle do antagonista (N25) |

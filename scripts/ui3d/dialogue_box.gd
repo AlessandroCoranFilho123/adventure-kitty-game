@@ -31,6 +31,7 @@ var _chars_tween: Tween
 func _ready() -> void:
 	visible = false
 	panel.visible = false
+	panel.theme = UiTheme.get_theme()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -55,6 +56,7 @@ func start(lines: Array) -> void:
 	_lines = lines
 	_index = -1
 	visible = true
+	panel.visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_next_line()
 

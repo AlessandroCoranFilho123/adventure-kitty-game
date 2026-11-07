@@ -91,7 +91,7 @@ func _make_slot_panel(slot: int) -> PanelContainer:
 	panel.add_child(vbox)
 	var header := Label.new()
 	header.text = "Slot %d" % (slot + 1)
-	header.add_theme_color_override("font_color", UiTheme.GOLD)
+	header.add_theme_color_override("font_color", UiTheme.WOOD_TITLE)
 	header.add_theme_font_size_override("font_size", 15)
 	vbox.add_child(header)
 	var body := Label.new()
@@ -102,7 +102,7 @@ func _make_slot_panel(slot: int) -> PanelContainer:
 		]
 	else:
 		body.text = "Vazio"
-		body.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
+		body.add_theme_color_override("font_color", UiTheme.WOOD_TEXT_DIM)
 	body.add_theme_font_size_override("font_size", 12)
 	vbox.add_child(body)
 

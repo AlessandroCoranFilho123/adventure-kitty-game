@@ -15,6 +15,32 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 
 # 2. Assets atuais
 
+## 2.0. Fontes de tipografia — Cinzel e Nunito Sans (OFL)
+
+**Origem:** Google Fonts (SIL Open Font License 1.1 — licenças OFL.txt incluídas em `assets/fontes/`). Integradas em 07/11/2026 via `UiTheme` (títulos em Cinzel Bold; textos em Nunito Sans Variable). Registro de licenças em THIRD_PARTY_LICENSES.md §4.1.
+
+| Arquivo | Uso |
+|---|---|
+| `assets/fontes/Cinzel/static/Cinzel-Bold.ttf` | Título do jogo, títulos de telas, cabeçalhos |
+| `assets/fontes/Cinzel,Nunito_Sans/Nunito_Sans/NunitoSans-VariableFont_wght.ttf` | Textos corridos, botões, diálogos, HUD |
+
+## 2.0.1. Sprites de interface — pacote de UI do criador (07/11/2026)
+
+**Origem:** fornecidos pelo criador. Integrados conforme a tabela; formatos RGBA com transparência, verificados visualmente.
+
+| Arquivo | Descrição | Uso |
+|---|---|---|
+| `assets/sprites/Kibble.png` (48×48) | Ícone pixel-art de petisco (moeda) | Contador de Kibble na HUD, canto inferior direito |
+| `assets/sprites/MenuButton.png` (1510×206) | Barra de madeira larga | Nine-patch dos botões de menu (tema Button) |
+| `assets/sprites/Container1.png` (281×292) | Painel de madeira arredondado | Nine-patch de painéis (pausa, inventário, resumo, diálogo, descrição) |
+| `assets/sprites/SquareMenuButton.png` (152×160) | Slot quadrado de madeira | Slots do inventário |
+| `assets/sprites/Selected.png` (32×32) | Colchetes de seleção | Indicador do slot selecionado no inventário |
+| `assets/sprites/MenuButton2.png` (378×160) | Barra de madeira menor | Barra de descrição do inventário |
+| `assets/sprites/RoundMenuButton.png` (362×160) | Botão pílula | Não utilizado — reservado (evita misturar formas de botão na mesma tela) |
+| `assets/sprites/Hotbar.png` (137×148) | Slot escuro (hotbar) | Não utilizado — reservado para hotbar/atalhos futuros |
+| `assets/sprites/Map.png` (224×224) | Pergaminho de mapa | Não utilizado — será integrado na tela de mapa (O14/G28) |
+| `assets/sprites/Setting menu.png` (256×144) | Molde de settings com texto "SETTINGS" pré-renderizado | Não utilizado — texto embutido em inglês em baixa resolução conflita com a tipografia própria |
+
 ## 2.1. Áudio — placeholders do protótipo
 
 **Origem:** gerados programaticamente por script Python (stdlib `wave`/`math`), 2026-11-04 (combate) e `tools/asset_generation/generate_cinematic_sfx.py`, 06/11/2026 (cinemática). Sem conteúdo de terceiros. Uso: apenas feedback provisório do protótipo; não são a identidade sonora final (direção musical OPEN — O18).

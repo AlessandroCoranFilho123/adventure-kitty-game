@@ -42,7 +42,7 @@ func _ready() -> void:
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 10)
 	panel.add_child(vbox)
-	vbox.add_child(UiTheme.make_title("Pausa", 26))
+	vbox.add_child(UiTheme.make_title("Pausa", 26, true))
 
 	_add_button(vbox, "Retomar", _resume)
 	_add_button(vbox, "Resumo", _open_summary)
@@ -51,7 +51,7 @@ func _ready() -> void:
 	_add_button(vbox, "Menu Principal", _go_menu)
 	_message = Label.new()
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_message.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
+	_message.add_theme_color_override("font_color", UiTheme.WOOD_TEXT_DIM)
 	_message.add_theme_font_size_override("font_size", 12)
 	vbox.add_child(_message)
 	_buttons_ready = true
