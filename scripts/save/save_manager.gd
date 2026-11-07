@@ -1,20 +1,41 @@
 extends Node
 
-## Persistência local do protótipo (TECHNICAL_DESIGN.md 13 — versão mínima).
-## Slots em user://saves/slot_N.json, com validação e versionamento.
-## Autoload registrado em project.godot (primeiro autoload do projeto — ver
-## ADR-009 para a justificativa da exceção).
+## Persistência local (TECHNICAL_DESIGN.md 13 — versão 2).
+## Slots em user://saves/slot_N.json, validação e versionamento.
+## Autoload registrado em project.godot (primeiro autoload — ADR-009).
 
-const SAVE_VERSION: int = 1
+const SAVE_VERSION: int = 2
 const SLOT_COUNT: int = 3
 const SAVE_DIR: String = "user://saves"
+
+const CHARACTER_NAME: String = "Neko"
+
+## Slot em uso na sessão atual (-1 = nenhum; definido por novo jogo/carga).
+var current_slot: int = -1
 
 ## Dados de um carregamento pendente (menu → cena de mundo).
 var pending_load: Dictionary = {}
 
+## Tempo de jogo da sessão atual, em segundos (contabilizado sempre que
+## o jogo roda; consolidado no slot ao salvar).
+var _session_seconds: float = 0.0
+## Tempo já gravado no slot carregado (base para o acúmulo).
+var _slot_base_seconds: float = 0.0
 
-func _ready() -> void:
-	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+
+func _process(delta: float) -> void:
+	_session_seconds += delta
+
+
+## Reinicia a contagem de sessão (novo jogo) ou parte do tempo gravado
+## (continuar). Chamado pelo fluxo de menu.
+func start_session(base_seconds: float = 0.0) -> void:
+	_slot_base_seconds = maxf(base_seconds, 0.0)
+	_session_seconds = 0.0
+
+
+func get_total_playtime() -> float:
+	return _slot_base_seconds + _session_seconds
 
 
 func _slot_path(slot: int) -> String:
@@ -27,9 +48,15 @@ func save_slot(slot: int, data: Dictionary) -> bool:
 	var payload := {
 		"save_version": SAVE_VERSION,
 		"saved_at": Time.get_datetime_string_from_system(false, true),
-		"location": str(data.get("location", "Desconhecido")),
+		"meta": {
+			"character": str(data.get("meta", {}).get("character", CHARACTER_NAME)),
+			"location": str(data.get("meta", {}).get("location", "Desconhecido")),
+			"progress": str(data.get("meta", {}).get("progress", "")),
+			"playtime_seconds": float(data.get("meta", {}).get("playtime_seconds", get_total_playtime())),
+		},
 		"player": data.get("player", {}),
 	}
+	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
 	var file := FileAccess.open(_slot_path(slot), FileAccess.WRITE)
 	if file == null:
 		push_error("SaveManager: falha ao abrir slot %d para escrita" % slot)
@@ -51,9 +78,25 @@ func load_slot(slot: int) -> Dictionary:
 		push_warning("SaveManager: slot %d corrompido ou inválido" % slot)
 		return {}
 	var data: Dictionary = parsed
-	if int(data.get("save_version", -1)) != SAVE_VERSION:
-		push_warning("SaveManager: slot %d com versão incompatível" % slot)
+	var version := int(data.get("save_version", -1))
+	if version > SAVE_VERSION:
+		push_warning("SaveManager: slot %d de versão mais nova (%d)" % [slot, version])
 		return {}
+	# v1 → v2: normaliza campos ausentes com padrões seguros.
+	if not data.has("meta"):
+		var player_v1: Dictionary = data.get("player", {})
+		data["meta"] = {
+			"character": CHARACTER_NAME,
+			"location": str(data.get("location", "Desconhecido")),
+			"progress": "",
+			"playtime_seconds": 0.0,
+		}
+		var health_v1: float = float(player_v1.get("health", 10.0))
+		player_v1["health"] = health_v1
+		player_v1["max_health"] = health_v1
+		player_v1["xp"] = 0.0
+		player_v1["pos"] = [float(player_v1.get("x", 0.0)), 0.4, float(player_v1.get("y", 8.0))]
+		data["player"] = player_v1
 	return data
 
 
@@ -68,8 +111,33 @@ func slot_info(slot: int) -> Dictionary:
 	var data := load_slot(slot)
 	if data.is_empty():
 		return {"exists": false}
+	var meta: Dictionary = data.get("meta", {})
+	var seconds := float(meta.get("playtime_seconds", 0.0))
+	var minutes := int(seconds) / 60
+	var hours := minutes / 60
 	return {
 		"exists": true,
+		"character": str(meta.get("character", "?")),
+		"location": str(meta.get("location", "?")),
+		"progress": str(meta.get("progress", "")),
+		"playtime": "%02d:%02d" % [hours, minutes % 60],
 		"saved_at": str(data.get("saved_at", "?")),
-		"location": str(data.get("location", "?")),
 	}
+
+
+func has_any_save() -> bool:
+	for slot in SLOT_COUNT:
+		if FileAccess.file_exists(_slot_path(slot)):
+			return true
+	return false
+
+
+func most_recent_slot() -> int:
+	var best := -1
+	var best_time := ""
+	for slot in SLOT_COUNT:
+		var info := slot_info(slot)
+		if info.get("exists", false) and (best == -1 or str(info["saved_at"]) > best_time):
+			best = slot
+			best_time = str(info["saved_at"])
+	return best

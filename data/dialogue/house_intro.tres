@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="DialogueSequence" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_sequence.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="1"]
+script = ExtResource("2")
+speaker = "Sabu"
+portrait = &""
+text = "Ah, você acordou. Bem-vindo à minha humilde casa — tome chá, vai. Ajuda a organizar as ideias."
+
+[sub_resource type="Resource" id="2"]
+script = ExtResource("2")
+speaker = "Neko"
+portrait = &""
+text = "Onde... onde eu estou? Isso não é o meu quintal!"
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("2")
+speaker = "Sabu"
+portrait = &""
+text = "Zephyros. Um mundo tão grande que até a curiosidade se perde nele."
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("2")
+speaker = "Neko"
+portrait = &""
+text = "Eu quero voltar para casa. Tem como?"
+
+[sub_resource type="Resource" id="5"]
+script = ExtResource("2")
+speaker = "Sabu"
+portrait = &""
+text = "Hm. Talvez haja um jeito — mas não será fácil, nem rápido."
+
+[sub_resource type="Resource" id="6"]
+script = ExtResource("2")
+speaker = "Sabu"
+portrait = &""
+text = "Os dez reinos guardam sachês místicos. Reunidos... realizam um desejo."
+
+[sub_resource type="Resource" id="7"]
+script = ExtResource("2")
+speaker = "Neko"
+portrait = &""
+text = "Então é isso. Eu reúno os dez e peço pra ir embora!"
+
+[sub_resource type="Resource" id="8"]
+script = ExtResource("2")
+speaker = "Sabu"
+portrait = &""
+text = "Animado, pelo menos, você tem de sobra. Amanhã, antes do sol nascer, começamos seu treinamento."
+
+[sub_resource type="Resource" id="9"]
+script = ExtResource("2")
+speaker = "Neko"
+portrait = &""
+text = "Combinado. E... obrigado, Sr. Sabu."
+
+[sub_resource type="Resource" id="10"]
+script = ExtResource("2")
+speaker = "Sabu"
+portrait = &""
+text = "Sr. Sabu, que nada. Me chame de Sabu — 'senhor' me faz parecer tão velho quanto sou."
+
+[resource]
+script = ExtResource("1")
+lines = [SubResource("1"), SubResource("2"), SubResource("3"), SubResource("4"), SubResource("5"), SubResource("6"), SubResource("7"), SubResource("8"), SubResource("9"), SubResource("10")]
