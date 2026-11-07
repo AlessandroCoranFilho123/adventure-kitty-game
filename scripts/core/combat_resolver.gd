@@ -63,8 +63,10 @@ static func apply_outcome(defender: Node, attacker: Node, attack: AttackData, ou
 			defender.posture.add_damage(CombatDefaults.PARRY_POSTURE_COST)
 			result["posture_damage_dealt"] = CombatDefaults.PARRY_POSTURE_COST
 		Outcome.BLOCK:
-			defender.posture.add_damage(attack.posture_damage)
-			result["posture_damage_dealt"] = attack.posture_damage
+			# Custo fixo confirmado (O5): bloquear consome 6 de postura,
+			# independentemente do ataque recebido.
+			defender.posture.add_damage(CombatDefaults.BLOCK_POSTURE_COST)
+			result["posture_damage_dealt"] = CombatDefaults.BLOCK_POSTURE_COST
 		Outcome.HIT:
 			defender.health.take_damage(attack.damage)
 			result["damage_dealt"] = attack.damage
