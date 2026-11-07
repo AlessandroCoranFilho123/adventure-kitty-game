@@ -10,7 +10,7 @@ extends Node3D
 ## Controles: E / Enter / clique aceleram o bloco atual; ESC pula tudo.
 ## Ao terminar (ou pular), transição para a arena do protótipo.
 
-const ARENA_SCENE: String = "res://scenes/prototype3d/arena_3d.tscn"
+const NEXT_SCENE: String = "res://scenes/world/house.tscn"
 
 const SFX_BELL := preload("res://assets/audio/sfx/cinematic/bell.wav")
 const SFX_BELL_DEEP := preload("res://assets/audio/sfx/cinematic/bell_deep.wav")
@@ -747,4 +747,4 @@ func _finish() -> void:
 	await _hold(1.0)
 	finished.emit()
 	if get_tree().current_scene == self:
-		get_tree().change_scene_to_file(ARENA_SCENE)
+		get_tree().change_scene_to_file(NEXT_SCENE)

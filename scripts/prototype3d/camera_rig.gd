@@ -27,9 +27,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		if lock_on != null and lock_on.has_target():
 			return # Enquadrado no alvo: mouse não orbita (ajuste fino futuro).
 		var motion := event as InputEventMouseMotion
-		rotation.y -= motion.relative.x * CombatDefaults.CAMERA_SENSITIVITY
+		var invert := -1.0 if GameSettings.get_invert_y() else 1.0
+		rotation.y -= motion.relative.x * CombatDefaults.CAMERA_SENSITIVITY * GameSettings.get_sensitivity()
 		_pitch = clampf(
-			_pitch - motion.relative.y * CombatDefaults.CAMERA_SENSITIVITY,
+			_pitch - motion.relative.y * CombatDefaults.CAMERA_SENSITIVITY * GameSettings.get_sensitivity() * invert,
 			CombatDefaults.CAMERA_PITCH_MIN, CombatDefaults.CAMERA_PITCH_MAX)
 		spring.rotation.x = _pitch
 

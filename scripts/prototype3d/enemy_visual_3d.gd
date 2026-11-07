@@ -48,6 +48,10 @@ func _ready() -> void:
 	eye_mat.albedo_color = Color(1.0, 0.85, 0.3)
 	for mesh in [$Root/Head/EyeL, $Root/Head/EyeR]:
 		(mesh as MeshInstance3D).material_override = eye_mat
+	# Garra com material próprio (o brilho do telegraph precisa dele).
+	var claw_mat := StandardMaterial3D.new()
+	claw_mat.albedo_color = Color(0.45, 0.2, 0.18)
+	claw.material_override = claw_mat
 	lock_marker.visible = false
 
 

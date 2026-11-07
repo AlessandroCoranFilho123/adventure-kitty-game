@@ -22,6 +22,9 @@ const ACTIONABLE_STATES: Array[State] = [State.IDLE, State.MOVING, State.BLOCKIN
 @onready var visual: PlayerVisual3D = $Visual
 @onready var sfx: SfxPlayer = $Sfx
 
+## Inventário do jogador (G9) — interface em InventoryUi, persistido nos saves.
+var inventory: Inventory
+
 var state: State = State.IDLE
 
 ## Experiência acumulada desde o início (N24) — a árvore de habilidades
@@ -48,6 +51,9 @@ func _ready() -> void:
 
 	health.died.connect(_on_died)
 	posture.posture_broken.connect(_on_posture_broken)
+	inventory = Inventory.new()
+	inventory.name = "Inventory"
+	add_child(inventory)
 
 	_current_attack = _build_basic_attack()
 	hitbox.attack = _current_attack
