@@ -2,7 +2,7 @@ class_name PauseMenu
 extends CanvasLayer
 
 ## Menu de pausa da arena: suspende a árvore e oferece Retomar, Resumo,
-## Salvar (no slot da sessão) e Menu Principal. Processa com a árvore
+## Salvar e Sair (G30) e Menu Principal. Processa com a árvore
 ## pausada (PROCESS_MODE_ALWAYS).
 
 signal resumed
@@ -14,6 +14,8 @@ var current_slot: int = -1
 
 var _root: Control
 var _message: Label
+var _save_exit_button: Button
+var _buttons_ready: bool = false
 
 
 func _ready() -> void:
@@ -44,14 +46,20 @@ func _ready() -> void:
 
 	_add_button(vbox, "Retomar", _resume)
 	_add_button(vbox, "Resumo", _open_summary)
-	var save_button := _add_button(vbox, "Salvar", _save)
-	save_button.disabled = current_slot < 0
+	_save_exit_button = _add_button(vbox, "Salvar e Sair", _save_and_exit)
+	_save_exit_button.disabled = current_slot < 0
 	_add_button(vbox, "Menu Principal", _go_menu)
 	_message = Label.new()
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_message.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
 	_message.add_theme_font_size_override("font_size", 12)
 	vbox.add_child(_message)
+	_buttons_ready = true
+
+
+func _refresh_save_button() -> void:
+	if _save_exit_button != null:
+		_save_exit_button.disabled = current_slot < 0
 
 
 func open(slot: int, save_data_callable: Callable) -> void:
@@ -61,6 +69,8 @@ func open(slot: int, save_data_callable: Callable) -> void:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_refresh_message()
+	if _buttons_ready:
+		_refresh_save_button()
 
 
 func _refresh_message() -> void:
@@ -89,13 +99,22 @@ func _open_summary() -> void:
 	summary_requested.emit()
 
 
-func _save() -> void:
+## Salvamento manual confirmado (G30): a única forma de salvar durante a
+## partida é Salvar e Sair — persiste, verifica a gravação e encerra a
+## sessão de volta ao menu principal.
+func _save_and_exit() -> void:
 	if current_slot < 0 or not collect_save_data.is_valid():
 		return
-	if SaveManager.save_slot(current_slot, collect_save_data.call()):
-		_message.text = "Jogo salvo no Slot %d." % (current_slot + 1)
-	else:
+	if not SaveManager.save_slot(current_slot, collect_save_data.call()):
 		_message.text = "Falha ao salvar."
+		return
+	if SaveManager.load_slot(current_slot).is_empty():
+		_message.text = "Falha na verificação do save."
+		return
+	_message.text = "Jogo salvo no Slot %d." % (current_slot + 1)
+	visible = false
+	get_tree().paused = false
+	menu_requested.emit()
 
 
 func _go_menu() -> void:
