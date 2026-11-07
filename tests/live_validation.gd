@@ -1,0 +1,308 @@
+extends Node
+
+## Validação ao vivo do Adventure Kitty: roda o jogo real (janela com
+## renderização), injeta input de verdade (ações e eventos de mouse),
+## verifica o estado do jogo em cada etapa da tabela de aceitação e
+## salva screenshots em build/captures/live/ para inspeção visual.
+## Execução: godot --path . res://tests/live_validation.tscn
+
+const SHOT_DIR := "build/captures/live"
+const MAX_WAIT: int = 900
+
+var report: Array[String] = []
+var failed: Array[String] = []
+var shot_index: int = 0
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	DirAccess.make_dir_recursive_absolute(SHOT_DIR)
+	_run()
+
+
+func _check(name: String, ok: bool, detail: String = "") -> void:
+	var line := "%s %s%s" % ["✓" if ok else "✗", name, (" — " + detail if detail != "" else "")]
+	report.append(line)
+	if not ok:
+		failed.append(name)
+	print(line)
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _shot(name: String) -> void:
+	shot_index += 1
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	img.save_png("%s/%02d_%s.png" % [SHOT_DIR, shot_index, name])
+	print("[shot] %02d_%s" % [shot_index, name])
+
+
+func _wait_until(pred: Callable, max_frames: int = MAX_WAIT) -> bool:
+	var waited := 0
+	while waited < max_frames:
+		if pred.call():
+			return true
+		await get_tree().process_frame
+		waited += 1
+	return pred.call()
+
+
+func _find_button(root: Node, text: String) -> Button:
+	var stack: Array[Node] = [root]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		if node is Button and (node as Button).text == text and (node as Button).is_visible_in_tree():
+			return node
+		for child in node.get_children():
+			stack.append(child)
+	return null
+
+
+func _find_by_instance(root: Node, sought: Variant) -> Node:
+	# `sought` é a classe (script) — ex.: chamada com InventoryUi direto.
+	var stack: Array[Node] = [root]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		if is_instance_valid(node) and is_instance_of(node, sought):
+			return node
+		for child in node.get_children():
+			stack.append(child)
+	return null
+
+
+func _action_event(action: String) -> InputEventAction:
+	var ev := InputEventAction.new()
+	ev.action = action
+	ev.pressed = true
+	return ev
+
+
+func _nearest_enemy(player: Player3D) -> Enemy3D:
+	var best: Enemy3D = null
+	var best_d := INF
+	for node in get_tree().get_nodes_in_group("enemies"):
+		var enemy := node as Enemy3D
+		if enemy == null or not enemy.is_lockable():
+			continue
+		var d: float = enemy.global_position.distance_to(player.global_position)
+		if d < best_d:
+			best_d = d
+			best = enemy
+	return best
+
+
+func _run() -> void:
+	await get_tree().process_frame
+	print("=== Adventure Kitty — Validação ao vivo (input real + screenshots) ===")
+
+	# Slots user:// contêm apenas dados de execuções automatizadas — limpar
+	# para o fluxo ser determinístico.
+	for slot in SaveManager.SLOT_COUNT:
+		SaveManager.delete_slot(slot)
+
+	# 1. Menu principal.
+	var menu: Node = (load("res://scenes/ui3d/main_menu.tscn") as PackedScene).instantiate()
+	get_tree().root.add_child(menu)
+	await _frames(3)
+	get_tree().current_scene = menu
+	_check("menu inicial aparece", get_tree().current_scene == menu)
+	_check("botão Continuar desabilitado sem save", _find_button(menu, "Continuar").disabled)
+	await _shot("menu")
+
+	# 2. Novo Jogo → slots → slot 1.
+	(_find_button(menu, "Novo Jogo") as Button).pressed.emit()
+	await _frames(3)
+	var slots := _find_by_instance(get_tree().root, SaveSlotsUi)
+	_check("tela de slots abre", slots != null)
+	await _shot("slots")
+	var slot_button := _find_button(slots, "Iniciar novo jogo neste slot")
+	_check("botão de novo jogo no slot 1", slot_button != null)
+	SaveManager.current_slot = 0
+	SaveManager.start_session(0.0)
+	SaveManager.pending_load = {}
+	if slot_button != null:
+		slot_button.pressed.emit()
+	var is_cutscene := func() -> bool: return get_tree().current_scene is OpeningCutscene3D
+	_check("cutscene assume após escolher slot", await _wait_until(is_cutscene, 300))
+	await _frames(10)
+	await _shot("cutscene")
+
+	# 3. Pular a cutscene com ESC (input real de evento).
+	var skip := InputEventAction.new()
+	skip.action = "ui_cancel"
+	skip.pressed = true
+	Input.parse_input_event(skip)
+	var is_house := func() -> bool:
+		return get_tree().current_scene != null \
+			and get_tree().current_scene.scene_file_path == "res://scenes/world/house.tscn"
+	_check("casa assume após pular a cutscene", await _wait_until(is_house, 300))
+	await _frames(100)
+	await _shot("casa")
+	var house := get_tree().current_scene
+	_check("Sabu presente na casa", house.get_node_or_null("Sabu") != null)
+	_check("Neko presente na casa", house.get_node_or_null("Neko") != null)
+
+	# 4. Diálogo: avança com E (interact) — input real de evento.
+	var dialogue := house.get_node_or_null("DialogueBox") as DialogueBox
+	var dlg_open := func() -> bool: return dialogue != null and dialogue.visible
+	_check("diálogo começa", await _wait_until(dlg_open, 300))
+	await _shot("dialogo")
+	var taps := 0
+	while dialogue != null and dialogue.visible and taps < 80:
+		var ev := InputEventAction.new()
+		ev.action = "interact"
+		ev.pressed = true
+		Input.parse_input_event(ev)
+		await _frames(25)
+		var up := InputEventAction.new()
+		up.action = "interact"
+		up.pressed = false
+		Input.parse_input_event(up)
+		await _frames(10)
+		taps += 1
+	_check("diálogo avança com E até o fim", dialogue == null or not dialogue.visible,
+			"%d toques" % taps)
+	await _shot("dialogo_fim")
+
+	# 5. Arena assume.
+	var is_arena := func() -> bool:
+		return get_tree().current_scene != null \
+			and get_tree().current_scene.scene_file_path == "res://scenes/prototype3d/arena_3d.tscn"
+	_check("arena assume após a casa", await _wait_until(is_arena, 300))
+	await _frames(5)
+	var arena := get_tree().current_scene
+	var player := arena.get_node("Player") as Player3D
+	_check("jogador ativo na arena", player != null)
+	await _shot("arena_inicio")
+
+	# 6. Movimento (WASD — input real via action press).
+	var start := player.global_position
+	Input.action_press("move_up")
+	for i in 25:
+		await get_tree().physics_frame
+	Input.action_release("move_up")
+	var moved := player.global_position - start
+	_check("movimento WASD desloca Neko", moved.length() > 1.0, "%.2f m" % moved.length())
+	await _shot("movimento")
+
+	# 7. Câmera com mouse (delta real sintetizado).
+	var yaw_before := player.camera_rig.rotation.y
+	var mouse_ev := InputEventMouseMotion.new()
+	mouse_ev.relative = Vector2(120, 0)
+	Input.parse_input_event(mouse_ev)
+	await _frames(3)
+	_check("mouse gira a câmera", absf(player.camera_rig.rotation.y - yaw_before) > 0.05)
+	await _shot("camera")
+
+	# 8. Ataque: aproxima do inimigo mais próximo e ataca com o botão do mouse.
+	var target := _nearest_enemy(player)
+	_check("inimigo próximo disponível", target != null)
+	if target != null:
+		player.global_position = target.global_position + Vector3(0, 0.4, 2.0)
+		var to_target := target.global_position - player.global_position
+		player.rotation.y = atan2(-to_target.x, -to_target.z)
+		await _frames(2)
+		var enemy_hp := target.health.current_health
+		Input.action_press("attack")
+		await _frames(3)
+		Input.action_release("attack")
+		await get_tree().create_timer(0.5).timeout
+		_check("ataque (botão esquerdo) acerta o inimigo",
+				target.health.current_health < enemy_hp or target.state == Enemy3D.State.DEAD)
+		await _shot("ataque")
+
+	# 9. Lock-on (Q).
+	Input.action_press("lock_on")
+	await _frames(2)
+	Input.action_release("lock_on")
+	_check("lock-on adquire alvo (Q)", player.lock_on.has_target())
+	await _shot("lockon")
+
+	# 10. Defesa segurada (botão direito): entra em BLOCKING; longe dos
+	# inimigos, não consome postura.
+	player.global_position = Vector3(-20, 0.4, -20)
+	player.camera_rig.global_position = player.global_position + Vector3(0, 1.5, 0)
+	await _frames(3)
+	Input.action_press("block")
+	await _frames(30)
+	_check("defesa segurada entra em BLOCKING",
+			player.get_defense_state() == CombatResolver.DefenseState.BLOCKING)
+	_check("defesa sem ataques não consome postura", player.posture.current_posture <= 0.001)
+	Input.action_release("block")
+	await _frames(5)
+
+	# 11. Esquiva/dash (Shift): deslocamento + i-frames + cooldown.
+	start = player.global_position
+	Input.action_press("dodge")
+	await _frames(2)
+	await _frames(2)
+	Input.action_release("dodge")
+	_check("esquiva entra em DODGING", player.state == Player3D.State.DODGING)
+	_check("i-frames ativos na esquiva", player.is_invulnerable())
+	await _shot("esquiva")
+	for i in 20:
+		await get_tree().physics_frame
+	var dodge_moved := player.global_position - start
+	_check("esquiva desloca Neko", dodge_moved.length() > 1.0, "%.2f m" % dodge_moved.length())
+	var second := player.global_position
+	Input.action_press("dodge")
+	await _frames(2)
+	Input.action_release("dodge")
+	_check("cooldown impede esquiva imediata",
+			player.global_position.distance_to(second) < 0.3 or player.state != Player3D.State.DODGING)
+	Input.action_release("dodge")
+
+	# 12. Inventário (R): abre, pausa, fecha.
+	Input.parse_input_event(_action_event("open_inventory"))
+	await _frames(3)
+	var inv := _find_by_instance(get_tree().root, InventoryUi)
+	_check("inventário abre com R", inv != null and inv.visible)
+	_check("jogo pausado com inventário aberto", get_tree().paused)
+	await _shot("inventario")
+	if inv != null and inv.visible:
+		inv.close()
+		await _frames(3)
+	_check("inventário fecha e despausa", not get_tree().paused)
+
+	# 13. Resumo (Tab).
+	Input.parse_input_event(_action_event("open_summary"))
+	await _frames(3)
+	var summary := _find_by_instance(get_tree().root, SummaryUi)
+	_check("resumo abre com Tab", summary != null and summary.visible)
+	_check("resumo pausa o jogo", get_tree().paused)
+	await _shot("resumo")
+	if summary != null and summary.visible:
+		Input.parse_input_event(_action_event("open_summary"))
+		await _frames(3)
+	_check("resumo fecha e despausa", summary == null or not summary.visible)
+	_check("jogo despausado após o resumo", not get_tree().paused)
+
+	# 14. Pausa (Esc) + Salvar e Sair.
+	var pause := _find_by_instance(get_tree().root, PauseMenu)
+	Input.parse_input_event(_action_event("ui_cancel"))
+	await _frames(3)
+	_check("pausa abre com Esc", pause != null and pause.visible)
+	await _shot("pausa")
+	var save_exit := _find_button(pause, "Salvar e Sair")
+	_check("Salvar e Sair presente e habilitado", save_exit != null and not save_exit.disabled)
+	if save_exit != null:
+		save_exit.pressed.emit()
+	var is_menu := func() -> bool:
+		return get_tree().current_scene != null \
+			and get_tree().current_scene.scene_file_path == "res://scenes/ui3d/main_menu.tscn"
+	_check("Salvar e Sair volta ao menu com o jogo salvo", await _wait_until(is_menu, 300))
+	var saved := SaveManager.slot_info(SaveManager.current_slot)
+	_check("save persistido no slot da sessão", saved.get("exists", false))
+	await _shot("menu_salvo")
+
+	# Relatório.
+	print("=== RELATÓRIO DA VALIDAÇÃO AO VIVO ===")
+	for line in report:
+		print(line)
+	print("RESULTADO: %d ok, %d falha(s)" % [report.size() - failed.size(), failed.size()])
+	await _frames(5)
+	get_tree().quit(0 if failed.is_empty() else 1)
