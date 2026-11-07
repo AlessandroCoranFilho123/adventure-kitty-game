@@ -74,6 +74,7 @@ Potencial extraordinário:
 Destino:
 - É escolhido pelo destino como um dos dez novos sábios após a morte de Sabu (NARRATIVE.md 3.8).
 - Abre mão do desejo de voltar para Sorypez e decide permanecer em Zephyros (NARRATIVE.md 3.10).
+- Poderá visitar Sorypez quando quiser após o final — um dos novos sábios herdou o poder dos portais e concorda em abrir um portal quando solicitado (N18).
 
 # 3. Sabu — guia e último ancião
 
@@ -186,7 +187,7 @@ Propostas concretas para essas dimensões devem ser apresentadas ao criador ante
 - No arco final, reúnem-se com Neko e ajudam a reunir os dez sachês.
 - Após a morte de Sabu, são escolhidos pelo destino para ocupar as nove posições restantes, ao lado de Neko (NARRATIVE.md 3.8).
 
-Exemplos ilustrativos mencionados pelo autor (sem atribuir a personagens ou reinos específicos): um excepcionalmente habilidoso com arco; um especialista em combate com espada que ensina Neko a aprimorar suas técnicas — este último é o personagem do **segundo reino visitado** que desbloqueia a árvore de habilidades (GDD.md 8.4).
+Exemplos ilustrativos mencionados pelo autor (sem atribuir a personagens ou reinos específicos): um excepcionalmente habilidoso com arco; um especialista em combate com espada que ensina Neko a aprimorar suas técnicas — este último é o personagem do **segundo reino visitado, As Terras de Ourobor (Austrália)**, que desbloqueia a árvore de habilidades (GDD.md 8.4).
 
 **OPEN:** nomes, espécies, profissões, aparências, habilidades e histórias individuais; qual personagem ocupará qual posição.
 

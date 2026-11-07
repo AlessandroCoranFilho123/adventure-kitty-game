@@ -195,7 +195,7 @@ Ela deverá validar não apenas o combate, mas também a integração entre narr
 
 ### Interface
 - HUD.
-- Barra de vida.
+- Vida em corações com metades (O5).
 - Barra de postura.
 - Inventário básico.
 - Interface de interação.
@@ -319,9 +319,10 @@ Progressão horizontal:
 - Acesso a novas áreas.
 
 Progressão vertical:
-- Aumento de vida.
+- Aumento de vida (corações — O5).
 - Aumento de dano.
-- Aumento de defesa.
+
+*(Sem atributo de defesa nem progressão de postura — O5.)*
 
 ## 6.6. Economia
 
@@ -375,7 +376,7 @@ Consumíveis também não fazem parte do escopo confirmado.
 - Chefes dos dois reinos dominados pelo terror.
 - Antagonista como confronto final.
 
-Chefes opcionais concederão melhorias permanentes de vida e defesa.
+Chefes opcionais concederão melhorias permanentes de vida (corações — O5). Sem atributo de defesa.
 
 A campanha deverá ser concluível sem derrotar todos os chefes opcionais.
 

@@ -51,7 +51,7 @@ Este documento define os requisitos de interface de Adventure Kitty. Os layouts 
 
 Elementos principais:
 
-- Barra de vida de Neko.
+- Vida de Neko representada em **corações com metades** (O5) — representação visual detalhada OPEN.
 - Barra de postura de Neko.
 - Indicador de Kibble.
 - Barra de postura de inimigos/chefes durante confrontos (formato a definir).
