@@ -60,7 +60,19 @@ Cada área deve considerar:
 - Não estabelecer distância fixa entre checkpoints sem analisar o ritmo de cada área.
 - A morte também implica perda de ~5% de Kibble (GAME_BALANCE.md); a frequência de checkpoints e essa penalidade devem ser avaliadas em conjunto para não gerar frustração composta.
 
-**Status: OPEN** — tipo visual do checkpoint, regras de ativação e de cura associada (depende do sistema de cura, indefinido).
+**Status: CONFIRMED — sistema (G25/G27, 07/11/2026)**
+
+Os checkpoints são **pontos de descanso** — o mesmo sistema dos pontos de fast travel:
+- Primeira interação com **E**: desbloqueia o ponto e o integra à rede de fast travel.
+- Ao descansar: vida restaurada, **cargas do item de cura restauradas**, **progresso salvo automaticamente**.
+- **Inimigos comuns reaparecem**; inimigos especiais e chefes derrotados permanecem derrotados.
+- Tipo visual do ponto: OPEN.
+
+## 4.1. Exploração e backtracking (G28/G32/N26)
+
+- Exploração vertical **moderada** (pulo, escalada e natação confirmados como movimentos — ainda não implementados no protótipo).
+- **Áreas secretas contam obrigatoriamente** para a porcentagem de exploração (categorias separadas — G28).
+- **Backtracking** existe antes da entrada nos dois últimos reinos (Phra-Siam e Skalheim), nos quais Neko precisa estar mais forte (N26).
 
 # 5. Mapas e exploração
 

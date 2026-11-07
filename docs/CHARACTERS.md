@@ -29,6 +29,7 @@ Cada ficha separa fatos confirmados, informações em aberto e propostas pendent
 | Arma principal | Espada |
 | Arma futura possível | Machado (PROPOSED) |
 | Origem | Seu próprio quintal, no mundo de **Sorypez** (N9) |
+| Escala | Aproximadamente **1,80 m** de altura; proporções essencialmente humanas com características de gato antropomórfico (G14) |
 | Objetivo inicial | Retornar para casa |
 | Objetivo durante a campanha | Reunir os dez sachês místicos |
 | Potencial | Extraordinário, ainda não despertado; percebido por Sabu |
@@ -96,7 +97,8 @@ Destino:
 | Limitações | Abrir os portais necessários para procurar e recuperar os sachês seria suficiente para matá-lo; a maioria dos sachês está protegida por chefes que ele não tem energia para derrotar (N20) |
 | Personalidade | Senhor reservado; possui senso de humor; extremamente inteligente e cuidadoso; cuida de Neko como uma figura paterna ou de avô; mentor de Neko |
 | Participação | Ensina as mecânicas iniciais no primeiro reino; aparece nos tutoriais por meio de pop-ups ilustrados com sua representação visual; não acompanha Neko continuamente nos dez reinos; reaparece em momentos importantes para transmitir informações ou orientações |
-| Arco final | Ajuda Neko durante o arco final utilizando o restante de seu poder; sacrifica a própria vida para proteger Neko, **antes do confronto contra Ryco** (N19) |
+| Arco final | Ajuda Neko durante o arco final utilizando o restante de seu poder; **usa todo o poder restante abrindo um portal em uma situação na qual sabe que morrerá**, sacrificando a vida para proteger Neko — **Neko presencia diretamente** — antes do confronto contra Ryco (N19/N29); a apresentação é uma cena cinematográfica mais longa com diálogo entre os dois |
+| Revelações | No fim do arco de As Terras de Ourobor (2º reino), após Neko conversar com um amigo e questioná-lo, Sabu revela: **ele próprio é um sábio** e **foi responsável pelo teletransporte de Neko** (N28) |
 
 ## 3.2. Segredos mantidos de Neko
 
@@ -137,6 +139,8 @@ Sabu inicialmente esconde **de Neko** (o jogador pode saber destes fatos pela cu
 | Posse final | Mantém o terceiro sachê consigo no último reino |
 | Personalidade | Frio e arrogante; gosta de intimidar seus inimigos; subestima Neko; sente prazer em demonstrar sua superioridade |
 | Seguidores | Possui seguidores; os dois chefes que protegem os sachês nos reinos dominados pelo terror são **servos leais a ele** (N22) |
+| Posse | Controla um dos dez sachês (guardado consigo em Skalheim) e comanda os dois subordinados que protegem os outros dois (N25) |
+| Resistência | Após a morte de Sabu, **resiste à transferência mágica** do seu sachê para o novo sábio da posição — a resistência impede a entrega do objeto, não cancela a sucessão (N30) |
 | Conhecimento | Sabe da existência de Zephyros e Sorypez; sabe que a humanidade existe nos dois mundos; descobriu o outro mundo conversando com um antigo sábio da geração de Sabu (já morto, sem o poder dos portais), em uma época em que ainda fingia ser uma pessoa do bem (N21) |
 | Objetivo espacial | Destruir Zephyros e, depois, partir para Sorypez — que não possui sábios (N21) |
 | Apresentação inicial | Parcial e misteriosa — não explicar história, motivação ou personalidade completas na abertura (OPENING_CUTSCENE.md, CENA 6) |
@@ -193,13 +197,18 @@ Exemplos ilustrativos mencionados pelo autor (sem atribuir a personagens ou rein
 
 # 6. Chefes dos reinos dominados pelo terror
 
-**Status: OPEN**
+**Status: CONFIRMED — espécie/aparência de referência e função (N27); detalhes individuais OPEN**
 
-- São dois chefes diferentes, cada um protegendo um sachê reunido pelo antagonista.
-- Atuam em dois reinos distintos, mais difíceis e dominados pelo terror.
-- São **servos leais a Ryco** (N22).
-- Neko precisa derrotá-los para recuperar os sachês.
-- Identidade, aparência, padrões de combate e relação com o antagonista: indefinidos.
+| Chefe | Aparência de referência | Reino |
+|---|---|---|
+| Primeiro chefe | Cachorro semelhante a um **pitbull preto** | Domínio de Phra-Siam (9º) |
+| Segundo chefe | Cachorro semelhante a um **pinscher marrom-claro** | Fiordes de Skalheim (10º) |
+
+- São animais antropomórficos caninos, **subordinados diretamente a Ryco**.
+- Cada um protege um sachê; Neko precisa derrotá-los para recuperar os sachês.
+- Não possuem relação narrativa relevante entre si; ambos são chefes importantes, com apresentação e desenvolvimento narrativo próprios.
+
+**OPEN:** nomes, personalidade, história, poderes, armas e motivações individuais; padrões de combate.
 
 # 7. NPCs
 

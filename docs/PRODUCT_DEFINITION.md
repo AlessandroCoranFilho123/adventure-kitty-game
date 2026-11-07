@@ -448,6 +448,7 @@ A progressão será dividida em duas categorias.
 - Aumento de vida (corações — O5).
 - Aumento de dano.
 - Melhorias permanentes.
+- **XP aumenta o nível de Neko; level-up concede pontos de habilidade** (G22), usados na árvore de habilidades (técnicas de espada, postura, movimentação, habilidades especiais — G24).
 
 *(Não existe atributo de defesa nem progressão de postura — O5.)*
 
@@ -516,11 +517,9 @@ O mapa deverá possuir uma opção para exibir a porcentagem de exploração.
 
 **Status:** CONFIRMED
 
-Os checkpoints serão frequentes.
+Os checkpoints são **pontos de descanso** — o mesmo sistema dos pontos de fast travel (G25/G27): desbloqueio com E; descansar restaura vida e cargas da cura, salva automaticamente, e inimigos comuns reaparecem (especiais e chefes permanecem derrotados).
 
-Ao morrer, Neko perderá uma pequena porcentagem do Kibble acumulado, inicialmente estimada em 5%.
-
-O percentual definitivo dependerá do balanceamento.
+Ao morrer, Neko perde **exatamente 5% do Kibble total carregado** (G23).
 
 Não existe decisão de perda de armas, equipamentos, melhorias permanentes ou sachês.
 
@@ -536,13 +535,11 @@ As condições específicas de desbloqueio dos pontos de viagem ainda precisam s
 
 ## 8.9. Cura
 
-**Status:** OPEN
+**Status:** CONFIRMED — sistema (G18, 07/11/2026)
 
-O sistema de cura ainda não foi definido.
+A cura utiliza um **item principal com cargas limitadas** (referência funcional: cabaça de Sekiro): utilizações limitadas; cargas restauradas nos pontos de descanso; uso em combate com animação e vulnerabilidade.
 
-Não considerar consumíveis, regeneração ou cura por checkpoints como funcionalidades confirmadas.
-
-A escolha deverá considerar o equilíbrio entre combate, dificuldade, exploração e checkpoints.
+**OPEN:** nome, aparência, quantidade de cargas e vida restaurada.
 
 ---
 

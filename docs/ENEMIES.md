@@ -117,6 +117,12 @@ Definição funcional (valores provisórios em GAME_BALANCE.md):
 - Reação a: ataque básico, bloqueio, parry, parry perfeito e esquiva de Neko.
 - Morte com recompensa de teste (verificação de recompensa única).
 
+## 8.2. Chefes subordinados e regras de persistência (07/11/2026 — N25/N27)
+
+- Os dois chefes dos reinos do terror são **animais antropomórficos caninos subordinados a Ryco**: pitbull preto (Phra-Siam) e pinscher marrom-claro (Skalheim). Cada um protege um sachê.
+- **Persistência:** inimigos comuns reaparecem nos pontos de descanso; inimigos especiais e chefes derrotados **permanecem derrotados** (G25).
+- Ao derrotar qualquer inimigo, o dano acumulado na postura de Neko é **reduzido em 50%** (G16).
+
 # 9. Catálogo
 
 O catálogo de inimigos (por reino) será construído durante a produção de conteúdo, com fichas por inimigo contendo os atributos da seção 3. Nenhum inimigo definitivo foi criado.

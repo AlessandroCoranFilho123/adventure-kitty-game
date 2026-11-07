@@ -63,7 +63,25 @@ Este documento define as regras de itens de Adventure Kitty. O catálogo de iten
 - Desbloqueiam a visualização da área correspondente na interface do mapa.
 - Não são necessários para explorar (LEVEL_DESIGN.md).
 
-# 4. Categorias propostas
+## 3.5. Item principal de cura
+
+**Status: CONFIRMED — sistema (G18, 07/11/2026)**
+
+- Item principal de cura com **cargas limitadas** (referência funcional: cabaça de Sekiro).
+- Cargas restauradas nos pontos de descanso; uso em combate com animação e vulnerabilidade.
+- Categoria: **Acessórios**. Nome, aparência, cargas e vida restaurada: OPEN.
+
+# 4. Categorias confirmadas (G21, 07/11/2026)
+
+**Status: CONFIRMED**
+
+- **Armas:** espadas (alteram o dano de Neko).
+- **Ferramentas:** arco (ataque à distância — G20) e futuras ferramentas de combate aprovadas; uso ilimitado com recarga alta.
+- **Acessórios:** item principal de cura.
+- **Itens:** objetos de missão, colecionáveis e demais itens.
+- Inventário **sem limite de slots**, uma entrada por item; sem armaduras e sem atributo de defesa (O5).
+
+A organização visual pode usar grades, categorias e filtros. A lista anterior permanece como histórico:
 
 **Status: PROPOSED**
 
