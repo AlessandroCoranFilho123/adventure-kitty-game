@@ -20,6 +20,8 @@ func _check(failures: Array[String], test_name: String, condition: bool) -> void
 func _run() -> void:
 	print("=== Adventure Kitty — Smoke test de fluxo (menu/saves/casa/inimigos) ===")
 	var failures: Array[String] = []
+	# L0/AK-036: a suíte usa diretório próprio; o save real fica intacto.
+	SaveManager.save_dir = "user://test_saves"
 
 	# 1. Menu principal carrega com os botões esperados.
 	var menu_scene: PackedScene = load("res://scenes/ui3d/main_menu.tscn")
