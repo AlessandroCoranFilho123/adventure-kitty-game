@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdqc8xqf8wg81"
-path="res://.godot/imported/SquareMenuButton.png-3550171b18f678361d4ca6153db5d039.ctex"
+path="res://.godot/imported/SquareMenuButton.png-95a91bc758a1a2d74aa757495d55e29e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/SquareMenuButton.png"
-dest_files=["res://.godot/imported/SquareMenuButton.png-3550171b18f678361d4ca6153db5d039.ctex"]
+source_file="res://assets/sprites/SquareMenuButton.png"
+dest_files=["res://.godot/imported/SquareMenuButton.png-95a91bc758a1a2d74aa757495d55e29e.ctex"]
 
 [params]
 

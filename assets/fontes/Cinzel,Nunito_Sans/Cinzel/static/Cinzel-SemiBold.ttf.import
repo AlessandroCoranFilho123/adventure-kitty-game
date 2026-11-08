@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://b7yxiyyeu1h6e"
-path="res://.godot/imported/Cinzel-SemiBold.ttf-56ca8bdfbc2ea2916d2666c2f9d782f2.fontdata"
+path="res://.godot/imported/Cinzel-SemiBold.ttf-472b1bbdd88d60b021e1a91bde13bc0d.fontdata"
 
 [deps]
 
-source_file="res://assets/Fontes/Cinzel,Nunito_Sans/Cinzel/static/Cinzel-SemiBold.ttf"
-dest_files=["res://.godot/imported/Cinzel-SemiBold.ttf-56ca8bdfbc2ea2916d2666c2f9d782f2.fontdata"]
+source_file="res://assets/fontes/Cinzel,Nunito_Sans/Cinzel/static/Cinzel-SemiBold.ttf"
+dest_files=["res://.godot/imported/Cinzel-SemiBold.ttf-472b1bbdd88d60b021e1a91bde13bc0d.fontdata"]
 
 [params]
 

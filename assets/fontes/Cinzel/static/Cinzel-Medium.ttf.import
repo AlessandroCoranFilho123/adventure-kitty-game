@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://boixurmurkf16"
-path="res://.godot/imported/Cinzel-Medium.ttf-2e8f2c13668f3b5fa58d83c8ac365761.fontdata"
+path="res://.godot/imported/Cinzel-Medium.ttf-36a89c2056c1ba4f679b01076481012f.fontdata"
 
 [deps]
 
-source_file="res://assets/Fontes/Cinzel/static/Cinzel-Medium.ttf"
-dest_files=["res://.godot/imported/Cinzel-Medium.ttf-2e8f2c13668f3b5fa58d83c8ac365761.fontdata"]
+source_file="res://assets/fontes/Cinzel/static/Cinzel-Medium.ttf"
+dest_files=["res://.godot/imported/Cinzel-Medium.ttf-36a89c2056c1ba4f679b01076481012f.fontdata"]
 
 [params]
 

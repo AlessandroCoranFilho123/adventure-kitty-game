@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://4ycqmw1rebxa"
-path="res://.godot/imported/Cinzel-ExtraBold.ttf-e3d182d263a8f8047f80ba8fefa86543.fontdata"
+path="res://.godot/imported/Cinzel-ExtraBold.ttf-0cb674168033a5e6b83ee84e6c2c3c52.fontdata"
 
 [deps]
 
-source_file="res://assets/Fontes/Cinzel/static/Cinzel-ExtraBold.ttf"
-dest_files=["res://.godot/imported/Cinzel-ExtraBold.ttf-e3d182d263a8f8047f80ba8fefa86543.fontdata"]
+source_file="res://assets/fontes/Cinzel/static/Cinzel-ExtraBold.ttf"
+dest_files=["res://.godot/imported/Cinzel-ExtraBold.ttf-0cb674168033a5e6b83ee84e6c2c3c52.fontdata"]
 
 [params]
 

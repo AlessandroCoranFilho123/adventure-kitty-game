@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://dcflsa6jwesfg"
-path="res://.godot/imported/Cinzel-Black.ttf-c529eb98413e7a75788277e7370f78b9.fontdata"
+path="res://.godot/imported/Cinzel-Black.ttf-34ee8ba46cf62eb9c9d7f4f4fd859239.fontdata"
 
 [deps]
 
-source_file="res://assets/Fontes/Cinzel/static/Cinzel-Black.ttf"
-dest_files=["res://.godot/imported/Cinzel-Black.ttf-c529eb98413e7a75788277e7370f78b9.fontdata"]
+source_file="res://assets/fontes/Cinzel/static/Cinzel-Black.ttf"
+dest_files=["res://.godot/imported/Cinzel-Black.ttf-34ee8ba46cf62eb9c9d7f4f4fd859239.fontdata"]
 
 [params]
 

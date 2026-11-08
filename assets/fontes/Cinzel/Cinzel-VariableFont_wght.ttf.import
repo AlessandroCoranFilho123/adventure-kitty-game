@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://c3t8yka7bx4pl"
-path="res://.godot/imported/Cinzel-VariableFont_wght.ttf-cb0a246f803a7c92c89555c6b4dba1b9.fontdata"
+path="res://.godot/imported/Cinzel-VariableFont_wght.ttf-8a3d856b425c8d8a5b2040b3a8bebdf6.fontdata"
 
 [deps]
 
-source_file="res://assets/Fontes/Cinzel/Cinzel-VariableFont_wght.ttf"
-dest_files=["res://.godot/imported/Cinzel-VariableFont_wght.ttf-cb0a246f803a7c92c89555c6b4dba1b9.fontdata"]
+source_file="res://assets/fontes/Cinzel/Cinzel-VariableFont_wght.ttf"
+dest_files=["res://.godot/imported/Cinzel-VariableFont_wght.ttf-8a3d856b425c8d8a5b2040b3a8bebdf6.fontdata"]
 
 [params]
 
