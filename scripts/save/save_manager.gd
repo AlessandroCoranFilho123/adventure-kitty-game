@@ -6,7 +6,11 @@ extends Node
 
 const SAVE_VERSION: int = 2
 const SLOT_COUNT: int = 3
-const SAVE_DIR: String = "user://saves"
+const DEFAULT_SAVE_DIR: String = "user://saves"
+
+## Diretório dos slots em uso. Injetável para testes (AK-036/L0): as
+## suítes apontam para user://test_saves e o save real fica intacto.
+var save_dir: String = DEFAULT_SAVE_DIR
 
 const CHARACTER_NAME: String = "Neko"
 
@@ -39,7 +43,7 @@ func get_total_playtime() -> float:
 
 
 func _slot_path(slot: int) -> String:
-	return "%s/slot_%d.json" % [SAVE_DIR, slot]
+	return "%s/slot_%d.json" % [save_dir, slot]
 
 
 func save_slot(slot: int, data: Dictionary) -> bool:
@@ -56,7 +60,7 @@ func save_slot(slot: int, data: Dictionary) -> bool:
 		},
 		"player": data.get("player", {}),
 	}
-	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+	DirAccess.make_dir_recursive_absolute(save_dir)
 	var file := FileAccess.open(_slot_path(slot), FileAccess.WRITE)
 	if file == null:
 		push_error("SaveManager: falha ao abrir slot %d para escrita" % slot)
