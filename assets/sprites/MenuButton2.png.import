@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5tlfeodfwldi"
-path="res://.godot/imported/MenuButton2.png-3218f4a41c976f09f6530956563de282.ctex"
+path="res://.godot/imported/MenuButton2.png-f7dbb89c6c120e347f2dc31c5a8bf8f8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/MenuButton2.png"
-dest_files=["res://.godot/imported/MenuButton2.png-3218f4a41c976f09f6530956563de282.ctex"]
+source_file="res://assets/sprites/MenuButton2.png"
+dest_files=["res://.godot/imported/MenuButton2.png-f7dbb89c6c120e347f2dc31c5a8bf8f8.ctex"]
 
 [params]
 
