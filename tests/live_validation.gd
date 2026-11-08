@@ -81,6 +81,17 @@ func _action_event(action: String) -> InputEventAction:
 	return ev
 
 
+func _kibble_label_text() -> String:
+	var stack: Array[Node] = [get_tree().root]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		if node.name == "KibbleAmount" and node is Label:
+			return (node as Label).text
+		for child in node.get_children():
+			stack.append(child)
+	return "?"
+
+
 func _nearest_enemy(player: Player3D) -> Enemy3D:
 	var best: Enemy3D = null
 	var best_d := INF
@@ -214,6 +225,15 @@ func _run() -> void:
 		_check("ataque (botão esquerdo) acerta o inimigo",
 				target.health.current_health < enemy_hp or target.state == Enemy3D.State.DEAD)
 		await _shot("ataque")
+		# Kibble (G23): matar o inimigo credita XP×2 e o contador da HUD atualiza.
+		var kibble_before := player.kibble_total
+		target.health.take_damage(target.health.max_health)
+		await _frames(3)
+		_check("Kibble = XP × 2 creditado na morte", player.kibble_total >= kibble_before + 1000.0)
+		_check("contador da HUD mostra o Kibble atual",
+				_kibble_label_text() == str(int(player.kibble_total)),
+				"HUD: %s" % _kibble_label_text())
+		await _shot("kibble")
 
 	# 9. Lock-on (Q).
 	Input.action_press("lock_on")
