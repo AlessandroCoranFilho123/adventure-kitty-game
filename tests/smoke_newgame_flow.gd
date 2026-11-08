@@ -22,9 +22,11 @@ func _run() -> void:
 	# Aguarda o término do setup da árvore antes de manipular a raiz.
 	await get_tree().process_frame
 	print("=== Adventure Kitty — Aceitação do fluxo de Novo Jogo ===")
-	# Slots user:// contêm apenas dados de execuções automatizadas — limpar
-	# para o fluxo ser determinístico (slot ocupado dispararia a confirmação
-	# de sobrescrita e bloquearia o fluxo automatizado).
+	# L0/AK-036: a suíte usa diretório próprio (user://test_saves); o save
+	# real fica intacto. Limpar para o fluxo ser determinístico (slot
+	# ocupado dispararia a confirmação de sobrescrita e bloquearia o fluxo
+	# automatizado).
+	SaveManager.save_dir = "user://test_saves"
 	for slot in SaveManager.SLOT_COUNT:
 		SaveManager.delete_slot(slot)
 	var failures: Array[String] = []

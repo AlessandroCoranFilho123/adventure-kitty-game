@@ -110,8 +110,9 @@ func _run() -> void:
 	await get_tree().process_frame
 	print("=== Adventure Kitty — Validação ao vivo (input real + screenshots) ===")
 
-	# Slots user:// contêm apenas dados de execuções automatizadas — limpar
-	# para o fluxo ser determinístico.
+	# L0/AK-036: a suíte usa diretório próprio; o save real fica intacto.
+	# Limpar para o fluxo ser determinístico.
+	SaveManager.save_dir = "user://test_saves"
 	for slot in SaveManager.SLOT_COUNT:
 		SaveManager.delete_slot(slot)
 
