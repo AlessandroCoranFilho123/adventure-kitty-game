@@ -22,6 +22,11 @@ func _run() -> void:
 	# Aguarda o término do setup da árvore antes de manipular a raiz.
 	await get_tree().process_frame
 	print("=== Adventure Kitty — Aceitação do fluxo de Novo Jogo ===")
+	# Slots user:// contêm apenas dados de execuções automatizadas — limpar
+	# para o fluxo ser determinístico (slot ocupado dispararia a confirmação
+	# de sobrescrita e bloquearia o fluxo automatizado).
+	for slot in SaveManager.SLOT_COUNT:
+		SaveManager.delete_slot(slot)
 	var failures: Array[String] = []
 
 	# 1. Menu inicial.
@@ -132,8 +137,14 @@ func _run() -> void:
 	if failures.is_empty():
 		print("OK: reinício volta ao menu")
 
-	# 9. Continuar campanha: save no slot 1 com posição própria é carregado,
-	# e o slot 0 (novo jogo anterior) permanece independente.
+	# 9. Independência: o fluxo de novo jogo não salva automaticamente no
+	# slot 0 (G30 — auto-save apenas nos pontos de descanso), então o slot
+	# permanece vazio até um Salvar e Sair.
+	_check(failures, "slot 0 vazio sem auto-save no fluxo (G30)",
+			SaveManager.load_slot(0).is_empty())
+	print("OK: slots independentes")
+
+	# 10. Continuar campanha: save no slot 1 com posição própria é carregado.
 	SaveManager.current_slot = 1
 	SaveManager.start_session(0.0)
 	SaveManager.save_slot(1, {
@@ -141,8 +152,15 @@ func _run() -> void:
 			"progress": "teste de continuação", "playtime_seconds": 42.0},
 		"player": {"pos": [3.0, 0.4, -5.0], "health": 8.0, "max_health": 12.0, "xp": 1000.0},
 	})
+	# Simula fechar e reabrir o jogo: o menu é reconstruído e agora enxerga
+	# o save do slot 1 (Continuar habilitado).
+	tree.change_scene_to_file("res://scenes/ui3d/main_menu.tscn")
+	await tree.process_frame
+	await tree.process_frame
 	var continue_button := _find_button(tree.current_scene, "Continuar")
 	_check(failures, "botão Continuar não encontrado no menu", continue_button != null)
+	_check(failures, "Continuar deveria estar habilitado com save existente",
+			continue_button != null and not continue_button.disabled)
 	if continue_button != null:
 		continue_button.pressed.emit()
 		await tree.process_frame
@@ -162,11 +180,6 @@ func _run() -> void:
 						loaded_player.health.current_health == 8.0 and loaded_player.health.max_health == 12.0)
 				_check(failures, "XP do save não foi restaurado", loaded_player.xp_total == 1000.0)
 				print("OK: Continuar restaurou posição, corações e XP do slot 1")
-	# Independência: o slot 0 continua com os dados do novo jogo.
-	var slot0 := SaveManager.load_slot(0)
-	_check(failures, "slot 0 deveria continuar com o save do novo jogo",
-			not slot0.is_empty() and str(slot0.get("meta", {}).get("progress", "")) != "teste de continuação")
-	print("OK: slots independentes")
 
 	if failures.is_empty():
 		print("ACEITAÇÃO OK: fluxo de Novo Jogo completo sem quebras.")
