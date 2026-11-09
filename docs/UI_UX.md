@@ -2,16 +2,16 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** UI/UX
-> **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Versão:** 1.1
+> **Última atualização:** 09/11/2026
 > **Status:** Requisitos confirmados + layouts indefinidos
-> **Referências:** GDD.md, LEVEL_DESIGN.md, ACCESSIBILITY.md, ART_BIBLE.md
+> **Referências:** GDD.md, LEVEL_DESIGN.md, ACCESSIBILITY.md, ART_BIBLE.md, DECISIONS.md (D1–D13)
 
 ---
 
 # 1. Objetivo
 
-Este documento define os requisitos de interface de Adventure Kitty. Os layouts definitivos e a identidade visual da UI ainda não foram definidos.
+Este documento define os requisitos de interface de Adventure Kitty. Os layouts definitivos ainda não foram definidos; da identidade visual da UI, a tipografia já está definida (D12, seção 2.2) — molduras e cores permanecem OPEN.
 
 # 2. Princípios
 
@@ -24,6 +24,20 @@ Este documento define os requisitos de interface de Adventure Kitty. Os layouts 
 - Suporte a teclado e controles com navegação consistente.
 - Evitar poluição visual desnecessária.
 
+## 2.1. Resolução e adaptação de telas (D7 — CONFIRMED)
+
+- Resolução **nativa do monitor** com `aspect = expand`, adaptando a interface às diferentes proporções de tela; a estratégia fixa 640×360 com escala inteira é abandonada (atualiza G14/PR5).
+- Usar anchors, containers e margens adequados; adaptar a HUD e as telas às diferentes áreas disponíveis.
+- Evitar cortes, sobreposições e posições absolutas inadequadas.
+- A decisão não determina sozinha os demais parâmetros de renderização — nenhuma configuração adicional de viewport/stretch está aprovada além do registrado aqui.
+
+## 2.2. Tipografia (D12 — CONFIRMED)
+
+- **Cinzel:** logotipo Adventure Kitty, títulos e cabeçalhos das telas.
+- **Nunito Sans:** menus, botões, diálogos, HUD, descrições e demais textos funcionais.
+- Configuração **centralizada no Theme** do Godot; preservar a distinção entre hierarquia visual e legibilidade.
+- Os problemas de carregamento e peso da Nunito Sans identificados pela auditoria (AK-040/AK-110) são **ponto de validação técnica**, não uma nova decisão tipográfica.
+
 # 3. Telas previstas
 
 **Status: CONFIRMED — necessidade; layouts OPEN**
@@ -33,16 +47,15 @@ Este documento define os requisitos de interface de Adventure Kitty. Os layouts 
 | Splash | Identidade do jogo / estúdio |
 | Menu principal | Novo jogo, continuar, configurações |
 | Tutorial de abertura | Carrossel de pop-ups com as mecânicas básicas; pulável; substitui dicas fixas de comandos na tela (implementado no protótipo 2D; a recriar na fundação 3D com os controles novos) |
-| Seleção de save | Slots de salvamento |
+| Seleção de save | Slots de salvamento — **três slots sempre empilhados verticalmente** (D8), aproveitando a largura disponível, com rolagem vertical se necessária; navegação por teclado/controle segue a disposição vertical; slot corrompido exibido como **"Corrompido"**, sem carregamento, com sobrescrita somente mediante confirmação (D11) |
 | HUD | Informação em jogo |
-| Inventário | Itens e quantidades |
 | Equipamentos | Gerenciamento de equipamentos |
 | Mapa | Visualização de áreas, exploração, fast travel |
 | Log de missões | Objetivos e progresso |
 | Diálogo | Conversas com NPCs e eventos |
 | Pausa | Acesso rápido a opções — inclui **Salvar e Sair** (G30) e Resumo (G29: Tab) |
 | Resumo do jogador | Vida, XP, tempo de jogo, progresso, itens e abates — aberto via Tab/pausa (G29) |
-| Inventário | Grade por categorias (G21), aberto via R/I (G29) |
+| Inventário | Grade por categorias (G21), aberto via R (G29; gamepad Y — D6) |
 | Configurações | Áudio, vídeo, controles, acessibilidade |
 | Game over | Retorno ao checkpoint |
 | Créditos | Créditos e licenças |
@@ -55,7 +68,7 @@ Elementos principais:
 
 - Vida de Neko representada em **corações com metades** (O5) — representação visual detalhada OPEN.
 - Barra de postura de Neko.
-- Indicador de Kibble.
+- Indicador de Kibble com ícone de **grãos de ração** (D10 — substitui o sprite atual de carne), mantido junto à quantidade no **canto inferior direito** da HUD e com identidade visual consistente em todas as telas que exibem Kibble; a economia permanece inalterada (G23). A produção/seleção do novo ícone é tarefa visual pendente (O36).
 - Barra de postura de inimigos/chefes durante confrontos (formato a definir).
 - Informações contextuais de combate (ex.: feedback de parry perfeito).
 - Dicas de interação (interagir, comprar, conversar).
@@ -116,7 +129,7 @@ Regras confirmadas (LEVEL_DESIGN.md):
 **Status: OPEN**
 
 - Layouts e wireframes de todas as telas.
-- Identidade visual da UI (fontes, molduras, cores).
+- Identidade visual da UI (molduras e cores — as fontes foram definidas em D12, seção 2.2).
 - Formato da barra de postura de chefes.
 - Fluxo de game over → checkpoint.
 - Animações de transição entre telas.
