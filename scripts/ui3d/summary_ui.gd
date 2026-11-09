@@ -9,6 +9,7 @@ signal closed
 
 var _root: Control
 var _stats: VBoxContainer
+var _back_button: Button
 
 
 func _ready() -> void:
@@ -38,13 +39,12 @@ func _ready() -> void:
 	_stats = VBoxContainer.new()
 	_stats.add_theme_constant_override("separation", 6)
 	vbox.add_child(_stats)
-	var back := Button.new()
-	back.text = "Voltar"
-	back.pressed.connect(func() -> void:
+	_back_button = Button.new()
+	_back_button.text = "Voltar"
+	_back_button.pressed.connect(func() -> void:
 		visible = false
 		closed.emit())
-	vbox.add_child(back)
-	back.grab_focus()
+	vbox.add_child(_back_button)
 
 
 ## `data`: {hearts_current, hearts_max, xp, playtime, location, progress,
@@ -60,6 +60,9 @@ func open(data: Dictionary) -> void:
 	_add_stat("Itens no inventário", str(data.get("items", 0)))
 	_add_stat("Inimigos derrotados", str(data.get("enemies_defeated", 0)))
 	visible = true
+	# AK-023: foco inicial navegável (o grab_focus no _ready era inócuo —
+	# o painel ainda estava invisível).
+	_back_button.grab_focus()
 
 
 func _unhandled_input(event: InputEvent) -> void:

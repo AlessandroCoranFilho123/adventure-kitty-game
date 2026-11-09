@@ -243,6 +243,30 @@ func _run() -> void:
 	_check("lock-on adquire alvo (Q)", player.lock_on.has_target())
 	await _shot("lockon")
 
+	# 9b. D5/AK-020: roda do mouse alterna alvos; Tab abre o resumo SEM
+	# trocar o alvo (verificado com o lock ativo).
+	if player.lock_on.has_target():
+		var target_before_wheel := player.lock_on.target
+		var wheel := InputEventMouseButton.new()
+		wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
+		wheel.pressed = true
+		Input.parse_input_event(wheel)
+		await _frames(3)
+		_check("roda do mouse alterna o alvo (D5)",
+				player.lock_on.target != target_before_wheel)
+		var target_before_tab := player.lock_on.target
+		Input.parse_input_event(_action_event("open_summary"))
+		await _frames(3)
+		var summary_tab := _find_by_instance(get_tree().root, SummaryUi)
+		_check("Tab abre o resumo com o lock ativo (AK-020)",
+				summary_tab != null and summary_tab.visible)
+		_check("Tab não troca o alvo do lock-on (AK-020)",
+				player.lock_on.target == target_before_tab)
+		if summary_tab != null and summary_tab.visible:
+			Input.parse_input_event(_action_event("open_summary"))
+			await _frames(3)
+		_check("resumo fecha e despausa (AK-020)", not get_tree().paused)
+
 	# 10. Defesa segurada (botão direito): entra em BLOCKING; longe dos
 	# inimigos, não consome postura.
 	player.global_position = Vector3(-20, 0.4, -20)
@@ -302,12 +326,70 @@ func _run() -> void:
 	_check("resumo fecha e despausa", summary == null or not summary.visible)
 	_check("jogo despausado após o resumo", not get_tree().paused)
 
-	# 14. Pausa (Esc) + Salvar e Sair.
-	var pause := _find_by_instance(get_tree().root, PauseMenu)
+	# 13b. Gamepad (D6): RT ataca, B esquiva, Start abre/fecha a pausa.
+	var pad_target := _nearest_enemy(player)
+	if pad_target != null:
+		player.global_position = pad_target.global_position + Vector3(0, 0.4, 2.0)
+		var to_pad := pad_target.global_position - player.global_position
+		player.rotation.y = atan2(-to_pad.x, -to_pad.z)
+		await _frames(2)
+		var pad_hp := pad_target.health.current_health
+		var rt := InputEventJoypadMotion.new()
+		rt.axis = JOY_AXIS_TRIGGER_RIGHT
+		rt.axis_value = 1.0
+		Input.parse_input_event(rt)
+		await _frames(4)
+		var rt_up := InputEventJoypadMotion.new()
+		rt_up.axis = JOY_AXIS_TRIGGER_RIGHT
+		rt_up.axis_value = 0.0
+		Input.parse_input_event(rt_up)
+		await get_tree().create_timer(0.5).timeout
+		_check("gamepad RT ataca (D6)", pad_target.health.current_health < pad_hp
+				or pad_target.state == Enemy3D.State.DEAD)
+		await _frames(40)
+		var b_btn := InputEventJoypadButton.new()
+		b_btn.button_index = JOY_BUTTON_B
+		b_btn.pressed = true
+		Input.parse_input_event(b_btn)
+		await _frames(3)
+		var b_up := InputEventJoypadButton.new()
+		b_up.button_index = JOY_BUTTON_B
+		b_up.pressed = false
+		Input.parse_input_event(b_up)
+		_check("gamepad B esquiva (D6)", player.state == Player3D.State.DODGING)
+		for i in 20:
+			await get_tree().physics_frame
+	var start_btn := InputEventJoypadButton.new()
+	start_btn.button_index = JOY_BUTTON_START
+	start_btn.pressed = true
+	Input.parse_input_event(start_btn)
+	await _frames(3)
+	var start_up := InputEventJoypadButton.new()
+	start_up.button_index = JOY_BUTTON_START
+	start_up.pressed = false
+	Input.parse_input_event(start_up)
+	var pause_gp := _find_by_instance(get_tree().root, PauseMenu)
+	_check("gamepad Start abre a pausa (D6)", pause_gp != null and pause_gp.visible)
 	Input.parse_input_event(_action_event("ui_cancel"))
 	await _frames(3)
-	_check("pausa abre com Esc", pause != null and pause.visible)
+	_check("gamepad: Esc/B fecha a pausa aberta", pause_gp != null and not pause_gp.visible)
+
+	# 14. Pausa (ação pause) + Esc fecha (AK-021) + foco (AK-023) + Salvar e Sair.
+	var pause := _find_by_instance(get_tree().root, PauseMenu)
+	Input.parse_input_event(_action_event("pause"))
+	await _frames(3)
+	_check("pausa abre com a ação pause (Esc/Start)", pause != null and pause.visible)
+	var pause_was_open: bool = pause != null and pause.visible
+	var focus := get_viewport().gui_get_focus_owner()
+	_check("pausa coloca o foco em um botão (AK-023)",
+			focus != null and pause != null and pause.is_ancestor_of(focus))
 	await _shot("pausa")
+	Input.parse_input_event(_action_event("ui_cancel"))
+	await _frames(3)
+	_check("Esc fecha a pausa (AK-021)",
+			pause_was_open and pause != null and not pause.visible and not get_tree().paused)
+	Input.parse_input_event(_action_event("pause"))
+	await _frames(3)
 	var save_exit := _find_button(pause, "Salvar e Sair")
 	_check("Salvar e Sair presente e habilitado", save_exit != null and not save_exit.disabled)
 	if save_exit != null:
