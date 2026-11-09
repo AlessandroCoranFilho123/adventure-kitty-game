@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty  
 > **Documento:** Project Scope  
-> **Versão:** 1.0  
-> **Última atualização:** 04/11/2026  
+> **Versão:** 1.1  
+> **Última atualização:** 09/11/2026  
 > **Status:** Em desenvolvimento  
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, ROADMAP.md
 
@@ -275,8 +275,7 @@ As regras definitivas deverão ser estabelecidas durante o protótipo e a Vertic
 **Status: IN SCOPE**
 
 - Dez reinos.
-- Dez sachês místicos.
-- Um sachê por reino.
+- Dez sachês místicos, distribuídos conforme a estrutura narrativa (N25/DECISIONS.md): 1 com Sabu + 6 encontrados nos reinos + 3 com o grupo de Ryco — não existe correspondência de um sachê por reino (o reino final, Skalheim, possui dois).
 - NPCs.
 - Lojas.
 - Vendedores ambulantes.
