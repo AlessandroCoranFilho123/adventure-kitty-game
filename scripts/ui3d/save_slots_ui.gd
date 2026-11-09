@@ -96,10 +96,13 @@ func _make_slot_panel(slot: int) -> PanelContainer:
 	vbox.add_child(header)
 	var body := Label.new()
 	if info.get("exists", false):
-		body.text = "%s · %s · %s\nTempo de jogo: %s · Salvo em %s" % [
-			str(info["character"]), str(info["location"]), str(info["progress"]),
-			str(info["playtime"]), str(info["saved_at"]),
-		]
+		if info.get("corrupted", false):
+			body.text = "Corrompido — ilegível. Sobrescrever exige confirmação."
+		else:
+			body.text = "%s · %s · %s\nTempo de jogo: %s · Salvo em %s" % [
+				str(info["character"]), str(info["location"]), str(info["progress"]),
+				str(info["playtime"]), str(info["saved_at"]),
+			]
 	else:
 		body.text = "Vazio"
 		body.add_theme_color_override("font_color", UiTheme.WOOD_TEXT_DIM)
@@ -109,9 +112,11 @@ func _make_slot_panel(slot: int) -> PanelContainer:
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 8)
 	vbox.add_child(actions)
-	var can_load: bool = info.get("exists", false)
+	# Slot corrompido não é carregável (AK-033); em MANAGE, vazio também
+	# fica desabilitado (AK-133).
+	var can_load: bool = info.get("exists", false) and not info.get("corrupted", false)
 	var main_button := Button.new()
-	main_button.disabled = (mode == Mode.LOAD and not can_load)
+	main_button.disabled = (mode != Mode.NEW and not can_load)
 	main_button.pressed.connect(_choose.bind(slot))
 	actions.add_child(main_button)
 	match mode:
@@ -130,10 +135,16 @@ func _make_slot_panel(slot: int) -> PanelContainer:
 
 
 func _choose(slot: int) -> void:
-	if mode == Mode.NEW and SaveManager.slot_info(slot).get("exists", false):
-		_show_confirm("Este slot já tem um jogo salvo. Sobrescrever?",
-				func() -> void: slot_chosen.emit(slot))
-		return
+	if mode == Mode.NEW:
+		var info := SaveManager.slot_info(slot)
+		if info.get("corrupted", false):
+			_show_confirm("Este slot está corrompido. Sobrescrever mesmo assim?",
+					func() -> void: slot_chosen.emit(slot))
+			return
+		if info.get("exists", false):
+			_show_confirm("Este slot já tem um jogo salvo. Sobrescrever?",
+					func() -> void: slot_chosen.emit(slot))
+			return
 	slot_chosen.emit(slot)
 
 

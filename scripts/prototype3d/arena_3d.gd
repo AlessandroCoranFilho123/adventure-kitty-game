@@ -7,6 +7,9 @@ extends Node3D
 
 const MAIN_MENU_SCENE := "res://scenes/ui3d/main_menu.tscn"
 const SPAWN_POSITION := Vector3(0.0, 0.5, 8.0)
+## Meio-extensão jogável (chão 55×55, muros em ±27): limite do clamp de
+## carga para saves fora da área construída não teleportarem (AK-035).
+const PLAYABLE_HALF_EXTENT: float = 26.0
 
 @onready var player: Player3D = $Player
 @onready var hud: CanvasLayer = $HUD
@@ -291,6 +294,7 @@ func _on_player_died() -> void:
 
 
 ## Dados de save coletados pelo menu de pausa (slot atual da sessão).
+## O jogador entra pelo ponto único de serialização (L4/AK-031).
 func collect_save_data() -> Dictionary:
 	return {
 		"meta": {
@@ -299,12 +303,8 @@ func collect_save_data() -> Dictionary:
 			"progress": "%d inimigos derrotados" % enemies_defeated,
 			"playtime_seconds": SaveManager.get_total_playtime(),
 		},
-		"player": {
-			"pos": [player.global_position.x, player.global_position.y, player.global_position.z],
-			"health": player.health.current_health,
-			"max_health": player.health.max_health,
-			"xp": player.xp_total,
-		},
+		"player": player.to_save_data(),
+		"world": {"enemies_defeated": enemies_defeated},
 	}
 
 
@@ -312,17 +312,18 @@ func _apply_pending_load() -> void:
 	if SaveManager.pending_load.is_empty():
 		return
 	var data := SaveManager.pending_load
-	var player_data: Dictionary = data.get("player", {})
-	var pos: Array = player_data.get("pos", [0.0, 0.5, 8.0])
+	player.load_save_data(data.get("player", {}))
+	var world: Variant = data.get("world", {})
+	if typeof(world) == TYPE_DICTIONARY:
+		enemies_defeated = maxi(int(world.get("enemies_defeated", 0)), 0)
+	# Mantém a posição dentro da área jogável e acopla a câmera sem a
+	# varrida do lerp (AK-035).
 	player.global_position = Vector3(
-		clampf(float(pos[0]), -18.0, 18.0),
-		maxf(float(pos[1]), 0.4),
-		clampf(float(pos[2]), -18.0, 18.0))
-	player.health.max_health = float(player_data.get("max_health", CombatDefaults.PLAYER_MAX_HEALTH))
-	player.health.current_health = clampf(
-		float(player_data.get("health", player.health.max_health)),
-		1.0, player.health.max_health)
-	player.xp_total = float(player_data.get("xp", 0.0))
+		clampf(player.global_position.x, -PLAYABLE_HALF_EXTENT, PLAYABLE_HALF_EXTENT),
+		maxf(player.global_position.y, 0.4),
+		clampf(player.global_position.z, -PLAYABLE_HALF_EXTENT, PLAYABLE_HALF_EXTENT))
+	player.camera_rig.global_position = player.global_position \
+			+ Vector3(0.0, CombatDefaults.CAMERA_PIVOT_HEIGHT, 0.0)
 	SaveManager.pending_load = {}
 	hud.show_message("Jogo carregado")
 

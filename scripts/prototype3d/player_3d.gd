@@ -436,8 +436,54 @@ func spend_kibble(amount: float) -> bool:
 
 ## G23: na morte, perde exatamente 5% do Kibble total carregado.
 func _apply_kibble_death_penalty() -> void:
-	kibble_total *= 0.95
+	kibble_total *= 1.0 - CombatDefaults.KIBBLE_LOSS_ON_DEATH
 	kibble_changed.emit(kibble_total)
+
+
+# --- Persistência (ponto único de serialização — L4/AK-031) ----------------
+
+## Snapshot completo do estado do jogador para o save (AK-031).
+func to_save_data() -> Dictionary:
+	return {
+		"pos": [global_position.x, global_position.y, global_position.z],
+		"health": health.current_health,
+		"max_health": health.max_health,
+		"xp": xp_total,
+		"kibble": kibble_total,
+		"inventory": inventory.to_save_data(),
+	}
+
+
+## Aplica os dados do save com validação na fronteira (AK-034) e por
+## métodos que emitem sinais (AK-032) — a HUD reflete no mesmo quadro.
+func load_save_data(data: Dictionary) -> void:
+	if typeof(data) != TYPE_DICTIONARY:
+		return
+	var max_health := _finite_or(data.get("max_health"), CombatDefaults.PLAYER_MAX_HEALTH)
+	max_health = clampf(max_health, 1.0, CombatDefaults.PLAYER_MAX_HEALTH_MAX)
+	var current := _finite_or(data.get("health"), max_health)
+	health.apply_state(clampf(current, 1.0, max_health), max_health)
+	xp_total = maxf(_finite_or(data.get("xp"), 0.0), 0.0)
+	kibble_total = maxf(_finite_or(data.get("kibble"), 0.0), 0.0)
+	kibble_changed.emit(kibble_total)
+	var inventory_data: Variant = data.get("inventory", {})
+	if typeof(inventory_data) == TYPE_DICTIONARY:
+		inventory.load_save_data(inventory_data)
+	var pos: Variant = data.get("pos", null)
+	if typeof(pos) == TYPE_ARRAY and (pos as Array).size() >= 3:
+		global_position = Vector3(
+			_finite_or(pos[0], global_position.x),
+			maxf(_finite_or(pos[1], global_position.y), 0.4),
+			_finite_or(pos[2], global_position.z))
+
+
+## Valor não finito ou de tipo inesperado devolve o fallback (AK-034/137).
+func _finite_or(value: Variant, fallback: float) -> float:
+	if typeof(value) == TYPE_FLOAT and is_finite(value):
+		return value
+	if typeof(value) == TYPE_INT:
+		return float(value)
+	return fallback
 
 
 # --- Resolução de acerto (contrato CombatResolver preservado) -------------

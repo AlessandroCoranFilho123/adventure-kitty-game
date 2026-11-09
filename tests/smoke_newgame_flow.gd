@@ -152,7 +152,8 @@ func _run() -> void:
 	SaveManager.save_slot(1, {
 		"meta": {"character": "Neko", "location": "Domínio de Kirigakure — arena de teste",
 			"progress": "teste de continuação", "playtime_seconds": 42.0},
-		"player": {"pos": [3.0, 0.4, -5.0], "health": 8.0, "max_health": 12.0, "xp": 1000.0},
+		"player": {"pos": [3.0, 0.4, -5.0], "health": 8.0, "max_health": 12.0,
+			"xp": 1000.0, "kibble": 1000.0},
 	})
 	# Simula fechar e reabrir o jogo: o menu é reconstruído e agora enxerga
 	# o save do slot 1 (Continuar habilitado).
@@ -181,7 +182,18 @@ func _run() -> void:
 				_check(failures, "vida do save não foi restaurada",
 						loaded_player.health.current_health == 8.0 and loaded_player.health.max_health == 12.0)
 				_check(failures, "XP do save não foi restaurado", loaded_player.xp_total == 1000.0)
-				print("OK: Continuar restaurou posição, corações e XP do slot 1")
+				_check(failures, "Kibble do save não foi restaurado (AK-031)",
+						loaded_player.kibble_total == 1000.0)
+				# AK-032: a HUD reconstrói os corações a partir do sinal —
+				# 12 meios = 6 corações × 2 retângulos.
+				var hud := loaded_arena.get_node_or_null("HUD")
+				var hearts := hud.get_node_or_null("Hearts") if hud != null else null
+				_check(failures, "HUD não refletiu os corações do save (AK-032)",
+						hearts != null and hearts.get_child_count() == 12)
+				var kibble_label := _find_kibble_label(tree.root)
+				_check(failures, "HUD não refletiu o Kibble do save (AK-032)",
+						kibble_label != null and kibble_label.text == "1000")
+				print("OK: Continuar restaurou posição, corações, Kibble e XP do slot 1")
 
 	if failures.is_empty():
 		print("ACEITAÇÃO OK: fluxo de Novo Jogo completo sem quebras.")
@@ -191,6 +203,17 @@ func _run() -> void:
 		for failure in failures:
 			printerr("  FALHOU: %s" % failure)
 		get_tree().quit(1)
+
+
+func _find_kibble_label(root: Node) -> Label:
+	var stack: Array[Node] = [root]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		if node.name == "KibbleAmount" and node is Label:
+			return node
+		for child in node.get_children():
+			stack.append(child)
+	return null
 
 
 func _find_save_slots(root: Node) -> Node:
