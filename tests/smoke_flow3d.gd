@@ -40,6 +40,11 @@ func _run() -> void:
 	menu.free()
 
 	# 2. SaveManager v2: roundtrip com metadados e exclusão.
+	# As suítes compartilham user://test_saves: limpar os três slots evita
+	# que leftovers (saved_at com resolução de 1 s) venciam o empate em
+	# most_recent_slot.
+	for slot in SaveManager.SLOT_COUNT:
+		SaveManager.delete_slot(slot)
 	SaveManager.current_slot = 2
 	SaveManager.start_session(30.0)
 	var sample := {
