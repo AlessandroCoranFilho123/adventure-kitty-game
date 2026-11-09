@@ -159,13 +159,13 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 ## ADR-013 — Resolução nativa do monitor e escala humana (deprecia PR5)
 
-**Status:** CONFIRMED — decisão do criador (07/11/2026, G14)
+**Status:** CONFIRMED — decisão do criador (07/11/2026, G14; implementação alinhada por **D7** em 09/11/2026)
 
 **Contexto:** com a migração 3D (ADR-012), a configuração herdada do protótipo 2D (resolução interna 640×360, filtragem nearest, escala inteira — ADR-004/PR5) deixou de fazer sentido: o jogo é 3D convencional e Neko tem escala humana (~1,80 m).
 
 **Decisão:**
 1. Renderização 3D convencional em **resolução nativa do monitor**.
-2. **PR5 e a configuração 640×360 do protótipo 2D ficam DEPRECATED.** A configuração atual do `project.godot` (stretch `canvas_items` 640×360) permanece temporariamente até a tarefa de implementação alinhar a janela/renderização; a UI deve ser revalidada nesse momento.
+2. **PR5 e a configuração 640×360 do protótipo 2D ficam DEPRECATED.** **Implementação (D7, 09/11/2026):** stretch `canvas_items` com `aspect = expand` e **sem escala inteira** (`scale_mode` integer removido); a renderização acompanha a resolução da janela (texto/nitidez nativos) e a área da interface **expande** para preencher proporções não 16:9, sem barras. O viewport base 640×360 permanece como espaço de coordenadas da UI durante a transição; a revalidação/adaptação da geometria de UI (anchors/containers/margens, D8) acontece no lote de UI da auditoria.
 3. Escala de referência: Neko ≈1,80 m, proporções humanas com características felinas.
 
-**Consequências:** UI e HUD precisam ser revalidadas em resolução nativa (legibilidade e tamanhos); cinemáticas e câmera não dependem da mudança; a configuração provisória atual é aceita apenas enquanto a migração de renderização não for executada.
+**Consequências:** UI e HUD precisam ser revalidadas em resolução nativa (legibilidade e tamanhos) e em proporções distintas (D7) — pendente no lote de UI; cinemáticas e câmera não dependem da mudança. Verificação executada em 09/11/2026: janela 1280×800 → canvas expande para 640×400 (sem barras), contra 640×360 com barras na configuração anterior.
