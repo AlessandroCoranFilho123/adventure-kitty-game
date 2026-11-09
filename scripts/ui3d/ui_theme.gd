@@ -19,8 +19,11 @@ const WOOD_TEXT := Color(0.24, 0.12, 0.06)
 const WOOD_TITLE := Color(0.42, 0.14, 0.06)
 const WOOD_TEXT_DIM := Color(0.42, 0.28, 0.18)
 
-const FONT_MAIN := "res://assets/fontes/Cinzel,Nunito_Sans/Nunito_Sans/NunitoSans-VariableFont_wght.ttf"
+const FONT_MAIN := "res://assets/fontes/Cinzel,Nunito_Sans/Nunito_Sans/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf"
 const FONT_TITLE := "res://assets/fontes/Cinzel/static/Cinzel-Bold.ttf"
+## Pesos da Nunito Sans variável — o default do arquivo é 200 (AK-110).
+const BODY_WEIGHT: int = 500
+const BUTTON_WEIGHT: int = 600
 const TEX_MENU_BUTTON := "res://assets/ui/generated/menu_button_488.png"
 const TEX_MENU_BUTTON2 := "res://assets/ui/generated/menu_button2_244.png"
 const TEX_MENU_BUTTON_SRC := "res://assets/sprites/MenuButton.png"
@@ -31,12 +34,45 @@ const TEX_KIBBLE := "res://assets/sprites/Kibble.png"
 
 static var _cached: Theme
 static var _title_font: Font
+static var _body_font: FontVariation
+static var _button_font: FontVariation
 
 
 static func get_title_font() -> Font:
-	if _title_font == null and ResourceLoader.exists(FONT_TITLE):
-		_title_font = load(FONT_TITLE)
+	if _title_font == null:
+		_title_font = _load_font(FONT_TITLE)
 	return _title_font
+
+
+static func get_body_font() -> FontVariation:
+	if _body_font == null:
+		_body_font = _make_variation(BODY_WEIGHT)
+	return _body_font
+
+
+static func get_button_font() -> FontVariation:
+	if _button_font == null:
+		_button_font = _make_variation(BUTTON_WEIGHT)
+	return _button_font
+
+
+## AK-040: falha de caminho nunca mais silenciosa.
+static func _load_font(path: String) -> Font:
+	if not ResourceLoader.exists(path):
+		push_warning("UiTheme: fonte não encontrada — %s (texto usará a fonte padrão)" % path)
+		return null
+	return load(path) as Font
+
+
+## Nunito Sans variável com peso explícito (AK-110): a chave é a tag
+## OpenType "wght" obtida por name_to_tag (verificada na 4.7.2).
+static func _make_variation(weight: int) -> FontVariation:
+	var variation := FontVariation.new()
+	variation.base_font = _load_font(FONT_MAIN)
+	variation.variation_opentype = {
+		TextServerManager.get_primary_interface().name_to_tag("wght"): float(weight),
+	}
+	return variation
 
 
 static func _wood_texture(path: String, margin_l: float, margin_t: float,
@@ -83,8 +119,12 @@ static func get_theme() -> Theme:
 		return _cached
 	var theme := Theme.new()
 	theme.default_font_size = 14
-	if ResourceLoader.exists(FONT_MAIN):
-		theme.default_font = load(FONT_MAIN)
+	var body := get_body_font()
+	if body.base_font != null:
+		theme.default_font = body
+	var button_font := get_button_font()
+	if button_font.base_font != null:
+		theme.set_font("font", "Button", button_font)
 
 	# Painéis: madeira (Container1) — texto escuro por padrão dentro deles.
 	theme.set_stylebox("panel", "PanelContainer", _panel_wood())
