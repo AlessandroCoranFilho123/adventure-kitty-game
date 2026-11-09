@@ -48,3 +48,12 @@ func increase_max(amount: float) -> void:
 	max_health += amount
 	current_health = minf(current_health + amount, max_health)
 	health_changed.emit(current_health, max_health)
+
+
+## Aplica um estado vindo do save (ponto único de carga — L4) e emite
+## health_changed, para a HUD reconstruir imediatamente (AK-032).
+func apply_state(current: float, maximum: float) -> void:
+	is_dead = false
+	max_health = maximum
+	current_health = clampf(current, 0.0, max_health)
+	health_changed.emit(current_health, max_health)

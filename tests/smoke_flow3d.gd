@@ -130,6 +130,28 @@ func _run() -> void:
 			player.health.max_health == 12.0 and player.health.current_health == 12.0)
 	player.add_xp(500.0)
 	_check(failures, "XP acumulado falhou", player.xp_total == 500.0)
+
+	# 7. Persistência do jogador (L4/AK-031): ponto único com sinais (AK-032).
+	player.add_kibble(1000.0)
+	player.inventory.add_item("item_test", "Item de Teste", "Descrição.", 2)
+	player.load_save_data({
+		"health": 4.0, "max_health": 12.0, "xp": 750.0, "kibble": 500.0,
+		"inventory": {"outro": {"count": 1}}, "pos": [1.0, 0.5, 2.0],
+	})
+	_check(failures, "carga aplicou Kibble via sinal", player.kibble_total == 500.0)
+	_check(failures, "carga aplicou inventário", player.inventory.get_item_count("outro") == 1
+			and player.inventory.get_item_count("item_test") == 0)
+	_check(failures, "carga aplicou vida restaurada", player.health.current_health == 4.0)
+	var snapshot := player.to_save_data()
+	_check(failures, "snapshot inclui Kibble e inventário",
+			float(snapshot.get("kibble", 0.0)) == 500.0
+			and not (snapshot.get("inventory", {}) as Dictionary).is_empty())
+	# Validação na fronteira (AK-034): valores absurdos são contidos.
+	player.load_save_data({"max_health": 1.0e9, "health": -5.0,
+			"pos": [NAN, 0.5, 2.0], "kibble": -100.0})
+	_check(failures, "max_health limitado ao teto (AK-034)",
+			player.health.max_health == CombatDefaults.PLAYER_MAX_HEALTH_MAX)
+	_check(failures, "Kibble negativo rejeitado", player.kibble_total == 0.0)
 	player.free()
 	await get_tree().process_frame
 
