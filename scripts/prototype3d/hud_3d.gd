@@ -21,12 +21,14 @@ var _kibble_label: Label
 
 
 func _ready() -> void:
+	# Tipografia da HUD (AK-043): Nunito nas mensagens e no contador.
 	_hearts_root = Control.new()
 	_hearts_root.name = "Hearts"
 	_hearts_root.position = Vector2(8, 8)
 	_hearts_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_hearts_root)
 	_build_kibble_counter()
+	message_label.add_theme_font_override("font", UiTheme.get_body_font())
 
 
 ## Contador de Kibble no canto inferior direito (G23): ícone + quantidade.
@@ -65,6 +67,7 @@ func _build_kibble_counter() -> void:
 	_kibble_label = Label.new()
 	_kibble_label.name = "KibbleAmount"
 	_kibble_label.text = "0"
+	_kibble_label.add_theme_font_override("font", UiTheme.get_body_font())
 	_kibble_label.add_theme_font_size_override("font_size", 16)
 	_kibble_label.add_theme_color_override("font_color", Color(1.0, 0.92, 0.75))
 	_kibble_label.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.02, 0.9))

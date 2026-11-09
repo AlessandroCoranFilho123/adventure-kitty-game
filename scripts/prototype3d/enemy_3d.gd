@@ -39,6 +39,10 @@ func _ready() -> void:
 
 	health.died.connect(_on_died)
 	posture.posture_broken.connect(_on_posture_broken)
+	# Tipografia dos rótulos 3D (AK-043); marcador de mira sem ▼ (AK-111) —
+	# o glifo não existe na Nunito/Cinzel e dependia do fallback do sistema.
+	telegraph_label.font = UiTheme.get_body_font()
+	visual.lock_marker.font = UiTheme.get_body_font()
 
 	_attack = _build_attack()
 	hitbox.attack = _attack
