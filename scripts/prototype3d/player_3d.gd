@@ -94,7 +94,13 @@ func _physics_process(delta: float) -> void:
 		lock_on.toggle()
 		combat_message.emit("Mira: %s" % ("travada" if lock_on.has_target() else "livre"))
 	if Input.is_action_just_pressed("switch_target"):
-		lock_on.switch_target()
+		# D5: roda do mouse alterna (direção próxima/anterior permanece em
+		# O34 — ambos os sentidos avançam o ciclo por enquanto).
+		lock_on.switch_target(1)
+	elif Input.is_action_just_pressed("target_next"):
+		lock_on.switch_target(1)
+	elif Input.is_action_just_pressed("target_prev"):
+		lock_on.switch_target(-1)
 	if Input.is_action_just_pressed("block"):
 		if state in ACTIONABLE_STATES:
 			_start_parry_window()

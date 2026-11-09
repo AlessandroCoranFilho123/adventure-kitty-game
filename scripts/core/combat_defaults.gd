@@ -87,6 +87,11 @@ const CAMERA_PITCH_MAX: float = 0.5
 const CAMERA_SENSITIVITY: float = 0.0032
 const CAMERA_LOCKON_LERP: float = 8.0
 
+## Gamepad (D6 — analógico direito gira a câmera). Valores PROPOSTOS
+## (política PR10): zona morta do stick e velocidade máxima em rad/s.
+const GAMEPAD_STICK_DEADZONE: float = 0.2
+const GAMEPAD_CAMERA_SPEED: float = 2.5
+
 const LOCKON_RANGE: float = 11.0
 const LOCKON_BREAK_FACTOR: float = 1.25
 

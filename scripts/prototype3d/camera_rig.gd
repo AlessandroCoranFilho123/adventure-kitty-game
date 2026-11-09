@@ -51,8 +51,38 @@ func _physics_process(delta: float) -> void:
 	var weight := 1.0 - exp(-CombatDefaults.CAMERA_FOLLOW_SPEED * delta)
 	global_position = global_position.lerp(desired, weight)
 
+	_apply_right_stick(delta)
+
 	if lock_on != null and lock_on.has_target():
 		_frame_target(player, delta)
+
+
+## D6/AK-022: analógico direito gira a câmera (eixos 2/3), com zona morta
+## e velocidade provisórias (CombatDefaults). Sob lock-on o enquadramento
+## automático prevalece, como com o mouse.
+func _apply_right_stick(delta: float) -> void:
+	if lock_on != null and lock_on.has_target():
+		return
+	var x := Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
+	var y := Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y)
+	var deadzone := CombatDefaults.GAMEPAD_STICK_DEADZONE
+	if absf(x) <= deadzone and absf(y) <= deadzone:
+		return
+	var speed := CombatDefaults.GAMEPAD_CAMERA_SPEED
+	var invert := -1.0 if GameSettings.get_invert_y() else 1.0
+	rotation.y -= _stick_response(x, deadzone) * speed * delta
+	_pitch = clampf(
+		_pitch - _stick_response(y, deadzone) * speed * delta * invert,
+		CombatDefaults.CAMERA_PITCH_MIN, CombatDefaults.CAMERA_PITCH_MAX)
+	spring.rotation.x = _pitch
+
+
+## Reescala o eixo para 0–1 após a zona morta (resposta linear).
+func _stick_response(value: float, deadzone: float) -> float:
+	var magnitude := absf(value)
+	if magnitude <= deadzone:
+		return 0.0
+	return signf(value) * minf((magnitude - deadzone) / (1.0 - deadzone), 1.0)
 
 
 ## Direção de visão plana da câmera (yaw apenas) — base do movimento
