@@ -37,7 +37,7 @@ text = "Hm. Talvez haja um jeito — mas não será fácil, nem rápido."
 script = ExtResource("2")
 speaker = "Sabu"
 portrait = &""
-text = "Os dez reinos guardam sachês místicos. Reunidos... realizam um desejo."
+text = "Dez sachês místicos existem, espalhados por Zephyros. Reunidos... realizam um desejo."
 
 [sub_resource type="Resource" id="7"]
 script = ExtResource("2")
