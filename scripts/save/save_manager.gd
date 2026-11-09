@@ -27,6 +27,13 @@ var _session_seconds: float = 0.0
 var _slot_base_seconds: float = 0.0
 
 
+func _ready() -> void:
+	# Sobrescrita por linha de comando (spec 6.7): godot … ++ --save-dir=user://outro
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--save-dir="):
+			save_dir = arg.get_slice("=", 1)
+
+
 func _process(delta: float) -> void:
 	_session_seconds += delta
 
@@ -59,14 +66,32 @@ func save_slot(slot: int, data: Dictionary) -> bool:
 			"playtime_seconds": float(data.get("meta", {}).get("playtime_seconds", get_total_playtime())),
 		},
 		"player": data.get("player", {}),
+		"world": data.get("world", {}),
 	}
+	_sanitize_finite(payload)
 	DirAccess.make_dir_recursive_absolute(save_dir)
-	var file := FileAccess.open(_slot_path(slot), FileAccess.WRITE)
+	# Escrita atômica (AK-030): grava em .tmp, valida relendo e só então
+	# promove sobre o slot anterior (cópia de segurança em .bak).
+	var final_path := _slot_path(slot)
+	var tmp_path := final_path + ".tmp"
+	var file := FileAccess.open(tmp_path, FileAccess.WRITE)
 	if file == null:
-		push_error("SaveManager: falha ao abrir slot %d para escrita" % slot)
+		push_error("SaveManager: falha ao abrir slot temporário %d (erro %d)"
+				% [slot, FileAccess.get_open_error()])
 		return false
 	file.store_string(JSON.stringify(payload, "\t"))
+	var write_error := file.get_error()
 	file.close()
+	if write_error != OK or not _readable_slot_file(tmp_path):
+		push_error("SaveManager: escrita do slot %d falhou na validação" % slot)
+		DirAccess.remove_absolute(tmp_path)
+		return false
+	if FileAccess.file_exists(final_path):
+		DirAccess.copy_absolute(final_path, final_path + ".bak")
+	var err := DirAccess.rename_absolute(tmp_path, final_path)
+	if err != OK:
+		push_error("SaveManager: falha ao promover o slot %d (erro %d)" % [slot, err])
+		return false
 	return true
 
 
@@ -79,12 +104,17 @@ func load_slot(slot: int) -> Dictionary:
 	var parsed: Variant = JSON.parse_string(file.get_as_text())
 	file.close()
 	if typeof(parsed) != TYPE_DICTIONARY:
-		push_warning("SaveManager: slot %d corrompido ou inválido" % slot)
+		_quarantine_corrupt(slot)
 		return {}
 	var data: Dictionary = parsed
 	var version := int(data.get("save_version", -1))
 	if version > SAVE_VERSION:
 		push_warning("SaveManager: slot %d de versão mais nova (%d)" % [slot, version])
+		return {}
+	# AK-138: tipos inválidos no nível principal tratam o slot como corrompido.
+	if typeof(data.get("meta", {})) != TYPE_DICTIONARY \
+			or typeof(data.get("player", {})) != TYPE_DICTIONARY:
+		_quarantine_corrupt(slot)
 		return {}
 	# v1 → v2: normaliza campos ausentes com padrões seguros.
 	if not data.has("meta"):
@@ -104,6 +134,42 @@ func load_slot(slot: int) -> Dictionary:
 	return data
 
 
+## Copia o arquivo ilegível para .corrupt (AK-033) — o original permanece
+## até uma sobrescrita confirmada, e o .corrupt preserva o estado danificado.
+func _quarantine_corrupt(slot: int) -> void:
+	DirAccess.copy_absolute(_slot_path(slot), _slot_path(slot) + ".corrupt")
+	push_warning("SaveManager: slot %d corrompido — cópia preservada em .corrupt" % slot)
+
+
+## AK-137: um único valor não finito não pode inutilizar o slot inteiro.
+func _sanitize_finite(node: Variant) -> void:
+	if node is Dictionary:
+		for key: Variant in node:
+			node[key] = _sanitize_value(node[key])
+	elif node is Array:
+		for i in node.size():
+			node[i] = _sanitize_value(node[i])
+
+
+func _sanitize_value(value: Variant) -> Variant:
+	if typeof(value) == TYPE_FLOAT and not is_finite(value):
+		return 0.0
+	if value is Dictionary or value is Array:
+		_sanitize_finite(value)
+	return value
+
+
+func _readable_slot_file(path: String) -> bool:
+	if not FileAccess.file_exists(path):
+		return false
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return false
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	return typeof(parsed) == TYPE_DICTIONARY and parsed.has("save_version")
+
+
 func delete_slot(slot: int) -> void:
 	if slot < 0 or slot >= SLOT_COUNT:
 		return
@@ -112,15 +178,29 @@ func delete_slot(slot: int) -> void:
 
 
 func slot_info(slot: int) -> Dictionary:
-	var data := load_slot(slot)
-	if data.is_empty():
+	if not FileAccess.file_exists(_slot_path(slot)):
 		return {"exists": false}
+	var file := FileAccess.open(_slot_path(slot), FileAccess.READ)
+	if file == null:
+		return {"exists": true, "corrupted": true}
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	file.close()
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return {"exists": true, "corrupted": true}
+	var data: Dictionary = parsed
+	if int(data.get("save_version", -1)) > SAVE_VERSION:
+		return {"exists": true, "corrupted": false, "character": "?",
+			"location": "Versão mais nova", "progress": "", "playtime": "--:--",
+			"saved_at": str(data.get("saved_at", "?"))}
 	var meta: Dictionary = data.get("meta", {})
+	if typeof(meta) != TYPE_DICTIONARY:
+		return {"exists": true, "corrupted": true}
 	var seconds := float(meta.get("playtime_seconds", 0.0))
 	var minutes := int(seconds) / 60
 	var hours := minutes / 60
 	return {
 		"exists": true,
+		"corrupted": false,
 		"character": str(meta.get("character", "?")),
 		"location": str(meta.get("location", "?")),
 		"progress": str(meta.get("progress", "")),
@@ -131,7 +211,8 @@ func slot_info(slot: int) -> Dictionary:
 
 func has_any_save() -> bool:
 	for slot in SLOT_COUNT:
-		if FileAccess.file_exists(_slot_path(slot)):
+		var info := slot_info(slot)
+		if info.get("exists", false) and not info.get("corrupted", false):
 			return true
 	return false
 
@@ -141,7 +222,8 @@ func most_recent_slot() -> int:
 	var best_time := ""
 	for slot in SLOT_COUNT:
 		var info := slot_info(slot)
-		if info.get("exists", false) and (best == -1 or str(info["saved_at"]) > best_time):
+		if info.get("exists", false) and not info.get("corrupted", false) \
+				and (best == -1 or str(info["saved_at"]) > best_time):
 			best = slot
 			best_time = str(info["saved_at"])
 	return best
