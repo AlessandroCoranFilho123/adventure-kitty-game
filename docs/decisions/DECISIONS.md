@@ -2,10 +2,10 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Registro central de decisões
-> **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Versão:** 1.1
+> **Última atualização:** 09/11/2026
 > **Status:** Registro vivo
-> **Fontes:** Prompt mestre, Atualização de GDD/Narrativa/Game Design (04/11/2026), decisões de ambiente
+> **Fontes:** Prompt mestre, Atualização de GDD/Narrativa/Game Design (04/11/2026), decisões de ambiente, consolidação da auditoria técnica D1–D13 (09/11/2026)
 
 ---
 
@@ -36,7 +36,6 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | N3 | O reino de Neko será devastado se a situação não for resolvida; Sabu esconde isso; Sabu não tem energia para resolver sozinho | Atualização 2.2 |
 | N4 | Custo dos poderes dimensionais: envelhecimento; Sabu vive há 200+ anos evitando uso excessivo; os anciões usaram poderes intensamente | Atualização 2.3 |
 | N5 | Antagonista quer destruir a humanidade com o desejo; motivação: ódio, ganância, destruição; sem justificativa trágica obrigatória | Atualização 2.4 |
-| N6 | 10 reinos, 10 sachês, 1 sachê por reino, sem exceções *(formulação **DEPRECATED** em 07/11/2026 — ver seção 6 e N25)* | Atualização 2.5 |
 | N6 | ~~Existem dez sachês, um por reino, sem exceções~~ **DEPRECATED** — a formulação "um por reino sem exceções" foi substituída por **N25** (07/11/2026): dez sachês no total, distribuídos conforme os portadores da estrutura narrativa (Skalheim, reino final, possui dois: um do segundo chefe e o de Ryco) | Atualização 2.5 / Criador (07/11/2026) |
 | N7 | Antagonista reúne 3 sachês; 2 protegidos por 2 chefes em 2 reinos do terror; 3º permanece com o antagonista no último reino *(detalhado por N25–N27: chefes em Phra-Siam e Skalheim; Skalheim com dois sachês)* | Atualização 2.6 |
 | N8 | Sabu é o último dos dez anciões; **os dez primeiros sábios criaram os dez sachês** — um por sábio, para armazenar o próprio poder (refinado pelo criador em 06/11/2026; texto original do prompt mestre dizia apenas "os anciões criaram os sachês") | Prompt mestre / Criador (06/11/2026) |
@@ -71,7 +70,7 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | G2 | Sistema de postura confirmado; defesa passiva não pode dominar | Atualização 3.2 |
 | G3 | Parry perfeito: não consome postura de Neko; reduz postura do inimigo | Atualização 3.3 |
 | G4 | Ataques em oito direções | Atualização 3.4 |
-| G5 | Cura: OPEN — nada implementado/documentado como confirmado | Atualização 3.5 |
+| G5 | ~~Cura: OPEN — nada implementado/documentado como confirmado~~ *(superseded — ver **G18** (07/11/2026): item de cura com cargas limitadas CONFIRMED)* | Atualização 3.5 |
 | G6 | Chefes opcionais concedem melhorias permanentes de **vida** (corações); não obrigatórios. *(Sem atributo de defesa — ver O5)* | Atualização 3.6 / Criador (06/11/2026) |
 | G13 | **Vida, postura e defesa (O5 CONFIRMED):** Neko começa com 5 corações (10 meios-corações); vida máxima 20 corações (40 meios); melhorias permanentes via itens de +1 coração de minibosses (reinos 1–5: dois minibosses por reino; reinos 6–10: um por reino — 15 corações ao chegar ao 5º reino, 20 no final); espada inicial causa 10 de dano; inimigos fracos iniciais têm 30 HP; postura máxima de Neko fixa em 60 durante todo o jogo (sem progressão); parry imperfeito e bloqueio mantido consomem 6 de postura cada; **sem sistema de armaduras e sem atributo de defesa separado** — sobrevivência depende de vida, postura, parry e bloqueio; dano residual em bloqueios imperfeitos permanece OPEN | Criador (06/11/2026) |
 | G14 | **Resolução e escala 3D (encerra O1 e O2):** renderização 3D convencional em resolução **nativa do monitor**; Neko possui **≈1,80 m** de altura, com proporções essencialmente humanas e características de gato antropomórfico (referência de escala humana, não quadrúpede). Deprecia a resolução interna 640×360 + nearest + escala inteira da antiga direção 2D (PR5 — ver ADR-013) | Criador (07/11/2026) |
@@ -89,7 +88,7 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | G26 | **Distribuição dos pontos de descanso:** frequentes nas áreas comuns; mais espaçados nas dungeons. Quantidades por reino: OPEN | Criador (07/11/2026) |
 | G27 | **Fast travel (encerra O15):** desbloqueio pela primeira interação com E no ponto de descanso; viagem livre entre todos os reinos **já visitados**, sem restrições adicionais; preserva a progressão de acesso aos reinos não visitados | Criador (07/11/2026) |
 | G28 | **Exploração (encerra O16):** mapas compráveis permanecem (explorar sem mapa é possível; o mapa desbloqueia a visualização). A porcentagem de exploração considera **separadamente**: área do mapa descoberta, chefes derrotados, inimigos especiais derrotados e áreas secretas descobertas — categorias exibidas para o jogador entender o que falta; áreas secretas contam obrigatoriamente | Criador (07/11/2026) |
-| G29 | **Controles teclado/mouse (atualiza O17; controles de gamepad OPEN):** WASD mover · Mouse câmera · Botão esquerdo atacar · **Botão direito defender** · Q lock-on · **Shift esquiva/dash** · Espaço pular · E interagir · **R inventário** · M mapa · **Tab resumo** · Esc pausa. **O resumo não usa Esc** — Esc abre o menu de pausa, que possui a opção **Salvar e Sair** | Criador (07/11/2026) |
+| G29 | **Controles teclado/mouse (atualiza O17; gamepad confirmado à parte em D6):** WASD mover · Mouse câmera · Botão esquerdo atacar · **Botão direito defender** · Q lock-on · **Shift esquiva/dash** · Espaço pular · E interagir · **R inventário** · M mapa · **Tab resumo** · **Roda do mouse alternar alvo (D5)** · Esc pausa. **O resumo não usa Esc** — Esc abre o menu de pausa, que possui a opção **Salvar e Sair** | Criador (07/11/2026) / D5 (09/11/2026) |
 | G30 | **Salvamento (atualiza O19):** três slots independentes; salvamento **automático nos pontos de descanso**; salvamento manual somente via **Salvar e Sair** (persistir → verificar gravação → encerrar a sessão); copiar/sobrescrever slot permitido com confirmação explícita; nunca sobrescrever outro slot automaticamente. Persistir: posição, vida atual/máxima, Kibble, inventário, equipamentos, progresso dos reinos, sachês recuperados, chefes derrotados, habilidades desbloqueadas, pontos de descanso descobertos, tempo de jogo, progresso de exploração e demais estados necessários. Schema técnico detalhado: OPEN até implementação | Criador (07/11/2026) |
 | G31 | **Direção visual 3D (encerra O26 quanto a estilo e pipeline):** personagens antropomórficos estilizados, proporções relativamente naturais, escala próxima à humana (Neko ≈1,80 m), Neko laranja; cenários estilizados com geometria simples, poucos detalhes desnecessários, composição limpa e legível (simplicidade ≠ baixa qualidade); **pipeline: assets gratuitos adaptados ao universo, com materiais/escala/proporções/acabamento padronizados; geração de modelos por IA não é requisito**; a referência Eastward era vinculada ao 2D e **não é mais referência obrigatória** para o 3D | Criador (07/11/2026) |
 | G32 | **Traversal (encerra O27 quanto aos movimentos básicos):** confirmados caminhar, correr, pular, escalar e nadar; exploração vertical moderada (sem virar plataforma); **dano de queda somente em quedas muito altas**. Sem ganchos ou outras ferramentas de traversal | Criador (07/11/2026) |
@@ -119,14 +118,53 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 |---|---|---|
 | V1 | Neko é um gato laranja antropomórfico | Atualização 4.1 |
 | V2 | Câmera próxima para leitura de combate, sem revelar além do cenário (objetivo) | Atualização 4.2 |
-| V3 | Densidade visual referenciada em Eastward | Atualização 4.3 |
+| V3 | ~~Densidade visual referenciada em Eastward~~ *(**DEPRECATED** — ver G31: a referência Eastward era vinculada ao 2D e não é mais referência para o 3D)* | Atualização 4.3 / G31 (07/11/2026) |
 | V4 | Animações em oito direções para personagens | Atualização 4.4 |
-| P1 | Fluxo de arte: IA para concept → seleção → adaptação → correção manual pontual | Atualização 5.1 |
+| P1 | ~~Fluxo de arte: IA para concept → seleção → adaptação → correção manual pontual~~ *(**DEPRECATED** — ver G31: pipeline 3D é assets gratuitos adaptados com padronização; geração por IA não é requisito)* | Atualização 5.1 / G31 (07/11/2026) |
 | P2 | Sem prazo de desenvolvimento | Atualização 5.2 |
 | P3 | Orçamento R$ 0,00 | Atualização 5.3 |
 | T1 | Godot 4.7.2 Stable + GDScript estático (verificado no ambiente: `4.7.2.stable.official`) | Prompt mestre / ADR-001 |
 | T2 | Repositório Git no diretório do projeto (ambiente) | ADR-010 |
 | T3 | Plataforma mínima: **Windows 10 22H2 ou superior**; Windows 7/8/8.1 fora do escopo; compatibilidade adicional só com aprovação; validação em hardware pendente | Decisão do criador (04/11/2026) / ADR-011 |
+
+## 2.5. Consolidação da auditoria técnica — D1–D13
+
+Respostas do criador às 13 questões levantadas pela auditoria técnica estática (Partes 1, 1.1 e 2, IDs AK-001…AK-199). Cada item abaixo é **CONFIRMED**; pendências internas de cada decisão permanecem **OPEN** e estão listadas na seção 4.
+
+| # | Decisão | Referências |
+|---|---|---|
+| D1 | **Postura de Neko ao receber golpes:** golpes diretos recebidos por Neko causam **exclusivamente dano de vida**; a postura de Neko aumenta **somente** por bloqueio normal (6) e parry imperfeito (6); parry perfeito não custa postura e não causa dano de vida. O dano de postura **causado aos inimigos** é regra distinta e permanece com valores PROPOSED (GAME_BALANCE §4) | Complementa G13/G16; GAME_BALANCE §2/§4 |
+| D2 | **Ataques não parryáveis, mas bloqueáveis:** executam o **bloqueio normal** (custo 6 de postura); parry perfeito indisponível contra eles; bloqueio bem-sucedido impede dano de vida; sem defesa, causam dano normalmente. `blockable` e `parryable` são **propriedades independentes**; ataques não bloqueáveis são categoria distinta (exigem esquiva) | Complementa G13/G16; resolve AK-005 |
+| D3 | **Reabertura da janela de parry:** **cooldown entre tentativas**, sem custo adicional de postura; bloqueio normal permanece disponível durante o cooldown; manter a defesa pressionada **não** reinicia automaticamente a janela ao fim do cooldown. **OPEN:** duração do cooldown; semântica exata de entrada para nova tentativa (O33) | Complementa G16; resolve AK-006 |
+| D4 | **Multiplicador de dano no stagger:** **somente inimigos** recebem ×1,5 de dano durante stagger; Neko em stagger recebe dano normal (sem multiplicador) e continua vulnerável durante a recuperação. Durações de stagger (referência 1 s Neko / 2 s inimigos) seguem parâmetros de balanceamento (GAME_BALANCE §4) | Resolve AK-010 / divergência doc × código |
+| D5 | **Alternância de alvos (teclado/mouse):** **roda do mouse** alterna entre alvos válidos com lock-on ativo; Q ativa/desativa o lock-on; alvos mortos ou inválidos são ignorados; não alternar enquanto a interface estiver consumindo a entrada. **OPEN:** direção da roda (próximo/anterior) e tratamento de eventos repetidos (O34) — a sugestão "roda para cima = próximo" **não foi aprovada** e não constitui decisão | Atualiza G29; resolve AK-020 (Tab duplicado) |
+| D6 | **Mapeamento de gamepad aprovado integralmente** (tabela completa abaixo). Destaques: analógico direito = câmera; RT ataque; **LT defesa**; R3 lock-on; LB/RB alvo anterior/próximo; **B contextual** (esquivar no gameplay / cancelar em menus); Y inventário; View/Back resumo; Start pausa. Mapeamentos antigos conflitantes (ex.: B = defesa) deixam de valer | Encerra a parte de gamepad de O17; resolve AK-022 |
+| D7 | **Resolução e proporção:** resolução **nativa** com `aspect = expand`, abandonando a estratégia fixa 640×360 com escala inteira; UI com anchors, containers e margens adequados, adaptando HUD e telas às diferentes proporções; evitar cortes, sobreposições e posições absolutas inadequadas. Não determina sozinha os demais parâmetros de renderização | Atualiza G14/PR5; UI_UX §2.1 |
+| D8 | **Tela de slots:** os três slots permanecem **sempre empilhados verticalmente** (sem três colunas em telas largas); aproveitar a largura disponível; rolagem vertical se necessária; navegação por teclado/controle segue a disposição vertical; sem cortes ou sobreposições. D7 **não** autoriza layout horizontal nesta tela | Complementa G30; UI_UX §3 |
+| D9 | **Arquitetura dos cenários:** cenas `.tscn` editáveis visualmente, com GDScript para comportamentos e sistemas; componentes reutilizáveis por instanciação; separação entre composição das cenas e lógica de gameplay; geração procedural permitida quando houver necessidade concreta; evitar cenas monolíticas e fragmentação desnecessária. **Não proíbe** geração por código | Resolve a questão de AK-070 |
+| D10 | **Ícone de Kibble:** substituir o sprite atual (pedaço de carne) por um ícone de **grãos de ração**; mantido junto à quantidade no canto inferior direito da HUD; identidade visual consistente em todas as telas que exibem Kibble; **economia inalterada** (Kibble = XP × 2 — G23/G7). A produção/seleção do novo asset é tarefa visual pendente com verificação de compatibilidade e licença (O36) | Complementa G31/G23; UI_UX §4 |
+| D11 | **Saves corrompidos:** preservar o arquivo corrompido, marcar o slot como **Corrompido**, impedir carregamento de dados inválidos e permitir recuperação ou sobrescrita **mediante confirmação explícita**; corrupção isolada por slot; diferenciar corrupção, incompatibilidade de versão e ausência de arquivo. Recuperação por backup só quando existir cópia válida; **nenhuma política de backup automático foi aprovada** | Complementa G30; resolve AK-033/D11 |
+| D12 | **Tipografia:** **Cinzel** no logotipo Adventure Kitty, títulos e cabeçalhos de telas; **Nunito Sans** em menus, botões, diálogos, HUD, descrições e demais textos funcionais; configuração **centralizada no Theme** do Godot; preservar hierarquia visual e legibilidade. Os problemas de carregamento/peso da Nunito (AK-040/AK-110) são ponto de validação técnica, não nova decisão tipográfica | Complementa G31; UI_UX §2.2 |
+| D13 | **Execução em segundo plano:** o jogo **não pausa automaticamente** ao perder o foco da janela (Alt+Tab não pausa); a simulação continua, inimigos permanecem ativos, Neko permanece vulnerável e a morte continua aplicando a penalidade de 5% do Kibble; o retorno à janela não aciona pausa automática. **OPEN:** política de áudio em segundo plano, tratamento de teclado/mouse/controle em segundo plano, otimização de renderização minimizada, validação de física e timers (O35) | Resolve a questão de AK-123 |
+
+### Mapeamento de gamepad aprovado (D6)
+
+| Entrada | Função |
+|---|---|
+| Analógico esquerdo | Movimento |
+| Analógico direito | Câmera |
+| RT | Ataque |
+| LT | Defesa |
+| R3 | Ativar/desativar lock-on |
+| LB | Alvo anterior |
+| RB | Próximo alvo |
+| A | Pular |
+| B | Esquivar durante gameplay / cancelar em menus (comportamento contextual) |
+| X | Interagir |
+| Y | Inventário |
+| View/Back | Resumo do jogador |
+| Direcional para cima | Mapa |
+| Start | Pausa |
 
 # 3. Propostas aguardando aprovação (PROPOSED)
 
@@ -136,7 +174,7 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | PR2 | Apresentação indireta do antagonista antes de aparições diretas | NARRATIVE.md 6.2 |
 | PR3 | Ordem sugerida de produção dos reinos (inicial simples → intermediário → terror) | KINGDOMS.md 6 |
 | PR4 | Renderizador Compatibility (GPU mínima do site + 2D) | ADR-003 |
-| PR5 | Resolução interna provisória 640×360 + nearest + escala inteira | ADR-004 |
+| PR5 | ~~Resolução interna provisória 640×360 + nearest + escala inteira~~ *(**DEPRECATED** — ver G14 e D7: resolução nativa com `aspect = expand`)* | ADR-004 / G14 (07/11/2026) / D7 (09/11/2026) |
 | PR6 | Combate por componentes com `CombatResolver` central | ADR-005 |
 | PR7 | FSM explícita por entidade no protótipo | ADR-006 |
 | PR8 | Harness de testes nativo headless | ADR-007 / TEST_PLAN.md |
@@ -178,7 +216,7 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | O14 | **Distribuição confirmada:** pontos de descanso frequentes em áreas comuns, espaçados em dungeons (G25/G26); quantidades por reino OPEN |
 | O15 | ~~Regras de desbloqueio do fast travel~~ **CONFIRMED** — primeira interação com E no ponto de descanso; livre entre reinos visitados (G27) | — |
 | O16 | ~~Critério da porcentagem de exploração~~ **CONFIRMED** — categorias separadas (mapa descoberto, chefes, inimigos especiais, áreas secretas obrigatórias) (G28) | — |
-| O17 | **Teclado/mouse mapeados** (G29); **mapeamento equivalente de gamepad permanece OPEN** |
+| O17 | **Teclado/mouse mapeados** (G29, atualizado por D5); ~~mapeamento de gamepad~~ **CONFIRMED** — mapeamento integral aprovado (D6, 09/11/2026), com B contextual; detalhes de câmera no analógico (sensibilidade/faixas) seguem G15/O28 |
 | O18 | ~~Direção musical e método~~ **CONFIRMED** — orquestral + acústica + cultural, trilha dinâmica, composição própria (G33); a produção em si ainda não começou |
 | O19 | **Política confirmada** (G30): 3 slots, automático nos pontos de descanso, manual por Salvar e Sair, lista de dados persistidos; schema técnico detalhado permanece OPEN até implementação |
 | O20 | **Categorias confirmadas** (G21): armas/ferramentas/acessórios/itens; slots e modificadores específicos permanecem OPEN |
@@ -193,20 +231,26 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | O30 | **Sacrifício confirmado em detalhe** (N29): usa todo o poder restante abrindo um portal sabendo que morrerá, antes de Ryco, Neko presencia, cena longa com diálogo; **gatilho específico, ataque e conteúdo do diálogo permanecem OPEN** |
 | O31 | Nove futuros sábios: nomes, espécies, profissões, aparências, habilidades, histórias individuais e posição de cada um |
 | O32 | **Fontes de XP, níveis, pontos de habilidade, desbloqueio e as 4 categorias da árvore confirmados** (G22–G24); fórmula de XP, custos, quantidade, interface e limite de nível permanecem OPEN |
+| O33 | Duração do cooldown de reabertura da janela de parry e semântica exata de entrada para iniciar nova tentativa (D3) |
+| O34 | Direção da roda do mouse para próximo/anterior alvo e tratamento de eventos repetidos de roda (D5) — a sugestão "roda para cima = próximo" não foi aprovada |
+| O35 | Política de áudio em segundo plano; tratamento de teclado, mouse e controle em segundo plano; otimização de renderização com janela minimizada; validação da continuidade de física e timers sem foco (D13) |
+| O36 | Produção ou seleção do novo ícone de Kibble (grãos de ração — D10), com verificação de compatibilidade de estilo e licença antes de integrar (orçamento R$ 0,00) |
 
 # 5. Bloqueadas (BLOCKED)
 
-Nenhuma decisão atualmente marcada como BLOCKED. **Consolidação de 07/11/2026:** O1, O2, O3, O4, O6, O9, O10, O11, O13, O15, O16, O18, O21, O26, O27 e O28 foram encerrados/atualizados pelas decisões N25–N30 e G14–G34; permanecem OPEN O7 (parcial), O8 (parcial), O12 (parcial), O14 (parcial), O17 (gamepad), O19 (schema técnico), O20 (parcial), O22 (parcial), O23, O24, O26 (parcial), O27 (parcial), O28 (valores), O30 (parcial), O31 e O32 (parcial).
+Nenhuma decisão atualmente marcada como BLOCKED. **Consolidação de 07/11/2026:** O1, O2, O3, O4, O6, O9, O10, O11, O13, O15, O16, O18, O21, O26, O27 e O28 foram encerrados/atualizados pelas decisões N25–N30 e G14–G34. **Atualização de 09/11/2026:** o gamepad de O17 foi encerrado por D6; permanecem OPEN O7 (parcial), O8 (parcial), O12 (parcial), O14 (parcial), O19 (schema técnico), O20 (parcial), O22 (parcial), O23, O24, O26 (parcial), O27 (parcial), O28 (valores), O30 (parcial), O31, O32 (parcial) e os novos O33–O36 (D3/D5/D13/D10).
 
 # 6. Substituídas (DEPRECATED)
 
-Consequências diretas da migração 3D (G12/ADR-012, decisão definitiva do criador em 05/11/2026) — registradas aqui para transparência, sem reinterpretação de regras:
+Decisões substituídas — registradas aqui para transparência, sem reinterpretação de regras. G4/V4/O2 decorrem da migração 3D (G12/ADR-012, 05/11/2026); V3/P1 foram substituídos pela direção visual 3D (G31, 07/11/2026):
 
 | # | Decisão original | Motivo da substituição |
 |---|---|---|
 | G4 | Ataques em oito direções (2D) | Em 3D o ataque acompanha o facing contínuo de Neko (gira livremente); a restrição de 8 setores era específica do grid 2D |
 | V4 | Animações de personagens em oito direções (spritesheets 2D) | 3D usa esqueleto/AnimationPlayer com facing contínuo; spritesheets 8-dir eram específicos de pixel art |
 | O2 | Tile size e escala dos personagens (2D) | Escala 3D passa a fazer parte da direção visual (O26) |
+| V3 | Densidade visual referenciada em Eastward | A referência Eastward era vinculada ao 2D; G31 (07/11/2026) definiu direção visual própria para o 3D |
+| P1 | Fluxo de arte com IA para concept | G31 (07/11/2026) definiu o pipeline: assets gratuitos adaptados com padronização; geração de modelos por IA não é requisito |
 
 # 7. Regras de manutenção
 

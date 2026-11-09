@@ -2,10 +2,10 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Game Balance
-> **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Versão:** 1.1
+> **Última atualização:** 09/11/2026
 > **Status:** Restrições confirmadas + valores indefinidos
-> **Referências:** GDD.md, SCOPE.md, ENEMIES.md, BOSSES.md
+> **Referências:** GDD.md, SCOPE.md, ENEMIES.md, BOSSES.md, DECISIONS.md (D1–D13)
 
 ---
 
@@ -22,13 +22,17 @@ Este documento centraliza as regras de balanceamento de Adventure Kitty. Valores
 | Parry perfeito | Não consome a postura de Neko; **não causa dano à vida de Neko**; reduz a postura do inimigo |
 | Parry imperfeito | Consome **6** pontos de postura de Neko |
 | Bloqueio mantido | Consome **6** pontos de postura de Neko; mecânica distinta do parry perfeito |
+| Golpes diretos em Neko | Causam **exclusivamente dano de vida**; **não aumentam a postura de Neko** (D1) — a postura de Neko só sobe por bloqueio (6) e parry imperfeito (6). O dano de postura a **inimigos** é regra distinta, com valores próprios (§4, PROPOSTO) |
+| Ataques não parryáveis, mas bloqueáveis | Executam o **bloqueio normal** (6 de postura); parry perfeito indisponível contra eles; bloqueio bem-sucedido impede dano de vida; sem defesa, causam dano normalmente (D2). `blockable` e `parryable` são **propriedades independentes**; ataques não bloqueáveis são categoria distinta |
+| Reabertura da janela de parry | **Cooldown entre tentativas**, sem custo adicional de postura; o bloqueio normal permanece disponível durante o cooldown; manter a defesa pressionada **não** reinicia a janela automaticamente ao fim do cooldown (D3). Duração do cooldown: OPEN (O33) |
+| Dano no stagger | **Somente inimigos** recebem **×1,5** de dano durante stagger; Neko em stagger recebe dano normal, sem multiplicador, e continua vulnerável durante a recuperação (D4) |
 | Vida de Neko | Em **corações**: inicial 5 corações (10 meios-corações); máxima **20 corações** (40 meios) — O5 |
 | Melhorias de vida | Itens permanentes de **+1 coração** obtidos de minibosses em áreas específicas (reinos 1–5: dois minibosses por reino; reinos 6–10: um por reino; 15 corações ao chegar ao 5º reino, 20 no final) — referência: sistema de Sekiro, com item concedendo um coração completo |
 | Dano inicial | Espada inicial de Neko causa **10** de dano; inimigos fracos das áreas iniciais possuem **30 HP** — O5 |
 | Postura de Neko | Máxima fixa em **60** durante todo o jogo; sem progressão de postura; **sem atributo de defesa separado e sem sistema de armaduras** — a sobrevivência depende de vida, postura, parry e bloqueio (O5) |
 | Dano residual em bloqueios | **OPEN** — o autor não definiu porcentagem; nada registrado como canon (ver §7) |
 | Postura | Mecânica central do combate, presente em Neko e inimigos; defesa passiva não pode ser a estratégia dominante |
-| Perda de Kibble ao morrer | Aproximadamente **5%** do Kibble acumulado (valor ajustável em balanceamento) |
+| Perda de Kibble ao morrer | Exatamente **5%** do Kibble total carregado (G23); somente Kibble é perdido — reafirmado por D13 (a penalidade se aplica mesmo com a janela sem foco) |
 | Penalidade de morte | Afeta apenas Kibble; nunca armas, equipamentos, melhorias permanentes ou sachês |
 | Chefes opcionais | Concedem melhorias permanentes de **vida** (corações); sem atributo de defesa (O5) |
 | Campanha sem opcionais | Deve permanecer concluível sem os chefes opcionais |
@@ -52,7 +56,7 @@ O projeto deve documentar e testar:
 - Vida, dano e postura dos inimigos e chefes.
 - Dano de postura de ataques, parrys e parrys perfeitos.
 - Recuperação de postura (jogador e inimigos) e **redução de 50% do acumulado por abate**.
-- Duração de janelas: parry, parry perfeito, esquiva, i-frames.
+- Duração de janelas: parry, parry perfeito, esquiva, i-frames; **cooldown de reabertura da janela de parry (D3 — O33)**.
 - **Esquiva: duração, distância, velocidade e cooldown** (provisórios — G19).
 - Duração de ataques (startup, active, recovery).
 - Knockback e stun.
@@ -90,15 +94,15 @@ Os valores abaixo existem apenas para tornar o protótipo jogável e testável. 
 | Vida do inimigo de teste | 30 | **Alinhado ao O5** (inimigo fraco inicial) |
 | Postura do inimigo de teste | 80 | PROPOSTO (O5 não define postura de inimigos) |
 | Dano do ataque básico | 10 | Espada — **confirmado (O5)** |
-| Dano de postura do ataque | 10 | PROPOSTO |
+| Dano de postura do ataque | 10 | PROPOSTO — aplica-se à postura de **inimigos** (D1: golpes diretos em Neko não geram postura; AK-001: regra ainda não implementada) |
 | Dano do ataque inimigo | 4 meios-corações (2 corações) | PROPOSTO — O5 não define dano dos ataques inimigos |
-| Dano de postura do ataque inimigo | 15 | Sem efeito no bloqueio (custo fixo 6 — O5); mantido para referência |
+| Dano de postura do ataque inimigo | 15 | **Sem efeito** em Neko: golpe direto não gera postura (D1) e bloqueio consome 6 fixo (O5/D2); valor mantido apenas como referência histórica |
 | Bloqueio | Zera dano de vida; transfere pressão de postura | |
 | Parry (janela normal) | 0,30 s | Ampliado após playtest 04/11/2026 |
 | Parry perfeito (janela) | 0,15 s iniciais da janela de parry | Ampliado após playtest; postura de Neko intacta; dano de postura ao inimigo |
 | Esquiva | 0,30 s, i-frames 0,18 s | Distância ~90 px |
 | Windup do inimigo | 0,75 s, 2 fases + "!" + direção travada cedo | Antecipação legível (feedback de playtest) |
-| Quebra de postura | Stagger 1,0 s (Neko) / 2,0 s (inimigo); dano recebido ×1,5 durante stagger | Reforçado após playtest |
+| Quebra de postura | Stagger 1,0 s (Neko) / 2,0 s (inimigo); dano recebido ×1,5 durante stagger **somente para inimigos — D4; Neko recebe dano normal** | Durações e multiplicador seguem parâmetros de balanceamento |
 | Recuperação de postura | Após 0,8 s sem dano de postura | Ajustado após playtest |
 
 **Revisão 04/11/2026 (playtest do criador):** janelas de parry ampliadas (0,30/0,15), windup do inimigo mais longo e antecipável (2 fases de animação + indicador "!" + direção travada nos primeiros 40%), quebra de postura mais longa e punitiva (dano ×1,5 durante stagger; reset do inimigo para 35%), recuperação de postura mais rápida (0,8 s). Todos os valores seguem PROPOSED até nova rodada de playtest.
@@ -150,6 +154,7 @@ Esses valores devem ser ajustados por playtest. O objetivo do protótipo é vali
 - Fórmula de XP, níveis, custos e quantidade de habilidades (O32).
 - Valores definitivos de todas as variáveis da seção 3.
 - Quantidade de cargas da cura e vida restaurada (G18).
+- Duração do cooldown de reabertura da janela de parry e semântica de nova tentativa (D3 — O33).
 - Recompensas numéricas dos chefes opcionais.
 - Diferenças numéricas entre armas (espada agora; machado futuro).
 
