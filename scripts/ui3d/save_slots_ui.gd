@@ -17,6 +17,7 @@ var mode: Mode = Mode.LOAD
 
 var _box: VBoxContainer
 var _panels: Array[PanelContainer] = []
+var _back_button: Button
 var _confirm: PanelContainer
 var _confirm_label: Label
 var _pending_action: Callable
@@ -54,22 +55,45 @@ func _ready() -> void:
 
 	_rebuild_slots()
 
-	var back := Button.new()
-	back.text = "Voltar"
-	back.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	back.anchor_left = 0.5
-	back.anchor_right = 0.5
-	back.anchor_top = 1.0
-	back.anchor_bottom = 1.0
-	back.offset_left = -70
-	back.offset_right = 70
-	back.offset_top = -64
-	back.offset_bottom = -24
-	back.pressed.connect(func() -> void: canceled.emit())
-	root.add_child(back)
-	back.grab_focus()
+	_back_button = Button.new()
+	_back_button.text = "Voltar"
+	_back_button.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_back_button.anchor_left = 0.5
+	_back_button.anchor_right = 0.5
+	_back_button.anchor_top = 1.0
+	_back_button.anchor_bottom = 1.0
+	_back_button.offset_left = -70
+	_back_button.offset_right = 70
+	_back_button.offset_top = -64
+	_back_button.offset_bottom = -24
+	_back_button.pressed.connect(func() -> void: canceled.emit())
+	root.add_child(_back_button)
 
 	_confirm = _make_confirm(root)
+
+
+## AK-023: o foco inicial vai ao primeiro slot utilizável (não a "Voltar",
+## que cancelava com Enter na primeira interação).
+func _focus_first_usable() -> void:
+	for panel in _panels:
+		for node in panel.find_children("*", "Button", true, false):
+			var button := node as Button
+			if button != null and not button.disabled:
+				button.grab_focus()
+				return
+	_back_button.grab_focus()
+
+
+## AK-023: Esc/B cancela a tela (ou fecha a confirmação aberta).
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if event.is_action_pressed("ui_cancel"):
+		if _confirm.visible:
+			_confirm.visible = false
+		else:
+			canceled.emit()
+		get_viewport().set_input_as_handled()
 
 
 func _rebuild_slots() -> void:
@@ -80,6 +104,7 @@ func _rebuild_slots() -> void:
 		var panel := _make_slot_panel(slot)
 		_box.add_child(panel)
 		_panels.append(panel)
+	_focus_first_usable()
 
 
 func _make_slot_panel(slot: int) -> PanelContainer:

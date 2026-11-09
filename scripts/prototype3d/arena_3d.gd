@@ -2,8 +2,8 @@ extends Node3D
 
 ## Arena de teste 3D do protótipo (ADR-012) — ambiente de validação da
 ## fundação third-person: movimento, câmera, lock-on e combate.
-## Integra as interfaces de sessão: pausa (ESC), inventário (I), resumo
-## (via pausa) e persistência no slot atual.
+## Integra as interfaces de sessão: pausa (Esc/Start), inventário (R/Y),
+## resumo (Tab) e persistência no slot atual.
 
 const MAIN_MENU_SCENE := "res://scenes/ui3d/main_menu.tscn"
 const SPAWN_POSITION := Vector3(0.0, 0.5, 8.0)
@@ -60,7 +60,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			inventory_ui.toggle(player.inventory)
 		get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("ui_cancel") and not inventory_ui.visible:
+	# D6/AK-022: abrir a pausa usa a ação dedicada (Esc/Start) — o
+	# ui_cancel fica para cancelar menus (B no gamepad, contextual).
+	if event.is_action_pressed("pause") and not inventory_ui.visible:
 		if summary_ui.visible:
 			summary_ui.visible = false
 			_mouse_captured = true

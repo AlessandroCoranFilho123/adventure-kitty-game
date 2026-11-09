@@ -46,7 +46,11 @@ func acquire() -> void:
 	_set_target(best)
 
 
-func switch_target() -> void:
+## Alterna para o alvo válido mais próximo no ângulo a partir do atual.
+## direction = +1 cicla no sentido do ângulo positivo (próximo — D5/D6);
+## direction = -1 cicla no sentido oposto (anterior — RB/LB em D6). A
+## correspondência exata da roda do mouse segue OPEN (O34).
+func switch_target(direction: int = 1) -> void:
 	if not has_target():
 		acquire()
 		return
@@ -57,19 +61,34 @@ func switch_target() -> void:
 	var current_dir := target.global_position - _player.global_position
 	current_dir.y = 0.0
 	var best: Node3D = null
-	var best_angle := INF
-	for candidate in candidates:
-		if candidate == target:
-			continue
-		var offset := candidate.global_position - _player.global_position
-		offset.y = 0.0
-		if offset.length_squared() < 0.0001:
-			continue
-		var angle := current_dir.signed_angle_to(offset, Vector3.UP)
-		var wrapped := angle if angle > 0.0 else angle + TAU
-		if wrapped < best_angle:
-			best_angle = wrapped
-			best = candidate
+	if direction >= 0:
+		var best_angle := INF
+		for candidate in candidates:
+			if candidate == target:
+				continue
+			var offset := candidate.global_position - _player.global_position
+			offset.y = 0.0
+			if offset.length_squared() < 0.0001:
+				continue
+			var angle := current_dir.signed_angle_to(offset, Vector3.UP)
+			var wrapped := angle if angle > 0.0 else angle + TAU
+			if wrapped < best_angle:
+				best_angle = wrapped
+				best = candidate
+	else:
+		var best_angle := -INF
+		for candidate in candidates:
+			if candidate == target:
+				continue
+			var offset := candidate.global_position - _player.global_position
+			offset.y = 0.0
+			if offset.length_squared() < 0.0001:
+				continue
+			var angle := current_dir.signed_angle_to(offset, Vector3.UP)
+			var wrapped := angle if angle < 0.0 else angle - TAU
+			if wrapped > best_angle:
+				best_angle = wrapped
+				best = candidate
 	if best != null:
 		_set_target(best)
 

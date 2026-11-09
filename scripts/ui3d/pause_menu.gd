@@ -15,6 +15,7 @@ var current_slot: int = -1
 var _root: Control
 var _message: Label
 var _save_exit_button: Button
+var _resume_button: Button
 var _buttons_ready: bool = false
 
 
@@ -44,7 +45,7 @@ func _ready() -> void:
 	panel.add_child(vbox)
 	vbox.add_child(UiTheme.make_title("Pausa", 26, true))
 
-	_add_button(vbox, "Retomar", _resume)
+	_resume_button = _add_button(vbox, "Retomar", _resume)
 	_add_button(vbox, "Resumo", _open_summary)
 	_save_exit_button = _add_button(vbox, "Salvar e Sair", _save_and_exit)
 	_save_exit_button.disabled = current_slot < 0
@@ -71,6 +72,18 @@ func open(slot: int, save_data_callable: Callable) -> void:
 	_refresh_message()
 	if _buttons_ready:
 		_refresh_save_button()
+		# AK-023: navegação por teclado/controle começa no primeiro botão.
+		_resume_button.grab_focus()
+
+
+## AK-021: com a árvore pausada, este menu (PROCESS_MODE_ALWAYS) é quem
+## recebe a entrada — Esc/pausa fecham e retomam.
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+		_resume()
+		get_viewport().set_input_as_handled()
 
 
 func _refresh_message() -> void:
