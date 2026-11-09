@@ -28,7 +28,8 @@
 | Decisão D13 | AK-123 | **REFUTADO COMO CORREÇÃO** | O auditor sugeria pausa ao perder foco; o criador decidiu o contrário (D13): o jogo NÃO pausa — comportamento atual já conforme; nada a implementar |
 | Refutados | AK-077, AK-104 | **REFUTADO / RETRATADO** | AK-077: probe `sounds.size()=7` (dicionário carrega); AK-104: retratado na Parte 1.1 (E2) |
 | Encerrados por decisão (implementação no lote correspondente) | AK-005→D2, AK-006→D3, AK-010→D4, AK-020→D5, AK-022→D6, AK-033→D11, AK-070→D9, AK-112→D10 | DECIDIDO — implementação pendente | D1–D13 CONFIRMED (DECISIONS.md §2.5, 09/11/2026) |
-| L2 — entrada | AK-020, AK-021, AK-022, AK-023, AK-024, AK-141, AK-145 | PENDENTE | Próximo lote; desbloqueado por D5/D6 |
+| L2 — entrada | AK-020, AK-021, AK-022, AK-023, AK-024 | **CORRIGIDO** | Commit L2 (09/11/2026): Tab sai de switch_target (roda alterna — direção O34; LB/RB = anterior/próximo); pausa abre pela ação `pause` (Esc/Start) e **Esc/pausa fecham** via `PauseMenu._unhandled_input`; foco inicial na pausa/resumo/slots (primeiro slot utilizável; Esc cancela); mapeamento D6 completo (RT/LT/R3/B/X/Y/View/Start/dpad↑) + analógico direito na câmera (constantes PROPOSTAS); ações `jump`/`open_map` definidas; L legado removido. live_validation 46/46 com checks vermelhos prévios |
+| Menus — antes agrupado em L2 | AK-141, AK-145 | PENDENTE | "Configurações" na pausa e Continuar sem reload — lote de UI (L5) |
 | L3 — combate | AK-001, AK-002, AK-003, AK-004, AK-008, AK-009, AK-120, AK-121, AK-122, AK-124, AK-125, AK-126, AK-127, AK-128, AK-129, AK-130, AK-131, AK-136 | PENDENTE | Após L2; regras por D1–D4 |
 | L5 — UI/geometria | AK-100…AK-109, AK-041, AK-042, AK-044, AK-115, AK-144, AK-146, AK-183 (D8), AK-185, AK-186 | PENDENTE | Desbloqueado por D7/D8; revalidação visual obrigatória |
 | L6 — cenário/arena | AK-050, AK-051, AK-052, AK-053, AK-128, AK-151, AK-176, AK-177, AK-116 | PENDENTE | Inclui rampa invertida (confirmada por cálculo) e spawns |
