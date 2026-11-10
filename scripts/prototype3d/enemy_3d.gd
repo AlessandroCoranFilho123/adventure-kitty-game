@@ -28,6 +28,9 @@ var _state_time: float = 0.0
 var _attack_cooldown_left: float = 0.0
 var _player: Node3D
 var _attack: AttackData
+## AK-009: empurrão acumulado, decai exponencialmente e é somado à
+## velocidade do estado — sobrevive em CHASE/WINDUP/etc.
+var _knockback: Vector3 = Vector3.ZERO
 
 
 func _ready() -> void:
@@ -60,7 +63,9 @@ func _build_attack() -> AttackData:
 	var attack := AttackData.new()
 	attack.attack_id = &"enemy_test_slash"
 	attack.damage = CombatDefaults.ENEMY_ATTACK_DAMAGE
-	attack.posture_damage = CombatDefaults.ENEMY_ATTACK_POSTURE_DAMAGE
+	# D1: golpes diretos recebidos por Neko causam exclusivamente dano de
+	# vida — o ataque inimigo não carrega pressão de postura.
+	attack.posture_damage = 0.0
 	attack.knockback_strength = CombatDefaults.KNOCKBACK_STRENGTH
 	return attack
 
@@ -82,6 +87,8 @@ func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
 		velocity.x = 0.0
 		velocity.z = 0.0
+		# AK-004: o cadáver continua animando (queda/desmoronamento).
+		visual.tick(delta, state, _state_time)
 		return
 
 	if not is_on_floor():
@@ -108,6 +115,12 @@ func _physics_process(delta: float) -> void:
 		State.STAGGERED:
 			_process_staggered(delta)
 
+	# AK-009: o knockback sobrevive aos estados de IA — componente próprio
+	# com decaimento exponencial, somado à velocidade decidida pelo estado
+	# ANTES do movimento (senão o estado a descarta no tick seguinte).
+	velocity.x += _knockback.x
+	velocity.z += _knockback.z
+	_knockback = _knockback.lerp(Vector3.ZERO, 1.0 - exp(-CombatDefaults.KNOCKBACK_DAMP * delta))
 	move_and_slide()
 	visual.tick(delta, state, _state_time)
 
@@ -175,6 +188,10 @@ func on_attack_parried(perfect: bool) -> void:
 	if state == State.DEAD:
 		return
 	if perfect:
+		# AK-002: STAGGERED tem prioridade sobre FLINCHED — a quebra de
+		# postura não pode ser rebaixada por um parry na mesma Troca.
+		if posture.is_broken or state == State.STAGGERED:
+			return
 		# Parry perfeito interrompe o ataque e deixa o inimigo vulnerável.
 		hitbox.end_attack()
 		velocity.x = 0.0
@@ -192,16 +209,21 @@ func on_hit_taken(attack: AttackData, attacker: Node) -> void:
 		var away := global_position - (attacker as Node3D).global_position
 		away.y = 0.0
 		if away.length_squared() > 0.001:
-			var planar := away.normalized() * attack.knockback_strength * 0.01
-			velocity.x = planar.x
-			velocity.z = planar.z
+			# AK-009: empurrão em componente próprio (decai e sobrevive ao
+			# estado), não em velocity — que o estado sobrescreve no tick.
+			_knockback = away.normalized() * attack.knockback_strength * 0.01
 
 
 func _process_flinched(delta: float) -> void:
 	_dampen_planar(delta)
 	if _state_time >= CombatDefaults.ENEMY_FLINCH_DURATION:
 		_attack_cooldown_left = CombatDefaults.ENEMY_ATTACK_COOLDOWN
-		_set_state(State.CHASE)
+		if posture.is_broken:
+			# AK-002: quebrou durante o flinch — cai no stagger, nunca volta
+			# a perseguir com a postura travada.
+			_set_state(State.STAGGERED)
+		else:
+			_set_state(State.CHASE)
 
 
 func _on_posture_broken() -> void:
@@ -227,10 +249,10 @@ func receive_hit(attack: AttackData, source_hitbox: Node) -> void:
 		return
 	var effective := attack
 	if state == State.STAGGERED:
-		# Postura quebrada: janela de punição — dano ampliado, postura reduzida.
+		# D4: postura quebrada — janela de punição, dano ampliado (×1,5,
+		# somente para inimigos).
 		effective = attack.duplicate() as AttackData
 		effective.damage = attack.damage * CombatDefaults.STAGGER_DAMAGE_MULT
-		effective.posture_damage = attack.posture_damage * 0.5
 	var outcome := CombatResolver.resolve_attack(effective, false, CombatResolver.DefenseState.NONE, 0.0)
 	var attacker := source_hitbox.get_parent() as Node
 	CombatResolver.apply_outcome(self, attacker, effective, outcome)

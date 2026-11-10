@@ -100,7 +100,8 @@ static func _test_unblockable_and_unparryable(failures: Array[String]) -> void:
 	var unparryable := _make_attack(10.0, 10.0)
 	unparryable.parryable = false
 	var r3 := CombatResolverScript.resolve_attack(unparryable, false, CombatResolverScript.DefenseState.PARRY_WINDOW, 0.0)
-	_check(failures, "ataque não parryável vira HIT na janela", r3 == CombatResolverScript.Outcome.HIT)
+	_check(failures, "ataque não parryável, mas bloqueável, vira BLOCK na janela (D2)",
+			r3 == CombatResolverScript.Outcome.BLOCK)
 
 
 static func _test_perfect_parry_application(failures: Array[String]) -> void:
@@ -137,11 +138,24 @@ static func _test_parry_block_hit_application(failures: Array[String]) -> void:
 	blocker.free()
 
 	var victim := _make_defender()
-	CombatResolverScript.apply_outcome(victim, null, attack, CombatResolverScript.Outcome.HIT)
+	var hit_result := CombatResolverScript.apply_outcome(victim, null, attack, CombatResolverScript.Outcome.HIT)
 	_check(failures, "hit: dano de vida aplicado", is_equal_approx(victim.health.current_health, 100.0 - attack.damage))
 	_check(failures, "hit: on_hit_taken chamado uma vez", victim.hits_taken == 1)
-	_check(failures, "hit: postura do defensor não muda em hit comum", is_equal_approx(victim.posture.current_posture, 0.0))
+	_check(failures, "hit: aplica posture_damage ao defensor (AK-001)",
+			is_equal_approx(victim.posture.current_posture, attack.posture_damage))
+	_check(failures, "hit: registra dano de postura no resultado (AK-001)",
+			is_equal_approx(float(hit_result["posture_damage_dealt"]), attack.posture_damage))
 	victim.free()
+
+	# D1: golpes diretos recebidos por Neko não geram postura — o ataque
+	# inimigo carrega posture_damage = 0 e o resolver aplica o que o ataque
+	# traz; Neko recebe 0 por construção do ataque inimigo.
+	var d1_attack := _make_attack(8.0, 0.0)
+	var neko := _make_defender()
+	CombatResolverScript.apply_outcome(neko, null, d1_attack, CombatResolverScript.Outcome.HIT)
+	_check(failures, "D1: golpe direto sem posture_damage não gera postura",
+			is_equal_approx(neko.posture.current_posture, 0.0))
+	neko.free()
 
 	var dodger := _make_defender()
 	CombatResolverScript.apply_outcome(dodger, null, attack, CombatResolverScript.Outcome.EVADED)
