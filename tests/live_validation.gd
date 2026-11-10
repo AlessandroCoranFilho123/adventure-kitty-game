@@ -343,9 +343,12 @@ func _run() -> void:
 		rt_up.axis = JOY_AXIS_TRIGGER_RIGHT
 		rt_up.axis_value = 0.0
 		Input.parse_input_event(rt_up)
-		await get_tree().create_timer(0.5).timeout
-		_check("gamepad RT ataca (D6)", pad_target.health.current_health < pad_hp
-				or pad_target.state == Enemy3D.State.DEAD)
+		# D6 valida que o gamepad DISPARA o ataque: nos passos 10–13 os
+		# inimigos alcançam o jogador (sem de-agro — AK-007) e a reação ao
+		# dano (AK-003) cancela o swing, então dano no alvo aqui seria
+		# corrida; o dano em inimigo é coberto pelo passo 8 (mouse).
+		_check("gamepad RT dispara o ataque (D6)",
+				player.state == Player3D.State.ATTACKING or player._attack_buffer_left > 0.0)
 		await _frames(40)
 		var b_btn := InputEventJoypadButton.new()
 		b_btn.button_index = JOY_BUTTON_B

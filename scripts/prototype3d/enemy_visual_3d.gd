@@ -102,7 +102,18 @@ func set_dead() -> void:
 
 # --- Poses ----------------------------------------------------------------
 
+## AK-008: cabeça e pernas só são definidas em algumas poses — zerar antes
+## das poses comuns evita "cabeça torta" e "pernas congeladas" persistentes
+## após um flinch/stagger.
+func _reset_limbs() -> void:
+	head.rotation = Vector3.ZERO
+	leg_l.rotation = Vector3.ZERO
+	leg_r.rotation = Vector3.ZERO
+	arm_l.rotation = Vector3.ZERO
+
+
 func _pose_idle() -> void:
+	_reset_limbs()
 	root.rotation = Vector3(0.0, 0.0, 0.02 * sin(_clock * 1.8))
 	root.position.y = 0.02 * sin(_clock * 2.0)
 	arm_r.rotation = Vector3(0.15, 0.0, -0.14)
@@ -137,6 +148,7 @@ func _pose_windup(t: float) -> void:
 
 func _pose_attack(t: float) -> void:
 	# Golpe: arco descendente rápido durante a janela ativa.
+	_reset_limbs()
 	var k := clampf(t / CombatDefaults.ENEMY_ATTACK_ACTIVE, 0.0, 1.0)
 	arm_r.rotation = Vector3(lerpf(WINDUP_ARM, SWING_ARM, k), 0.0, 0.1)
 	claw_pivot.rotation = Vector3(lerpf(-0.4, 0.5, k), 0.0, 0.0)
@@ -146,6 +158,7 @@ func _pose_attack(t: float) -> void:
 
 func _pose_recover() -> void:
 	# Recuperação punível: garra baixa, corpo exposto.
+	_reset_limbs()
 	arm_r.rotation = Vector3(0.55, 0.0, 0.1)
 	claw_pivot.rotation = Vector3(0.6, 0.0, 0.0)
 	root.rotation = Vector3(0.24, 0.0, 0.0)

@@ -223,6 +223,145 @@ func _run() -> void:
 		return
 	print("10. Esquiva/dash OK: direções, facing, cooldown e isenção de postura (G19)")
 
+	# --- Suíte L3 (AK-001..004, 008, 009, 120, 010; D1..D4) ------------------
+	var foe: Enemy3D = (load("res://scenes/prototype3d/enemy_3d.tscn") as PackedScene).instantiate()
+	root.add_child(foe)
+	await physics_frame
+	await physics_frame
+
+	# D1: o ataque inimigo não carrega pressão de postura (golpes diretos
+	# em Neko causam exclusivamente dano de vida).
+	if foe._build_attack().posture_damage != 0.0:
+		_fail("D1: ataque inimigo deveria carregar posture_damage 0")
+		return
+
+	# AK-002: parries perfeitos quebram a postura e STAGGERED não é
+	# rebaixado para FLINCHED.
+	var pressao := AttackData.new()
+	pressao.damage = 0.0
+	var quebrou := false
+	for i in 6:
+		CombatResolver.apply_outcome(foe, foe, pressao, CombatResolver.Outcome.PERFECT_PARRY)
+		if foe.posture.is_broken:
+			quebrou = true
+			break
+	if not quebrou or foe.state != Enemy3D.State.STAGGERED:
+		_fail("AK-002: quebra de postura não terminou em STAGGERED")
+		return
+
+	# D4: inimigo em stagger recebe ×1,5 de dano (10 → 15).
+	var golpe := AttackData.new()
+	golpe.damage = 10.0
+	golpe.posture_damage = 10.0
+	var fonte := Node3D.new()
+	root.add_child(fonte)
+	var hp0 := foe.health.current_health
+	foe.receive_hit(golpe, fonte)
+	if not is_equal_approx(foe.health.current_health, hp0 - 15.0):
+		_fail("D4: dano em stagger deveria ser 15 (×1,5), foi %.1f" % (hp0 - foe.health.current_health))
+		return
+
+	# Fim do stagger: recuperação e AK-008 — cabeça/pernas voltam à pose
+	# neutra (sem "cabeça torta" persistente).
+	for i in 135:
+		await physics_frame
+	if foe.state != Enemy3D.State.IDLE and foe.state != Enemy3D.State.CHASE:
+		_fail("AK-002: inimigo deveria sair do stagger para CHASE/IDLE")
+		return
+	if foe.visual.head.rotation.length() > 0.05:
+		_fail("AK-008: cabeça do inimigo permanece torta após o stagger")
+		return
+
+	# AK-009: o empurrão sobrevive ao estado (inimigo se desloca).
+	fonte.global_position = foe.global_position - Vector3(2.0, 0.0, 0.0)
+	var pos_antes := foe.global_position
+	foe.on_hit_taken(golpe, fonte)
+	for i in 12:
+		await physics_frame
+	if foe.global_position.distance_to(pos_antes) < 0.1:
+		_fail("AK-009: knockback não desloca o inimigo")
+		return
+
+	# AK-002: um segundo ciclo de quebra funciona após a recuperação.
+	quebrou = false
+	for i in 6:
+		CombatResolver.apply_outcome(foe, foe, pressao, CombatResolver.Outcome.PERFECT_PARRY)
+		if foe.posture.is_broken:
+			quebrou = true
+			break
+	if not quebrou or foe.state != Enemy3D.State.STAGGERED:
+		_fail("AK-002: segundo ciclo de quebra falhou")
+		return
+
+	# AK-004: o cadáver cai (visual.tick roda no estado DEAD).
+	foe.health.take_damage(foe.health.max_health)
+	for i in 45:
+		await physics_frame
+	if foe.visual.root.rotation.x > -1.0:
+		_fail("AK-004: cadáver não desmorona (visual.tick ausente em DEAD)")
+		return
+	foe.queue_free()
+	await physics_frame
+
+	# AK-003: levar um golpe durante a janela ativa encerra a hitbox.
+	player.hitbox.begin_attack()
+	if not player.hitbox.is_active():
+		_fail("AK-003: hitbox deveria estar ativa antes do teste")
+		return
+	player.on_hit_taken(golpe, fonte)
+	if player.hitbox.is_active():
+		_fail("AK-003: hitbox-fantasma ativa após levar dano")
+		return
+	for i in 15:
+		await physics_frame
+
+	# AK-120: toque de esquiva perto do fim do cooldown é retido no buffer
+	# e executa quando a janela reabre (não é descartado).
+	player.state = Player3D.State.IDLE
+	player._start_dodge(Vector2(1, 0))
+	for i in 25:
+		await physics_frame
+	player._dodge_buffer_left = CombatDefaults.INPUT_BUFFER_WINDOW
+	var esquivou := false
+	for i in 30:
+		await physics_frame
+		if player.state == Player3D.State.DODGING:
+			esquivou = true
+			break
+	if not esquivou:
+		_fail("AK-120: esquiva bufferizada durante o cooldown foi descartada")
+		return
+	await _dodge_cooldown_wait(player)
+
+	# D3: cooldown entre tentativas de reabrir a janela de parry; o
+	# bloqueio normal permanece disponível. Bloco é mantido pressionado
+	# durante a janela (sem isso ela fecha para IDLE no primeiro tick).
+	player.state = Player3D.State.IDLE
+	Input.action_press("block")
+	if not player._start_parry_window():
+		Input.action_release("block")
+		_fail("D3: janela de parry deveria abrir sem cooldown pendente")
+		return
+	player._parry_window_elapsed = CombatDefaults.PARRY_WINDOW
+	await physics_frame
+	await physics_frame
+	if player.state != Player3D.State.BLOCKING:
+		Input.action_release("block")
+		_fail("D3: janela expirada deveria cair em BLOCKING")
+		return
+	if player._start_parry_window():
+		Input.action_release("block")
+		_fail("D3: janela reabriu durante o cooldown")
+		return
+	await _dodge_cooldown_wait(player)
+	if not player._start_parry_window():
+		Input.action_release("block")
+		_fail("D3: janela não reabriu após o cooldown")
+		return
+	Input.action_release("block")
+	player.state = Player3D.State.IDLE
+	print("11. Combate L3 OK: postura por golpe (AK-001), stagger priorizado (AK-002), hitbox (AK-003), cadáver (AK-004), pose (AK-008), knockback (AK-009), buffer (AK-120), D1/D3/D4")
+
 	print("SMOKE OK: fundação 3D funcional (movimento, câmera, lock-on, combate espacial).")
 	quit(0)
 
