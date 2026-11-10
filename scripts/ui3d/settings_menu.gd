@@ -4,7 +4,9 @@ extends Control
 ## user://settings.cfg via GameSettings): sensibilidade da câmera e
 ## inversão do eixo Y. Novas opções entram por esta tela.
 
-const MAIN_MENU_SCENE := "res://scenes/ui3d/main_menu.tscn"
+## AK-204: a tela abre como OVERLAY dentro do menu principal (layer
+## própria) e fecha por sinal — sem trocar/recarregar cenas.
+signal closed
 
 
 func _ready() -> void:
@@ -68,13 +70,18 @@ func _ready() -> void:
 
 	var back := Button.new()
 	back.text = "Voltar"
-	back.pressed.connect(func() -> void: get_tree().change_scene_to_file(MAIN_MENU_SCENE))
+	back.pressed.connect(_close)
 	vbox.add_child(back)
 	# AK-023: foco inicial no primeiro controle (setas ajustam o slider,
 	# Tab/controle avançam até Voltar).
 	slider.grab_focus()
 
 
+func _close() -> void:
+	closed.emit()
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
-		get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+		_close()
+		get_viewport().set_input_as_handled()

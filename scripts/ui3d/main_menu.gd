@@ -14,6 +14,10 @@ var _ui: CanvasLayer
 var _slots_open: bool = false
 ## AK-100: raiz da UI do menu, escondida enquanto os slots estao abertos.
 var _ui_root: Control
+## AK-204: guarda da tela de configurações (overlay).
+var _settings_open: bool = false
+var _continue_button: Button
+var _settings_button: Button
 
 
 func _ready() -> void:
@@ -192,10 +196,10 @@ func _build_ui() -> void:
 	root.add_child(buttons)
 
 	_add_button(buttons, "Novo Jogo", _on_new_game)
-	var continue_button := _add_button(buttons, "Continuar", _on_continue)
-	continue_button.disabled = not SaveManager.has_any_save()
+	_continue_button = _add_button(buttons, "Continuar", _on_continue)
+	_continue_button.disabled = not SaveManager.has_any_save()
 	_add_button(buttons, "Selecionar Jogo", _on_select_game)
-	_add_button(buttons, "Configurações", _on_settings)
+	_settings_button = _add_button(buttons, "Configurações", _on_settings)
 	_add_button(buttons, "Sair", _on_quit)
 
 	var version := Label.new()
@@ -238,7 +242,21 @@ func _on_select_game() -> void:
 
 
 func _on_settings() -> void:
-	get_tree().change_scene_to_file(SETTINGS_SCENE)
+	# AK-204: configurações abre como overlay (sem trocar de cena).
+	if _slots_open or _settings_open:
+		return
+	_settings_open = true
+	var settings: Control = (load(SETTINGS_SCENE) as PackedScene).instantiate()
+	_ui.add_child(settings)
+	_ui_root.visible = false
+	settings.closed.connect(_on_settings_closed)
+
+
+func _on_settings_closed() -> void:
+	_settings_open = false
+	_ui_root.visible = true
+	if _settings_button != null:
+		_settings_button.grab_focus()
 
 
 func _on_quit() -> void:
@@ -261,7 +279,12 @@ func _open_slots(mode: int) -> void:
 
 
 func _refresh_continue() -> void:
-	get_tree().reload_current_scene()
+	# AK-204/AK-145: atualiza o estado do botão no lugar — sem recarregar
+	# a cena inteira (flash e perda de foco).
+	_slots_open = false
+	_ui_root.visible = true
+	if _continue_button != null:
+		_continue_button.disabled = not SaveManager.has_any_save()
 
 
 func _on_slot_chosen(slot: int, mode: int) -> void:
