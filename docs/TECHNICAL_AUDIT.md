@@ -43,6 +43,44 @@ Observações de cobertura: (1) o material de auditoria é composto apenas pelo 
 
 ---
 
+## Parte 3 — Auditoria GLM com execução e evidência audiovisual (10/11/2026)
+
+Segunda passada completa (estática + runtime + capturas + vídeos), após L0/L4/L1/D7/L2. Evidências em `build/captures/` (fotos em `live/` e `audit/`; vídeos `audit/video_tour.avi` 42,8 MB — fluxo inteiro com a validação 46/46 gravando; `audit/video_cutscene.avi` 37,9 MB — cutscene em velocidade real). Save real verificado md5-intacto antes/depois de toda a bateria.
+
+### Novos achados
+
+**AK-200 · MÉDIO · Confirmado · `README.md:29`** — instrução de execução aponta `scenes/main/prototype_arena.tscn`, cena que não existe mais (main scene = menu). Onboarding quebrado.
+
+**AK-201 · BAIXO · Confirmado · `.gitignore`/`tools/asset_generation/`** — `__pycache__/` com `.pyc` gerado e não ignorado (`.gitignore` não lista `__pycache__`); `.gitignore:6` lista `export.cfg` (nome do Godot 3) e não `export_presets.cfg`.
+
+**AK-202 · MÉDIO · Confirmado · `docs/ITEMS.md:91/96 × :82`** — a linha 82 afirma "sem armaduras e sem atributo de defesa (O5)", mas 91 ("Itens que influenciam defesa") e 96 ("Aumentos de vida, dano e defesa") ainda listam defesa. Autocontradição.
+
+**AK-203 · MÉDIO · Confirmado · `docs/TECHNICAL_DESIGN.md:817`** — "Framework de testes | OPEN" contradiz ADR-007/PR8: o harness nativo existe e executa 7 suítes.
+
+**AK-204 · MÉDIO · Confirmado (runtime + código) · `main_menu.gd`/`settings_menu.gd:71,78`** — abrir Configurações libera a cena do menu e "Voltar"/Continuar fazem `change_scene_to_file(MAIN_MENU)`: recarga completa (flash, perda de foco/estado). Mesma família do AK-145. Reproduzido: probe segurou referência do menu e recebeu "previously freed".
+
+**AK-205 · BAIXO · Confirmado (código) · `summary_ui.gd` × D6** — com o Resumo aberto a partir da Pausa, a ação `pause` (Esc/Start) fica inerte: o resumo só consome `ui_cancel`/`open_summary` e a arena está pausada. Com resumo aberto no gameplay, Start/Esc fecha corretamente (verificado em runtime).
+
+**AK-206 · ALTO (visual) · Confirmado (fotos 720p e 1366×768) · `settings_menu.gd:1,16-24`** — a raiz da cena é um `Control` **sem âncoras** (retângulo 0×0 na origem); o painel "centralizado" nas âncoras do retângulo zero cai no canto superior esquerdo: só uma borda com o botão Voltar cortado aparece, fundo cinza vazio. A tela nunca havia sido fotografada.
+
+**Evidência positiva (D7)** — menu em 1366×768 preenche a tela sem barras (foto `01_menu_1366x768.png`), texto nítido em escala fracionária.
+
+**AK-164 · Confirmado com dados** — 15 WAVs, todos mono/16-bit PCM: 9 SFX de combate a **22 050 Hz** (0,12–0,35 s) vs 6 cinemáticos a **44 100 Hz** (0,22–3,5 s) — divisão exatamente como apontado.
+
+### Reconfirmações da Parte 1/2 (ainda em aberto, agora com linha)
+
+AK-083/163 (`export_presets.cfg`, `.gitattributes` e ícone ausentes) · AK-100/101 (slots sobrepostos — foto com dados, L5 pendente) · Docs desatualizados: README:29, TEST_PLAN (nenhuma das 7 suítes citadas), ACCESSIBILITY:63 (mapeamento pré-D5/D6), KINGDOMS:24-25 (× N25), ASSET_REGISTRY:25 (nome de arquivo inexistente), OPENING_CUTSCENE:7 ("nada implementado"), GDD:210/618/1400/1454/1577 (atributo Defesa; sensibilidade H/V "implementada" — falso), ENEMIES:33, ROADMAP:80-83, CHANGELOG (entradas 2D), PRODUCT_DEFINITION:819/834/835 (OPENs já confirmados), TECHNICAL_DESIGN:817.
+
+### Bateria executada nesta passada (todos verdes)
+
+Unitários 3/3 · smoke_flow3d · aceitação (EXIT=0) · smoke_proto3d · cutscene (8 atos) · headless menu (0 SCRIPT ERROR) · live_validation **46/46** (duas execuções, uma delas gravando vídeo) · integridade do save real (md5) antes/depois.
+
+### Triagem sugerida
+
+AK-206 → L5 (junto com AK-100/103/105); AK-200/201/202/203 → L9 (docs/limpeza, junto com AK-153…159/190…197); AK-204/205 → L5/L2-followup (menus). Nenhum bloqueia L3 (combate), que continua sendo o próximo lote.
+
+---
+
 # Conteúdo arquivado — prompt de correção e auditoria original
 
 # PROMPT DE CORREÇÃO — Adventure Kitty (para o GLM)
