@@ -30,7 +30,6 @@ Todo inimigo deve definir:
 - Vida.
 - Postura (máximo, dano recebido por fonte, recuperação).
 - Dano de ataque.
-- Defesa, quando aplicável.
 - Velocidade de movimento.
 - Alcance de detecção.
 - Alcance de ataque.

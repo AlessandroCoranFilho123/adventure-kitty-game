@@ -814,7 +814,7 @@ As seguintes decisões deverão ser tomadas conforme o desenvolvimento avançar:
 | Animação definitiva (AnimationTree, estados) | OPEN — entra com modelos reais (O26) |
 | Validação do requisito Windows 10 22H2+ em hardware real | OPEN (requisito pretendido — ADR-011) |
 | Implementação definitiva da máquina de estados | OPEN |
-| Framework de testes | OPEN |
+| Framework de testes | CONFIRMED — harness nativo headless (ADR-007/PR8), 7 suítes |
 | Schema definitivo de save | OPEN |
 | Estratégia de carregamento dos reinos | OPEN |
 | Quantidade de autoloads | OPEN |

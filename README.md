@@ -26,7 +26,10 @@ tests/                     harness de testes nativo
 Abra o projeto em Godot 4.7.2 e execute a cena principal, ou via linha de comando:
 
 ```bash
-godot --path . scenes/main/prototype_arena.tscn
+godot --path .
+# (a cena principal é o menu; o fluxo novo jogo → cutscene → casa → arena)
+# Fluxo alternativo direto (pulando o menu):
+# godot --path . res://scenes/world/house.tscn
 ```
 
 ## Testes
