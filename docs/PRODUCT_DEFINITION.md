@@ -816,7 +816,7 @@ As seguintes questões permanecem abertas e não devem ser tratadas como funcion
 
 | Decisão | Status | Prioridade |
 |---|---|---|
-| Sistema de cura | OPEN | Alta |
+| Sistema de cura | CONFIRMED — cargas limitadas (G18); detalhes OPEN | Alta |
 | Direção visual 3D definitiva (estilo/pipeline) | OPEN | Alta |
 | Parâmetros finais da câmera (distância, FOV) | OPEN | Alta |
 | Mecânicas de traversal 3D (pulo/escalada/natação) | OPEN | Alta |
@@ -831,8 +831,8 @@ As seguintes questões permanecem abertas e não devem ser tratadas como funcion
 | Valores de vida (corações) e dano base | CONFIRMED (O5) — ver GAME_BALANCE.md 7 |
 | Dano residual em bloqueios imperfeitos | OPEN | Alta |
 | Regras de recuperação de postura | OPEN | Alta |
-| Regras de desbloqueio do fast travel | OPEN | Média |
-| Percentual definitivo de Kibble perdido | OPEN | Média |
+| Regras de desbloqueio do fast travel | CONFIRMED — E no ponto de descanso (G27) | Média |
+| Percentual definitivo de Kibble perdido | CONFIRMED — exatamente 5% (G23) | Média |
 | Direção musical | OPEN | Baixa |
 | Classificação indicativa oficial | OPEN | Baixa |
 | Preço definitivo | OPEN | Baixa |

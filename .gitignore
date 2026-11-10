@@ -3,7 +3,6 @@
 
 # Exportações
 export/
-export.cfg
 export_credentials.cfg
 
 # Sistema operacional
@@ -19,3 +18,5 @@ __pycache__/
 *.tmp
 *.bak
 build/
+# NOTA: export_presets.cfg NÃO é ignorado — quando a exportação for
+# configurada, ele deve ser versionado (exportações reproduzíveis).

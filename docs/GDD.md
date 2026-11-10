@@ -207,7 +207,7 @@ O sistema deverá considerar:
 | Vida | Quantidade de dano que Neko pode receber |
 | Postura | Resistência de Neko à pressão defensiva |
 | Dano | Dano causado pelos ataques |
-| Defesa | Redução ou mitigação de dano |
+| ~~Defesa~~ | Removido — sem atributo de defesa (O5) |
 | Dano de postura | Quantidade de postura removida do adversário |
 | Recuperação de postura | Velocidade de recuperação da postura |
 | Velocidade de ataque | Tempo necessário para executar ataques |
@@ -615,7 +615,6 @@ Eles poderão ser:
 Equipamentos raros ou melhores deverão ser encontrados principalmente por compra, embora possam existir exceções.
 
 Os equipamentos podem influenciar atributos como:
-- Defesa.
 - Dano.
 - Vida.
 - Outros atributos que sejam aprovados.
@@ -1397,7 +1396,7 @@ O balanceamento deverá priorizar:
 O projeto deverá documentar e testar:
 - Vida de Neko.
 - Dano de Neko.
-- Defesa de Neko.
+- ~~Defesa de Neko.~~ (removido — O5: sem atributo de defesa)
 - Vida dos inimigos.
 - Dano dos inimigos.
 - Postura dos inimigos.
@@ -1451,7 +1450,7 @@ O jogo é 3D. O estilo definitivo (realista, low-poly, estilizado, outra técnic
 - Lock-on durante o combate: o inimigo selecionado permanece legível e enquadrado; troca de alvo disponível.
 - Colisão de câmera resolvida com `SpringArm3D` (paredes, obstáculos, passagens estreitas, arenas de chefes).
 - A câmera deve permitir leitura clara dos telegraphs e parrys.
-- **Confirmado (G15):** sensibilidade horizontal/vertical e inversão horizontal/vertical configuráveis **separadamente** (implementadas em `GameSettings`).
+- **Confirmado (G15):** sensibilidade horizontal/vertical e inversão horizontal/vertical configuráveis **separadamente** (protótipo expõe sensibilidade única + inversão Y; separação H/V pendente — O28).
 - Ainda em aberto: distância definitiva, FOV, valores padrão e faixas de sensibilidade.
 
 ## 22.4. Animações
@@ -1574,7 +1573,6 @@ A prioridade é validar a qualidade do combate.
 - Câmera.
 - Colisão.
 - Ataques.
-- Defesa.
 - Parry.
 - Parry perfeito.
 - Esquiva.
