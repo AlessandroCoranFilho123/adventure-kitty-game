@@ -68,7 +68,9 @@ func open(data: Dictionary) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
-	if event.is_action_pressed("open_summary") or event.is_action_pressed("ui_cancel"):
+	# AK-205: Start/Esc fecham o resumo em qualquer modo de abertura —
+	# aberto pela pausa, devolve à pausa; aberto no gameplay, retoma.
+	if event.is_action_pressed("open_summary") or event.is_action_pressed("ui_cancel") 			or event.is_action_pressed("pause"):
 		visible = false
 		closed.emit()
 		get_viewport().set_input_as_handled()
