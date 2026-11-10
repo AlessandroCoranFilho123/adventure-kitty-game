@@ -10,6 +10,10 @@ const CUTSCENE_SCENE := "res://scenes/cinematics3d/opening_cutscene_3d.tscn"
 const ARENA_SCENE := "res://scenes/prototype3d/arena_3d.tscn"
 
 var _ui: CanvasLayer
+## AK-100: guarda contra abertura dupla da tela de slots.
+var _slots_open: bool = false
+## AK-100: raiz da UI do menu, escondida enquanto os slots estao abertos.
+var _ui_root: Control
 
 
 func _ready() -> void:
@@ -152,6 +156,7 @@ func _build_ui() -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.theme = UiTheme.get_theme()
 	_ui.add_child(root)
+	_ui_root = root
 
 	# Título no topo-esquerda, alinhado à composição dos botões.
 	var title := UiTheme.make_title("ADVENTURE KITTY", 40)
@@ -181,7 +186,7 @@ func _build_ui() -> void:
 	buttons.anchor_bottom = 1.0
 	buttons.offset_left = 56
 	buttons.offset_right = 300
-	buttons.offset_top = -236
+	buttons.offset_top = -262  # AK-102: 5 botoes (230 px) nao cabem em 208
 	buttons.offset_bottom = -28
 	buttons.add_theme_constant_override("separation", 10)
 	root.add_child(buttons)
@@ -241,9 +246,16 @@ func _on_quit() -> void:
 
 
 func _open_slots(mode: int) -> void:
+	# AK-100: a tela de slots ganha layer propria (acima do menu), o menu
+	# e escondido/bloqueado por baixo e abertura dupla e guardada.
+	if _slots_open:
+		return
+	_slots_open = true
 	var slots_ui: SaveSlotsUi = (load(SAVE_SLOTS_SCENE) as PackedScene).instantiate()
 	slots_ui.mode = mode
+	slots_ui.layer = 10
 	_ui.add_child(slots_ui)
+	_ui_root.visible = false
 	slots_ui.canceled.connect(_refresh_continue)
 	slots_ui.slot_chosen.connect(_on_slot_chosen.bind(mode))
 

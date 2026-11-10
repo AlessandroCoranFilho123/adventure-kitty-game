@@ -62,7 +62,7 @@ func _ready() -> void:
 
 	var hint := Label.new()
 	hint.text = "As opções são salvas automaticamente."
-	hint.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
+	hint.add_theme_color_override("font_color", UiTheme.WOOD_TEXT_DIM)  # AK-115
 	hint.add_theme_font_size_override("font_size", 11)
 	vbox.add_child(hint)
 

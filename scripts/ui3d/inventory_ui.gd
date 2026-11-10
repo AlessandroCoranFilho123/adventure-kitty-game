@@ -35,10 +35,11 @@ func _ready() -> void:
 	panel.anchor_right = 0.5
 	panel.anchor_top = 0.5
 	panel.anchor_bottom = 0.5
+	# AK-103: painel <= 340 px de altura para caber no viewport.
 	panel.offset_left = -260
 	panel.offset_right = 260
-	panel.offset_top = -190
-	panel.offset_bottom = 190
+	panel.offset_top = -165
+	panel.offset_bottom = 165
 	_root.add_child(panel)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 12)
@@ -52,15 +53,15 @@ func _ready() -> void:
 	_grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	vbox.add_child(_grid)
 
-	var selected_overlay: TextureRect = null
 	for i in GRID_COLUMNS * GRID_ROWS:
 		var slot := PanelContainer.new()
-		slot.custom_minimum_size = Vector2(56, 56)
+		# AK-105: casa menor (Hotbar derivado) — grade mais compacta.
+		slot.custom_minimum_size = Vector2(46, 46)
 		slot.add_theme_stylebox_override("panel", UiTheme._slot_wood())
 		var center := CenterContainer.new()
 		slot.add_child(center)
 		var swatch := ColorRect.new()
-		swatch.custom_minimum_size = Vector2(30, 30)
+		swatch.custom_minimum_size = Vector2(24, 24)
 		swatch.color = Color(0.12, 0.12, 0.15)
 		swatch.visible = false
 		center.add_child(swatch)
@@ -68,24 +69,25 @@ func _ready() -> void:
 		count.add_theme_font_size_override("font_size", 11)
 		count.add_theme_color_override("font_color", UiTheme.WOOD_TEXT)
 		center.add_child(count)
-		if i == 0:
-			# Overlays de seleção (Selected.png): cantos em colchetes.
-			selected_overlay = TextureRect.new()
-			selected_overlay.texture = load(UiTheme.TEX_SELECTED)
-			selected_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-			selected_overlay.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			selected_overlay.stretch_mode = TextureRect.STRETCH_SCALE
-			selected_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			slot.add_child(selected_overlay)
+		# AK-041: um overlay de selecao POR slot (o unico overlay
+		# compartilhado fazia a selecao nunca aparecer).
+		var overlay := TextureRect.new()
+		overlay.texture = load(UiTheme.TEX_SELECTED)
+		overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+		overlay.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		overlay.stretch_mode = TextureRect.STRETCH_SCALE
+		overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		overlay.visible = false
+		slot.add_child(overlay)
 		slot.set_meta("swatch", swatch)
 		slot.set_meta("count", count)
-		slot.set_meta("selected", selected_overlay)
+		slot.set_meta("selected", overlay)
 		slot.mouse_filter = Control.MOUSE_FILTER_STOP
 		slot.gui_input.connect(_on_slot_input.bind(i))
 		_grid.add_child(slot)
 
 	var description_panel := PanelContainer.new()
-	description_panel.custom_minimum_size = Vector2(0, 84)
+	description_panel.custom_minimum_size = Vector2(0, 64)
 	description_panel.add_theme_stylebox_override("panel",
 			UiTheme._wood_texture(UiTheme.TEX_MENU_BUTTON2, 30.0, 20.0, 30.0, 26.0))
 	vbox.add_child(description_panel)
