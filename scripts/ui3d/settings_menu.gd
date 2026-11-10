@@ -70,7 +70,9 @@ func _ready() -> void:
 	back.text = "Voltar"
 	back.pressed.connect(func() -> void: get_tree().change_scene_to_file(MAIN_MENU_SCENE))
 	vbox.add_child(back)
-	back.grab_focus()
+	# AK-023: foco inicial no primeiro controle (setas ajustam o slider,
+	# Tab/controle avançam até Voltar).
+	slider.grab_focus()
 
 
 func _unhandled_input(event: InputEvent) -> void:

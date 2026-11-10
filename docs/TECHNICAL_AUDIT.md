@@ -61,7 +61,7 @@ Segunda passada completa (estática + runtime + capturas + vídeos), após L0/L4
 
 **AK-205 · BAIXO · Confirmado (código) · `summary_ui.gd` × D6** — com o Resumo aberto a partir da Pausa, a ação `pause` (Esc/Start) fica inerte: o resumo só consome `ui_cancel`/`open_summary` e a arena está pausada. Com resumo aberto no gameplay, Start/Esc fecha corretamente (verificado em runtime).
 
-**AK-206 · ALTO (visual) · Confirmado (fotos 720p e 1366×768) · `settings_menu.gd:1,16-24`** — a raiz da cena é um `Control` **sem âncoras** (retângulo 0×0 na origem); o painel "centralizado" nas âncoras do retângulo zero cai no canto superior esquerdo: só uma borda com o botão Voltar cortado aparece, fundo cinza vazio. A tela nunca havia sido fotografada.
+**AK-206 · ALTO (visual) · Confirmado (fotos 720p e 1366×768) · `settings_menu.gd:1,16-24`** — a raiz da cena é um `Control` **sem âncoras** (retângulo 0×0 na origem); o painel "centralizado" nas âncoras do retângulo zero cai no canto superior esquerdo: só uma borda com o botão Voltar cortado aparece, fundo cinza vazio. A tela nunca havia sido fotografada. **→ CORRIGIDO (10/11/2026):** raiz da cena com `anchors_preset = 15` (Full Rect) no `settings_menu.tscn` + foco inicial no HSlider. Probe em 1280×720, 1366×768 e 1920×1080: painel centrado no viewport real (centro_ok=true nos três, inclusive com canvas expandido 755×360), foco=HSlider, Esc retorna ao menu. Fotos `05_configuracoes_corrigida_*.png`. Regressão: unitários 3/3, flow, aceitação, headless 0 erros. Observação remanescente para L5: hint usa TEXT_DIM claro sobre madeira (família AK-115).
 
 **Evidência positiva (D7)** — menu em 1366×768 preenche a tela sem barras (foto `01_menu_1366x768.png`), texto nítido em escala fracionária.
 
