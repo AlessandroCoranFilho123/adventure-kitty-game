@@ -4,7 +4,7 @@
 > **Documento:** Roteiro da cutscene de abertura
 > **Versão:** 1.1 — contradições resolvidas pelo criador em 06/11/2026
 > **Última atualização:** 06/11/2026
-> **Status:** DOCUMENTAÇÃO NARRATIVA E CINEMATOGRÁFICA — nada implementado
+> **Status:** DOCUMENTAÇÃO NARRATIVA E CINEMATOGRÁFICA — implementada como cinemática 3D (8 atos, `opening_cutscene_3d`); roteiro v1.1 com revisões do criador pendentes de acerto fino
 > **Referências:** NARRATIVE.md, CHARACTERS.md, KINGDOMS.md, PRODUCT_DEFINITION.md, GDD.md, ART_BIBLE.md, AUDIO_BIBLE.md, decisions/DECISIONS.md
 
 **Nota de canon:** o criador forneceu nesta solicitação informações novas e definitivas que ainda não constavam dos documentos: o mundo **Zephyros**, o mundo natal de Neko (**Sorypez**), o antagonista **Ryco** (aparência parcial), a **aparência de Sabu** e a **mitologia dos sábios** (sucessão por gerações) com os **nomes dos dez anciões**. Esses fatos são canon e estão registrados em `decisions/DECISIONS.md` (N9–N14). Tudo o que foi além deles está marcado como **SUGESTÃO NARRATIVA — AGUARDANDO APROVAÇÃO** (Parte IV). As três contradições apontadas na v1.0 foram **resolvidas pelo criador** (Parte V).

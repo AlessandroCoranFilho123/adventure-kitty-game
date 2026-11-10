@@ -113,3 +113,18 @@ Checklist manual do protótipo técnico (SCOPE.md 4.4):
 - **Feedback de playtest do criador (04/11/2026) — registrado e tratado:** respawn inexistente → implementado; falta de tela de saves → 3 slots + Continuar no menu; falta de pausa → menu de pausa; quebra de postura fraca → stagger mais longo/punitivo + feedback visual; parry com timing esquisito → janelas ampliadas + windup antecipável (2 fases + "!" + direção travada); sprites → refinados + derivados de packs.
 - Playtest manual contínuo do criador (checklist da seção 4).
 - Casos de inventário/economia/progresão serão adicionados conforme as fases avançem (ROADMAP.md).
+
+
+# Suítes automatizadas (10/11/2026 — AK-197)
+
+Execução (a partir do diretório do projeto; Godot 4.7.2):
+
+1. `godot --headless --path . --script res://tests/run_tests.gd` — unitários: postura, regras de combate (D1–D4) e SaveManager (escrita atômica/corrupção).
+2. `godot --headless --path . --script res://tests/smoke_proto3d.gd` — fundação 3D: movimento, câmera, lock-on, combate, esquiva (G19) e suíte L3 (AK-002..004/008/009/120, D1/D3/D4).
+3. `godot --headless --path . --script res://tests/smoke_cutscene3d.gd` — os 8 atos da cutscene.
+4. `godot --headless --path . res://tests/smoke_flow3d.tscn` — menu, saves v2, casa/diálogo, morte de inimigo, inventário, O5.
+5. `godot --headless --path . res://tests/smoke_newgame_flow.tscn` — aceitação do fluxo de Novo Jogo (menu → slots → cutscene → casa → arena → Continuar restaura).
+6. `godot --headless --path . --quit-after 300` — menu headless; verificar AUSÊNCIA de `SCRIPT ERROR`.
+7. `godot --path . res://tests/live_validation.tscn` — janela real, input injetado, 50 verificações + screenshots em `build/captures/live/`.
+
+As suítes usam `user://test_saves` (`SaveManager.save_dir` injetável) — o save real fica intacto.

@@ -88,12 +88,12 @@ A organização visual pode usar grades, categorias e filtros. A lista anterior 
 | Categoria | Exemplos previstos |
 |---|---|
 | Armas | Espada (inicial); machado (futuro) |
-| Equipamentos | Itens que influenciam defesa, dano ou vida |
+| Equipamentos | Itens que influenciam dano ou vida (sem atributo de defesa — O5) |
 | Ferramentas de exploração | Itens que liberam áreas inacessíveis |
 | Itens de missão | Objetos de missões secundárias |
 | Itens vendáveis | Folha seca e similares |
 | Mapas | Mapas de áreas e reinos |
-| Melhorias permanentes | Aumentos de vida, dano e defesa |
+| Melhorias permanentes | Aumentos de vida e dano (sem defesa — O5) |
 
 A classificação final acompanhará os itens efetivamente criados.
 

@@ -22,7 +22,7 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 | Arquivo | Uso |
 |---|---|
 | `assets/fontes/Cinzel/static/Cinzel-Bold.ttf` | Título do jogo, títulos de telas, cabeçalhos |
-| `assets/fontes/Cinzel,Nunito_Sans/Nunito_Sans/NunitoSans-VariableFont_wght.ttf` | Textos corridos, botões, diálogos, HUD |
+| `assets/fontes/Cinzel,Nunito_Sans/Nunito_Sans/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf` | Textos corridos, botões, diálogos, HUD (carregada via FontVariation, pesos 500/600 — D12) |
 
 ## 2.0.1. Sprites de interface — pacote de UI do criador (07/11/2026)
 
