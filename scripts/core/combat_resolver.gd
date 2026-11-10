@@ -31,7 +31,9 @@ static func resolve_attack(attack: AttackData, invulnerable: bool, defense_state
 				# Janela esgotada sem transição de estado: parry falhou.
 				return Outcome.HIT
 			if not attack.parryable:
-				return Outcome.HIT
+				# D2: não parryável, mas bloqueável — executar o bloqueio
+				# normal (o parry perfeito não funciona contra ele).
+				return Outcome.BLOCK
 			if parry_elapsed <= CombatDefaults.PERFECT_PARRY_WINDOW:
 				return Outcome.PERFECT_PARRY
 			return Outcome.PARRY
@@ -70,6 +72,14 @@ static func apply_outcome(defender: Node, attacker: Node, attack: AttackData, ou
 		Outcome.HIT:
 			defender.health.take_damage(attack.damage)
 			result["damage_dealt"] = attack.damage
+			# AK-001: um golpe que acerta transfere a pressão de postura do
+			# ataque ao defensor. D1 diferencia os lados: o ataque do inimigo
+			# carrega posture_damage = 0, então Neko não ganha postura por
+			# golpe direto — a pressão de espada (10, PROPOSTO) vale para
+			# inimigos.
+			if defender.get("posture") != null and attack.posture_damage > 0.0:
+				defender.posture.add_damage(attack.posture_damage)
+				result["posture_damage_dealt"] = attack.posture_damage
 			if defender.has_method("on_hit_taken"):
 				defender.on_hit_taken(attack, attacker)
 	return result

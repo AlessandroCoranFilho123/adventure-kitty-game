@@ -96,10 +96,11 @@ Os valores abaixo existem apenas para tornar o protótipo jogável e testável. 
 | Dano do ataque básico | 10 | Espada — **confirmado (O5)** |
 | Dano de postura do ataque | 10 | PROPOSTO — aplica-se à postura de **inimigos** (D1: golpes diretos em Neko não geram postura; AK-001: regra ainda não implementada) |
 | Dano do ataque inimigo | 4 meios-corações (2 corações) | PROPOSTO — O5 não define dano dos ataques inimigos |
-| Dano de postura do ataque inimigo | 15 | **Sem efeito** em Neko: golpe direto não gera postura (D1) e bloqueio consome 6 fixo (O5/D2); valor mantido apenas como referência histórica |
+| Dano de postura do ataque inimigo | 15 | **Sem efeito** em Neko: golpe direto não gera postura (D1) e bloqueio consome 6 fixo (O5/D2); valor **removido do código** (10/11/2026 — o ataque inimigo carrega posture_damage 0), mantido aqui apenas como referência histórica |
 | Bloqueio | Zera dano de vida; transfere pressão de postura | |
 | Parry (janela normal) | 0,30 s | Ampliado após playtest 04/11/2026 |
 | Parry perfeito (janela) | 0,15 s iniciais da janela de parry | Ampliado após playtest; postura de Neko intacta; dano de postura ao inimigo |
+| Cooldown da janela de parry | 0,5 s | **PROPOSTO** — mecanismo confirmado (D3); duração exata OPEN (O33). Bloqueio normal disponível durante o cooldown; segurar defesa não reinicia a janela |
 | Esquiva | 0,30 s, i-frames 0,18 s | Distância ~90 px |
 | Windup do inimigo | 0,75 s, 2 fases + "!" + direção travada cedo | Antecipação legível (feedback de playtest) |
 | Quebra de postura | Stagger 1,0 s (Neko) / 2,0 s (inimigo); dano recebido ×1,5 durante stagger **somente para inimigos — D4; Neko recebe dano normal** | Durações e multiplicador seguem parâmetros de balanceamento |

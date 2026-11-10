@@ -57,8 +57,9 @@ const HIT_REACTION_DURATION: float = 0.15
 ## não definiu o dano dos ataques inimigos.
 const ENEMY_MAX_HEALTH: float = 30.0
 const ENEMY_MAX_POSTURE: float = 80.0
+# D1: o ataque inimigo não carrega postura (posture_damage = 0 em
+# enemy_3d._build_attack) — golpes diretos em Neko não geram postura.
 const ENEMY_ATTACK_DAMAGE: float = 4.0
-const ENEMY_ATTACK_POSTURE_DAMAGE: float = 15.0
 const ENEMY_WINDUP: float = 0.75
 const ENEMY_WINDUP_TRACK_FRACTION: float = 0.4
 const ENEMY_ATTACK_ACTIVE: float = 0.12
@@ -91,6 +92,13 @@ const CAMERA_LOCKON_LERP: float = 8.0
 ## (política PR10): zona morta do stick e velocidade máxima em rad/s.
 const GAMEPAD_STICK_DEADZONE: float = 0.2
 const GAMEPAD_CAMERA_SPEED: float = 2.5
+
+## D3/O33: cooldown de reabertura da janela de parry perfeito (PROPOSTO —
+## a duração exata permanece OPEN; o bloqueio normal não é afetado).
+const PARRY_WINDOW_COOLDOWN: float = 0.5
+
+## AK-009: taxa de decaimento exponencial do empurrão (PROPOSTO).
+const KNOCKBACK_DAMP: float = 6.0
 
 const LOCKON_RANGE: float = 11.0
 const LOCKON_BREAK_FACTOR: float = 1.25

@@ -38,6 +38,8 @@ var kibble_total: float = 0.0
 
 var _state_time: float = 0.0
 var _parry_window_elapsed: float = 0.0
+## D3: cooldown de reabertura da janela de parry perfeito.
+var _parry_cooldown_left: float = 0.0
 var _dodge_direction: Vector3 = Vector3.FORWARD
 var _dodge_cooldown_left: float = 0.0
 var _attack_buffer_left: float = 0.0
@@ -70,6 +72,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_dodge_cooldown_left = maxf(_dodge_cooldown_left - delta, 0.0)
+	_parry_cooldown_left = maxf(_parry_cooldown_left - delta, 0.0)
 	_attack_buffer_left = maxf(_attack_buffer_left - delta, 0.0)
 	_dodge_buffer_left = maxf(_dodge_buffer_left - delta, 0.0)
 	_block_buffer_left = maxf(_block_buffer_left - delta, 0.0)
@@ -78,6 +81,8 @@ func _physics_process(delta: float) -> void:
 	if state == State.DEAD:
 		velocity.x = 0.0
 		velocity.z = 0.0
+		# AK-004: o corpo continua animando (queda/desmoronamento).
+		visual.tick(delta, state, _state_time, false, Vector3.ZERO)
 		return
 
 	if not is_on_floor():
@@ -103,7 +108,10 @@ func _physics_process(delta: float) -> void:
 		lock_on.switch_target(-1)
 	if Input.is_action_just_pressed("block"):
 		if state in ACTIONABLE_STATES:
-			_start_parry_window()
+			if not _start_parry_window():
+				# D3: cooldown da janela — o bloqueio normal permanece.
+				if state != State.BLOCKING:
+					_set_state(State.BLOCKING)
 		else:
 			_block_buffer_left = CombatDefaults.INPUT_BUFFER_WINDOW
 
@@ -192,7 +200,10 @@ func _target_direction() -> Vector3:
 func _process_free(delta: float, input_vec: Vector2) -> void:
 	if _block_buffer_left > 0.0:
 		_block_buffer_left = 0.0
-		_start_parry_window()
+		if not _start_parry_window():
+			# D3: cooldown da janela de parry ativo — o bloqueio normal
+			# permanece disponível.
+			_set_state(State.BLOCKING)
 		velocity.x = 0.0
 		velocity.z = 0.0
 		return
@@ -201,9 +212,11 @@ func _process_free(delta: float, input_vec: Vector2) -> void:
 		_start_attack()
 		return
 	if _dodge_buffer_left > 0.0:
-		_dodge_buffer_left = 0.0
-		_start_dodge(input_vec)
-		return
+		# AK-120: o buffer só é consumido quando a esquiva realmente começa
+		# — um toque durante o cooldown é retido até a janela reabrir.
+		if _start_dodge(input_vec):
+			_dodge_buffer_left = 0.0
+			return
 	var direction := _camera_relative_direction(input_vec)
 	if direction.length_squared() > 0.001:
 		# Com lock-on: strafe — o corpo encara o alvo, não a direção.
@@ -222,11 +235,16 @@ func _process_free(delta: float, input_vec: Vector2) -> void:
 
 # --- Defesa ---------------------------------------------------------------
 
-func _start_parry_window() -> void:
+## D3: abre a janela de parry perfeito; retorna false se o cooldown de
+## reabertura ainda estiver ativo (o bloqueio normal não é afetado).
+func _start_parry_window() -> bool:
+	if _parry_cooldown_left > 0.0:
+		return false
 	_parry_window_elapsed = 0.0
 	_set_state(State.PARRY_WINDOW)
 	velocity.x = 0.0
 	velocity.z = 0.0
+	return true
 
 
 func _process_parry_window() -> void:
@@ -234,8 +252,10 @@ func _process_parry_window() -> void:
 	velocity.z = 0.0
 	_parry_window_elapsed += get_physics_process_delta_time()
 	if not Input.is_action_pressed("block"):
+		_parry_cooldown_left = CombatDefaults.PARRY_WINDOW_COOLDOWN
 		_set_state(State.IDLE)
 	elif _parry_window_elapsed >= CombatDefaults.PARRY_WINDOW:
+		_parry_cooldown_left = CombatDefaults.PARRY_WINDOW_COOLDOWN
 		_set_state(State.BLOCKING)
 
 
@@ -243,9 +263,10 @@ func _process_blocking() -> void:
 	velocity.x = 0.0
 	velocity.z = 0.0
 	if _dodge_buffer_left > 0.0:
-		_dodge_buffer_left = 0.0
-		_start_dodge(Vector2.ZERO)
-		return
+		# AK-120: buffer retido até o cooldown liberar (ver _start_dodge).
+		if _start_dodge(Vector2.ZERO):
+			_dodge_buffer_left = 0.0
+			return
 	if _attack_buffer_left > 0.0:
 		_attack_buffer_left = 0.0
 		_start_attack()
@@ -317,9 +338,11 @@ func _process_attacking() -> void:
 
 # --- Esquiva --------------------------------------------------------------
 
-func _start_dodge(input_vec: Vector2) -> void:
+## D3/AK-120: inicia a esquiva; retorna false se o cooldown ainda estiver
+## ativo (o buffer de entrada só é consumido quando ela começa de fato).
+func _start_dodge(input_vec: Vector2) -> bool:
 	if _dodge_cooldown_left > 0.0:
-		return
+		return false
 	var direction := _camera_relative_direction(input_vec)
 	if direction.length_squared() < 0.001:
 		direction = facing()
@@ -328,6 +351,7 @@ func _start_dodge(input_vec: Vector2) -> void:
 	_dodge_cooldown_left = CombatDefaults.DODGE_COOLDOWN
 	sfx.play(&"dodge")
 	_set_state(State.DODGING)
+	return true
 
 
 func _process_dodging() -> void:
@@ -348,6 +372,9 @@ func _process_dodging() -> void:
 func on_hit_taken(attack: AttackData, attacker: Node) -> void:
 	if state == State.DEAD:
 		return
+	# AK-003: encerra a hitbox ativa em qualquer interrupção do ataque —
+	# evita hitbox-fantasma durante a reação ao dano.
+	hitbox.end_attack()
 	sfx.play(&"hurt")
 	var knockback := Vector3.ZERO
 	if attacker is Node3D:
