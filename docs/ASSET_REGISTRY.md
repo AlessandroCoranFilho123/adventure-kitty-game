@@ -41,6 +41,15 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 | `assets/sprites/Map.png` (224×224) | Pergaminho de mapa | Não utilizado — será integrado na tela de mapa (O14/G28) |
 | `assets/sprites/Setting menu.png` (256×144) | Molde de settings com texto "SETTINGS" pré-renderizado | Não utilizado — texto embutido em inglês em baixa resolução conflita com a tipografia própria |
 
+
+**Derivados gerados (AK-105/106 — 10/11/2026):** as versões usadas em tela são geradas a partir dos originais acima por `tools/generate_ui_derivatives.gd` (redução para a escala 2× da UI + preenchimento do entalhe superior que o nine-patch esticava):
+
+| Arquivo derivado | Origem | Uso |
+|---|---|---|
+| `assets/ui/generated/menu_button_488.png` (488×88) | MenuButton.png | Nine-patch dos botões |
+| `assets/ui/generated/menu_button2_244.png` (244×104) | MenuButton2.png | Barra de descrição do inventário |
+| `assets/ui/generated/container1_half.png` (141×146) | Container1.png | Nine-patch de painéis |
+| `assets/ui/generated/hotbar_slot.png` (69×74) | Hotbar.png | Casa dos slots do inventário (AK-105) |
 ## 2.1. Áudio — placeholders do protótipo
 
 **Origem:** gerados programaticamente por script Python (stdlib `wave`/`math`), 2026-11-04 (combate) e `tools/asset_generation/generate_cinematic_sfx.py`, 06/11/2026 (cinemática). Sem conteúdo de terceiros. Uso: apenas feedback provisório do protótipo; não são a identidade sonora final (direção musical OPEN — O18).
