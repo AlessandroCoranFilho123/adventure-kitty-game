@@ -36,22 +36,27 @@ func _ready() -> void:
 	title.anchor_right = 0.5
 	title.offset_left = -220
 	title.offset_right = 220
-	title.offset_top = 34
-	title.offset_bottom = 74
+	title.offset_top = 14
+	title.offset_bottom = 54
 	root.add_child(title)
 
+	# AK-101/D8: pilha vertical com rolagem — os painéis nunca cortam.
+	var scroll := ScrollContainer.new()
+	scroll.set_anchors_preset(Control.PRESET_CENTER)
+	scroll.anchor_left = 0.5
+	scroll.anchor_right = 0.5
+	scroll.anchor_top = 0.5
+	scroll.anchor_bottom = 0.5
+	scroll.offset_left = -250
+	scroll.offset_right = 250
+	scroll.offset_top = -120
+	scroll.offset_bottom = 120
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	root.add_child(scroll)
 	_box = VBoxContainer.new()
-	_box.set_anchors_preset(Control.PRESET_CENTER)
-	_box.anchor_left = 0.5
-	_box.anchor_right = 0.5
-	_box.anchor_top = 0.5
-	_box.anchor_bottom = 0.5
-	_box.offset_left = -250
-	_box.offset_right = 250
-	_box.offset_top = -150
-	_box.offset_bottom = 150
-	_box.add_theme_constant_override("separation", 12)
-	root.add_child(_box)
+	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_box.add_theme_constant_override("separation", 8)
+	scroll.add_child(_box)
 
 	_rebuild_slots()
 
@@ -110,14 +115,19 @@ func _rebuild_slots() -> void:
 func _make_slot_panel(slot: int) -> PanelContainer:
 	var info := SaveManager.slot_info(slot)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(0, 86)
+	# AK-101: painel compacto (margens de madeira reduzidas para a pilha).
+	var slot_style := UiTheme._panel_wood()
+	slot_style.content_margin_top = 6.0
+	slot_style.content_margin_bottom = 6.0
+	panel.add_theme_stylebox_override("panel", slot_style)
+	panel.custom_minimum_size = Vector2(0, 56)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 2)
 	panel.add_child(vbox)
 	var header := Label.new()
 	header.text = "Slot %d" % (slot + 1)
 	header.add_theme_color_override("font_color", UiTheme.WOOD_TITLE)
-	header.add_theme_font_size_override("font_size", 15)
+	header.add_theme_font_size_override("font_size", 13)
 	vbox.add_child(header)
 	var body := Label.new()
 	if info.get("exists", false):
@@ -131,7 +141,7 @@ func _make_slot_panel(slot: int) -> PanelContainer:
 	else:
 		body.text = "Vazio"
 		body.add_theme_color_override("font_color", UiTheme.WOOD_TEXT_DIM)
-	body.add_theme_font_size_override("font_size", 12)
+	body.add_theme_font_size_override("font_size", 11)
 	vbox.add_child(body)
 
 	var actions := HBoxContainer.new()
@@ -141,6 +151,7 @@ func _make_slot_panel(slot: int) -> PanelContainer:
 	# fica desabilitado (AK-133).
 	var can_load: bool = info.get("exists", false) and not info.get("corrupted", false)
 	var main_button := Button.new()
+	main_button.add_theme_font_size_override("font_size", 13)
 	main_button.disabled = (mode != Mode.NEW and not can_load)
 	main_button.pressed.connect(_choose.bind(slot))
 	actions.add_child(main_button)
@@ -152,6 +163,7 @@ func _make_slot_panel(slot: int) -> PanelContainer:
 		Mode.MANAGE:
 			main_button.text = "Carregar"
 			var delete_button := Button.new()
+			delete_button.add_theme_font_size_override("font_size", 13)
 			delete_button.text = "Excluir"
 			delete_button.disabled = not can_load
 			delete_button.pressed.connect(_confirm_delete.bind(slot))

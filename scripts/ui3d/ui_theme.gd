@@ -17,7 +17,8 @@ const ACCENT := Color(0.91, 0.53, 0.18)
 ## Cores para texto sobre as superfícies de madeira (MenuButton/Container1).
 const WOOD_TEXT := Color(0.24, 0.12, 0.06)
 const WOOD_TITLE := Color(0.42, 0.14, 0.06)
-const WOOD_TEXT_DIM := Color(0.42, 0.28, 0.18)
+## AK-115: escurecido para ≥ 4,5:1 sobre a madeira (221,154,121).
+const WOOD_TEXT_DIM := Color(0.33, 0.2, 0.125)
 
 const FONT_MAIN := "res://assets/fontes/Cinzel,Nunito_Sans/Nunito_Sans/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf"
 const FONT_TITLE := "res://assets/fontes/Cinzel/static/Cinzel-Bold.ttf"
@@ -27,8 +28,10 @@ const BUTTON_WEIGHT: int = 600
 const TEX_MENU_BUTTON := "res://assets/ui/generated/menu_button_488.png"
 const TEX_MENU_BUTTON2 := "res://assets/ui/generated/menu_button2_244.png"
 const TEX_MENU_BUTTON_SRC := "res://assets/sprites/MenuButton.png"
-const TEX_CONTAINER := "res://assets/sprites/Container1.png"
-const TEX_SLOT := "res://assets/sprites/SquareMenuButton.png"
+## AK-105/106: painéis e slots usam as versões derivadas em 50% com o
+## entalhe do topo preenchido (geradas por tools/generate_ui_derivatives.gd).
+const TEX_CONTAINER := "res://assets/ui/generated/container1_half.png"
+const TEX_SLOT := "res://assets/ui/generated/hotbar_slot.png"
 const TEX_SELECTED := "res://assets/sprites/Selected.png"
 const TEX_KIBBLE := "res://assets/sprites/Kibble.png"
 
@@ -97,7 +100,7 @@ static func _button_wood() -> StyleBoxTexture:
 
 
 static func _panel_wood() -> StyleBoxTexture:
-	var style := _wood_texture(TEX_CONTAINER, 34.0, 28.0, 34.0, 44.0)
+	var style := _wood_texture(TEX_CONTAINER, 17.0, 14.0, 17.0, 22.0)
 	style.content_margin_left = 16.0
 	style.content_margin_right = 16.0
 	style.content_margin_top = 12.0
@@ -106,7 +109,7 @@ static func _panel_wood() -> StyleBoxTexture:
 
 
 static func _slot_wood() -> StyleBoxTexture:
-	var style := _wood_texture(TEX_SLOT, 22.0, 20.0, 22.0, 26.0)
+	var style := _wood_texture(TEX_SLOT, 11.0, 11.0, 11.0, 12.0)
 	style.content_margin_left = 6.0
 	style.content_margin_right = 6.0
 	style.content_margin_top = 6.0
