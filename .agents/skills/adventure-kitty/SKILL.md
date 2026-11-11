@@ -101,6 +101,10 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 2. Implementar de forma incremental e focada; validar com as três camadas de TEST_PLAN.md.
 3. Atualizar documentação afetada + registro de decisões; CHANGELOG.md para mudanças relevantes.
 4. Commits coerentes (feat/fix/refactor/perf/test/docs/art/audio/build); nunca push sem autorização.
+5. **Backlog do site**: durante qualquer tarefa, observar e registrar oportunidades de
+   melhoria para o site oficial em `docs/WEBSITE_FUTURE_IMPROVEMENTS.md` (estados e regras
+   no próprio documento). Não interromper a tarefa atual para implementá-las; mencionar os
+   itens novos no relatório. Não misturar com o backlog do jogo.
 
 ## 10. Definition of Done (padrão do projeto)
 
