@@ -60,6 +60,10 @@ func _run() -> void:
 	SaveManager.pending_load = {}
 	if slot_button != null:
 		slot_button.pressed.emit()
+	# Spec 10/11/2026 (3.1): entrar no jogo (novo save ou save aberto) arma
+	# o áudio de início — consumido pelo primeiro mundo que carregar.
+	_check(failures, "áudio de início armado ao escolher slot",
+			SaveManager.pending_start_audio)
 	await tree.process_frame
 	await tree.process_frame
 	await tree.process_frame
@@ -125,6 +129,9 @@ func _run() -> void:
 	_check(failures, "arena não assumiu a cena após o diálogo",
 			arena != null and arena.scene_file_path == "res://scenes/prototype3d/arena_3d.tscn")
 	if failures.is_empty():
+		_check(failures, "áudio de início consumido ao entrar no mundo",
+				SaveManager.pending_start_audio == false
+				and arena.get_node_or_null("EventSfx") != null)
 		print("OK: arena assumiu a cena (controle ao jogador)")
 	var arena_player := arena.get_node_or_null("Player") as Player3D
 	_check(failures, "jogador ausente na arena", arena_player != null)

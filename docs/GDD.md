@@ -698,6 +698,19 @@ A moeda de Adventure Kitty será chamada **Crunchies**.
 
 Sua representação visual será baseada em grãos de ração.
 
+## 9.1.1. Morte, Fim de Jogo e baús (spec do criador — 10/11/2026)
+
+- **Morte de Neko:** apresentação animada — overlay escuro com fade, texto
+  **"Fim de Jogo"** centralizado (Cinzel) e áudio de game over; o antigo
+  texto "Neko caiu..." foi removido. A apresentação dissolve ao renascer
+  (fluxo de respawn preservado). Áudio: `assets/audio/sfx/events/game_over.mp3`.
+- **Baús:** sem interface convencional — interação (E) abre a tampa com
+  animação, toca `chest_open.mp3`, Neko recebe o item diretamente no
+  inventário com a animação de obtenção (ícone subindo). Conteúdo das
+  recompensas: pendente do criador (PENDING_DECISIONS.md DIA-03).
+- **Início de jogo:** áudio `game_start.mp3` toca ao entrar no mundo (save
+  aberto ou novo jogo) — nunca na abertura do executável ou do menu.
+
 ## 9.2. Obtenção de Crunchies
 
 O jogador poderá encontrar Crunchies ao:

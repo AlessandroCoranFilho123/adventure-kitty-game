@@ -865,3 +865,20 @@ futuras**, não requisitos atuais.
 | Disponibilidade | — | **C#: MIT ✓ mas exige build .NET; GDScript: fonte/licença não localizáveis (bloqueio)** |
 
 **Conclusão:** permanecer no sistema atual; reavaliar por PD-01a.
+
+
+# Automações de produção (avaliação — 11/11/2026, §7)
+
+Critérios aplicados: problema real, não duplicar o que a Godot já faz,
+custo de manutenção, benefício mensurável, uso por IAs, validação.
+
+| Automação candidata | Avaliação | Decisão |
+|---|---|---|
+| Testes de regressão | Já existem 7 suítes (TEST_PLAN) cobrindo regras, fluxo, aceitação e UI ao vivo | **Já existente — usar** |
+| Referências quebradas/ausentes | O import da Godot já reporta referências inválidas e a suíte headless captura SCRIPT ERROR | **Já coberto pela Godot — não duplicar** |
+| Padronização de sprites (dimensões/margens) | Sonda temporária já usada na integração; casos futuros viram checks pontuais em testes | Sob demanda |
+| Licenças pendentes | Checagem via TECHNICAL_AUDIT/PENDING_DECISIONS durante revisões | Manual, documentado |
+| Áudio fora dos padrões | Regras em AUDIO_BIBLE; validação pontual por probe quando integrar novos arquivos | Sob demanda |
+
+Conclusão: nenhuma automação nova neste momento — as existentes cobrem o
+essencial; candidatos futuros entram com a produção dos reinos.
