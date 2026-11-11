@@ -20,6 +20,7 @@ const HEART_GAP: float = 2.0
 var _message_tween: Tween
 var _hearts_root: Control
 var _crunchies_label: Label
+var minimap: Control
 
 
 func _ready() -> void:
@@ -30,6 +31,7 @@ func _ready() -> void:
 	add_child(_hearts_root)
 	_build_hotbars()
 	_build_crunchies_counter()
+	_build_minimap()
 
 
 func setup(player: Player3D) -> void:
@@ -41,6 +43,36 @@ func setup(player: Player3D) -> void:
 	_on_health_changed(player.health.current_health, player.health.max_health)
 	_on_posture_changed(player.posture.current_posture, player.posture.max_posture)
 	_on_crunchies_changed(player.crunchies_total)
+
+
+## Minimapa (ui_map_locked.png) no canto inferior esquerdo — pergaminho
+## base 512×512 em escala uniforme 4:1 (128 px). O conteúdo descoberto
+## (G28) será desenhado sobre ele quando o sistema de mapa existir.
+func _build_minimap() -> void:
+	minimap = Control.new()
+	minimap.name = "MinimapDisplay"
+	minimap.anchor_top = 1.0
+	minimap.anchor_bottom = 1.0
+	minimap.offset_left = 6.0
+	minimap.offset_right = 134.0
+	minimap.offset_top = -134.0
+	minimap.offset_bottom = -6.0
+	minimap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(minimap)
+	var frame := TextureRect.new()
+	frame.name = "MapFrame"
+	frame.texture = load(UiTheme.TEX_MAP_LOCKED)
+	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
+	frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	frame.stretch_mode = TextureRect.STRETCH_SCALE
+	frame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	minimap.add_child(frame)
+
+
+## D6/G29: M/dpad↑ alterna a exibição do minimapa.
+func toggle_minimap() -> void:
+	minimap.visible = not minimap.visible
 
 
 func _build_hotbars() -> void:

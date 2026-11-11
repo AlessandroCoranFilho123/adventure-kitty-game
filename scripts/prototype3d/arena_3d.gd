@@ -54,6 +54,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		get_viewport().set_input_as_handled()
 		return
+	# D6/G29: M/dpad↑ alterna o minimapa (fora de telas abertas).
+	if event.is_action_pressed("open_map") and not pause_menu.visible 			and not inventory_ui.visible and not summary_ui.visible:
+		hud.toggle_minimap()
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("open_inventory"):
 		if not pause_menu.visible and not summary_ui.visible:
 			_mouse_captured = false

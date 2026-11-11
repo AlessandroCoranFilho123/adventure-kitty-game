@@ -48,6 +48,7 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 |---|---|---|
 | `assets/ui/generated/menu_button_488.png` (488×88) | MenuButton.png | Nine-patch dos botões |
 | `assets/ui/generated/menu_button2_244.png` (244×104) | MenuButton2.png | Barra de descrição do inventário |
+| `assets/sprites/ui_map_locked.png` (512×512) | Pergaminho-base do mapa (bloqueado) | Minimapa da HUD, canto inferior esquerdo, 128×128 (spec: SPRITE_INTEGRATION_SPEC.md) |
 | `assets/ui/generated/container1_half.png` (141×146) | Container1.png | Nine-patch de painéis |
 | `assets/ui/generated/hotbar_slot.png` (69×74) | Hotbar.png | Casa dos slots do inventário (AK-105) |
 ## 2.1. Áudio — placeholders do protótipo
