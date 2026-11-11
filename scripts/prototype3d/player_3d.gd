@@ -9,7 +9,7 @@ extends CharacterBody3D
 signal combat_message(message: String)
 signal player_died
 signal xp_gained(amount: float)
-signal kibble_changed(amount: float)
+signal crunchies_changed(amount: float)
 
 enum State { IDLE, MOVING, ATTACKING, BLOCKING, PARRY_WINDOW, DODGING, HIT, STAGGERED, DEAD }
 
@@ -32,9 +32,9 @@ var state: State = State.IDLE
 ## permanece bloqueada até o arco de As Terras de Ourobor.
 var xp_total: float = 0.0
 
-## Kibble acumulado (G23): toda fonte de XP concede Kibble = XP × 2,
+## Crunchies acumulado (G23): toda fonte de XP concede Crunchies = XP × 2,
 ## creditado automaticamente; na morte, perde exatamente 5% do carregado.
-var kibble_total: float = 0.0
+var crunchies_total: float = 0.0
 
 var _state_time: float = 0.0
 var _parry_window_elapsed: float = 0.0
@@ -422,7 +422,7 @@ func _on_died() -> void:
 	hitbox.end_attack()
 	lock_on.clear()
 	visual.set_dead()
-	_apply_kibble_death_penalty()
+	_apply_crunchies_death_penalty()
 	combat_message.emit("Neko caiu...")
 	player_died.emit()
 
@@ -448,29 +448,29 @@ func grant_heart() -> void:
 ## do monstro (N24) — sem item físico e sem coleta.
 func add_xp(amount: float) -> void:
 	xp_total += amount
-	add_kibble(amount * 2.0)
+	add_crunchies(amount * 2.0)
 	xp_gained.emit(amount)
 
 
-## G23: Kibble recebido = XP recebido × 2, creditado automaticamente.
-func add_kibble(amount: float) -> void:
-	kibble_total += amount
-	kibble_changed.emit(kibble_total)
+## G23: Crunchies recebido = XP recebido × 2, creditado automaticamente.
+func add_crunchies(amount: float) -> void:
+	crunchies_total += amount
+	crunchies_changed.emit(crunchies_total)
 
 
-## Gasto de Kibble (lojas futuras). Retorna false se o saldo for insuficiente.
-func spend_kibble(amount: float) -> bool:
-	if kibble_total < amount:
+## Gasto de Crunchies (lojas futuras). Retorna false se o saldo for insuficiente.
+func spend_crunchies(amount: float) -> bool:
+	if crunchies_total < amount:
 		return false
-	kibble_total -= amount
-	kibble_changed.emit(kibble_total)
+	crunchies_total -= amount
+	crunchies_changed.emit(crunchies_total)
 	return true
 
 
-## G23: na morte, perde exatamente 5% do Kibble total carregado.
-func _apply_kibble_death_penalty() -> void:
-	kibble_total *= 1.0 - CombatDefaults.KIBBLE_LOSS_ON_DEATH
-	kibble_changed.emit(kibble_total)
+## G23: na morte, perde exatamente 5% do Crunchies total carregado.
+func _apply_crunchies_death_penalty() -> void:
+	crunchies_total *= 1.0 - CombatDefaults.CRUNCHIES_LOSS_ON_DEATH
+	crunchies_changed.emit(crunchies_total)
 
 
 # --- Persistência (ponto único de serialização — L4/AK-031) ----------------
@@ -482,7 +482,7 @@ func to_save_data() -> Dictionary:
 		"health": health.current_health,
 		"max_health": health.max_health,
 		"xp": xp_total,
-		"kibble": kibble_total,
+		"kibble": crunchies_total,  # chave histórica de serialização (nome exibido: Crunchies)
 		"inventory": inventory.to_save_data(),
 	}
 
@@ -497,8 +497,8 @@ func load_save_data(data: Dictionary) -> void:
 	var current := _finite_or(data.get("health"), max_health)
 	health.apply_state(clampf(current, 1.0, max_health), max_health)
 	xp_total = maxf(_finite_or(data.get("xp"), 0.0), 0.0)
-	kibble_total = maxf(_finite_or(data.get("kibble"), 0.0), 0.0)
-	kibble_changed.emit(kibble_total)
+	crunchies_total = maxf(_finite_or(data.get("kibble"), 0.0), 0.0)
+	crunchies_changed.emit(crunchies_total)
 	var inventory_data: Variant = data.get("inventory", {})
 	if typeof(inventory_data) == TYPE_DICTIONARY:
 		inventory.load_save_data(inventory_data)

@@ -192,15 +192,15 @@
 
 ## 2026-11-07 — Consolidação de decisões (N25–N30, G14–G34) e esquiva/dash
 
-- **DECISIONS.md:** N25 (distribuição definitiva dos 10 sachês; N6 deprecada), N26 (revelação dos 3 de Ryco após o 6º sachê), N27 (chefes caninos: pitbull preto/Phra-Siam, pinscher marrom-claro/Skalheim), N28 (revelação de Sabu no fim do arco de Ourobor), N29 (sacrifício detalhado), N30 (posição/poder/sachê independentes + resistência à transferência); G14–G34 (resolução nativa + escala 1,80 m, câmera, postura com redução de 50% por abate e recuperação segurando defesa, quebra de postura, cura com cargas, esquiva/dash, arco, categorias de inventário, XP/níveis/pontos, Kibble=XP×2 e 5% na morte, árvore em 4 ramos, pontos de descanso=fast travel, exploração por categorias, controles, saves, direção visual, traversal, música, distribuição paga); O1–O4/O6/O9–O13/O15/O16/O18/O21/O26–O28 encerrados ou atualizados; PR5 deprecada (ADR-013).
+- **DECISIONS.md:** N25 (distribuição definitiva dos 10 sachês; N6 deprecada), N26 (revelação dos 3 de Ryco após o 6º sachê), N27 (chefes caninos: pitbull preto/Phra-Siam, pinscher marrom-claro/Skalheim), N28 (revelação de Sabu no fim do arco de Ourobor), N29 (sacrifício detalhado), N30 (posição/poder/sachê independentes + resistência à transferência); G14–G34 (resolução nativa + escala 1,80 m, câmera, postura com redução de 50% por abate e recuperação segurando defesa, quebra de postura, cura com cargas, esquiva/dash, arco, categorias de inventário, XP/níveis/pontos, Crunchies=XP×2 e 5% na morte, árvore em 4 ramos, pontos de descanso=fast travel, exploração por categorias, controles, saves, direção visual, traversal, música, distribuição paga); O1–O4/O6/O9–O13/O15/O16/O18/O21/O26–O28 encerrados ou atualizados; PR5 deprecada (ADR-013).
 - **Documentos atualizados:** NARRATIVE, CHARACTERS, KINGDOMS, GAME_BALANCE, GDD, ITEMS, ENEMIES, LEVEL_DESIGN, UI_UX, TEST_PLAN, SCOPE, PRODUCT_DEFINITION, ARCHITECTURE_DECISIONS (ADR-013), OPENING_CUTSCENE, SKILL.md.
 - **Implementação:** esquiva/dash remapeada para **Shift** (G19) com suíte de testes no smoke do protótipo.
 
-## 2026-11-07 — Tipografia (Cinzel + Nunito Sans), sprites de UI e Kibble na HUD
+## 2026-11-07 — Tipografia (Cinzel + Nunito Sans), sprites de UI e Crunchies na HUD
 
 - **Tipografia centralizada no UiTheme:** Cinzel Bold nos títulos ("ADVENTURE KITTY", telas, cabeçalhos) e Nunito Sans Variable nos textos (botões, diálogos, HUD, descrições); carregadas de `assets/fontes/` (OFL) com fallback seguro.
 - **Sprites de UI integrados:** MenuButton (nine-patch dos botões de menu), Container1 (painéis de pausa/inventário/resumo/descrição), SquareMenuButton (slots do inventário), Selected.png (indicador de seleção), MenuButton2 (barra de descrição). Texto sobre madeira em marrom-escuro.
-- **Contador de Kibble na HUD** (canto inferior direito, ícone + quantidade), alimentado pela economia real G23 (Kibble = XP × 2, creditado automaticamente; −5% na morte).
+- **Contador de Crunchies na HUD** (canto inferior direito, ícone + quantidade), alimentado pela economia real G23 (Crunchies = XP × 2, creditado automaticamente; −5% na morte).
 - **Bug corrigido:** a caixa de diálogo nunca ficava visível (painel oculto no `_ready` sem reexibição no `start`).
 - Registered: ASSET_REGISTRY §2.0/§2.0.1, THIRD_PARTY_LICENSES §4.1 (OFL).
 - Não utilizados com justificativa: RoundMenuButton (reservado), Hotbar (reservado), Map (tela de mapa futura), Setting menu.png (texto pré-renderizado em inglês, conflito com tipografia própria).

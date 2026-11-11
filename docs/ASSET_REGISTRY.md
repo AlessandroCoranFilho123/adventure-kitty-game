@@ -30,7 +30,7 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 
 | Arquivo | Descrição | Uso |
 |---|---|---|
-| `assets/sprites/Kibble.png` (48×48) | Ícone pixel-art de petisco (moeda) | Contador de Kibble na HUD, canto inferior direito |
+| `assets/sprites/Crunchies.png (arquivo histórico, substituído por ui_crunchies_icon.png)` (48×48) | Ícone pixel-art de petisco (moeda) | Contador de Crunchies na HUD, canto inferior direito |
 | `assets/sprites/MenuButton.png` (1510×206) | Barra de madeira larga | Nine-patch dos botões de menu (tema Button) |
 | `assets/sprites/Container1.png` (281×292) | Painel de madeira arredondado | Nine-patch de painéis (pausa, inventário, resumo, diálogo, descrição) |
 | `assets/sprites/SquareMenuButton.png` (152×160) | Slot quadrado de madeira | Slots do inventário |

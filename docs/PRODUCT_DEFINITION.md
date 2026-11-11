@@ -466,18 +466,18 @@ O balanceamento deverá preservar a viabilidade da campanha mesmo para jogadores
 
 **Status:** CONFIRMED
 
-A moeda do jogo será chamada **Kibble**.
+A moeda do jogo será chamada **Crunchies**.
 
 Sua representação visual será baseada em grãos de ração.
 
-Fontes de Kibble:
+Fontes de Crunchies:
 - Vegetação quebrável.
 - Puzzles.
 - Baús.
 - Missões secundárias.
 - Outras recompensas de exploração.
 
-O jogador poderá utilizar Kibble em lojas para adquirir:
+O jogador poderá utilizar Crunchies em lojas para adquirir:
 - Itens.
 - Equipamentos.
 - Melhorias de vida.
@@ -519,7 +519,7 @@ O mapa deverá possuir uma opção para exibir a porcentagem de exploração.
 
 Os checkpoints são **pontos de descanso** — o mesmo sistema dos pontos de fast travel (G25/G27): desbloqueio com E; descansar restaura vida e cargas da cura, salva automaticamente, e inimigos comuns reaparecem (especiais e chefes permanecem derrotados).
 
-Ao morrer, Neko perde **exatamente 5% do Kibble total carregado** (G23).
+Ao morrer, Neko perde **exatamente 5% do Crunchies total carregado** (G23).
 
 Não existe decisão de perda de armas, equipamentos, melhorias permanentes ou sachês.
 
@@ -671,7 +671,7 @@ O produto completo deverá contemplar:
 | Puzzles | Desafios ambientais e mecanismos |
 | Progressão | Melhorias horizontais e verticais, experiência (XP) e árvore de habilidades |
 | Inventário | Itens e equipamentos |
-| Economia | Kibble, lojas e vendedores |
+| Economia | Crunchies, lojas e vendedores |
 | Mapas | Compra, visualização e porcentagem explorada |
 | Mundo | Dez reinos |
 | Narrativa | Diálogos, personagens e eventos |
@@ -832,7 +832,7 @@ As seguintes questões permanecem abertas e não devem ser tratadas como funcion
 | Dano residual em bloqueios imperfeitos | OPEN | Alta |
 | Regras de recuperação de postura | OPEN | Alta |
 | Regras de desbloqueio do fast travel | CONFIRMED — E no ponto de descanso (G27) | Média |
-| Percentual definitivo de Kibble perdido | CONFIRMED — exatamente 5% (G23) | Média |
+| Percentual definitivo de Crunchies perdido | CONFIRMED — exatamente 5% (G23) | Média |
 | Direção musical | OPEN | Baixa |
 | Classificação indicativa oficial | OPEN | Baixa |
 | Preço definitivo | OPEN | Baixa |

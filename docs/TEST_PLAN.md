@@ -63,7 +63,7 @@ Este documento define a estratégia de testes de Adventure Kitty. Toda alteraç�
 
 - Adição, remoção e empilhamento corretos.
 - Quantidades com tratamento seguro.
-- Kibble concedido/deduzido corretamente.
+- Crunchies concedido/deduzido corretamente.
 - Compra sem fundos tratada; venda respeita permissão por item.
 - Recompensas duplicadas prevenidas.
 

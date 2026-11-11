@@ -222,7 +222,7 @@ Construir uma pequena experiência que represente a qualidade pretendida para o 
 - Um puzzle.
 - Um segredo.
 - Uma pequena missão.
-- Kibble.
+- Crunchies.
 - Uma loja.
 - Um equipamento.
 - Uma melhoria permanente.

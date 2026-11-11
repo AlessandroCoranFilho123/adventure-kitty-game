@@ -32,8 +32,8 @@ Este documento centraliza as regras de balanceamento de Adventure Kitty. Valores
 | Postura de Neko | Máxima fixa em **60** durante todo o jogo; sem progressão de postura; **sem atributo de defesa separado e sem sistema de armaduras** — a sobrevivência depende de vida, postura, parry e bloqueio (O5) |
 | Dano residual em bloqueios | **OPEN** — o autor não definiu porcentagem; nada registrado como canon (ver §7) |
 | Postura | Mecânica central do combate, presente em Neko e inimigos; defesa passiva não pode ser a estratégia dominante |
-| Perda de Kibble ao morrer | Exatamente **5%** do Kibble total carregado (G23); somente Kibble é perdido — reafirmado por D13 (a penalidade se aplica mesmo com a janela sem foco) |
-| Penalidade de morte | Afeta apenas Kibble; nunca armas, equipamentos, melhorias permanentes ou sachês |
+| Perda de Crunchies ao morrer | Exatamente **5%** do Crunchies total carregado (G23); somente Crunchies é perdido — reafirmado por D13 (a penalidade se aplica mesmo com a janela sem foco) |
+| Penalidade de morte | Afeta apenas Crunchies; nunca armas, equipamentos, melhorias permanentes ou sachês |
 | Chefes opcionais | Concedem melhorias permanentes de **vida** (corações); sem atributo de defesa (O5) |
 | Campanha sem opcionais | Deve permanecer concluível sem os chefes opcionais |
 | Dificuldade | Única; recompensa aprendizado, observação, domínio do combate e exploração |
@@ -43,7 +43,7 @@ Este documento centraliza as regras de balanceamento de Adventure Kitty. Valores
 | Esquiva/dash | **Shift**; direção relativa à câmera; janela de i-frames curta e independente da duração; **sem custo de postura e sem stamina**; repetição limitada (G19) — valores provisórios |
 | Recuperação de postura | Automática fora de combate; **segurar defesa também recupera**; ao derrotar inimigo, dano acumulado reduzido em **50%** (G16) |
 | Quebra de postura de Neko | Cair de joelhos, vulnerável; levantamento acelerável por botão ou automático (G17) |
-| Kibble | **Kibble = XP × 2** para toda fonte de recompensa (G23) |
+| Crunchies | **Crunchies = XP × 2** para toda fonte de recompensa (G23) |
 
 Não confundir dificuldade única com dificuldade excessiva.
 
@@ -66,13 +66,13 @@ O projeto deve documentar e testar:
 
 **Progressão**
 - XP por fonte (inimigos, chefes, desafios, segredos), fórmula de nível e custos de habilidade — OPEN (G22/G24).
-- Kibble recebido = XP × 2 (exato — G23).
+- Crunchies recebido = XP × 2 (exato — G23).
 
 **Economia**
-- Recompensas de Kibble por fonte (vegetação, puzzles, baús, missões).
+- Recompensas de Crunchies por fonte (vegetação, puzzles, baús, missões).
 - Preços de lojas: itens, equipamentos, melhorias de vida, mapas.
 - Preço de venda de itens (ex.: folha seca).
-- Custo de morte (percentual de Kibble).
+- Custo de morte (percentual de Crunchies).
 - Ritmo de acúmulo versus progressão de preços.
 
 **Progressão**
@@ -117,7 +117,7 @@ Esses valores devem ser ajustados por playtest. O objetivo do protótipo é vali
 - Combate justo e legível; ataques com telegraphs compreensíveis.
 - Recompensa por habilidade: parrys perfeitos devem valer a pena.
 - Progressão perceptível sem grind obrigatório.
-- Economia equilibrada: Kibble obtido por exploração e combate deve ser suficiente sem repetição artificial.
+- Economia equilibrada: Crunchies obtido por exploração e combate deve ser suficiente sem repetição artificial.
 - A campanha deve ser concluível por jogadores que ignoram conteúdo opcional.
 - Balanceamento construído para a dificuldade única.
 

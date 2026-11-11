@@ -66,9 +66,10 @@ Este documento define os requisitos de interface de Adventure Kitty. Os layouts 
 
 Elementos principais:
 
-- Vida de Neko representada em **corações com metades** (O5) — representação visual detalhada OPEN.
+- Vida de Neko representada em **corações com metades** (O5) — sprites do criador (`ui_heart_full/half/empty.png`), canto superior esquerdo (spec: SPRITE_INTEGRATION_SPEC.md).
+- **Hotbars de equipamento** no canto superior direito: principal (96×96, espada) e secundária (80×80, arco), moldura e ícone independentes (spec: SPRITE_INTEGRATION_SPEC.md).
 - Barra de postura de Neko.
-- Indicador de Kibble com ícone de **grãos de ração** (D10 — substitui o sprite atual de carne), mantido junto à quantidade no **canto inferior direito** da HUD e com identidade visual consistente em todas as telas que exibem Kibble; a economia permanece inalterada (G23). A produção/seleção do novo ícone é tarefa visual pendente (O36).
+- Indicador de Crunchies com ícone de **grãos de ração** (D10 — substitui o sprite atual de carne), mantido junto à quantidade no **canto inferior direito** da HUD e com identidade visual consistente em todas as telas que exibem Crunchies; a economia permanece inalterada (G23). A produção/seleção do novo ícone é tarefa visual pendente (O36).
 - Barra de postura de inimigos/chefes durante confrontos (formato a definir).
 - Informações contextuais de combate (ex.: feedback de parry perfeito).
 - Dicas de interação (interagir, comprar, conversar).
@@ -102,7 +103,7 @@ Regras confirmadas (LEVEL_DESIGN.md):
 **Status: CONFIRMED — requisitos**
 
 - Consulta de produtos e preços.
-- Kibble disponível sempre visível.
+- Crunchies disponível sempre visível.
 - Compra com feedback claro; evitar compras acidentais.
 - Itens vendáveis podem ser vendidos ao mercador (permissão definida por item).
 
