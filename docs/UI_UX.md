@@ -67,6 +67,8 @@ Este documento define os requisitos de interface de Adventure Kitty. Os layouts 
 Elementos principais:
 
 - Vida de Neko representada em **corações com metades** (O5) — sprites do criador (`ui_heart_full/half/empty.png`), canto superior esquerdo (spec: SPRITE_INTEGRATION_SPEC.md).
+- **Minimapa** no canto inferior esquerdo (`ui_map_locked.png`, pergaminho-base),
+  alternável com M/dpad↑ (D6) — conteúdo descoberto conforme G28.
 - **Hotbars de equipamento** no canto superior direito: principal (96×96, espada) e secundária (80×80, arco), moldura e ícone independentes (spec: SPRITE_INTEGRATION_SPEC.md).
 - Barra de postura de Neko.
 - Indicador de Crunchies com ícone de **grãos de ração** (D10 — substitui o sprite atual de carne), mantido junto à quantidade no **canto inferior direito** da HUD e com identidade visual consistente em todas as telas que exibem Crunchies; a economia permanece inalterada (G23). A produção/seleção do novo ícone é tarefa visual pendente (O36).

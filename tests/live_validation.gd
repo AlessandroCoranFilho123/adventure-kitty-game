@@ -284,6 +284,17 @@ func _run() -> void:
 			await _frames(3)
 		_check("resumo fecha e despausa (AK-020)", not get_tree().paused)
 
+	# 9b. Minimapa (D6/G29): visível por padrão; M alterna.
+	var minimap := arena.get_node("HUD/MinimapDisplay") as Control
+	_check("minimapa visível por padrão", minimap != null and minimap.visible)
+	Input.parse_input_event(_action_event("open_map"))
+	await _frames(3)
+	_check("M oculta o minimapa", minimap != null and not minimap.visible)
+	Input.parse_input_event(_action_event("open_map"))
+	await _frames(3)
+	_check("M exibe o minimapa novamente", minimap != null and minimap.visible)
+	await _shot("minimapa")
+
 	# 10. Defesa segurada (botão direito): entra em BLOCKING; longe dos
 	# inimigos, não consome postura.
 	player.global_position = Vector3(-20, 0.4, -20)

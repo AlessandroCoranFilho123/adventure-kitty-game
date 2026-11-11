@@ -26,9 +26,13 @@ A meia-vida (`ui_heart_half.png`) tem a **metade esquerda preenchida**, como esp
 | `ui_heart_empty.png` | 32×32 | Coração vazio (paleta cinza) | HUD | **Integrado/validado** |
 | `ui_crunchies_icon.png` | 32×32 | Ícone da moeda **Crunchies** (peixe — D14; substitui o antigo Kibble.png) | HUD canto inferior direito, ao lado do número dinâmico | **Integrado/validado** |
 
-**Fora do escopo desta especificação (registrado, não integrado):**
-`ui_map_locked.png` (512×512, presente em `assets/sprites/`) — pertence à
-tela de mapa futura (O14/G28); integrar quando essa tela for especificada.
+## 2.1. `ui_map_locked.png` — integrado como minimapa (10/11/2026)
+
+512×512, pergaminho-base com cantos ornamentados (conteúdo bloqueado —
+G28). Exibido como **minimapa** no canto inferior esquerdo da HUD em
+128×128 (escala uniforme 4:1, NEAREST), alternável com M/dpad↑
+(`open_map`). Os marcadores de áreas descobertas serão desenhados sobre
+o pergaminho quando o sistema de mapa existir.
 `Kibble.png` (48×48) — **não utilizado** (substituído por
 `ui_crunchies_icon.png`); mantido como histórico do criador.
 
