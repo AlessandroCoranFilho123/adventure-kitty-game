@@ -15,6 +15,7 @@ var _faded: bool = false
 
 func _ready() -> void:
 	var event_sfx := EventSfx.new()
+	event_sfx.name = "EventSfx"
 	add_child(event_sfx)
 	if SaveManager.pending_start_audio:
 		SaveManager.pending_start_audio = false
