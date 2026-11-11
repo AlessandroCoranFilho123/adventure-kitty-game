@@ -73,6 +73,13 @@ Não afirmar que algo foi testado sem executar. Playtest manual continua obrigat
 - Não adicionar dependências pagas ou sem avaliação de licença (orçamento zero).
 - Não reanimar a implementação 2D: ela é referência histórica (histórico Git), não código ativo.
 
+## Backlog do site oficial
+
+Durante qualquer tarefa, observe e registre oportunidades de melhoria para o site
+oficial do jogo em `docs/WEBSITE_FUTURE_IMPROVEMENTS.md` (regras e estados no próprio
+documento). Não interrompa a tarefa para implementá-las; cite itens novos no relatório.
+Não misture esse backlog com o backlog de desenvolvimento do jogo.
+
 ## Ao terminar uma tarefa
 
 Relatório conforme PROJECT_RULES.md 14: alterações, arquivos, decisões, testes executados e resultados, problemas conhecidos, pendências, impacto na documentação e hash do commit.
