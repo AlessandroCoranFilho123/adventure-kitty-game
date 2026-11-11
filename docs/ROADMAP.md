@@ -197,12 +197,38 @@ Transformar o protótipo de combate em uma base de gameplay mais completa.
 - [ ] Criar sistema de feedback.
 - [ ] Definir estratégia de dados de inimigos.
 
+### Ferramentas de criação de assets 3D (bloqueio para conteúdo — PR19)
+Estado atual: os placeholders 3D são geometria primitiva gerada por código
+(`_build_ambience` etc.) — fluxo de modelagem inexistente e insuficiente
+para os 10 reinos (D9 define cenários em `.tscn`; G31 define o pipeline de
+padronização).
+- [ ] Avaliar e decidir a ferramenta de modelagem 3D do projeto, em nível
+      utilizável — candidatos (avaliação, não decisão): Blender;
+      Blockbench (modelagem low-poly + texturas pixel art, cobriria 2D e
+      3D); ferramentas nativas do Godot (CSG/GridMap para blockout);
+      Pixelorama (2D, feito em Godot).
+- [ ] Critérios de avaliação: licença gratuita (orçamento R$ 0,00);
+      exportação para Godot 4.7.2 (glTF 2.0); curva de aprendizado;
+      compatibilidade com a padronização G31; possibilidade de cobrir
+      também a produção/substituição dos sprites 2D no mesmo software
+      (migração do fluxo LibreSprite).
+- [ ] Protótipo de fluxo ponta a ponta: modelar um asset de teste
+      (ex.: substituir uma rocha/caixa placeholder da arena) e integrar
+      via glTF/`.tscn`.
+- [ ] Documentar o fluxo escolhido (ferramenta → exportação → importação
+      → padronização G31) em TECHNICAL_DESIGN/ASSET_REGISTRY e registrar
+      a decisão em DECISIONS.md.
+- [ ] Avaliar a substituição dos sprites 2D existentes no mesmo software,
+      mantendo os sprites atuais como fallback (nenhuma substituição sem
+      comparação visual lado a lado).
+
 ## Critérios de conclusão
 
 - Sistemas fundamentais possuem responsabilidades claras.
 - Inimigos podem ser criados sem duplicação excessiva.
 - Combate funciona em diferentes configurações de arena.
 - O código pode ser expandido sem reescritas constantes.
+- Ferramenta de modelagem 3D decidida e fluxo documentado (PR19).
 
 # 7. Fase 3 — Vertical Slice
 
