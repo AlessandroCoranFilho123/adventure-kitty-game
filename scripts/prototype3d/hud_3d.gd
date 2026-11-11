@@ -21,6 +21,8 @@ var _message_tween: Tween
 var _hearts_root: Control
 var _crunchies_label: Label
 var minimap: Control
+var _event_sfx: EventSfx
+var _game_over_active: bool = false
 
 
 func _ready() -> void:
@@ -28,6 +30,8 @@ func _ready() -> void:
 	_hearts_root.name = "Hearts"
 	_hearts_root.position = Vector2(8, 8)
 	_hearts_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_event_sfx = EventSfx.new()
+	add_child(_event_sfx)
 	add_child(_hearts_root)
 	_build_hotbars()
 	_build_crunchies_counter()
@@ -221,6 +225,46 @@ func show_message(message: String) -> void:
 	_message_tween.tween_property(message_label, "modulate", Color(1.0, 1.0, 1.0, 0.0), 0.25)
 
 
+## Spec 10/11/2026 (3.2): a morte tem apresentação própria — overlay
+## escuro animado com "Fim de Jogo" centralizado e áudio de game over.
+## O texto "Neko caiu..." foi removido.
 func _on_player_died() -> void:
-	message_label.text = "Neko caiu..."
-	message_label.modulate = Color(1.0, 0.4, 0.4)
+	if _game_over_active:
+		return
+	_game_over_active = true
+	_event_sfx.play(load("res://assets/audio/sfx/events/game_over.mp3"))
+	var overlay := ColorRect.new()
+	overlay.name = "GameOver"
+	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.color = Color(0.02, 0.01, 0.02, 0.0)
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(overlay)
+	var label := Label.new()
+	label.name = "GameOverLabel"
+	label.text = "Fim de Jogo"
+	label.add_theme_font_override("font", UiTheme.get_title_font())
+	label.add_theme_font_size_override("font_size", 44)
+	label.add_theme_color_override("font_color", Color(0.85, 0.22, 0.18))
+	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	label.add_theme_constant_override("outline_size", 8)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	label.modulate.a = 0.0
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.add_child(label)
+	var tween := create_tween()
+	tween.tween_property(overlay, "color:a", 0.82, 0.6)
+	tween.parallel().tween_property(label, "modulate:a", 1.0, 0.9)
+
+
+## Chamado pela arena quando Neko renasce: dissolve a apresentação.
+func dismiss_game_over() -> void:
+	if not _game_over_active:
+		return
+	_game_over_active = false
+	var overlay := get_node_or_null("GameOver")
+	if overlay != null:
+		var tween := create_tween()
+		tween.tween_property(overlay, "color:a", 0.0, 0.4)
+		tween.tween_callback(overlay.queue_free)

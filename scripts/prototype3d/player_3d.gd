@@ -423,7 +423,6 @@ func _on_died() -> void:
 	lock_on.clear()
 	visual.set_dead()
 	_apply_crunchies_death_penalty()
-	combat_message.emit("Neko caiu...")
 	player_died.emit()
 
 

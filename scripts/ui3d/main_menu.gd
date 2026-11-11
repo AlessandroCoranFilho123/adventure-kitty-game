@@ -288,6 +288,7 @@ func _refresh_continue() -> void:
 
 
 func _on_slot_chosen(slot: int, mode: int) -> void:
+	SaveManager.pending_start_audio = true
 	SaveManager.current_slot = slot
 	match mode:
 		SaveSlotsUi.Mode.NEW:
@@ -299,6 +300,7 @@ func _on_slot_chosen(slot: int, mode: int) -> void:
 
 
 func _load_slot(slot: int) -> void:
+	SaveManager.pending_start_audio = true
 	var data := SaveManager.load_slot(slot)
 	if data.is_empty():
 		return
