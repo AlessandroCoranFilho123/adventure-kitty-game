@@ -130,8 +130,8 @@ func _run() -> void:
 			arena != null and arena.scene_file_path == "res://scenes/prototype3d/arena_3d.tscn")
 	if failures.is_empty():
 		_check(failures, "áudio de início consumido ao entrar no mundo",
-				SaveManager.pending_start_audio == false
-				and arena.get_node_or_null("EventSfx") != null)
+			SaveManager.pending_start_audio == false
+			and arena.get_node_or_null("EventSfx") != null)
 		print("OK: arena assumiu a cena (controle ao jogador)")
 	var arena_player := arena.get_node_or_null("Player") as Player3D
 	_check(failures, "jogador ausente na arena", arena_player != null)
