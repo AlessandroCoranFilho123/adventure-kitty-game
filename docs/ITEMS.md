@@ -22,14 +22,14 @@ Este documento define as regras de itens de Adventure Kitty. O catálogo de iten
 | Inventário | Sem limite fixo de slots; uma entrada por tipo de item; quantidades acumuláveis |
 | Crafting | Não existirá |
 | Consumíveis | Não fazem parte do escopo inicial |
-| Kibble | Moeda do jogo, representada por grãos de ração |
+| Crunchies | Moeda do jogo, representada por grãos de ração |
 | Itens vendáveis | Definidos por item (permissão de venda nos dados do item) |
 | Identificadores | IDs estáveis independentes do nome traduzido |
 | Save/load | Inventário e quantidades devem sobreviver a salvamento |
 
 # 3. Itens conhecidos
 
-## 3.1. Kibble
+## 3.1. Crunchies
 
 **Status: CONFIRMED**
 

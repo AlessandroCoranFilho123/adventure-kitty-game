@@ -33,7 +33,16 @@ const TEX_MENU_BUTTON_SRC := "res://assets/sprites/MenuButton.png"
 const TEX_CONTAINER := "res://assets/ui/generated/container1_half.png"
 const TEX_SLOT := "res://assets/ui/generated/hotbar_slot.png"
 const TEX_SELECTED := "res://assets/sprites/Selected.png"
-const TEX_KIBBLE := "res://assets/sprites/Kibble.png"
+## Sprites de interface do criador (spec de integração 10/11/2026) —
+## pixel art LibreSprite; exibir com filtro NEAREST e escala uniforme.
+const TEX_CRUNCHIES := "res://assets/sprites/ui_crunchies_icon.png"
+const TEX_HOTBAR_PRIMARY := "res://assets/sprites/ui_hotbar_primary.png"
+const TEX_HOTBAR_SECONDARY := "res://assets/sprites/ui_hotbar_secondary.png"
+const TEX_ITEM_SWORD := "res://assets/sprites/item_sword.png"
+const TEX_ITEM_BOW := "res://assets/sprites/item_bow.png"
+const TEX_HEART_FULL := "res://assets/sprites/ui_heart_full.png"
+const TEX_HEART_HALF := "res://assets/sprites/ui_heart_half.png"
+const TEX_HEART_EMPTY := "res://assets/sprites/ui_heart_empty.png"
 
 static var _cached: Theme
 static var _title_font: Font
@@ -105,15 +114,6 @@ static func _panel_wood() -> StyleBoxTexture:
 	style.content_margin_right = 16.0
 	style.content_margin_top = 12.0
 	style.content_margin_bottom = 14.0
-	return style
-
-
-static func _slot_wood() -> StyleBoxTexture:
-	var style := _wood_texture(TEX_SLOT, 11.0, 11.0, 11.0, 12.0)
-	style.content_margin_left = 6.0
-	style.content_margin_right = 6.0
-	style.content_margin_top = 6.0
-	style.content_margin_bottom = 6.0
 	return style
 
 

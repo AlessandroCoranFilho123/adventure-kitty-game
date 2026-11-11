@@ -80,7 +80,7 @@ O ciclo principal proposto é:
 1. Explorar uma região.
 2. Encontrar inimigos, NPCs, puzzles e segredos.
 3. Combater adversários e superar desafios.
-4. Obter Kibble, itens, equipamentos e recompensas.
+4. Obter Crunchies, itens, equipamentos e recompensas.
 5. Descobrir caminhos e áreas novas.
 6. Comprar melhorias e mapas.
 7. Desbloquear ferramentas e habilidades.
@@ -694,13 +694,13 @@ A decisão de não criar objetos físicos de XP também considera simplicidade d
 
 **Status: CONFIRMED**
 
-A moeda de Adventure Kitty será chamada **Kibble**.
+A moeda de Adventure Kitty será chamada **Crunchies**.
 
 Sua representação visual será baseada em grãos de ração.
 
-## 9.2. Obtenção de Kibble
+## 9.2. Obtenção de Crunchies
 
-O jogador poderá encontrar Kibble ao:
+O jogador poderá encontrar Crunchies ao:
 - Quebrar vegetação.
 - Abrir baús.
 - Resolver puzzles.
@@ -736,11 +736,11 @@ O sistema deverá diferenciar itens de uso, equipamentos e materiais comercializ
 
 Não criar um sistema de crafting.
 
-## 9.5. Perda de Kibble ao morrer
+## 9.5. Perda de Crunchies ao morrer
 
 **Status: CONFIRMED — percentual aproximado**
 
-Ao morrer, Neko perderá aproximadamente 5% do Kibble acumulado.
+Ao morrer, Neko perderá aproximadamente 5% do Crunchies acumulado.
 
 O percentual definitivo permanece sujeito a balanceamento.
 
@@ -750,7 +750,7 @@ A penalidade não deverá remover:
 - Melhorias permanentes.
 - Sachês.
 
-Não implementar sistemas de recuperação de Kibble perdido sem aprovação.
+Não implementar sistemas de recuperação de Crunchies perdido sem aprovação.
 
 ---
 
@@ -771,7 +771,7 @@ Exemplo conceitual:
 | Item | Quantidade |
 |---|---:|
 | Folha seca | 25 |
-| Kibble | 350 |
+| Crunchies | 350 |
 | Item de missão | 1 |
 
 Os limites máximos de quantidade ainda precisam ser definidos tecnicamente.
@@ -1058,7 +1058,7 @@ O tempo de reação deve ser coerente com a dificuldade e a velocidade do ataque
 
 ## 13.4. Recompensas
 
-Inimigos poderão conceder Kibble e outras recompensas, conforme o balanceamento.
+Inimigos poderão conceder Crunchies e outras recompensas, conforme o balanceamento.
 
 Não é necessário que todos os inimigos deixem itens ao morrer.
 
@@ -1153,7 +1153,7 @@ A presença de NPCs deve ser significativa e não apenas decorativa.
 Adventure Kitty terá missões secundárias.
 
 Elas poderão conceder:
-- Kibble.
+- Crunchies.
 - Equipamentos.
 - Itens.
 - Ferramentas de exploração.
@@ -1251,7 +1251,7 @@ A interface não deverá ocupar espaço desnecessário nem prejudicar a leitura 
 Elementos principais:
 - Vida de Neko em corações com metades (O5 — representação visual detalhada OPEN).
 - Barra de postura.
-- Indicador de Kibble.
+- Indicador de Crunchies.
 - Indicadores de recursos, se aprovados.
 - Informações contextuais durante confrontos.
 
@@ -1279,7 +1279,7 @@ Cada tipo de item deverá possuir uma única entrada e uma quantidade acumulada 
 Deverá permitir:
 - Consultar produtos.
 - Visualizar preços.
-- Verificar Kibble disponível.
+- Verificar Crunchies disponível.
 - Comprar itens.
 - Identificar equipamentos e melhorias.
 
@@ -1323,7 +1323,7 @@ A especificação musical completa deverá ficar em `AUDIO_BIBLE.md`.
 
 **Status: CONFIRMED — política (G30, 07/11/2026); implementação em evolução**
 
-**Confirmado:** três slots independentes; salvamento **automático nos pontos de descanso**; salvamento manual **somente** via **Salvar e Sair** (persistir → verificar gravação → encerrar a sessão); sobrescrita exige confirmação explícita; nunca sobrescrever outro slot automaticamente. Persistir: posição, vida, Kibble, inventário, equipamentos, progresso dos reinos, sachês, chefes derrotados, habilidades, pontos de descanso, tempo de jogo e exploração.
+**Confirmado:** três slots independentes; salvamento **automático nos pontos de descanso**; salvamento manual **somente** via **Salvar e Sair** (persistir → verificar gravação → encerrar a sessão); sobrescrita exige confirmação explícita; nunca sobrescrever outro slot automaticamente. Persistir: posição, vida, Crunchies, inventário, equipamentos, progresso dos reinos, sachês, chefes derrotados, habilidades, pontos de descanso, tempo de jogo e exploração.
 
 **Baseline técnico (implementação atual):** 3 slots em `user://saves/slot_N.json` com versionamento e tratamento de corrompidos.
 
@@ -1334,7 +1334,7 @@ O sistema deverá preservar:
 - Sachês obtidos.
 - Melhorias permanentes.
 - Inventário.
-- Kibble.
+- Crunchies.
 - Equipamentos.
 - Missões.
 - Mapas comprados.
@@ -1406,7 +1406,7 @@ O projeto deverá documentar e testar:
 - Duração de parry.
 - Duração de esquiva.
 - i-frames.
-- Recompensas em Kibble.
+- Recompensas em Crunchies.
 - Preços de lojas.
 - Custo de melhorias.
 - Recompensas de chefes.
@@ -1481,7 +1481,7 @@ Possíveis módulos:
 | Boss Controller | Comportamentos específicos de chefes |
 | Inventory System | Gerenciamento de itens |
 | Equipment System | Equipamentos |
-| Economy System | Kibble e transações |
+| Economy System | Crunchies e transações |
 | Map System | Mapas e exploração |
 | Quest System | Missões |
 | Dialogue System | Diálogos |
@@ -1607,7 +1607,7 @@ A vertical slice deverá demonstrar a qualidade pretendida para o jogo final.
 - Inventário.
 - Equipamentos.
 - Lojas.
-- Kibble.
+- Crunchies.
 - Missões.
 - Diálogos.
 - Progressão.

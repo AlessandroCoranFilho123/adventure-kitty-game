@@ -183,7 +183,7 @@ Ela deverá validar não apenas o combate, mas também a integração entre narr
 ### Progressão
 - Um equipamento.
 - Uma melhoria permanente.
-- Kibble.
+- Crunchies.
 - Uma loja ou vendedor.
 
 ### Narrativa
@@ -327,7 +327,7 @@ Progressão vertical:
 
 **Status: IN SCOPE**
 
-- Kibble.
+- Crunchies.
 - Coleta de recursos.
 - Baús.
 - Recompensas de puzzles.

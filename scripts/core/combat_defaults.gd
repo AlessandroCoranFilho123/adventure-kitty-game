@@ -109,7 +109,7 @@ const ENEMY_ATTACK_OFFSET_3D: float = 1.1
 const ENEMY_DETECT_RADIUS_3D: float = 9.0
 
 ## Economia (referência futura — confirmada como aproximada)
-const KIBBLE_LOSS_ON_DEATH: float = 0.05
+const CRUNCHIES_LOSS_ON_DEATH: float = 0.05
 
 ## Experiência (N24 — contabilização direta, sem item físico). Valor por
 ## inimigo PROPOSTO (exemplo do autor: +500 EXP); fórmulas permanecem OPEN.
