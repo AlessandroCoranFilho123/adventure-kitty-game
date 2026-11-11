@@ -844,3 +844,24 @@ A arquitetura de Adventure Kitty deve permitir que o jogo cresça sem transforma
 **Priorizar clareza, previsibilidade, modularidade e simplicidade.**
 
 A melhor arquitetura para o projeto não é a mais sofisticada: é aquela que permite desenvolver, testar, corrigir e expandir o jogo com segurança e sem complexidade desnecessária.
+
+# Diálogos — avaliação Yarn Spinner (11/11/2026, PD-01)
+
+**Estado:** BLOCKED. Sistema atual: `DialogueSequence`/`DialogueLine` (Resources em
+`data/dialogue/*.tres`) + `DialogueBox` (visual conforme referência OoT Remake —
+spec de 10/11/2026) + `EventSfx`. Necessidades narrativas **definidas** hoje são
+lineares (casa, narração, baús); ramificação/variáveis são **possibilidades
+futuras**, não requisitos atuais.
+
+| Critério | Sistema atual | Yarn Spinner |
+|---|---|---|
+| Facilidade de criação | .tres simples, sem ferramenta de escrita | .yarn com editor; curva nova |
+| Ramificação/variáveis | Não implementado (seria preciso construir) | Nativo (storylets, comandos, funções) |
+| Integração com gameplay | Sinais diretos, controle total | Comandos/funções Yarn |
+| Cutscenes | Narration própria da cutscene | Presenters (requer adaptação) |
+| Persistência | SaveManager (schema próprio) | Save de estado de diálogo próprio (a integrar) |
+| Localização | Sistema de tradução da Godot (disponível) | Via tradução da Godot ✓ |
+| Manutenção/dependência | Zero dependências | Dependência externa ativa |
+| Disponibilidade | — | **C#: MIT ✓ mas exige build .NET; GDScript: fonte/licença não localizáveis (bloqueio)** |
+
+**Conclusão:** permanecer no sistema atual; reavaliar por PD-01a.

@@ -100,7 +100,7 @@ Os valores abaixo existem apenas para tornar o protótipo jogável e testável. 
 | Bloqueio | Zera dano de vida; transfere pressão de postura | |
 | Parry (janela normal) | 0,30 s | Ampliado após playtest 04/11/2026 |
 | Parry perfeito (janela) | 0,15 s iniciais da janela de parry | Ampliado após playtest; postura de Neko intacta; dano de postura ao inimigo |
-| Cooldown da janela de parry | 0,5 s | **PROPOSTO** — mecanismo confirmado (D3); duração exata OPEN (O33). Bloqueio normal disponível durante o cooldown; segurar defesa não reinicia a janela |
+| Cooldown da janela de parry | 0,5 s | **PROPOSTO** — mecanismo confirmado (D3); duração exata OPEN (O33). Bloqueio normal disponível durante o cooldown; segurar defesa não reinicia a janela | **PD-07:** valor apenas inicial para testes. Determinação do valor final exige sessão de playtest registrada medindo: (a) taxa de parries perfeitos por encontro com e sem cooldown; (b) percepção de punição do spam; (c) se o bloqueio normal durante o cooldown permanece legível como opção viável.
 | Esquiva | 0,30 s, i-frames 0,18 s | Distância ~90 px |
 | Windup do inimigo | 0,75 s, 2 fases + "!" + direção travada cedo | Antecipação legível (feedback de playtest) |
 | Quebra de postura | Stagger 1,0 s (Neko) / 2,0 s (inimigo); dano recebido ×1,5 durante stagger **somente para inimigos — D4; Neko recebe dano normal** | Durações e multiplicador seguem parâmetros de balanceamento |
