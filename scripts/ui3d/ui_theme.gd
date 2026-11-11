@@ -43,6 +43,7 @@ const TEX_ITEM_BOW := "res://assets/sprites/item_bow.png"
 const TEX_HEART_FULL := "res://assets/sprites/ui_heart_full.png"
 const TEX_HEART_HALF := "res://assets/sprites/ui_heart_half.png"
 const TEX_HEART_EMPTY := "res://assets/sprites/ui_heart_empty.png"
+const TEX_MAP_LOCKED := "res://assets/sprites/ui_map_locked.png"
 
 static var _cached: Theme
 static var _title_font: Font
