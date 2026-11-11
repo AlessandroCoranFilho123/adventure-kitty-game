@@ -20,6 +20,10 @@ var current_slot: int = -1
 ## Dados de um carregamento pendente (menu → cena de mundo).
 var pending_load: Dictionary = {}
 
+## Spec 10/11/2026 (3.1): o mundo que carregar primeiro toca o áudio de
+## início (save aberto ou novo jogo) — nunca o menu/executável.
+var pending_start_audio: bool = false
+
 ## Tempo de jogo da sessão atual, em segundos (contabilizado sempre que
 ## o jogo roda; consolidado no slot ao salvar).
 var _session_seconds: float = 0.0

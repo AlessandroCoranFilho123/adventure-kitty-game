@@ -81,6 +81,17 @@ func _action_event(action: String) -> InputEventAction:
 	return ev
 
 
+func _find_chest(root: Node) -> Chest:
+	var stack: Array[Node] = [root]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		if node is Chest:
+			return node
+		for child in node.get_children():
+			stack.append(child)
+	return null
+
+
 func _crunchies_label_text() -> String:
 	var stack: Array[Node] = [get_tree().root]
 	while not stack.is_empty():
@@ -294,6 +305,32 @@ func _run() -> void:
 	await _frames(3)
 	_check("M exibe o minimapa novamente", minimap != null and minimap.visible)
 	await _shot("minimapa")
+
+	# 9c. Baú (spec 3.3): interação E abre, anima e concede o item.
+	var chest := _find_chest(arena)
+	_check("baú presente na arena", chest != null)
+	if chest != null:
+		player.global_position = chest.global_position + Vector3(0, 0.4, 1.2)
+		await _frames(12)
+		var ev_e := InputEventAction.new()
+		ev_e.action = "interact"
+		ev_e.pressed = true
+		Input.parse_input_event(ev_e)
+		await _frames(10)
+		_check("baú abre com E e concede o item",
+				chest._opened and player.inventory.get_item_count("chest_reward") == 1)
+
+	# 9d. Fim de Jogo (spec 3.2): overlay animado no lugar do texto antigo.
+	player.health.take_damage(player.health.max_health)
+	await _frames(25)
+	var game_over := arena.get_node("HUD").get_node_or_null("GameOver")
+	var go_label := arena.get_node("HUD").get_node_or_null("GameOver/GameOverLabel") as Label
+	_check("morte exibe Fim de Jogo centralizado (sem 'Neko caiu...')",
+			game_over != null and go_label != null and go_label.text == "Fim de Jogo")
+	for i in 120:
+		await get_tree().physics_frame
+	_check("apresentação dissolve ao renascer",
+			arena.get_node("HUD").get_node_or_null("GameOver") == null or arena.get_node("HUD")._game_over_active == false)
 
 	# 10. Defesa segurada (botão direito): entra em BLOCKING; longe dos
 	# inimigos, não consome postura.

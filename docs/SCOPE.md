@@ -38,8 +38,8 @@ Por isso, controlar o escopo é fundamental para garantir que o projeto possa se
 | Plataforma inicial | Windows 10 22H2 ou superior (validação pendente) |
 | Modo | Single-player |
 | Conectividade | Offline |
-| Distribuição | Steam, possivelmente itch.io |
-| Modelo comercial | Premium |
+| Distribuição | ~~Steam/itch.io~~ Uso pessoal (D15) — sem distribuição pública |
+| Modelo comercial | ~~Premium~~ Nenhum — jogo de uso pessoal (D15) |
 | Microtransações | Não haverá |
 | Campanha | Menos de 30 horas como objetivo |
 | Idioma inicial | Português brasileiro |
