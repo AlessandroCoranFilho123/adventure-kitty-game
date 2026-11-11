@@ -20,3 +20,6 @@ __pycache__/
 build/
 # NOTA: export_presets.cfg NÃO é ignorado — quando a exportação for
 # configurada, ele deve ser versionado (exportações reproduzíveis).
+
+# Assets temporários de terceiros (inventariados antes de integrar)
+assets/temporario/

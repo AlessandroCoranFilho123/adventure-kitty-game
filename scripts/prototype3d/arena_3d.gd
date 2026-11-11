@@ -18,10 +18,13 @@ var pause_menu: PauseMenu
 var inventory_ui: InventoryUi
 var summary_ui: SummaryUi
 var enemies_defeated: int = 0
+var _event_sfx: EventSfx
 var _mouse_captured: bool = true
 
 
 func _ready() -> void:
+	_event_sfx = EventSfx.new()
+	add_child(_event_sfx)
 	hud.setup(player)
 	_build_ambience()
 	for enemy in get_tree().get_nodes_in_group("enemies"):
@@ -43,6 +46,14 @@ func _ready() -> void:
 	add_child(summary_ui)
 	summary_ui.closed.connect(_on_summary_closed)
 	_apply_pending_load()
+	# Spec 10/11/2026 (3.1): áudio de início ao entrar no jogo (save
+	# aberto ou novo jogo) — nunca na abertura do executável/menu.
+	if SaveManager.pending_start_audio:
+		SaveManager.pending_start_audio = false
+		_event_sfx.play(load("res://assets/audio/sfx/events/game_start.mp3"))
+	var chest: Node3D = (load("res://scenes/prototype3d/chest.tscn") as PackedScene).instantiate()
+	chest.position = Vector3(2.0, 0.0, 4.0)
+	add_child(chest)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	print("[arena3d] Protótipo 3D carregado. Neko em ", player.global_position)
 
@@ -298,6 +309,7 @@ func _on_player_died() -> void:
 	await get_tree().create_timer(CombatDefaults.RESPAWN_DELAY).timeout
 	if is_instance_valid(player):
 		player.respawn(SPAWN_POSITION)
+		hud.dismiss_game_over()
 
 
 ## Dados de save coletados pelo menu de pausa (slot atual da sessão).

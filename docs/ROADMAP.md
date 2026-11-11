@@ -37,7 +37,7 @@ A estratégia será:
 4. Consolidar os sistemas.
 5. Produzir o conteúdo da campanha.
 6. Integrar e testar o jogo completo.
-7. Preparar a distribuição comercial.
+7. ~~Preparar a distribuição comercial.~~ (superseded por D15 — uso pessoal)
 
 A produção de conteúdo em larga escala não deverá começar antes da validação dos sistemas fundamentais.
 
@@ -55,7 +55,7 @@ A produção de conteúdo em larga escala não deverá começar antes da valida�
 | 7 | Alpha | Jogo completo, ainda em refinamento |
 | 8 | Beta | Conteúdo congelado e estabilização |
 | 9 | Release Candidate | Versão candidata ao lançamento |
-| 10 | Launch | Distribuição comercial |
+| 10 | Launch | ~~Distribuição comercial~~ (superseded por D15 — build de uso pessoal) |
 
 # 4. Fase 0 — Foundation
 
@@ -505,7 +505,7 @@ A build deve estar pronta para distribuição, sem problemas críticos conhecido
 
 ## Objetivo
 
-Disponibilizar Adventure Kitty comercialmente.
+~~Disponibilizar Adventure Kitty comercialmente.~~ **Superseded por D15 (10/11/2026): o jogo é de uso pessoal do criador — não há lançamento comercial.**
 
 ## Tarefas
 
@@ -518,7 +518,7 @@ Disponibilizar Adventure Kitty comercialmente.
 
 A distribuição será inicialmente direcionada ao Windows.
 
-Steam é a plataforma desejada, com itch.io como possibilidade adicional.
+~~Steam é a plataforma desejada~~ (superseded por D15).
 
 # 15. Pós-lançamento
 

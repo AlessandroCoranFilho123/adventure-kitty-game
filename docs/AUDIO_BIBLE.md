@@ -80,3 +80,25 @@ O protótipo técnico utiliza efeitos sonoros sintéticos gerados programaticame
 1. Nenhum asset de áudio entra no projeto sem registro de proveniência.
 2. A identidade sonora do parry perfeito deve ser preservada em qualquer produção futura de áudio.
 3. Definições musicais por reino devem acompanhar o desenvolvimento de cada reino em KINGDOMS.md.
+
+
+# Pipeline de SFX e eventos (10/11/2026 — D15/spec do criador)
+
+**Fontes autorizadas:** Bfxr (síntese procedural de efeitos simples — pulo,
+coletas, feedbacks curtos), Pixabay e FreeGameAssets (bibliotecas de
+consulta e obtenção). A trilha musical segue G33 (composição própria,
+com referências/materiais de jogos antigos — ex. Zelda — permitidos por
+D15, com origem registrada; ausência de comercialização não autoriza
+direitos autorais automaticamente).
+
+**Eventos integrados (arquivos em `assets/audio/sfx/events/`, tocados via
+`EventSfx`):**
+
+| Evento | Arquivo | Momento |
+|---|---|---|
+| Início de jogo | `game_start.mp3` | Ao abrir um save OU criar um novo save e entrar no mundo (nunca no executável/menu) |
+| Fim de Jogo | `game_over.mp3` | Na morte de Neko, com a apresentação animada da tela de Fim de Jogo |
+| Abertura de baú | `chest_open.mp3` | Interação E com o baú (animação da tampa + obtenção do item — sem janela de baú) |
+
+Origem dos três arquivos: fornecidos pelo criador (`assets/temporario/sons/`,
+mantidos como backup). Formato MP3; durações 2,88/3,08/3,29 s.

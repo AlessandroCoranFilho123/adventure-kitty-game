@@ -60,9 +60,9 @@ O jogador deve sentir que está aprendendo a dominar Neko e suas habilidades, de
 | Modo de jogo | Single-player |
 | Conectividade | Offline |
 | Plataforma inicial | Windows |
-| Distribuição pretendida | Steam |
+| Distribuição pretendida | ~~Steam~~ Nenhuma — uso pessoal do criador (D15) |
 | Distribuição alternativa | itch.io |
-| Modelo comercial | Premium |
+| Modelo comercial | ~~Premium~~ Nenhum (D15) |
 | Microtransações | Não haverá |
 | Idioma inicial | Português brasileiro |
 | Sistema operacional mínimo | Windows 10 22H2 ou superior |
@@ -85,7 +85,7 @@ Não haverá:
 
 O preço inicial desejado é aproximadamente R$ 10,00, mas esse valor ainda não está definido oficialmente.
 
-A estratégia de publicação deverá considerar os custos e requisitos das plataformas de distribuição, especialmente a taxa de publicação da Steam.
+~~A estratégia de publicação... taxa de publicação da Steam.~~ **Superseded por D15 (10/11/2026): sem publicação — o jogo é de uso pessoal.**
 
 O orçamento de produção disponível é zero. Portanto, o desenvolvimento deverá priorizar ferramentas gratuitas, recursos próprios e serviços sem custos obrigatórios.
 

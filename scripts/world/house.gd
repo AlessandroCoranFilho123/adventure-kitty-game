@@ -14,6 +14,11 @@ var _faded: bool = false
 
 
 func _ready() -> void:
+	var event_sfx := EventSfx.new()
+	add_child(event_sfx)
+	if SaveManager.pending_start_audio:
+		SaveManager.pending_start_audio = false
+		event_sfx.play(load("res://assets/audio/sfx/events/game_start.mp3"))
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = false
 	_build_interior()
