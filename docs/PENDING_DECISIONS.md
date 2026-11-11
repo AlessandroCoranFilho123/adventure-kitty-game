@@ -1,0 +1,32 @@
+# Adventure Kitty — Pendências do Criador
+
+> **Documento:** decisões e conteúdo que dependem do criador
+> **Última atualização:** 11/11/2026
+> **Regra:** nada daqui é implementado sem resposta; recomendações técnicas ficam marcadas como PROPOSED.
+
+## 1. Linhas de diálogo (autoria do criador)
+
+| ID | Onde | Estado | O que se precisa |
+|---|---|---|---|
+| DIA-01 | `data/dialogue/house_intro.tres` (10 falas Sabu/Neko) | **PROVISÓRIO** | Roteiro definitivo do primeiro diálogo (a conversa da casa). N25: a fala sobre sachês já foi corrigida; o resto continua placeholder |
+| DIA-02 | `data/dialogue/opening_narration.tres` (8 blocos de narração) | **PROVISÓRIO** | Narração definitiva da abertura (roteiro v1.1 em `docs/narrative/OPENING_CUTSCENE.md` — aguarda seu acerto fino, incluindo a Parte III que pediu revisão) |
+| DIA-03 | Baú (recompensa) | **PLACEHOLDER** | Nome/descrição do item de baú ("Recompensa do Baú" é genérico) e qual conteúdo os baús guardam |
+| DIA-04 | Tutoriais (G11 — carrossel pulável) | NÃO INICIADO | Textos dos pop-ups de tutorial, quando essa fase começar |
+| DIA-05 | Diálogos dos nove futuros sábios (N23/N28) | FUTURO | Um personagem por reino; sem nomes/definições ainda (O31) |
+
+## 2. Perguntas sobre o jogo (decisões)
+
+| ID | Assunto | Pergunta | Recomendação técnica |
+|---|---|---|---|
+| PD-01 | Yarn Spinner | Aprovar a adoção com protótipo isolado (PR20)? Ver `TECHNICAL_DESIGN.md` §Diálogos | Sim — resolve ramificação/variáveis/localização; dependência GDScript nativa compatível com 4.7.2; licença do runtime a confirmar antes |
+| PD-02 | Diálogo visual | Aprovar a composição atual contra a referência OoT Remake? (foto `05_dialogo.png`) | Sim — estrutura pronta para ajustes finos |
+| PD-03 | Recompensa do baú | Que item/conteúdo os baús concedem? | Placeholder até decisão |
+| PD-04 | Sprites de postura | Nenhum sprite de barra de postura foi fornecido (HUD usa retângulo) | Criar `ui_posture_*` no mesmo estilo |
+| PD-05 | N25 | Quais 2 dos 8 reinos não-terror ficam sem sachê? | — |
+| PD-06 | Minimapa | Marcadores do jogador/objetivos sobre o pergaminho: estilo e dados? | Desenhar pontos sobre o `ui_map_locked` quando G28 avançar |
+| PD-07 | Combate | AK-006/D3: duração do cooldown do parry (0,5 s PROPOSTO — O33) | Playtest decide |
+
+## 3. Assets pendentes de você
+
+- Sprites de postura (PD-04).
+- Qualquer revisão da referência OoT aplicada ao diálogo (PD-02).

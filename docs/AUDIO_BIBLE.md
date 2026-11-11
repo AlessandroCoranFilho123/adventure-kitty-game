@@ -85,7 +85,7 @@ O protótipo técnico utiliza efeitos sonoros sintéticos gerados programaticame
 # Pipeline de SFX e eventos (10/11/2026 — D15/spec do criador)
 
 **Fontes autorizadas:** Bfxr (síntese procedural de efeitos simples — pulo,
-coletas, feedbacks curtos), Pixabay e FreeGameAssets (bibliotecas de
+coletas, feedbacks curtos; **verificado 11/11/2026: open-source (bfxr2, sem Flash), exporta WAV (compatível com o pipeline), a página não declara termos sobre os sons criados — tratá-los como obra do autor do projeto**), Pixabay e FreeGameAssets (bibliotecas de
 consulta e obtenção). A trilha musical segue G33 (composição própria,
 com referências/materiais de jogos antigos — ex. Zelda — permitidos por
 D15, com origem registrada; ausência de comercialização não autoriza

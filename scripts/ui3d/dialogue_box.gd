@@ -18,7 +18,7 @@ signal line_shown(index: int)
 const CHARS_PER_SECOND: float = 40.0
 
 @onready var panel: PanelContainer = $Panel
-@onready var speaker_label: Label = $Panel/Margin/VBox/Speaker
+@onready var speaker_label: Label = $SpeakerBox/Speaker
 @onready var text_label: Label = $Panel/Margin/VBox/Text
 @onready var next_hint: Label = $Panel/Margin/VBox/NextHint
 
@@ -31,7 +31,6 @@ var _chars_tween: Tween
 func _ready() -> void:
 	visible = false
 	panel.visible = false
-	panel.theme = UiTheme.get_theme()
 
 
 func _unhandled_input(event: InputEvent) -> void:
