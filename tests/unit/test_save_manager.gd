@@ -52,7 +52,7 @@ static func _test_roundtrip_fields(failures: Array[String]) -> void:
 	_check(failures, "loaded slot is not empty", not loaded.is_empty())
 	if not loaded.is_empty():
 		var player_data: Dictionary = loaded.get("player", {})
-		_check(failures, "kibble persisted (AK-031)",
+		_check(failures, "crunchies persisted under the historical save key (AK-031/D14)",
 				float(player_data.get("kibble", -1.0)) == 1000.0)
 		var inventory_data: Dictionary = player_data.get("inventory", {})
 		var item: Dictionary = inventory_data.get("item_x", {})

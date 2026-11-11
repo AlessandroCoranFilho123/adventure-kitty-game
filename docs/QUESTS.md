@@ -24,7 +24,7 @@ Este documento define o sistema e a estrutura de missões de Adventure Kitty. Ne
 
 ## 2.1. Missões secundárias
 
-- Podem conceder: Kibble, equipamentos, itens, ferramentas de exploração e outras recompensas aprovadas.
+- Podem conceder: Crunchies, equipamentos, itens, ferramentas de exploração e outras recompensas aprovadas.
 - **CONFIRMED:** algumas ferramentas especiais de exploração serão recompensas de missões secundárias, não itens de loja.
 - **OPEN:** quantidade de missões, distribuição por reino e conteúdo específico.
 
@@ -42,7 +42,7 @@ O gerenciador de missões deverá suportar:
 - Definições data-driven com IDs estáveis (`quest_...`).
 - Estados por missão: não iniciada, ativa, etapa em curso, concluída, falhável (quando aplicável).
 - Objetivos sequenciais e paralelos.
-- Recompensas aplicáveis (Kibble, itens, equipamentos, ferramentas, melhorias).
+- Recompensas aplicáveis (Crunchies, itens, equipamentos, ferramentas, melhorias).
 - Persistência no save (missões ativas e concluídas).
 - Integração com diálogos, NPCs e eventos de mundo.
 - Registro no log de missões da interface (UI_UX.md).

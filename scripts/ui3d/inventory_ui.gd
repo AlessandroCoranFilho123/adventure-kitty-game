@@ -56,8 +56,19 @@ func _ready() -> void:
 	for i in GRID_COLUMNS * GRID_ROWS:
 		var slot := PanelContainer.new()
 		# AK-105: casa menor (Hotbar derivado) — grade mais compacta.
-		slot.custom_minimum_size = Vector2(46, 46)
-		slot.add_theme_stylebox_override("panel", UiTheme._slot_wood())
+		slot.custom_minimum_size = Vector2(48, 48)
+		# Spec §3.1/§4.3: a moldura é ui_hotbar_primary, uma instância por
+		# slot, escala uniforme 0,5 (96→48) com filtro nearest; o ícone do
+		# item permanece elemento independente da moldura.
+		slot.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+		var frame := TextureRect.new()
+		frame.texture = load(UiTheme.TEX_HOTBAR_PRIMARY)
+		frame.set_anchors_preset(Control.PRESET_FULL_RECT)
+		frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		frame.stretch_mode = TextureRect.STRETCH_SCALE
+		frame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		slot.add_child(frame)
 		var center := CenterContainer.new()
 		slot.add_child(center)
 		var swatch := ColorRect.new()

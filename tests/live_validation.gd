@@ -81,11 +81,11 @@ func _action_event(action: String) -> InputEventAction:
 	return ev
 
 
-func _kibble_label_text() -> String:
+func _crunchies_label_text() -> String:
 	var stack: Array[Node] = [get_tree().root]
 	while not stack.is_empty():
 		var node: Node = stack.pop_back()
-		if node.name == "KibbleAmount" and node is Label:
+		if node.name == "CrunchiesAmount" and node is Label:
 			return (node as Label).text
 		for child in node.get_children():
 			stack.append(child)
@@ -243,14 +243,14 @@ func _run() -> void:
 		_check("ataque (botão esquerdo) acerta o inimigo",
 				target.health.current_health < enemy_hp or target.state == Enemy3D.State.DEAD)
 		await _shot("ataque")
-		# Kibble (G23): matar o inimigo credita XP×2 e o contador da HUD atualiza.
-		var kibble_before := player.kibble_total
+		# Crunchies (G23): matar o inimigo credita XP×2 e o contador da HUD atualiza.
+		var crunchies_before := player.crunchies_total
 		target.health.take_damage(target.health.max_health)
 		await _frames(3)
-		_check("Kibble = XP × 2 creditado na morte", player.kibble_total >= kibble_before + 1000.0)
-		_check("contador da HUD mostra o Kibble atual",
-				_kibble_label_text() == str(int(player.kibble_total)),
-				"HUD: %s" % _kibble_label_text())
+		_check("Crunchies = XP × 2 creditado na morte", player.crunchies_total >= crunchies_before + 1000.0)
+		_check("contador da HUD mostra o Crunchies atual",
+				_crunchies_label_text() == str(int(player.crunchies_total)),
+				"HUD: %s" % _crunchies_label_text())
 		await _shot("kibble")
 
 	# 9. Lock-on (Q).

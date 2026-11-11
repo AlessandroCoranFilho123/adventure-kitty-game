@@ -21,7 +21,7 @@ Este documento define a arquitetura de inimigos de Adventure Kitty. O catálogo 
 - Cada inimigo deve possuir identidade própria de comportamento — não diferenciação apenas por vida e dano.
 - Padrões de ataque devem ser compreensíveis: telegraphs claros, timings coerentes com a dificuldade.
 - Inimigos podem ser interrompidos quando apropriado (ver regras de parry e postura).
-- A recompensa por derrotá-los deve ser coerente com o risco (Kibble, occasional drops).
+- A recompensa por derrotá-los deve ser coerente com o risco (Crunchies, occasional drops).
 
 # 3. Atributos padrão
 
