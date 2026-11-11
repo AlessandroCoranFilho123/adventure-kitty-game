@@ -24,6 +24,7 @@ var _mouse_captured: bool = true
 
 func _ready() -> void:
 	_event_sfx = EventSfx.new()
+	_event_sfx.name = "EventSfx"
 	add_child(_event_sfx)
 	hud.setup(player)
 	_build_ambience()
