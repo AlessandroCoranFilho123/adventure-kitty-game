@@ -10,6 +10,7 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 ## 1. Identidade e filosofia
 
 - Ação-aventura **3D em terceira pessoa** (migração definitiva 2D→3D — ADR-012), 10 reinos, combate técnico com espada, câmera atrás de Neko com controle livre e lock-on.
+- **Escopo de distribuição: uso pessoal do criador (D15)** — sem comercialização, Steam ou distribuição pública. Licenciamento comercial de assets NÃO é requisito de produção, mas **proveniência e restrições continuam registradas** (não é autorização automática de direitos autorais).
 - Filosofia: qualidade > quantidade; validar mecânicas antes de produzir conteúdo; escopo controlado; acessibilidade sem remover domínio.
 - Referências são para princípios, nunca para cópia de conteúdo (Zelda LTTP: exploração; Sekiro/Nine Sols: postura/parry e câmera de combate; Eastward: densidade visual conceitual).
 
@@ -18,7 +19,7 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 - Godot 4.7.2 Stable, GDScript tipado. Não usar beta. Não migrar versão sem avaliação.
 - Renderizador Compatibility (ADR-003, PROPOSED — reavaliar para 3D com ADR-012/O26). UI em `CanvasLayer` com stretch `canvas_items`; a cena 3D renderiza em resolução de janela.
 - Autoloads com moderação (ADR-009): só SaveManager hoje. Comunicação local por sinais; referências diretas apenas locais e previsíveis.
-- Nomes de actions do Input Map (G29 — teclado/mouse confirmados; gamepad OPEN): `move_up/down/left/right` (WASD), `attack` (LMB), `block` (RMB — bloqueio/parry), `dodge` (Shift), `lock_on` (Q), `switch_target` (Tab), `interact` (E), `open_inventory` (R), `open_map` (M), `resumo` (Tab), `pause` (Esc), `jump` (Espaço — pulo ainda não implementado).
+- Nomes de actions do Input Map (G29 + D5/D6 — teclado, mouse e gamepad confirmados): `move_up/down/left/right` (WASD/setas/analógico), `attack` (LMB/RT), `block` (RMB/LT — bloqueio/parry), `dodge` (Shift/B), `lock_on` (Q/botão do meio/R3), `switch_target` (roda — direção O34), `target_next`/`target_prev` (RB/LB), `interact` (E/X), `open_inventory` (R/Y), `open_summary` (Tab/View), `open_map` (M/dpad↑ — minimapa alternável), `pause` (Esc/Start), `jump` (Espaço/A — pulo ainda não implementado). O `ui_cancel` (Esc/B) fica para cancelar menus.
 - IDs estáveis para dados: `item_dry_leaf`, `weapon_iron_sword`, `enemy_...`, `kingdom_01_map`.
 
 ## 3. Arquitetura de combate (padrões obrigatórios)
@@ -63,10 +64,25 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 - Hitboxes acompanham a janela ativa da ação; dano só na janela ativa; sem hitbox genérica sempre ligada.
 - Placeholders são provisórios e registrados (ART_BIBLE.md 6, ASSET_REGISTRY.md).
 
-## 6. Áudio
+## 6. Ferramentas e pipelines (obrigatório consultar antes de produzir assets)
 
-- Buses: Master/Music/SFX/Ambience com controle independente (implementar com AudioServer buses quando o sistema de áudio entrar).
+### 6.1. Ferramentas oficiais
+- **Godot 4.7.2**: engine, integração, validação (import + suites de teste).
+- **LibreSprite**: produção/edição de sprites 2D. Regras de integração em `docs/SPRITE_INTEGRATION_SPEC.md`: escala uniforme (0,5/0,25), filtro NEAREST, molduras e ícones como elementos independentes, número/texto sempre renderizado pela Godot (nunca na imagem).
+- **Bfxr** (bfxr.net): SFX simples por síntese (pulo, coleta, feedbacks curtos). Exportar WAV, inspecionar (duração/mono), nomear em snake_case e colocar em `assets/audio/sfx/<categoria>/`.
+- **Pixabay** e **FreeGameAssets**: bibliotecas de consulta/obtenção de áudio. **Registrar origem e condições de cada arquivo efetivamente usado** (D15: licença comercial não é requisito, mas proveniência é obrigatória).
+- **Modelagem 3D**: decisão PENDENTE (PR19 no DECISIONS/ROADMAP — candidatos: Blender, Blockbench, CSG/GridMap, Pixelorama). Não assumir ferramenta escolhida.
+- **Yarn Spinner**: avaliação PENDENTE (não adotar, não instalar, não criar sistema paralelo até a decisão registrada). Sistema atual: `DialogueSequence`/`DialogueLine` (`.tres` em `data/dialogue/`) + `DialogueBox`. Requisitos visuais do diálogo (referência OoT Remake): nome do falante em bloco próprio no canto superior esquerdo, painel principal semitransparente com texto branco centralizado, Nunito Sans — não finalizar a composição sem o criador aprovar contra a referência.
+
+### 6.2. Áudio
+- `EventSfx` (`scripts/core/event_sfx.gd`) toca eventos one-shot: `game_start.mp3` (entrar no mundo via novo jogo OU continuar — nunca no menu), `game_over.mp3` (morte, junto à tela de Fim de Jogo), `chest_open.mp3` (baú). Tabela oficial em `docs/AUDIO_BIBLE.md`.
+- Buses Master/Music/SFX/Ambience ainda não implementados (AK-080 pendente); não criar gerenciador paralelo.
 - Identidade sonora do parry perfeito deve ser inconfundível (requisito confirmado).
+
+### 6.3. Assets 3D e licenças
+- Packs CC0 preservados em `docs/licenses/assets-3d-pack/` (licenças e readmes originais): **Kenney** Model Kit + Universal Animation Library (manequins com rig compartilhado — retargeting viável na engine), **Quaternius** Stylized Nature MegaKit Standard (68/116 modelos), **Nobiax** (arcos/rochas). Re-download: kenney.nl e quaternius.com.
+- Antes de integrar qualquer asset: inspecionar, registrar proveniência/licença em THIRD_PARTY_LICENSES.md, classificar (selecionado/with-adaptations/referência/rejeitado), validar em cena antes de remover originais.
+- Moeda oficial: **Crunchies** (D14 — Kibble é nomenclatura antiga). A chave de serialização histórica `"kibble"` permanece nos saves; NÃO renomear chaves de save sem migração documentada.
 
 ## 7. Dados e persistência
 
@@ -75,7 +91,7 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 
 ## 8. Testes
 
-- Harness nativo headless: `godot --headless --path . --script res://tests/run_tests.gd` (regras) e `godot --headless --path . --script res://tests/smoke_proto3d.gd` (integração 3D: movimento, câmera, lock-on, combate espacial).
+- **7 suítes documentadas em TEST_PLAN.md** (AK-197): unitários (`run_tests.gd` — postura/combate D1–D4/SaveManager), smoke_proto3d (fundação 3D + suíte L3), cutscene, flow, aceitação de Novo Jogo, headless do menu (0 SCRIPT ERROR) e live_validation (janela real, input injetado, 57 checks, screenshots). Todas usam `user://test_saves` — saves reais ficam intactos.
 - Regras críticas testadas: ordem de resolução da seção 3.2, postura (quebra/recuperação/reset), dano único por ataque, i-frames, regra G3 em contexto 3D.
 - Playtest manual para sensação de combate/câmera é irredutível.
 

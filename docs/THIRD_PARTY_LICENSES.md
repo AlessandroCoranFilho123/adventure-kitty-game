@@ -93,3 +93,20 @@ Registro:         data e responsável
 4. Plugins da Godot exigem avaliação de licença, manutenção e compatibilidade (PROJECT_RULES.md 10).
 5. Materiais gerados por IA exigem verificação dos termos de uso comercial da ferramenta.
 6. Antes de cada release, rever esta lista integralmente (RELEASE_PLAN.md).
+
+
+# Assets 3D — pacotes preservados (CC0 — 10/11/2026)
+
+Os pacotes baixados para avaliação (`assets/temporario/`, agora removidos após
+a extração da documentação — cópias em `docs/licenses/assets-3d-pack/`) são
+**CC0 1.0 (domínio público)**, portanto sem restrições de uso mesmo no escopo
+pessoal (D15). Atribuições registradas:
+
+| Pacote | Autor | Licença | Conteúdo relevante | Fonte de re-download |
+|---|---|---|---|---|
+| Stylized Nature MegaKit (Standard, 68/116 modelos) | Quaternius | CC0 1.0 | Natureza FBX (árvores, pedras, plantas) — `quaternius_stylized_nature_megakit_standard_license.txt` | quaternius.com |
+| Model Kit / Universal Animation Library 2 (+ manequins fêmea/masculina com rig compartilhado) | Kenney | CC0 1.0 | Modelos em 5 formatos + biblioteca de animações para retargeting — `kenney_*.txt/.url` | kenney.nl |
+| Arcos/arquitetura | Nobiax (Yughues) | CC0 1.0 | Arch/HedgeArch e peças afins — `nobiax_readme_cc0.txt` | (Nobiax/asset packs) |
+
+Observação: a pasta original misturava arquivos dos três autores (todos CC0);
+as cópias em `docs/licenses/assets-3d-pack/` identificam cada atribuição.
