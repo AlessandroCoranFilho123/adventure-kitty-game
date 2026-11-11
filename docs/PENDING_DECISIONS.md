@@ -18,7 +18,8 @@
 
 | ID | Assunto | Pergunta | Recomendação técnica |
 |---|---|---|---|
-| PD-01 | Yarn Spinner | Aprovar a adoção com protótipo isolado (PR20)? Ver `TECHNICAL_DESIGN.md` §Diálogos | Sim — resolve ramificação/variáveis/localização; dependência GDScript nativa compatível com 4.7.2; licença do runtime a confirmar antes |
+| PD-01 | Yarn Spinner | **BLOCKED (11/11/2026)** — protótipo não realizável: a versão GDScript (a compatível) não tem repositório localizável nem licença declarada (página de instalação 404); a versão C# é MIT verificada, mas exige o build .NET da Godot (incompatível com nosso projeto GDScript-only). Tabela comparativa em TECHNICAL_DESIGN §Diálogos. **Reavaliar** quando a versão GDScript publicar fonte/licença — ou se ramificação virar necessidade narrativa definida antes disso |
+| PD-01a | Yarn Spinner | Gatilhos de reavaliação: (a) runtime GDScript publicado com licença e fonte; (b) necessidade definida de ramificação/variáveis nos diálogos (hoje as necessidades definidas — casa, narração — são lineares) | Reavaliar PR20 |
 | PD-02 | Diálogo visual | Aprovar a composição atual contra a referência OoT Remake? (foto `05_dialogo.png`) | Sim — estrutura pronta para ajustes finos |
 | PD-03 | Recompensa do baú | Que item/conteúdo os baús concedem? | Placeholder até decisão |
 | PD-04 | Sprites de postura | Nenhum sprite de barra de postura foi fornecido (HUD usa retângulo) | Criar `ui_posture_*` no mesmo estilo |
