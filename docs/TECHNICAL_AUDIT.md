@@ -30,6 +30,7 @@
 | Encerrados por decisão (implementação no lote correspondente) | AK-005→D2, AK-006→D3, AK-010→D4, AK-020→D5, AK-022→D6, AK-033→D11, AK-070→D9, AK-112→D10 | DECIDIDO — implementação pendente | D1–D13 CONFIRMED (DECISIONS.md §2.5, 09/11/2026) |
 | L2 — entrada | AK-020, AK-021, AK-022, AK-023, AK-024 | **CORRIGIDO** | Commit L2 (09/11/2026): Tab sai de switch_target (roda alterna — direção O34; LB/RB = anterior/próximo); pausa abre pela ação `pause` (Esc/Start) e **Esc/pausa fecham** via `PauseMenu._unhandled_input`; foco inicial na pausa/resumo/slots (primeiro slot utilizável; Esc cancela); mapeamento D6 completo (RT/LT/R3/B/X/Y/View/Start/dpad↑) + analógico direito na câmera (constantes PROPOSTAS); ações `jump`/`open_map` definidas; L legado removido. live_validation 46/46 com checks vermelhos prévios |
 | Menus | AK-204, AK-205, AK-145 | **CORRIGIDO** | Commit menus (10/11/2026): Configurações abre como overlay dentro do menu (layer própria, sem troca de cena) e fecha por sinal — a instância do menu sobrevive (vermelho: a troca de cena destruía a referência); Continuar atualiza o botão no lugar em vez de recarregar a cena (AK-145); Resumo aceita Start/Esc e devolve à pausa quando aberto a partir dela (AK-205). live 50/50 |
+| Auditoria Gemini (segunda fonte) | documento de 10/11/2026 | **AVALIADA** | Matriz AK confere com o rastreador (validação cruzada) + métrica 100% tipagem; 5 erratas registradas (G-ERR1..5: MD5 inventado, IDs AK-121/122 trocados, ângulo 70° sem decisão, local da rampa, conversão de WAV/bus UI) |
 | Revisão documental global | §9 do prompt de pipelines | **EXECUTADA (contínua)** | Varreduras por rodada (L9, Parte 3, D-series): GDD (morte/baús/música), AUDIO_BIBLE (pipeline), UI_UX, SCOPE, RELEASE_PLAN, ROADMAP, PRODUCT_DEFINITION, TECHNICAL_DESIGN (Yarn/automações), TEST_PLAN, DECISIONS, PENDING_DECISIONS (novo); pendências conhecidas listadas em PENDING_DECISIONS.md |
 | Escopo/áudio do criador | D15 + spec 10/11/2026 | **CORRIGIDO** | Escopo pessoal (sem comercialização — G34/O22 superseded), pipeline de SFX (Bfxr/Pixabay/FreeGameAssets), 3 eventos integrados (game_start/game_over/chest_open), tela de Fim de Jogo animada, baú estilo Zelda com item no inventário; live 57/57 |
 | Assets 3D temporários | 4 conjuntos em assets/temporario/ | **PRESEVADO E EXCLUÍDO** (10/11/2026): 9 documentos de licença/readme preservados em `docs/licenses/assets-3d-pack/`; SKILL.md atualizado com os pipelines; era antes: Quaternius Stylized Nature MegaKit Standard (CC0, 68/116 modelos), Universal Animation Library 2 (CC0, manequins com rig compartilhado — retargeting viável), Nobiax (CC0); 3 MP3s do criador integrados; pastas com .gdignore e fora do Git até a integração final |
@@ -1106,3 +1107,30 @@ Consequências: (a) AK-040 — caminho inexistente → fonte padrão; (b) **AK-1
 3. Se um item for refutado na confirmação, **não altere o código**; registre "REFUTADO" com a evidência.
 4. Não toque nos itens "Pendência"/"Informativo" sem pedido explícito.
 5. Entregue, ao final, uma tabela `ID → situação (corrigido / refutado / aguardando decisão) → commit → teste`.
+
+
+# Parte 4 — Auditoria Gemini (10/11/2026) — avaliação cruzada
+
+**Documento avaliado:** `auditoria_tecnica_e_prompt_glm_adventure_kitty.md` (Downloads).
+**Veredito geral:** segunda fonte de validação — a matriz de lotes AK bate com o
+rastreador deste documento (L0/L1/L2/L3-Fase1/L5-Fase1/L9-Fase1 CORRIGIDOS;
+L3-Fase2/L5-Fina/L6/L7/L8/L10 PENDENTES), e a métrica de **100% de tipagem
+estática (310 funções)** foi registrada como evidência positiva de qualidade.
+
+## Erratas — pontos do relatório Gemini que NÃO devem ser aplicados
+
+| # | Alegação do Gemini | Realidade verificada |
+|---|---|---|
+| G-ERR1 | `save_manager.gd` teria "verificação de integridade via hash MD5" | **Falso** — o SaveManager tem escrita atômica (.tmp→rename), validação por re-leitura e quarentena `.corrupt`; MD5 só foi usado externamente no processo de auditoria L0, nunca no código |
+| G-ERR2 | "AK-121/AK-122 (Lock-On Line of Sight & Ângulo)" | **IDs trocados** — AK-121/122 são estados do jogador (janela de parry/ataque); Line of Sight é **AK-124** e ângulo **AK-125** |
+| G-ERR3 | Limitar ângulo de lock-on a "70 graus" | **Valor inventado** — nenhum parâmetro de ângulo foi decidido; qualquer valor entraria como PROPOSTO em combat_defaults + playtest |
+| G-ERR4 | Corrigir a rampa "na cena arena_3d.tscn" | **Local errado** — a rampa é gerada por código em `arena_3d._build_ambience()` (rotação -0,26 invertida, confirmada por cálculo) |
+| G-ERR5 | Converter os WAVs para 44,1 kHz e registrar bus "UI" | **Contradiz instruções do criador** (não converter WAVs sem problema real de qualidade) e o AUDIO_BIBLE (buses previstos: Master/Music/SFX/**Ambience** — AK-080 pendente define isso) |
+
+## Elementos aproveitáveis
+
+- A lista de lotes pendentes coincide com a nossa (L3b: AK-124/125/127; L6:
+  AK-050/128; L8: AK-164/080) — reforça a ordem de execução adotada.
+- A recomendação de `NavigationAgent3D` como fallback para AK-127 está
+  alinhada ao registro existente (entra com geometria real de navmesh).
+- Métrica de tipagem estática 100% registrada; reavaliar a cada rodada.
