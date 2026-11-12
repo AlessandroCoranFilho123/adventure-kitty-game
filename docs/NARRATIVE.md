@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Narrative Design
 > **Versão:** 1.1 (final oficial, ciclo dos sábios, transferência dos sachês, nove futuros sábios — N16–N24)
-> **Última atualização:** 06/11/2026
+> **Última atualização:** 12/11/2026
 > **Status:** Narrativa estabelecida + questões em aberto
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, decisions/DECISIONS.md
 
@@ -74,7 +74,7 @@ A premissa também está publicada no site oficial do projeto e deve ser preserv
 - Sua motivação é: ódio pela humanidade, ganância pelo poder e desejo de destruição.
 - A história **não** depende de uma justificativa trágica: ele pode ser genuinamente cruel, egoísta e perigoso.
 - Não inventar história de redenção, trauma ou justificativa moral sem aprovação.
-- **Ryco sabe da existência de dois mundos: Zephyros e Sorypez. A humanidade existe nos dois mundos** (N21).
+- **Ryco sabe da existência de dois mundos: Zephyros e Sorypez. A humanidade existe nos dois mundos** (N21; Q15: "humanidade" = os povos sencientes — todos os antropomórficos; sem humanos literais).
 - Descobriu o outro mundo por meio de uma conversa com um antigo sábio da mesma geração de Sabu, já morto — um sábio que **não possuía o poder dos portais**, mas sabia da existência de outro mundo (N21).
 - A conversa ocorreu em uma época na qual Ryco ainda **fingia ser uma pessoa do bem** e não era considerado maligno (N21).
 - Pretende **destruir Zephyros e, depois, partir para Sorypez** — que não possui sábios (N21).
@@ -153,7 +153,7 @@ A premissa também está publicada no site oficial do projeto e deve ser preserv
 - Nesse momento, ele se lembra de tudo o que viveu, de Sabu e dos amigos que conheceu.
 - Neko percebe que **Zephyros se tornou seu verdadeiro lar** e abre mão do desejo de voltar para Sorypez, decidindo permanecer em Zephyros.
 - Como o desejo não é realizado, os sachês não são espalhados (3.9).
-- Após a sucessão dos sábios, Neko **entrega os sachês aos respectivos novos portadores**.
+- Após a sucessão dos sábios, Neko **devolve os sachês aos respectivos novos portadores** (Q14: cada novo sábio recebe o seu de Neko — os 7 que ele carrega não teleportam antes do desejo ser recusado).
 - Neko parte para a **Selva de Brasa-Verde**, reino de temática brasileira (terceiro na ordem — O25), e decide **construir uma família** nesse lugar.
 - **Neko pode visitar Sorypez quando quiser**: um dos novos sábios herdou o poder dos portais e concorda em abrir um portal para ele quando solicitado (N18). A identidade desse sábio permanece **OPEN**.
 - **OPEN:** a identidade de sua futura família, acontecimentos posteriores e detalhes de sua vida nesse reino.
@@ -200,13 +200,13 @@ As propostas abaixo são estruturas de referência `PROPOSED`, criadas para aval
 
 ## 6.1. Ordem proposta das grandes revelações
 
-**Status: PROPOSED**
+**Status: CONFIRMED — ordem reordenada por Q16 (12/11/2026)**
 
 1. **Início:** Neko é transportado, conhece Sabu e aceita a jornada. Sabu aparenta ser apenas um guia idoso.
 2. **Primeiros reinos:** Neko percebe que Sabu aparece e desaparece em momentos estranhos; pequenas pistas de que ele sabe mais do que diz.
-3. **Meio da campanha:** descoberta de que o antagonista já reuniu três sachês e de que dois deles estão protegidos por chefes em reinos dominados pelo terror — senso de urgência.
-4. **Reinos do terror:** Neko descobre que o reino dele será devastado; o motivo real da urgência fica claro. Sabu admite que sabia.
-5. **Fim do arco de Ourobor (2º reino):** Neko conversa com um amigo, descobre mais sobre os sábios e questiona Sabu — que revela **ser um sábio** e **ter transportado Neko** (N28). *(Movido para cá pela atualização de 07/11/2026 — antes estava na fase final.)*
+3. **Fim do arco de Ourobor (2º reino):** Neko conversa com um amigo, descobre mais sobre os sábios e questiona Sabu — que revela **ser um sábio** e **ter transportado Neko** (N28). *(Movido para cá pela atualização de 07/11/2026 — antes estava na fase final.)*
+4. **Cutscene do N26 (após 5 sachês de reino):** descoberta de que o antagonista já reuniu três sachês (dois com chefes subordinados nos reinos do terror, um com ele) **e de que o reino de Neko será devastado** — Sabu admite que sabia. A devastação justifica a urgência dos dois últimos reinos. *(Reordenado por Q16, 12/11/2026 — os antigos itens 3 e 4.)*
+5. **Backtracking e reinos 9 e 10 (terror):** com a urgência estabelecida, Neko retorna aos reinos já visitados conforme necessário e parte para Phra-Siam e Skalheim.
 5a. **Fase final:** a profundidade do custo do uso dos poderes e demais verdades permanecem para os reinos finais.
 6. **Confronto final:** Neko enfrenta o antagonista pelo último sachê.
 
