@@ -29,6 +29,8 @@
 
 ## 3. Assets pendentes de você
 
+| PD-09 | Q13: qual chefe (Kirigakure/Zuleida) protege a **habilidade** e qual o **equipamento** | Não inventado pelo GLM; aguarda definição |
+
 | PD-08 | Re-download manual dos packs 3D CC0 | Os downloads do Quaternius são por modal/itch.io (não automatizáveis); `assets/temporario/` foi removido após preservação das licenças (`docs/licenses/assets-3d-pack/`) | Baixar de quaternius.com: `packs/universalanimationlibrary2.html` e `packs/stylizednaturemegakit.html` |
 
 - Sprites de postura (PD-04).
