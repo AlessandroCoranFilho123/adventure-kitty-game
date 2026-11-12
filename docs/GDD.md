@@ -714,7 +714,7 @@ Sua representação visual será baseada em grãos de ração.
 ## 9.2. Obtenção de Crunchies
 
 O jogador poderá encontrar Crunchies ao:
-- Quebrar vegetação.
+- Quebrar vegetação. (Q7: fontes sem XP — vegetação, baús e venda concedem Crunchies direto; a regra XP × 2 vale só para eventos que dão XP.)
 - Abrir baús.
 - Resolver puzzles.
 - Completar missões secundárias.
