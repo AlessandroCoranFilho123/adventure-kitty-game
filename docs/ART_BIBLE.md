@@ -57,7 +57,7 @@ As regras de pixel art (nearest-neighbor, pixel grid, escalonamento inteiro) era
 
 **Status: CONFIRMED**
 
-1. Gerar concept art com IA.
+1. ~~Gerar concept art com IA.~~ **Q20 (12/11/2026): pipeline de assets 3D atual = fontes CC0/CC-BY verificadas (ver ASSET_REGISTRY §2.6) + modelagem própria para personagens; o fluxo de concept por IA está deprecado pelo G31.**
 2. Avaliar e selecionar os conceitos.
 3. Adaptar os conceitos à direção artística do jogo (modelos 3D, materiais, animação).
 4. Edição manual somente quando necessário, especialmente para correção de detalhes.
@@ -88,7 +88,7 @@ O protótipo 3D utiliza **primitivas legíveis** (cápsulas com orelhas cone par
 
 - Não são assets finais e não definem a identidade visual do produto.
 - Devem ser suficientemente legíveis para validar leitura de telegraphs, facing, lock-on e feedback (requisito da migração).
-- Devem ser substituídos quando o pipeline 3D (IA concept → modelo → animação) produzir modelos definitivos (O26).
+- Devem ser substituídos conforme os packs 3D integrados (Quaternius/Kenney CC0 — ver ASSET_REGISTRY §2.5) e os personagens com modelagem própria (Q20) forem produzidos (O26).
 - Os placeholders 2D do protótipo anterior foram removidos junto com a implementação 2D (histórico Git).
 
 # 7. Ferramentas

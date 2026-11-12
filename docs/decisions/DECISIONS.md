@@ -71,7 +71,7 @@ Valores provisórios de protótipo são permitidos apenas quando marcados como t
 | G3 | Parry perfeito: não consome postura de Neko; reduz postura do inimigo | Atualização 3.3 |
 | G4 | Ataques em oito direções | Atualização 3.4 |
 | G5 | ~~Cura: OPEN — nada implementado/documentado como confirmado~~ *(superseded — ver **G18** (07/11/2026): item de cura com cargas limitadas CONFIRMED)* | Atualização 3.5 |
-| G6 | Chefes opcionais concedem melhorias permanentes de **vida** (corações); não obrigatórios. *(Sem atributo de defesa — ver O5)* | Atualização 3.6 / Criador (06/11/2026) |
+| G6 | **Minibosses (Q18 — unificação de terminologia): encontros leves** (arena compartilhada/reaproveitada, rig base reutilizado, 1 fase, 2–3 ataques próprios) que concedem melhorias permanentes de **vida** (corações); não obrigatórios. **15 minibosses** (10 nos reinos 1–5, 5 nos 6–10) + 8–10 chefes de reino + 2 de terror. *(Sem atributo de defesa — ver O5)* | Atualização 3.6 / Q18 (12/11/2026) |
 | G13 | **Vida, postura e defesa (O5 CONFIRMED):** Neko começa com 5 corações (10 meios-corações); vida máxima 20 corações (40 meios); melhorias permanentes via itens de +1 coração de minibosses (reinos 1–5: dois minibosses por reino; reinos 6–10: um por reino — 15 corações ao chegar ao 5º reino, 20 no final); espada inicial causa 10 de dano; inimigos fracos iniciais têm 30 HP; postura máxima de Neko fixa em 60 durante todo o jogo (sem progressão); parry imperfeito e bloqueio mantido consomem 6 de postura cada; **sem sistema de armaduras e sem atributo de defesa separado** — sobrevivência depende de vida, postura, parry e bloqueio; dano residual em bloqueios imperfeitos permanece OPEN | Criador (06/11/2026) |
 | G14 | **Resolução e escala 3D (encerra O1 e O2):** renderização 3D convencional em resolução **nativa do monitor**; Neko possui **≈1,80 m** de altura, com proporções essencialmente humanas e características de gato antropomórfico (referência de escala humana, não quadrúpede). Deprecia a resolução interna 640×360 + nearest + escala inteira da antiga direção 2D (PR5 — ver ADR-013) | Criador (07/11/2026) |
 | G15 | **Câmera (encerra O3; O28 parcial):** distância intermediária entre câmera e Neko; reposicionamento suave na movimentação normal; durante o lock-on, assistência adicional para manter Neko e o inimigo enquadrados; sensibilidade horizontal e vertical configuráveis **separadamente**; inversão horizontal e vertical configuráveis separadamente. Valores padrão e limites permanecem OPEN | Criador (07/11/2026) |
@@ -162,6 +162,7 @@ Respostas do criador às 13 questões levantadas pela auditoria técnica estáti
 | Q9 | **Tipos de dano: enum mínimo (FÍSICO, PROJÉTIL, ESPECIAL)** — apenas para feedback/VFX, sem resistências nem multiplicadores (o GDD proíbe resistências sem necessidade concreta) | Implementado em AttackData (12/11/2026) |
 | Q10 | **Ataque carregado:** segurar ataque ~0,7 s → 2× dano, 1,5× postura, startup vulnerável; continua bloqueável/parryável; não quebra postura automaticamente. **Arco (G20):** ~50% do dano da espada, recarga 4–6 s, mira auxiliada pelo lock-on — ferramenta para punir telegraphs à distância e acionar mecanismos | CONFIRMED — implementação futura (12/11/2026) |
 | Q11 (O34) | **Roda do mouse: baixo = próximo, cima = anterior**, um alvo por notch com debounce ~150 ms; LB/RB no gamepad; remapeável. Botão do meio do lock-on **não confirmado** (verificar/remover do ACCESSIBILITY) | Fecha O34 (12/11/2026) |
+| Q26 | **Política de backup de saves (complementa D11): .bak por slot APROVADO** — uma cópia por slot, escrita atômica preservada, recuperação a partir do `.bak` quando o principal estiver corrompido; sem múltiplas gerações. Implementação AK-030 corresponde à política aprovada |
 | Q12 (O35) | **Segundo plano (complementa D13 — não a substitui):** D13 segue sendo a decisão-base (simulação continua, Neko vulnerável, sem pausa automática). Q12 acrescenta: áudio continua + opção "silenciar em segundo plano" (padrão desligada); ao perder foco: liberar mouse capturado e soltar ações seguradas (evita tecla presa); física/timers continuam | Complementa D13; fecha O35-política (12/11/2026) |
 | D14 | **Nomenclatura oficial da moeda: Crunchies** (10/11/2026). Kibble é nomenclatura **DEPRECATED** — a moeda exibida ao jogador e os documentos passam a usar Crunchies; o ícone oficial é o peixe `ui_crunchies_icon.png` (32×32). **Regras econômicas intactas**: moeda = XP × 2 (G23/G7), −5% exato na morte, concessão automática. A chave de serialização histórica `"kibble"` é preservada nos saves (compatibilidade). Substitui a questão visual de D10 e resolve O36 |
 | D13 | **Execução em segundo plano:** o jogo **não pausa automaticamente** ao perder o foco da janela (Alt+Tab não pausa); a simulação continua, inimigos permanecem ativos, Neko permanece vulnerável e a morte continua aplicando a penalidade de 5% do Crunchies; o retorno à janela não aciona pausa automática. **OPEN:** política de áudio em segundo plano, tratamento de teclado/mouse/controle em segundo plano, otimização de renderização minimizada, validação de física e timers (O35) | Resolve a questão de AK-123 |
@@ -194,19 +195,19 @@ Respostas do criador às 13 questões levantadas pela auditoria técnica estáti
 | PR3 | Ordem sugerida de produção dos reinos (inicial simples → intermediário → terror) | KINGDOMS.md 6 |
 | PR4 | Renderizador Compatibility (GPU mínima do site + 2D) | ADR-003 |
 | PR5 | ~~Resolução interna provisória 640×360 + nearest + escala inteira~~ *(**DEPRECATED** — ver G14 e D7: resolução nativa com `aspect = expand`)* | ADR-004 / G14 (07/11/2026) / D7 (09/11/2026) |
-| PR6 | Combate por componentes com `CombatResolver` central | ADR-005 |
-| PR7 | FSM explícita por entidade no protótipo | ADR-006 |
-| PR8 | Harness de testes nativo headless | ADR-007 / TEST_PLAN.md |
-| PR9 | Sem autoloads no protótipo | ADR-009 |
+| PR6 | **CONFIRMED (Q23)** — combate por componentes com `CombatResolver` central, implementado e testado | ADR-005 |
+| PR7 | **CONFIRMED (Q23)** — FSM explícita por entidade, implementada e testada | ADR-006 |
+| PR8 | **CONFIRMED (Q23)** — harness nativo headless, 7 suítes em execução | ADR-007 / TEST_PLAN.md |
+| PR9 | **CONFIRMED (Q23)** — autoloads com moderação (só SaveManager) | ADR-009 |
 | PR10 | Valores provisórios de balanceamento do protótipo | GAME_BALANCE.md 4 |
 | PR11 | Estrutura de dungeon de referência | LEVEL_DESIGN.md 6 |
 | PR12 | HUD: vida, postura, Crunchies, feedback contextual | UI_UX.md 4 |
 | PR13 | Interface do mapa com diferenciação de áreas conhecidas/exploradas | UI_UX.md 5 |
 | PR14 | Arquétipos de inimigos a avaliar | ENEMIES.md 7 |
-| PR15 | Categorias de itens | ITEMS.md 4 |
+| PR15 | ~~Categorias de itens~~ **SUPERADO pelo G21** (categorias confirmadas em G21/ITEMS) | ITEMS.md 4 |
 | PR16 | Requisitos de acessibilidade adicionais (alto contraste, fonte, daltonismo) | ACCESSIBILITY.md 4 |
-| PR17 | Versionamento semântico de builds | RELEASE_PLAN.md 6 |
-| PR18 | Conteúdo temporário data-driven: SFX via `SfxPlayer` (mapeamento na cena), diálogo via `DialogueSequence`/`DialogueLine` (`data/dialogue/*.tres`); convenção de placeholders em ASSET_REGISTRY.md 5. Valores de balanceamento permanecem centralizados em `combat_defaults.gd` | Preparação para desenvolvimento dirigido por placeholders (05/11/2026) |
+| PR17 | **CONFIRMED (Q23)** — versionamento semântico de builds | RELEASE_PLAN.md 6 |
+| PR18 | **CONFIRMED (Q23)** — conteúdo temporário data-driven: SFX via `SfxPlayer` (mapeamento na cena), diálogo via `DialogueSequence`/`DialogueLine` (`data/dialogue/*.tres`); convenção de placeholders em ASSET_REGISTRY.md 5. Valores de balanceamento permanecem centralizados em `combat_defaults.gd` | Preparação para desenvolvimento dirigido por placeholders (05/11/2026) |
 | PR20 | ~~Diálogos: adoção do Yarn Spinner~~ **BLOCKED (11/11/2026) — verificado antes do protótipo:** versão GDScript sem fonte/licença localizáveis (instalação 404); versão C# MIT porém exige build .NET da Godot (incompatível com GDScript-only). Sistema atual (DialogueSequence/DialogueBox) permanece; reavaliar conforme PD-01a | Avaliação GLM (11/11/2026) |
 | PR19 | Fluxo de criação de assets: avaliar e adotar ferramenta de modelagem 3D compatível com Godot 4.7.2 (exportação glTF 2.0), em licença gratuita, avaliando também a substituição do fluxo de sprites 2D no mesmo software; decisão e fluxo documentados antes da produção dos 10 reinos (D9/G31). Candidatos em avaliação no ROADMAP Fase 2 (Blender, Blockbench, CSG/GridMap, Pixelorama) | Solicitação do criador (10/11/2026) |
 

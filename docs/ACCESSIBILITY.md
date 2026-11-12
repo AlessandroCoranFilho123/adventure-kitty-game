@@ -34,8 +34,13 @@ Este documento define os requisitos de acessibilidade de Adventure Kitty. O púb
 | Texto legível (tamanho e contraste adequados à identidade visual) | UI |
 | Telegraphs visuais claros para todos os ataques | Combate |
 | Informações não dependentes exclusivamente de cor | Combate/UI |
-| Remapeamento de teclado, quando viável | Controles |
+| **Remapeamento de controles — OBRIGATÓRIO para lançamento (Q25)** | Controles |
 | Suporte a controles (gamepad) | Controles |
+| **Volumes por bus (Master/Music/SFX/Ambience) — OBRIGATÓRIO (Q25)** | Áudio |
+| **Legendas para conteúdos narrativos falados — OBRIGATÓRIO (Q25)** | Narrativa |
+| **Redução de screen shake — OBRIGATÓRIO (Q25; AK-172: hit-stop/shake devem respeitar a opção)** | Efeitos |
+| **Redução de flash/estímulos intensos — OBRIGATÓRIO (Q25)** | Efeitos |
+| **Escala de UI — OBRIGATÓRIO (Q25; ≠ tamanho de fonte, que segue PROPOSED)** | UI |
 | Redução de screen shake, quando viável | Efeitos |
 | Redução de flashes, quando viável | Efeitos |
 | Pausa disponível em jogo | Sistema |

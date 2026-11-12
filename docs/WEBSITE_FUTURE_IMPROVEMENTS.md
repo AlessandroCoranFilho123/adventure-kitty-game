@@ -86,6 +86,11 @@
 - **Descrição:** o peixe (`ui_crunchies_icon.png`, D14) como acento visual em listas/rodapé — uso restrito a acentos, sem competir com o logotipo (Cinzel).
 - **Origem:** GLM, 11/11/2026.
 
+### WS-013 · Corrigir requisitos públicos (Q19 — prioritário quando o site existir)
+- **Status:** Aguardando análise · **Prioridade:** importante · **Complexidade:** baixa
+- **Oportunidade:** o site anunciava Intel HD 4000 e Windows 7 — incompatível com o jogo 3D e o ADR-011 (Win10 22H2+). Publicar: requisitos **definidos** (Win10 22H2+), **estimados** (GPU compatível com GL 3.3) e **testados** (vazio até validação real). Diferenciar as três categorias.
+- **Origem:** Q19/GLM, 12/11/2026.
+
 ### WS-011 · Compatibilidade entre navegadores
 - **Status:** Aguardando análise · **Prioridade:** média · **Complexidade:** pendente de análise
 - **Descrição:** critérios de navegadores/dispositivos — pendente de WS-000 (stack e público).
