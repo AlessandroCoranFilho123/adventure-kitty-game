@@ -120,3 +120,14 @@ A classificação final acompanhará os itens efetivamente criados.
 1. Todo item novo entra neste documento com ficha completa e ID estável.
 2. Não implementar consumíveis ou crafting sem aprovação explícita.
 3. Permissões de venda ficam nos dados do item, não em lógica de loja espalhada.
+
+
+# Item de cura — Pílula Curativa (Q5, 12/11/2026)
+
+- **Nome oficial:** Pílula Curativa.
+- **Categoria:** Acessórios (G21).
+- **Mecânica:** 4 cargas fixas; cada carga cura ~40% da vida máxima; usável
+  em combate com vulnerabilidade; cargas restauradas nos pontos de descanso.
+- **Aquisição:** reino 1 (Kirigakure), no tutorial, via Sabu.
+- **Ícone:** pílula de medicamento (pixel art no padrão dos sprites do
+  criador) — **asset a produzir/fornecer** (não criado por IA).

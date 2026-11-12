@@ -882,3 +882,13 @@ custo de manutenção, benefício mensurável, uso por IAs, validação.
 
 Conclusão: nenhuma automação nova neste momento — as existentes cobrem o
 essencial; candidatos futuros entram com a produção dos reinos.
+
+
+# Conexão do mundo — hub e reinos (Q17, 12/11/2026)
+
+Hub como cena própria; cada reino como cena carregada sob demanda
+(`change_scene`), conectados por rotas; fast travel = abstração de jogo sem
+lore (estilo ídolos de Sekiro). Confirma M4. Por quê: portais de Sabu colidem
+com N20 (cada portal o mata). AttackData: `chip_damage_ratio` e
+`block_posture_cost_override` são propriedades **independentes** (dano à vida
+que atravessa o bloqueio ≠ consumo de postura ao bloquear).

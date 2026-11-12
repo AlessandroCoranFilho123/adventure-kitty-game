@@ -23,7 +23,7 @@
 | PD-02 | Diálogo visual | Aprovar a composição atual contra a referência OoT Remake? (foto `05_dialogo.png`) | Sim — estrutura pronta para ajustes finos |
 | PD-03 | Recompensa do baú | Que item/conteúdo os baús concedem? | Placeholder até decisão |
 | PD-04 | Sprites de postura | Nenhum sprite de barra de postura foi fornecido (HUD usa retângulo) | Criar `ui_posture_*` no mesmo estilo |
-| PD-05 | N25 | Quais 2 dos 8 reinos não-terror ficam sem sachê? | — |
+| ~~PD-05~~ | ~~N25~~ **RESOLVIDO (Q13, 12/11/2026):** Kirigakure (1º) e Oásis de Zuleida (4º) ficam sem sachê; seus chefes protegem uma habilidade e um equipamento |
 | PD-06 | Minimapa | Marcadores do jogador/objetivos sobre o pergaminho: estilo e dados? | Desenhar pontos sobre o `ui_map_locked` quando G28 avançar |
 | PD-07 | Combate | AK-006/D3: duração do cooldown do parry (0,5 s PROPOSTO — O33) | Playtest decide |
 
@@ -33,3 +33,22 @@
 
 - Sprites de postura (PD-04).
 - Qualquer revisão da referência OoT aplicada ao diálogo (PD-02).
+
+
+## 4. Classificação dos parâmetros atuais (12/11/2026)
+
+Os valores abaixo são **adotados como referência atual** pelo criador — não são
+pendências nem "aguardando playtest obrigatório"; podem ser ajustados apenas por
+decisão dele em etapas de polimento (sem alegar validação experimental até que
+ocorra): postura de inimigo fraco 30–40 (protótipo: 40) · Pílula Curativa 4
+cargas ~40% da vida máxima · XP de inimigo fraco 8–15 (protótipo: 10) · ataque
+carregado ~0,7 s (2× dano / 1,5× postura) · arco ~50% dano, recarga 4–6 s ·
+debounce da roda ~150 ms · cooldown do parry 0,5 s do início da tentativa (Q1).
+
+## 5. Próxima entrega do criador (não é pendência a inventar)
+
+A especificação completa de **árvore de habilidades** (habilidades, custo por
+tier, ordem de desbloqueio), **pontos por nível/teto** e **lojas (incl. a da
+primeira ilha)** será fornecida pelo criador — XP, Crunchies e preços serão
+integrados em conjunto nessa entrega. Enquanto isso, preservar as decisões
+G22–G24 e não preencher lacunas por conta própria.
