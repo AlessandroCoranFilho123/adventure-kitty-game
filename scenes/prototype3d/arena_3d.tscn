@@ -1,16 +1,30 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=35 format=3]
 
 [ext_resource type="Script" path="res://scripts/prototype3d/arena_3d.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/prototype3d/player_3d.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/prototype3d/enemy_3d.tscn" id="3"]
 [ext_resource type="Script" path="res://scripts/prototype3d/hud_3d.gd" id="4"]
 
+[sub_resource type="ProceduralSkyMaterial" id="skymat"]
+sky_top_color = Color(0.32, 0.52, 0.74, 1)
+sky_horizon_color = Color(0.68, 0.74, 0.8, 1)
+ground_bottom_color = Color(0.22, 0.28, 0.26, 1)
+ground_horizon_color = Color(0.62, 0.68, 0.7, 1)
+
+[sub_resource type="Sky" id="skysub"]
+sky_material = SubResource("skymat")
+
 [sub_resource type="Environment" id="1"]
-background_mode = 1
-background_color = Color(0.1, 0.12, 0.17, 1)
-ambient_light_source = 2
+background_mode = 2
+ambient_light_source = 3
 ambient_light_color = Color(0.52, 0.5, 0.48, 1)
 ambient_light_energy = 1.0
+sky = SubResource("skysub")
+tonemap_mode = 0
+fog_enabled = true
+fog_light_color = Color(0.68, 0.74, 0.78, 1)
+fog_density = 0.002
+fog_sky_affect = 0.2
 
 [sub_resource type="BoxShape3D" id="2"]
 size = Vector3(55, 1, 55)
