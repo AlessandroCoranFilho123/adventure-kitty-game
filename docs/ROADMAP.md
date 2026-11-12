@@ -369,7 +369,7 @@ A campanha deverá preservar as decisões narrativas confirmadas:
 - Dez sachês.
 - Dois sachês recuperados de chefes em reinos dominados pelo terror.
 - Um sachê que permanece com o antagonista no último reino.
-- Um sachê originalmente por reino.
+- Sachês distribuídos por N25/Q13 (sem um por reino: Kirigakure e Zuleida sem sachê; Skalheim com dois).
 
 A distribuição dos demais acontecimentos deverá ser definida em `NARRATIVE.md` e nos documentos específicos dos reinos.
 
