@@ -91,6 +91,16 @@ com referências/materiais de jogos antigos — ex. Zelda — permitidos por
 D15, com origem registrada; ausência de comercialização não autoriza
 direitos autorais automaticamente).
 
+**Q21 (12/11/2026) — cadeia de produção musical:** o criador será o compositor
+(G33 mantido). Cadeia **inteiramente gratuita** a definir: DAW (candidatos:
+Cakewalk by BandLab, LMMS) + bibliotecas orquestrais gratuitas (candidatos:
+BBC Symphony Orchestra Discover, Spitfire LABS, VSCO Community Edition) +
+plugins/formatos de exportação compatíveis com a Godot (WAV/OGG).
+**Critério de licença mantido conservador (Q21): licença comercial verificada
+por biblioteca — a verificação oficial dos termos de cada candidato está
+PENDENTE (próxima rodada); não relaxar por ser jogo de uso pessoal (D15).**
+G33 não proíbe bibliotecas — a decisão atual é incorporá-las ao pipeline.
+
 **Eventos integrados (arquivos em `assets/audio/sfx/events/`, tocados via
 `EventSfx`):**
 

@@ -41,7 +41,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 ## ADR-003 — Renderizador Compatibility
 
-**Status:** PROPOSED
+**Status:** CONFIRMED — renderizador atual do projeto (Q19, 12/11/2026: manter Compatibility, sem migração preventiva para Forward+; gate de medição em hardware intermediário pendente — O24)
 **Data:** 04/11/2026
 
 **Contexto:** o site do projeto apresenta requisitos mínimos muito baixos (Intel HD 4000, RX Vega 5); o jogo é 2D top-down em pixel art. Os métodos de renderização da Godot são Forward+ (Vulkan), Mobile (Vulkan) e Compatibility (OpenGL 3.3/GLES3).
@@ -52,8 +52,8 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 ## ADR-004 — Resolução interna provisória 640×360
 
-**Status:** PROPOSED — valor provisório do protótipo
-**Data:** 04/11/2026
+**Status:** DEPRECATED (Q23 — 12/11/2026)
+**Data:** 04/11/2026 · Substituída pela resolução nativa (D7/G14 — BG_SKY, stretch expand)
 
 **Contexto:** a resolução interna definitiva é uma decisão OPEN (ART_BIBLE.md), a definir por testes de enquadramento.
 
