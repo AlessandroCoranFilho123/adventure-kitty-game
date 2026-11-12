@@ -258,7 +258,7 @@ func _run() -> void:
 		var crunchies_before := player.crunchies_total
 		target.health.take_damage(target.health.max_health)
 		await _frames(3)
-		_check("Crunchies = XP × 2 creditado na morte", player.crunchies_total >= crunchies_before + 1000.0)
+		_check("Crunchies = XP × 2 creditado na morte (Q8: 10 XP → 20)", player.crunchies_total >= crunchies_before + 20.0)
 		_check("contador da HUD mostra o Crunchies atual",
 				_crunchies_label_text() == str(int(player.crunchies_total)),
 				"HUD: %s" % _crunchies_label_text())
@@ -278,6 +278,7 @@ func _run() -> void:
 		var wheel := InputEventMouseButton.new()
 		wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
 		wheel.pressed = true
+		Input.parse_input_event(wheel)
 		Input.parse_input_event(wheel)
 		await _frames(3)
 		_check("roda do mouse alterna o alvo (D5)",

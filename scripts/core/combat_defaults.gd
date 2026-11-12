@@ -56,7 +56,9 @@ const HIT_REACTION_DURATION: float = 0.15
 ## inimigo em meios-corações (2 corações por acerto) é PROPOSTO — o autor
 ## não definiu o dano dos ataques inimigos.
 const ENEMY_MAX_HEALTH: float = 30.0
-const ENEMY_MAX_POSTURE: float = 80.0
+## Q4: inimigo fraco 30-40 (parry perfeito de 20 quebra em 2);
+## postura alta so em elites/chefes. Valor a playtest.
+const ENEMY_MAX_POSTURE: float = 40.0
 # D1: o ataque inimigo não carrega postura (posture_damage = 0 em
 # enemy_3d._build_attack) — golpes diretos em Neko não geram postura.
 const ENEMY_ATTACK_DAMAGE: float = 4.0
@@ -100,6 +102,9 @@ const PARRY_WINDOW_COOLDOWN: float = 0.5
 ## AK-009: taxa de decaimento exponencial do empurrão (PROPOSTO).
 const KNOCKBACK_DAMP: float = 6.0
 
+## Q11/O34: debounce da roda do mouse para troca de alvos (PROPOSTO).
+const TARGET_SWITCH_DEBOUNCE: float = 0.15
+
 const LOCKON_RANGE: float = 11.0
 const LOCKON_BREAK_FACTOR: float = 1.25
 
@@ -113,4 +118,6 @@ const CRUNCHIES_LOSS_ON_DEATH: float = 0.05
 
 ## Experiência (N24 — contabilização direta, sem item físico). Valor por
 ## inimigo PROPOSTO (exemplo do autor: +500 EXP); fórmulas permanecem OPEN.
-const ENEMY_XP: float = 500.0
+## Q8: inimigo fraco ~10 XP (faixa sugerida 8-15, a validar com os
+## precos de loja). O antigo 500 era absurdo para 30 HP.
+const ENEMY_XP: float = 10.0

@@ -30,7 +30,7 @@ Este documento centraliza as regras de balanceamento de Adventure Kitty. Valores
 | Melhorias de vida | Itens permanentes de **+1 coração** obtidos de minibosses em áreas específicas (reinos 1–5: dois minibosses por reino; reinos 6–10: um por reino; 15 corações ao chegar ao 5º reino, 20 no final) — referência: sistema de Sekiro, com item concedendo um coração completo |
 | Dano inicial | Espada inicial de Neko causa **10** de dano; inimigos fracos das áreas iniciais possuem **30 HP** — O5 |
 | Postura de Neko | Máxima fixa em **60** durante todo o jogo; sem progressão de postura; **sem atributo de defesa separado e sem sistema de armaduras** — a sobrevivência depende de vida, postura, parry e bloqueio (O5) |
-| Dano residual em bloqueios | **OPEN** — o autor não definiu porcentagem; nada registrado como canon (ver §7) |
+| Dano residual em bloqueios | **0% global (Q2)** — `chip_damage_ratio` opcional por ataque (padrão 0) para pesados específicos; protótipo: não usado |
 | Postura | Mecânica central do combate, presente em Neko e inimigos; defesa passiva não pode ser a estratégia dominante |
 | Perda de Crunchies ao morrer | Exatamente **5%** do Crunchies total carregado (G23); somente Crunchies é perdido — reafirmado por D13 (a penalidade se aplica mesmo com a janela sem foco) |
 | Penalidade de morte | Afeta apenas Crunchies; nunca armas, equipamentos, melhorias permanentes ou sachês |
@@ -92,7 +92,7 @@ Os valores abaixo existem apenas para tornar o protótipo jogável e testável. 
 | Vida de Neko | 10 meios-corações (5 corações) | **Alinhado ao O5**; máxima 40 meios (20 corações) via minibosses |
 | Postura de Neko | 60 | **Alinhado ao O5** (fixa); recuperação contínua fora de pressão |
 | Vida do inimigo de teste | 30 | **Alinhado ao O5** (inimigo fraco inicial) |
-| Postura do inimigo de teste | 80 | PROPOSTO (O5 não define postura de inimigos) |
+| Postura do inimigo de teste | **40** (era 80) | Q4: inimigo fraco 30–40 para o parry perfeito (20) quebrar em 2; postura alta só em elites/chefes; a validar por playtest |
 | Dano do ataque básico | 10 | Espada — **confirmado (O5)** |
 | Dano de postura do ataque | 10 | PROPOSTO — aplica-se à postura de **inimigos** (D1: golpes diretos em Neko não geram postura; AK-001: regra ainda não implementada) |
 | Dano do ataque inimigo | 4 meios-corações (2 corações) | PROPOSTO — O5 não define dano dos ataques inimigos |
@@ -100,7 +100,7 @@ Os valores abaixo existem apenas para tornar o protótipo jogável e testável. 
 | Bloqueio | Zera dano de vida; transfere pressão de postura | |
 | Parry (janela normal) | 0,30 s | Ampliado após playtest 04/11/2026 |
 | Parry perfeito (janela) | 0,15 s iniciais da janela de parry | Ampliado após playtest; postura de Neko intacta; dano de postura ao inimigo |
-| Cooldown da janela de parry | 0,5 s | **PROPOSTO** — mecanismo confirmado (D3); duração exata OPEN (O33). Bloqueio normal disponível durante o cooldown; segurar defesa não reinicia a janela | **PD-07:** valor apenas inicial para testes. Determinação do valor final exige sessão de playtest registrada medindo: (a) taxa de parries perfeitos por encontro com e sem cooldown; (b) percepção de punição do spam; (c) se o bloqueio normal durante o cooldown permanece legível como opção viável.
+| Cooldown da janela de parry | 0,5 s **do início da tentativa** | Q1: soltar antes do fim da janela não reinicia; nova tentativa exige soltar e reapertar (D3) | **PROPOSTO** — mecanismo confirmado (D3); duração exata OPEN (O33). Bloqueio normal disponível durante o cooldown; segurar defesa não reinicia a janela | **PD-07:** valor apenas inicial para testes. Determinação do valor final exige sessão de playtest registrada medindo: (a) taxa de parries perfeitos por encontro com e sem cooldown; (b) percepção de punição do spam; (c) se o bloqueio normal durante o cooldown permanece legível como opção viável.
 | Esquiva | 0,30 s, i-frames 0,18 s | Distância ~90 px |
 | Windup do inimigo | 0,75 s, 2 fases + "!" + direção travada cedo | Antecipação legível (feedback de playtest) |
 | Quebra de postura | Stagger 1,0 s (Neko) / 2,0 s (inimigo); dano recebido ×1,5 durante stagger **somente para inimigos — D4; Neko recebe dano normal** | Durações e multiplicador seguem parâmetros de balanceamento |

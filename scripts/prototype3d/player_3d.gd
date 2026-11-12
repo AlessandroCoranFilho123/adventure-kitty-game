@@ -40,6 +40,8 @@ var _state_time: float = 0.0
 var _parry_window_elapsed: float = 0.0
 ## D3: cooldown de reabertura da janela de parry perfeito.
 var _parry_cooldown_left: float = 0.0
+## Q11: debounce da roda do mouse para troca de alvos.
+var _target_switch_debounce: float = 0.0
 var _dodge_direction: Vector3 = Vector3.FORWARD
 var _dodge_cooldown_left: float = 0.0
 var _attack_buffer_left: float = 0.0
@@ -73,6 +75,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_dodge_cooldown_left = maxf(_dodge_cooldown_left - delta, 0.0)
 	_parry_cooldown_left = maxf(_parry_cooldown_left - delta, 0.0)
+	_target_switch_debounce = maxf(_target_switch_debounce - delta, 0.0)
 	_attack_buffer_left = maxf(_attack_buffer_left - delta, 0.0)
 	_dodge_buffer_left = maxf(_dodge_buffer_left - delta, 0.0)
 	_block_buffer_left = maxf(_block_buffer_left - delta, 0.0)
@@ -98,13 +101,15 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("lock_on"):
 		lock_on.toggle()
 		combat_message.emit("Mira: %s" % ("travada" if lock_on.has_target() else "livre"))
-	if Input.is_action_just_pressed("switch_target"):
-		# D5: roda do mouse alterna (direção próxima/anterior permanece em
-		# O34 — ambos os sentidos avançam o ciclo por enquanto).
-		lock_on.switch_target(1)
+	# Q11/O34: roda para baixo = próximo, cima = anterior; um alvo por
+	# "notch" com debounce de 150 ms para ignorar eventos repetidos.
+	if _target_switch_debounce > 0.0:
+		pass
 	elif Input.is_action_just_pressed("target_next"):
+		_target_switch_debounce = CombatDefaults.TARGET_SWITCH_DEBOUNCE
 		lock_on.switch_target(1)
 	elif Input.is_action_just_pressed("target_prev"):
+		_target_switch_debounce = CombatDefaults.TARGET_SWITCH_DEBOUNCE
 		lock_on.switch_target(-1)
 	if Input.is_action_just_pressed("block"):
 		if state in ACTIONABLE_STATES:
@@ -237,10 +242,14 @@ func _process_free(delta: float, input_vec: Vector2) -> void:
 
 ## D3: abre a janela de parry perfeito; retorna false se o cooldown de
 ## reabertura ainda estiver ativo (o bloqueio normal não é afetado).
+## Q1: abre a janela de parry perfeito; o cooldown de 0,5 s é contado a
+## partir do INÍCIO da tentativa (não do fim) — soltar antes de a janela
+## acabar não reinicia; nova tentativa exige soltar e reapertar.
 func _start_parry_window() -> bool:
 	if _parry_cooldown_left > 0.0:
 		return false
 	_parry_window_elapsed = 0.0
+	_parry_cooldown_left = CombatDefaults.PARRY_WINDOW_COOLDOWN
 	_set_state(State.PARRY_WINDOW)
 	velocity.x = 0.0
 	velocity.z = 0.0
@@ -252,10 +261,10 @@ func _process_parry_window() -> void:
 	velocity.z = 0.0
 	_parry_window_elapsed += get_physics_process_delta_time()
 	if not Input.is_action_pressed("block"):
-		_parry_cooldown_left = CombatDefaults.PARRY_WINDOW_COOLDOWN
+		# Q1: o cooldown já corre desde o início da tentativa — soltar
+		# antes de a janela acabar não o reinicia.
 		_set_state(State.IDLE)
 	elif _parry_window_elapsed >= CombatDefaults.PARRY_WINDOW:
-		_parry_cooldown_left = CombatDefaults.PARRY_WINDOW_COOLDOWN
 		_set_state(State.BLOCKING)
 
 
