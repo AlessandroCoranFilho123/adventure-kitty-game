@@ -1661,6 +1661,8 @@ A vertical slice deverá demonstrar a qualidade pretendida para o jogo final.
 
 ## Fase 7 — Release Candidate
 
+**[SUPERSEDED por D15/A4 — sem lançamento; fonte da numeração de fases: ROADMAP.md (C8)]**
+
 - Build candidata.
 - Testes finais.
 - Verificação de saves.
@@ -1669,6 +1671,8 @@ A vertical slice deverá demonstrar a qualidade pretendida para o jogo final.
 - Materiais de lançamento.
 
 ## Fase 8 — Lançamento
+
+**[SUPERSEDED por D15/A4 — sem lançamento; fonte da numeração: ROADMAP.md (C8)]**
 
 - Publicação.
 - Monitoramento de problemas.

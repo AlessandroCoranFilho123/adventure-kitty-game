@@ -17,8 +17,9 @@
 5. Este backlog NÃO se mistura com o backlog de desenvolvimento do jogo
    (ROADMAP.md) nem vira requisito sem decisão do criador.
 6. O site oficial ainda não existe — tudo aqui é futuro, relativo ao site que
-   virá a ser criado. Escopo de distribuição: uso pessoal (D15) — o caráter
-   público/privado do site é **pendente de decisão do criador (WS-000)**.
+   virá a ser criado. Escopo de distribuição: uso pessoal (D15) — **a existência e o propósito do
+   site seguem em aberto (WS-000), sem presumir que será mantido ou removido;**
+   nota reforçada por B8 (12/11/2026).
 
 ## Backlog
 
@@ -89,7 +90,7 @@
 ### WS-013 · Corrigir requisitos públicos (Q19 — prioritário quando o site existir)
 - **Status:** Aguardando análise · **Prioridade:** importante · **Complexidade:** baixa
 - **Oportunidade:** o site anunciava Intel HD 4000 e Windows 7 — incompatível com o jogo 3D e o ADR-011 (Win10 22H2+). Publicar: requisitos **definidos** (Win10 22H2+), **estimados** (GPU compatível com GL 3.3) e **testados** (vazio até validação real). Diferenciar as três categorias.
-- **Origem:** Q19/GLM, 12/11/2026.
+- **Origem:** Q19/GLM, 12/11/2026. **Nota B8: a correção só se aplica se o site vier a existir (uso pessoal, D15).**
 
 ### WS-011 · Compatibilidade entre navegadores
 - **Status:** Aguardando análise · **Prioridade:** média · **Complexidade:** pendente de análise
