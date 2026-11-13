@@ -271,8 +271,19 @@ func _run() -> void:
 	_check("lock-on adquire alvo (Q)", player.lock_on.has_target())
 	await _shot("lockon")
 
-	# 9b. D5/AK-020: roda do mouse alterna alvos; Tab abre o resumo SEM
-	# trocar o alvo (verificado com o lock ativo).
+	# 9b. D5/Q11: roda do mouse alterna alvos; Tab abre o resumo SEM trocar
+	# o alvo. Posiciona Neko entre os dois inimigos vivos mais próximos
+	# para garantir 2 candidatos no raio do lock-on.
+	var living: Array[Node3D] = []
+	for node in get_tree().get_nodes_in_group("enemies"):
+		var e := node as Enemy3D
+		if e != null and e.is_lockable():
+			living.append(e)
+	if living.size() >= 2:
+		var m1: Node3D = living[0]
+		var m2: Node3D = living[1]
+		player.global_position = (m1.global_position + m2.global_position) / 2.0 + Vector3(0, 0.4, 3)
+		player.lock_on.acquire()
 	if player.lock_on.has_target():
 		var target_before_wheel := player.lock_on.target
 		var wheel := InputEventMouseButton.new()
