@@ -221,14 +221,19 @@ func _pose_block() -> void:
 
 
 func _pose_dodge(t: float) -> void:
-	# Rolamento: giro completo no eixo lateral com corpo encolhido.
-	var k := clampf(t / CombatDefaults.DODGE_DURATION, 0.0, 1.0)
-	root.rotation.x = -TAU * k
-	root.position.y = 0.18 * sin(PI * k)
-	leg_l.rotation = Vector3(-1.5, 0.0, 0.0)
-	leg_r.rotation = Vector3(-1.5, 0.0, 0.0)
-	arm_r.rotation = Vector3(-0.6, 0.0, -0.2)
-	arm_l.rotation = Vector3(-0.6, 0.0, 0.2)
+	# Dash = sprint pra frente (spec do criador): inclinação acentuada,
+	# passada rápida com braços bombeando — substitui o rolamento que
+	# parecia queda.
+	var swing := sin(_clock * WALK_FREQ * 2.6)
+	root.position.y = -0.06
+	root.rotation = Vector3(-0.34, 0.0, 0.0)
+	leg_l.rotation = Vector3(LEG_SWING * 1.35 * swing, 0.0, 0.0)
+	leg_r.rotation = Vector3(-LEG_SWING * 1.35 * swing, 0.0, 0.0)
+	arm_r.rotation = Vector3(-0.85 * swing, 0.0, -0.28)
+	arm_l.rotation = Vector3(0.85 * swing, 0.0, 0.28)
+	tail_a.rotation = Vector3(0.55, 0.0, 0.0)
+	tail_b.rotation = Vector3(0.3, 0.0, 0.0)
+	weapon_pivot.rotation = Vector3(0.5, 0.0, 0.0)
 
 
 func _pose_hit() -> void:
