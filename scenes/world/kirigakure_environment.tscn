@@ -1,0 +1,416 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Pine_4.gltf" id="res10"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Pine_2.gltf" id="res11"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Pine_1.gltf" id="res12"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/CommonTree_2.gltf" id="res13"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/CommonTree_1.gltf" id="res14"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/CommonTree_4.gltf" id="res15"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/DeadTree_4.gltf" id="res16"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Bush_Common.gltf" id="res17"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Bush_Common_Flowers.gltf" id="res18"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Grass_Wispy_Tall.gltf" id="res19"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Grass_Common_Tall.gltf" id="res20"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Grass_Common_Short.gltf" id="res21"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Pebble_Round_1.gltf" id="res22"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Pebble_Round_3.gltf" id="res23"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Pebble_Square_2.gltf" id="res24"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Mushroom_Common.gltf" id="res25"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Mushroom_Laetiporus.gltf" id="res26"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Flower_4_Group.gltf" id="res27"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Flower_3_Group.gltf" id="res28"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/Fern_1.gltf" id="res29"]
+
+[sub_resource type="StandardMaterial3D" id="grassmat"]
+albedo_color = Color(0.3, 0.38, 0.28, 1)
+
+[sub_resource type="BoxMesh" id="floormesh"]
+material = SubResource("grassmat")
+size = Vector3(55, 1, 55)
+
+[sub_resource type="BoxShape3D" id="floorshape"]
+size = Vector3(55, 1, 55)
+
+[sub_resource type="StandardMaterial3D" id="pathmat"]
+albedo_color = Color(0.45, 0.36, 0.26, 1)
+
+[sub_resource type="BoxMesh" id="pathmesh"]
+material = SubResource("pathmat")
+size = Vector3(3, 0.06, 26)
+
+[sub_resource type="CapsuleShape3D" id="trunkshape"]
+radius = 0.4
+height = 5.0
+
+[sub_resource type="BoxShape3D" id="boundswe"]
+size = Vector3(1, 8, 56)
+
+[sub_resource type="BoxShape3D" id="boundsns"]
+size = Vector3(56, 8, 1)
+
+
+[node name="KirigakureEnvironment" type="Node3D"]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="FloorShape" type="CollisionShape3D" parent="Floor"]
+position = Vector3(0, -0.5, 0)
+shape = SubResource("floorshape")
+
+[node name="FloorMesh" type="MeshInstance3D" parent="Floor"]
+position = Vector3(0, -0.5, 0)
+mesh = SubResource("floormesh")
+
+[node name="Path" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.04, -3)
+mesh = SubResource("pathmesh")
+
+[node name="Bounds" type="StaticBody3D" parent="."]
+
+[node name="WallW" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(-27.5, 4, 0)
+shape = SubResource("boundswe")
+
+[node name="WallE" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(27.5, 4, 0)
+shape = SubResource("boundswe")
+
+[node name="WallN" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(0, 4, -27.5)
+shape = SubResource("boundsns")
+
+[node name="WallS" type="CollisionShape3D" parent="Bounds"]
+position = Vector3(0, 4, 27.5)
+shape = SubResource("boundsns")
+
+[node name="Trees" type="Node3D" parent="."]
+[node name="Tree1" type="Node3D" parent="Trees"]
+position = Vector3(4.66, 0, 18.48)
+rotation.y = 5.146
+scale = Vector3(1.21, 1.21, 1.21)
+[node name="Model" parent="Trees/Tree1" instance=ExtResource("res10")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree1"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree1/TrunkBody"]
+[node name="Tree2" type="Node3D" parent="Trees"]
+position = Vector3(22.92, 0, -6.31)
+rotation.y = 2.735
+scale = Vector3(0.96, 0.96, 0.96)
+[node name="Model" parent="Trees/Tree2" instance=ExtResource("res11")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree2"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree2/TrunkBody"]
+[node name="Tree3" type="Node3D" parent="Trees"]
+position = Vector3(-15.87, 0, 2.59)
+rotation.y = 3.102
+scale = Vector3(1.05, 1.05, 1.05)
+[node name="Model" parent="Trees/Tree3" instance=ExtResource("res11")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree3"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree3/TrunkBody"]
+[node name="Tree4" type="Node3D" parent="Trees"]
+position = Vector3(-23.39, 0, -2.91)
+rotation.y = 4.212
+scale = Vector3(1.02, 1.02, 1.02)
+[node name="Model" parent="Trees/Tree4" instance=ExtResource("res11")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree4"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree4/TrunkBody"]
+[node name="Tree5" type="Node3D" parent="Trees"]
+position = Vector3(12.48, 0, -19.80)
+rotation.y = 0.686
+scale = Vector3(1.24, 1.24, 1.24)
+[node name="Model" parent="Trees/Tree5" instance=ExtResource("res12")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree5"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree5/TrunkBody"]
+[node name="Tree6" type="Node3D" parent="Trees"]
+position = Vector3(15.53, 0, -3.36)
+rotation.y = 1.858
+scale = Vector3(0.92, 0.92, 0.92)
+[node name="Model" parent="Trees/Tree6" instance=ExtResource("res10")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree6"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree6/TrunkBody"]
+[node name="Tree7" type="Node3D" parent="Trees"]
+position = Vector3(-8.61, 0, -13.14)
+rotation.y = 1.275
+scale = Vector3(1.13, 1.13, 1.13)
+[node name="Model" parent="Trees/Tree7" instance=ExtResource("res12")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree7"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree7/TrunkBody"]
+[node name="Tree8" type="Node3D" parent="Trees"]
+position = Vector3(8.62, 0, -12.01)
+rotation.y = 1.651
+scale = Vector3(1.00, 1.00, 1.00)
+[node name="Model" parent="Trees/Tree8" instance=ExtResource("res10")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree8"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree8/TrunkBody"]
+[node name="Tree9" type="Node3D" parent="Trees"]
+position = Vector3(-4.18, 0, -20.07)
+rotation.y = 0.783
+scale = Vector3(1.09, 1.09, 1.09)
+[node name="Model" parent="Trees/Tree9" instance=ExtResource("res12")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree9"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree9/TrunkBody"]
+[node name="Tree10" type="Node3D" parent="Trees"]
+position = Vector3(11.73, 0, -8.39)
+rotation.y = 5.404
+scale = Vector3(1.00, 1.00, 1.00)
+[node name="Model" parent="Trees/Tree10" instance=ExtResource("res11")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree10"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree10/TrunkBody"]
+[node name="Tree11" type="Node3D" parent="Trees"]
+position = Vector3(8.87, 0, 7.25)
+rotation.y = 2.950
+scale = Vector3(0.98, 0.98, 0.98)
+[node name="Model" parent="Trees/Tree11" instance=ExtResource("res13")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree11"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree11/TrunkBody"]
+[node name="Tree12" type="Node3D" parent="Trees"]
+position = Vector3(-6.26, 0, -12.90)
+rotation.y = 5.558
+scale = Vector3(0.95, 0.95, 0.95)
+[node name="Model" parent="Trees/Tree12" instance=ExtResource("res13")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree12"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree12/TrunkBody"]
+[node name="Tree13" type="Node3D" parent="Trees"]
+position = Vector3(11.95, 0, 8.74)
+rotation.y = 5.411
+scale = Vector3(0.99, 0.99, 0.99)
+[node name="Model" parent="Trees/Tree13" instance=ExtResource("res13")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree13"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree13/TrunkBody"]
+[node name="Tree14" type="Node3D" parent="Trees"]
+position = Vector3(2.73, 0, 16.93)
+rotation.y = 5.606
+scale = Vector3(1.09, 1.09, 1.09)
+[node name="Model" parent="Trees/Tree14" instance=ExtResource("res14")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree14"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree14/TrunkBody"]
+[node name="Tree15" type="Node3D" parent="Trees"]
+position = Vector3(6.15, 0, -12.51)
+rotation.y = 2.155
+scale = Vector3(1.13, 1.13, 1.13)
+[node name="Model" parent="Trees/Tree15" instance=ExtResource("res15")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree15"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree15/TrunkBody"]
+[node name="Tree16" type="Node3D" parent="Trees"]
+position = Vector3(-10.78, 0, 3.47)
+rotation.y = 3.021
+scale = Vector3(1.14, 1.14, 1.14)
+[node name="Model" parent="Trees/Tree16" instance=ExtResource("res14")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree16"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree16/TrunkBody"]
+[node name="Tree17" type="Node3D" parent="Trees"]
+position = Vector3(12.05, 0, 1.48)
+rotation.y = 3.097
+scale = Vector3(1.12, 1.12, 1.12)
+[node name="Model" parent="Trees/Tree17" instance=ExtResource("res16")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree17"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree17/TrunkBody"]
+[node name="Tree18" type="Node3D" parent="Trees"]
+position = Vector3(-8.23, 0, -10.70)
+rotation.y = 0.929
+scale = Vector3(0.91, 0.91, 0.91)
+[node name="Model" parent="Trees/Tree18" instance=ExtResource("res16")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree18"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree18/TrunkBody"]
+[node name="Tree19" type="Node3D" parent="Trees"]
+position = Vector3(3.85, 0, -19.40)
+rotation.y = 3.312
+scale = Vector3(1.15, 1.15, 1.15)
+[node name="Model" parent="Trees/Tree19" instance=ExtResource("res16")]
+[node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree19"]
+[node name="Shape" type="CollisionShape3D" parent="Trees/Tree19/TrunkBody"]
+[node name="Smalls" type="Node3D" parent="."]
+[node name="Small1" type="Node3D" parent="Smalls"]
+position = Vector3(8.66, 0, 13.71)
+rotation.y = 3.067
+[node name="Model" parent="Smalls/Small1" instance=ExtResource("res17")]
+[node name="Small2" type="Node3D" parent="Smalls"]
+position = Vector3(-9.49, 0, 9.98)
+rotation.y = 2.671
+[node name="Model" parent="Smalls/Small2" instance=ExtResource("res18")]
+[node name="Small3" type="Node3D" parent="Smalls"]
+position = Vector3(2.63, 0, -22.41)
+rotation.y = 3.678
+[node name="Model" parent="Smalls/Small3" instance=ExtResource("res18")]
+[node name="Small4" type="Node3D" parent="Smalls"]
+position = Vector3(12.30, 0, -0.06)
+rotation.y = 5.184
+[node name="Model" parent="Smalls/Small4" instance=ExtResource("res18")]
+[node name="Small5" type="Node3D" parent="Smalls"]
+position = Vector3(-10.09, 0, -18.56)
+rotation.y = 3.435
+[node name="Model" parent="Smalls/Small5" instance=ExtResource("res18")]
+[node name="Small6" type="Node3D" parent="Smalls"]
+position = Vector3(-11.86, 0, 7.79)
+rotation.y = 1.271
+[node name="Model" parent="Smalls/Small6" instance=ExtResource("res17")]
+[node name="Small7" type="Node3D" parent="Smalls"]
+position = Vector3(2.39, 0, 20.76)
+rotation.y = 3.546
+[node name="Model" parent="Smalls/Small7" instance=ExtResource("res18")]
+[node name="Small8" type="Node3D" parent="Smalls"]
+position = Vector3(16.33, 0, 5.75)
+rotation.y = 6.091
+[node name="Model" parent="Smalls/Small8" instance=ExtResource("res17")]
+[node name="Small9" type="Node3D" parent="Smalls"]
+position = Vector3(9.49, 0, 10.34)
+rotation.y = 2.882
+[node name="Model" parent="Smalls/Small9" instance=ExtResource("res17")]
+[node name="Small10" type="Node3D" parent="Smalls"]
+position = Vector3(-10.79, 0, 17.69)
+rotation.y = 0.067
+[node name="Model" parent="Smalls/Small10" instance=ExtResource("res18")]
+[node name="Small11" type="Node3D" parent="Smalls"]
+position = Vector3(-7.68, 0, -11.12)
+rotation.y = 3.074
+[node name="Model" parent="Smalls/Small11" instance=ExtResource("res17")]
+[node name="Small12" type="Node3D" parent="Smalls"]
+position = Vector3(-4.28, 0, -14.55)
+rotation.y = 4.522
+[node name="Model" parent="Smalls/Small12" instance=ExtResource("res18")]
+[node name="Small13" type="Node3D" parent="Smalls"]
+position = Vector3(11.37, 0, 13.16)
+rotation.y = 2.347
+[node name="Model" parent="Smalls/Small13" instance=ExtResource("res19")]
+[node name="Small14" type="Node3D" parent="Smalls"]
+position = Vector3(3.65, 0, -8.93)
+rotation.y = 1.110
+[node name="Model" parent="Smalls/Small14" instance=ExtResource("res20")]
+[node name="Small15" type="Node3D" parent="Smalls"]
+position = Vector3(20.75, 0, 6.68)
+rotation.y = 1.784
+[node name="Model" parent="Smalls/Small15" instance=ExtResource("res20")]
+[node name="Small16" type="Node3D" parent="Smalls"]
+position = Vector3(-20.10, 0, -9.13)
+rotation.y = 2.334
+[node name="Model" parent="Smalls/Small16" instance=ExtResource("res21")]
+[node name="Small17" type="Node3D" parent="Smalls"]
+position = Vector3(-4.64, 0, -10.07)
+rotation.y = 3.973
+[node name="Model" parent="Smalls/Small17" instance=ExtResource("res19")]
+[node name="Small18" type="Node3D" parent="Smalls"]
+position = Vector3(7.95, 0, 15.84)
+rotation.y = 1.099
+[node name="Model" parent="Smalls/Small18" instance=ExtResource("res19")]
+[node name="Small19" type="Node3D" parent="Smalls"]
+position = Vector3(10.09, 0, -13.83)
+rotation.y = 5.941
+[node name="Model" parent="Smalls/Small19" instance=ExtResource("res20")]
+[node name="Small20" type="Node3D" parent="Smalls"]
+position = Vector3(-11.54, 0, -1.29)
+rotation.y = 1.450
+[node name="Model" parent="Smalls/Small20" instance=ExtResource("res21")]
+[node name="Small21" type="Node3D" parent="Smalls"]
+position = Vector3(-9.99, 0, -21.54)
+rotation.y = 6.103
+[node name="Model" parent="Smalls/Small21" instance=ExtResource("res20")]
+[node name="Small22" type="Node3D" parent="Smalls"]
+position = Vector3(19.75, 0, 11.74)
+rotation.y = 2.482
+[node name="Model" parent="Smalls/Small22" instance=ExtResource("res20")]
+[node name="Small23" type="Node3D" parent="Smalls"]
+position = Vector3(-1.60, 0, 23.48)
+rotation.y = 4.438
+[node name="Model" parent="Smalls/Small23" instance=ExtResource("res19")]
+[node name="Small24" type="Node3D" parent="Smalls"]
+position = Vector3(20.84, 0, -8.25)
+rotation.y = 2.251
+[node name="Model" parent="Smalls/Small24" instance=ExtResource("res20")]
+[node name="Small25" type="Node3D" parent="Smalls"]
+position = Vector3(-7.56, 0, 6.37)
+rotation.y = 0.653
+[node name="Model" parent="Smalls/Small25" instance=ExtResource("res20")]
+[node name="Small26" type="Node3D" parent="Smalls"]
+position = Vector3(16.90, 0, -7.01)
+rotation.y = 3.718
+[node name="Model" parent="Smalls/Small26" instance=ExtResource("res19")]
+[node name="Small27" type="Node3D" parent="Smalls"]
+position = Vector3(8.68, 0, 0.46)
+rotation.y = 5.886
+[node name="Model" parent="Smalls/Small27" instance=ExtResource("res22")]
+[node name="Small28" type="Node3D" parent="Smalls"]
+position = Vector3(-12.07, 0, 4.34)
+rotation.y = 0.038
+[node name="Model" parent="Smalls/Small28" instance=ExtResource("res23")]
+[node name="Small29" type="Node3D" parent="Smalls"]
+position = Vector3(13.32, 0, 0.66)
+rotation.y = 5.199
+[node name="Model" parent="Smalls/Small29" instance=ExtResource("res24")]
+[node name="Small30" type="Node3D" parent="Smalls"]
+position = Vector3(10.97, 0, 15.57)
+rotation.y = 6.190
+[node name="Model" parent="Smalls/Small30" instance=ExtResource("res23")]
+[node name="Small31" type="Node3D" parent="Smalls"]
+position = Vector3(8.69, 0, 7.69)
+rotation.y = 2.269
+[node name="Model" parent="Smalls/Small31" instance=ExtResource("res24")]
+[node name="Small32" type="Node3D" parent="Smalls"]
+position = Vector3(12.24, 0, -9.13)
+rotation.y = 2.340
+[node name="Model" parent="Smalls/Small32" instance=ExtResource("res24")]
+[node name="Small33" type="Node3D" parent="Smalls"]
+position = Vector3(4.03, 0, 10.42)
+rotation.y = 0.986
+[node name="Model" parent="Smalls/Small33" instance=ExtResource("res24")]
+[node name="Small34" type="Node3D" parent="Smalls"]
+position = Vector3(-15.18, 0, 9.60)
+rotation.y = 4.951
+[node name="Model" parent="Smalls/Small34" instance=ExtResource("res22")]
+[node name="Small35" type="Node3D" parent="Smalls"]
+position = Vector3(1.92, 0, 12.71)
+rotation.y = 5.052
+[node name="Model" parent="Smalls/Small35" instance=ExtResource("res25")]
+[node name="Small36" type="Node3D" parent="Smalls"]
+position = Vector3(-7.41, 0, 16.13)
+rotation.y = 2.836
+[node name="Model" parent="Smalls/Small36" instance=ExtResource("res26")]
+[node name="Small37" type="Node3D" parent="Smalls"]
+position = Vector3(11.34, 0, 6.97)
+rotation.y = 4.318
+[node name="Model" parent="Smalls/Small37" instance=ExtResource("res26")]
+[node name="Small38" type="Node3D" parent="Smalls"]
+position = Vector3(17.72, 0, 3.93)
+rotation.y = 2.179
+[node name="Model" parent="Smalls/Small38" instance=ExtResource("res26")]
+[node name="Small39" type="Node3D" parent="Smalls"]
+position = Vector3(-5.06, 0, 1.32)
+rotation.y = 0.186
+[node name="Model" parent="Smalls/Small39" instance=ExtResource("res27")]
+[node name="Small40" type="Node3D" parent="Smalls"]
+position = Vector3(11.19, 0, 2.00)
+rotation.y = 3.341
+[node name="Model" parent="Smalls/Small40" instance=ExtResource("res27")]
+[node name="Small41" type="Node3D" parent="Smalls"]
+position = Vector3(7.10, 0, -9.47)
+rotation.y = 3.399
+[node name="Model" parent="Smalls/Small41" instance=ExtResource("res28")]
+[node name="Small42" type="Node3D" parent="Smalls"]
+position = Vector3(-6.77, 0, 6.72)
+rotation.y = 0.636
+[node name="Model" parent="Smalls/Small42" instance=ExtResource("res27")]
+[node name="Small43" type="Node3D" parent="Smalls"]
+position = Vector3(13.48, 0, -14.37)
+rotation.y = 3.845
+[node name="Model" parent="Smalls/Small43" instance=ExtResource("res27")]
+[node name="Small44" type="Node3D" parent="Smalls"]
+position = Vector3(-10.46, 0, 18.19)
+rotation.y = 2.000
+[node name="Model" parent="Smalls/Small44" instance=ExtResource("res27")]
+[node name="Small45" type="Node3D" parent="Smalls"]
+position = Vector3(10.14, 0, -7.10)
+rotation.y = 5.666
+[node name="Model" parent="Smalls/Small45" instance=ExtResource("res29")]
+[node name="Small46" type="Node3D" parent="Smalls"]
+position = Vector3(-11.17, 0, -7.13)
+rotation.y = 1.529
+[node name="Model" parent="Smalls/Small46" instance=ExtResource("res29")]
+[node name="Small47" type="Node3D" parent="Smalls"]
+position = Vector3(-13.27, 0, 5.08)
+rotation.y = 1.673
+[node name="Model" parent="Smalls/Small47" instance=ExtResource("res29")]
+[node name="Small48" type="Node3D" parent="Smalls"]
+position = Vector3(-5.11, 0, -8.81)
+rotation.y = 4.691
+[node name="Model" parent="Smalls/Small48" instance=ExtResource("res29")]
+[node name="Small49" type="Node3D" parent="Smalls"]
+position = Vector3(7.32, 0, -8.72)
+rotation.y = 1.352
+[node name="Model" parent="Smalls/Small49" instance=ExtResource("res29")]
