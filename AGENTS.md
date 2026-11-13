@@ -4,7 +4,7 @@ Instruções práticas para qualquer agente de IA trabalhando neste projeto. As 
 
 ## Identidade do projeto
 
-- **Adventure Kitty** — jogo comercial de ação-aventura **3D em terceira pessoa**, single-player, offline (migração definitiva 2D→3D em 05/11/2026 — ADR-012; DECISIONS.md G12).
+- **Adventure Kitty** — jogo de ação-aventura **3D em terceira pessoa** de **uso pessoal do criador (D15/A4)**, single-player, offline (migração definitiva 2D→3D em 05/11/2026 — ADR-012; DECISIONS.md G12).
 - **Engine:** Godot 4.7.2 Stable (verificada: `4.7.2.stable.official`). **Linguagem:** GDScript com tipagem estática.
 - **Plataforma:** Windows x64. **Idioma inicial:** pt-BR. **Orçamento:** R$ 0,00. **Prazo:** nenhum.
 - **Protagonista:** Neko (gato laranja antropomórfico, espada, facing contínuo em 3D).

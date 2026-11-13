@@ -67,8 +67,8 @@ O projeto será dividido em quatro níveis de escopo.
 |---|---|
 | Prototype | Validação das mecânicas fundamentais |
 | Vertical Slice | Pequena experiência representativa do produto |
-| Initial Release | Jogo comercial completo |
-| Post-launch | Correções e possíveis expansões |
+| ~~Initial Release — Jogo comercial completo~~ | Versão final = campanha principal (R3, 12/11/2026 — A4/D15) |
+| ~~Post-launch~~ | Sem distribuição pública (A4/D15) — correções para uso pessoal |
 
 Cada nível deverá possuir critérios próprios de conclusão.
 
@@ -227,9 +227,9 @@ A Vertical Slice deverá demonstrar:
 
 A Vertical Slice deverá ser avaliada antes de iniciar a produção em larga escala dos dez reinos.
 
-# 6. Escopo do jogo completo — Initial Release
+# 6. Escopo do jogo completo — ~~Initial Release~~ versão de referência (R3/D15)
 
-A versão comercial inicial deverá conter os sistemas necessários para entregar a experiência prometida.
+~~A versão comercial inicial deverá conter...~~ (A4/D15: sem versão comercial — o escopo abaixo descreve a experiência-alvo da **versão final**: campanha principal completa, R3).
 
 ## 6.1. Personagem
 
@@ -426,7 +426,7 @@ Os detalhes visuais deverão ser documentados em `UI_UX.md`.
 - Ambiência.
 - Efeitos de interação.
 
-Todos os recursos deverão possuir licenças compatíveis com distribuição comercial.
+Todos os recursos deverão possuir **licença verificada e registrada, critério conservador (Q21)** — uso pessoal (D15) não elimina o registro.
 
 # 7. Funcionalidades opcionais
 
@@ -442,9 +442,9 @@ As seguintes funcionalidades não são obrigatórias para o primeiro lançamento
 | Conteúdo adicional após a campanha | FUTURE |
 | Novas missões secundárias pós-campanha | FUTURE |
 | Novos modos de jogo | FUTURE |
-| Port para outras plataformas | FUTURE |
-| Conquistas Steam | FUTURE |
-| Suporte a outros idiomas | FUTURE |
+| ~~Port para outras plataformas~~ | OUT OF SCOPE (A4/D15 — sem distribuição) |
+| ~~Conquistas Steam~~ | OUT OF SCOPE (A4/D15) |
+| ~~Suporte a outros idiomas~~ | OUT OF SCOPE (D16/A1 — apenas pt-BR) |
 | Estatísticas avançadas de campanha | FUTURE |
 
 Esses itens só deverão entrar no escopo após avaliação de impacto e aprovação.
@@ -459,11 +459,11 @@ As funcionalidades abaixo não fazem parte da proposta atual.
 | Co-op | Não faz parte do escopo |
 | PvP | Não faz parte da proposta |
 | Microtransações | Modelo premium sem microtransações |
-| Anúncios | Incompatíveis com a proposta |
+| ~~Anúncios~~ | OUT OF SCOPE (A4/D15 — sem distribuição pública) |
 | Gacha | Não faz parte do design |
 | Crafting | Explicitamente descartado |
 | Serviços online obrigatórios | Jogo offline |
-| Economia com dinheiro real | Não haverá monetização interna |
+| ~~Economia com dinheiro real~~ | OUT OF SCOPE (A4/D15 — já definido: sem monetização) |
 | Conteúdo competitivo online | Fora da proposta |
 | Ranking global obrigatório | Sem necessidade no produto atual |
 
@@ -477,7 +477,7 @@ O jogo completo deverá possuir:
 |---|---|
 | Reinos | 10 |
 | Sachês místicos | 10 |
-| Sachês por reino | 1 |
+| Sachês por reino | Distribuição por N25/Q13/R6 — Kirigakure e Zuleida sem sachê; Skalheim com dois; chefes dos demais reinos com sachê guardam um cada |
 | Protagonistas jogáveis | 1 |
 | Modo de jogo | Single-player |
 | Idioma inicial | Português brasileiro |
@@ -636,7 +636,7 @@ Adventure Kitty estará pronto para lançamento quando:
 - Interface estiver funcional.
 - Licenças de recursos externos estiverem verificadas.
 
-## Comercial
+## Comercial — ~~SUPERSEDED por D15/A4 (12/11/2026): sem comercialização; conteúdo abaixo é histórico.~~ Critério de versão final (R3): campanha principal completa e jogável (modo história, chefes obrigatórios, diálogos completos) — opcionais não obrigatórios.
 - Página de distribuição preparada.
 - Materiais promocionais disponíveis.
 - Preço definido.

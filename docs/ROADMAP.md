@@ -77,10 +77,10 @@ Preparar a estrutura de desenvolvimento antes da implementação de sistemas com
 - [x] Criar estrutura inicial de documentação complementar (`NARRATIVE.md`, `CHARACTERS.md`, `KINGDOMS.md`, `ART_BIBLE.md`, `AUDIO_BIBLE.md`, `GAME_BALANCE.md`, `LEVEL_DESIGN.md`, `ENEMIES.md`, `BOSSES.md`, `ITEMS.md`, `QUESTS.md`, `UI_UX.md`, `ACCESSIBILITY.md`, `TEST_PLAN.md`, `ASSET_REGISTRY.md`, `THIRD_PARTY_LICENSES.md`, `RELEASE_PLAN.md`, `ARCHITECTURE_DECISIONS.md`, `decisions/DECISIONS.md`, `AGENTS.md`).
 
 ### Ambiente
-- [ ] Configurar projeto Godot.
-- [ ] Confirmar versão da engine.
-- [ ] Configurar Git.
-- [ ] Criar `.gitignore`.
+- [x] Configurar projeto Godot. (evidência: ADR-001, projeto em execução)
+- [x] Confirmar versão da engine. (4.7.2.stable.official — verificada)
+- [x] Configurar Git. (ADR-010; repositório GitHub ativo)
+- [x] Criar `.gitignore`. (no repositório)
 - [ ] Definir estrutura inicial de pastas.
 - [ ] Configurar resolução de teste.
 - [ ] Configurar controles.
@@ -494,8 +494,8 @@ Preparar uma build candidata ao lançamento.
 - [ ] Validar desempenho.
 - [ ] Validar créditos.
 - [ ] Validar licenças.
-- [ ] Preparar materiais comerciais.
-- [ ] Preparar página de distribuição.
+- [ ] ~~Preparar materiais comerciais.~~ (superseded por D15/A4 — uso pessoal)
+- [ ] ~~Preparar página de distribuição.~~ (superseded por D15/A4)
 
 ## Critério de conclusão
 
@@ -522,7 +522,7 @@ A distribuição será inicialmente direcionada ao Windows.
 
 # 15. Pós-lançamento
 
-Não assumir compromissos de conteúdo adicional antes de avaliar o resultado do lançamento.
+**Nota (A4/D15/D16, 12/11/2026): sem lançamento público** — pós-lançamento comercial/traduções/conquistas de plataforma fora de escopo; correções e melhorias permanecem para uso pessoal.
 
 Possíveis atividades:
 
@@ -531,8 +531,8 @@ Possíveis atividades:
 - Melhorias de acessibilidade.
 - Ajustes de balanceamento.
 - Compatibilidade.
-- Traduções.
-- Conquistas.
+- ~~Traduções.~~ (D16/A1 — apenas pt-BR)
+- ~~Conquistas.~~ (A4/D15 — sem plataforma)
 - Conteúdo adicional.
 
 New Game Plus, novas armas e expansões continuam opcionais.

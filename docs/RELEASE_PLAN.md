@@ -15,6 +15,8 @@ Este documento planeja a distribuição comercial de Adventure Kitty. Nenhum mat
 
 # 2. Modelo de distribuição
 
+**[SUPERSEDED por D15/A4 — sem distribuição.]**
+
 **Status: CONFIRMED**
 
 | Item | Definição |
@@ -31,6 +33,8 @@ Este documento planeja a distribuição comercial de Adventure Kitty. Nenhum mat
 
 # 3. Pesquisa de preço
 
+**[SUPERSEDED por D15/A4 — sem venda.]**
+
 **Status: OPEN — exigida antes do lançamento**
 
 Antes de definir o preço, pesquisar:
@@ -44,6 +48,8 @@ Antes de definir o preço, pesquisar:
 
 # 4. Requisitos de hardware
 
+**[SUPERSEDED por D15/A4/Q19 — requisitos: Win10 22H2+ (ADR-011), renderizador Compatibility; hardware de validação = máquina do criador (R8).]**
+
 **Status: OPEN — estabelecer por testes**
 
 - **Decisão do criador (04/11/2026): Windows 10 22H2 ou superior é o sistema operacional mínimo pretendido.** Windows 7, 8 e 8.1 não são suportados oficialmente (ADR-011).
@@ -53,6 +59,8 @@ Antes de definir o preço, pesquisar:
 - Não inventar requisitos mínimos: estabelecê-los por testes em hardware real.
 
 # 5. Materiais de loja
+
+**[SUPERSEDED por D15/A4 — sem loja.]**
 
 **Status: CONFIRMED — necessidade; produção futura**
 
@@ -69,6 +77,8 @@ Regra: materiais de marketing devem representar a qualidade real do jogo; não a
 
 # 6. Build e versionamento
 
+**Fonte da numeração de fases: ROADMAP.md (C8).**
+
 **Status: PROPOSED**
 
 - Versionamento semântico simples (major.minor.patch) registrado em CHANGELOG.md.
@@ -79,6 +89,8 @@ Regra: materiais de marketing devem representar a qualidade real do jogo; não a
 
 # 7. Conformidade
 
+**[SUPERSEDED por D15/A4 — sem distribuição; licenças/proveniência permanecem registrados (R4).]**
+
 **Status: CONFIRMED**
 
 - Incluir avisos de licença da Godot (MIT) no produto distribuído (THIRD_PARTY_LICENSES.md).
@@ -86,6 +98,8 @@ Regra: materiais de marketing devem representar a qualidade real do jogo; não a
 - Classificação indicativa avaliada antes da venda.
 
 # 8. Checklist de lançamento
+
+**[SUPERSEDED por D15/A4 — sem lançamento público.]**
 
 ```text
 [ ] Campanha completa e validada (ROADMAP.md fases 5–9)
