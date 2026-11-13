@@ -290,6 +290,7 @@ func _run() -> void:
 		wheel.button_index = MOUSE_BUTTON_WHEEL_DOWN
 		wheel.pressed = true
 		Input.parse_input_event(wheel)
+		await get_tree().process_frame
 		Input.parse_input_event(wheel)
 		await _frames(3)
 		_check("roda do mouse alterna o alvo (D5)",
@@ -343,6 +344,32 @@ func _run() -> void:
 		await get_tree().physics_frame
 	_check("apresentação dissolve ao renascer",
 			arena.get_node("HUD").get_node_or_null("GameOver") == null or arena.get_node("HUD")._game_over_active == false)
+
+	# 9c. Colisão de tronco: caminhar contra uma árvore não atravessa.
+	var trunk: Node3D = null
+	for node in arena.get_node("Environment/Trees").get_children():
+		var tb: Node = node.get_node_or_null("TrunkBody")
+		if tb != null:
+			trunk = tb
+			break
+	_check("tronco com colisão presente", trunk != null)
+	if trunk != null:
+		var tpos: Vector3 = trunk.global_position
+		player.global_position = Vector3(tpos.x, 0.4, tpos.z + 1.5)
+		player.rotation.y = 0.0
+		arena.get_node("Player/CameraRig").rotation.y = 0.0
+		var antes := player.global_position
+		Input.action_press("move_up")
+		for i in 30:
+			await get_tree().physics_frame
+		Input.action_release("move_up")
+		var desloc := player.global_position - antes
+		var dist_tronco: float = Vector2(player.global_position.x - tpos.x,
+				player.global_position.z - tpos.z).length()
+		_check("caminhar contra a árvore é bloqueado",
+				desloc.length() < 1.2 and dist_tronco > 0.35,
+				"desloc=%.2f dist_tronco=%.2f" % [desloc.length(), dist_tronco])
+		await _frames(3)
 
 	# 10. Defesa segurada (botão direito): entra em BLOCKING; longe dos
 	# inimigos, não consome postura.

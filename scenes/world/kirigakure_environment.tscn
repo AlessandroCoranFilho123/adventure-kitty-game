@@ -91,6 +91,8 @@ scale = Vector3(1.21, 1.21, 1.21)
 [node name="Model" parent="Trees/Tree1" instance=ExtResource("res10")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree1"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree1/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree2" type="Node3D" parent="Trees"]
 position = Vector3(22.92, 0, -6.31)
 rotation.y = 2.735
@@ -98,6 +100,8 @@ scale = Vector3(0.96, 0.96, 0.96)
 [node name="Model" parent="Trees/Tree2" instance=ExtResource("res11")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree2"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree2/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree3" type="Node3D" parent="Trees"]
 position = Vector3(-15.87, 0, 2.59)
 rotation.y = 3.102
@@ -105,6 +109,8 @@ scale = Vector3(1.05, 1.05, 1.05)
 [node name="Model" parent="Trees/Tree3" instance=ExtResource("res11")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree3"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree3/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree4" type="Node3D" parent="Trees"]
 position = Vector3(-23.39, 0, -2.91)
 rotation.y = 4.212
@@ -112,6 +118,8 @@ scale = Vector3(1.02, 1.02, 1.02)
 [node name="Model" parent="Trees/Tree4" instance=ExtResource("res11")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree4"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree4/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree5" type="Node3D" parent="Trees"]
 position = Vector3(12.48, 0, -19.80)
 rotation.y = 0.686
@@ -119,6 +127,8 @@ scale = Vector3(1.24, 1.24, 1.24)
 [node name="Model" parent="Trees/Tree5" instance=ExtResource("res12")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree5"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree5/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree6" type="Node3D" parent="Trees"]
 position = Vector3(15.53, 0, -3.36)
 rotation.y = 1.858
@@ -126,6 +136,8 @@ scale = Vector3(0.92, 0.92, 0.92)
 [node name="Model" parent="Trees/Tree6" instance=ExtResource("res10")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree6"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree6/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree7" type="Node3D" parent="Trees"]
 position = Vector3(-8.61, 0, -13.14)
 rotation.y = 1.275
@@ -133,6 +145,8 @@ scale = Vector3(1.13, 1.13, 1.13)
 [node name="Model" parent="Trees/Tree7" instance=ExtResource("res12")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree7"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree7/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree8" type="Node3D" parent="Trees"]
 position = Vector3(8.62, 0, -12.01)
 rotation.y = 1.651
@@ -140,6 +154,8 @@ scale = Vector3(1.00, 1.00, 1.00)
 [node name="Model" parent="Trees/Tree8" instance=ExtResource("res10")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree8"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree8/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree9" type="Node3D" parent="Trees"]
 position = Vector3(-4.18, 0, -20.07)
 rotation.y = 0.783
@@ -147,6 +163,8 @@ scale = Vector3(1.09, 1.09, 1.09)
 [node name="Model" parent="Trees/Tree9" instance=ExtResource("res12")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree9"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree9/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree10" type="Node3D" parent="Trees"]
 position = Vector3(11.73, 0, -8.39)
 rotation.y = 5.404
@@ -154,6 +172,8 @@ scale = Vector3(1.00, 1.00, 1.00)
 [node name="Model" parent="Trees/Tree10" instance=ExtResource("res11")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree10"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree10/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree11" type="Node3D" parent="Trees"]
 position = Vector3(8.87, 0, 7.25)
 rotation.y = 2.950
@@ -161,6 +181,8 @@ scale = Vector3(0.98, 0.98, 0.98)
 [node name="Model" parent="Trees/Tree11" instance=ExtResource("res13")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree11"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree11/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree12" type="Node3D" parent="Trees"]
 position = Vector3(-6.26, 0, -12.90)
 rotation.y = 5.558
@@ -168,6 +190,8 @@ scale = Vector3(0.95, 0.95, 0.95)
 [node name="Model" parent="Trees/Tree12" instance=ExtResource("res13")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree12"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree12/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree13" type="Node3D" parent="Trees"]
 position = Vector3(11.95, 0, 8.74)
 rotation.y = 5.411
@@ -175,6 +199,8 @@ scale = Vector3(0.99, 0.99, 0.99)
 [node name="Model" parent="Trees/Tree13" instance=ExtResource("res13")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree13"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree13/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree14" type="Node3D" parent="Trees"]
 position = Vector3(2.73, 0, 16.93)
 rotation.y = 5.606
@@ -182,6 +208,8 @@ scale = Vector3(1.09, 1.09, 1.09)
 [node name="Model" parent="Trees/Tree14" instance=ExtResource("res14")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree14"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree14/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree15" type="Node3D" parent="Trees"]
 position = Vector3(6.15, 0, -12.51)
 rotation.y = 2.155
@@ -189,6 +217,8 @@ scale = Vector3(1.13, 1.13, 1.13)
 [node name="Model" parent="Trees/Tree15" instance=ExtResource("res15")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree15"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree15/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree16" type="Node3D" parent="Trees"]
 position = Vector3(-10.78, 0, 3.47)
 rotation.y = 3.021
@@ -196,6 +226,8 @@ scale = Vector3(1.14, 1.14, 1.14)
 [node name="Model" parent="Trees/Tree16" instance=ExtResource("res14")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree16"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree16/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree17" type="Node3D" parent="Trees"]
 position = Vector3(12.05, 0, 1.48)
 rotation.y = 3.097
@@ -203,6 +235,8 @@ scale = Vector3(1.12, 1.12, 1.12)
 [node name="Model" parent="Trees/Tree17" instance=ExtResource("res16")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree17"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree17/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree18" type="Node3D" parent="Trees"]
 position = Vector3(-8.23, 0, -10.70)
 rotation.y = 0.929
@@ -210,6 +244,8 @@ scale = Vector3(0.91, 0.91, 0.91)
 [node name="Model" parent="Trees/Tree18" instance=ExtResource("res16")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree18"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree18/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Tree19" type="Node3D" parent="Trees"]
 position = Vector3(3.85, 0, -19.40)
 rotation.y = 3.312
@@ -217,6 +253,8 @@ scale = Vector3(1.15, 1.15, 1.15)
 [node name="Model" parent="Trees/Tree19" instance=ExtResource("res16")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree19"]
 [node name="Shape" type="CollisionShape3D" parent="Trees/Tree19/TrunkBody"]
+shape = SubResource("trunkshape")
+position = Vector3(0, 2.5, 0)
 [node name="Smalls" type="Node3D" parent="."]
 [node name="Small1" type="Node3D" parent="Smalls"]
 position = Vector3(8.66, 0, 13.71)
