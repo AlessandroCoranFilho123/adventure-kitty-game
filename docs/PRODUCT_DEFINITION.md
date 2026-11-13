@@ -61,7 +61,7 @@ O jogador deve sentir que está aprendendo a dominar Neko e suas habilidades, de
 | Conectividade | Offline |
 | Plataforma inicial | Windows |
 | Distribuição pretendida | ~~Steam~~ Nenhuma — uso pessoal do criador (D15) |
-| Distribuição alternativa | itch.io |
+| ~~Distribuição alternativa — itch.io~~ | Nenhuma (A4/D15 — uso pessoal) |
 | Modelo comercial | ~~Premium~~ Nenhum (D15) |
 | Microtransações | Não haverá |
 | Idioma inicial | Português brasileiro |
@@ -75,13 +75,13 @@ O jogador deve sentir que está aprendendo a dominar Neko e suas habilidades, de
 
 ## 2.1. Modelo comercial
 
-Adventure Kitty será um produto premium, vendido como um jogo completo.
+~~Adventure Kitty será um produto premium, vendido como um jogo completo.~~ **A4/D15 (12/11/2026): sem venda — jogo de uso pessoal do criador.**
 
 Não haverá:
 - Microtransações.
 - Compras de moedas com dinheiro real.
 - Sistemas de monetização baseados em gacha.
-- Conteúdo obrigatório vendido separadamente.
+- ~~Conteúdo obrigatório vendido separadamente.~~ (A4/D15 — sem venda)
 
 O preço inicial desejado é aproximadamente R$ 10,00, mas esse valor ainda não está definido oficialmente.
 
@@ -92,6 +92,8 @@ O orçamento de produção disponível é zero. Portanto, o desenvolvimento deve
 ---
 
 # 3. Público-alvo
+
+**Status: HISTÓRICO (R5, 12/11/2026)** — o jogo é de uso pessoal (D15/A4); este público-alvo não é reescrito nem atualizado criativamente.
 
 ## 3.1. Público principal
 
@@ -238,7 +240,7 @@ Cada reino deverá possuir:
 - Desafios.
 - Puzzles.
 - Personagens.
-- Um sachê místico.
+- Sachês distribuídos por N25/Q13/R6 — Kirigakure (1º) e Zuleida (4º) sem sachê; Skalheim com dois; demais reinos com um (protegido pelo chefe).
 
 Os reinos poderão utilizar referências de diferentes países e culturas, mas não serão representações literais desses países.
 
@@ -468,7 +470,7 @@ O balanceamento deverá preservar a viabilidade da campanha mesmo para jogadores
 
 A moeda do jogo será chamada **Crunchies**.
 
-Sua representação visual será baseada em grãos de ração.
+Sua representação visual: **peixe** (`ui_crunchies_icon.png` — D14/A3).
 
 Fontes de Crunchies:
 - Vegetação quebrável.
@@ -614,7 +616,7 @@ O orçamento de áudio é R$ 0,00. Priorizar ferramentas gratuitas e recursos co
 
 **Status:** CONFIRMED — requisito pretendido (validação em hardware pendente).
 
-- Windows é a primeira plataforma de lançamento.
+- ~~Windows é a primeira plataforma de lançamento.~~ (A4/D15 — sem lançamento; plataforma de desenvolvimento: Windows 10 22H2+)
 - **Sistema operacional mínimo: Windows 10 22H2 ou superior** — decisão do criador (04/11/2026, ADR-011). Windows 7, 8 e 8.1 não são suportados oficialmente.
 - Windows 11 e versões posteriores compatíveis com a engine fazem parte do alvo.
 - O requisito é **pretendido, não comprovado**: a versão da engine, o renderizador e a build exportada ainda devem ser validados em hardware real (RELEASE_PLAN.md).
@@ -834,8 +836,8 @@ As seguintes questões permanecem abertas e não devem ser tratadas como funcion
 | Regras de desbloqueio do fast travel | CONFIRMED — E no ponto de descanso (G27) | Média |
 | Percentual definitivo de Crunchies perdido | CONFIRMED — exatamente 5% (G23) | Média |
 | Direção musical | OPEN | Baixa |
-| Classificação indicativa oficial | OPEN | Baixa |
-| Preço definitivo | OPEN | Baixa |
+| ~~Classificação indicativa oficial~~ | OUT OF SCOPE (A4/D15 — sem venda) |
+| ~~Preço definitivo~~ | OUT OF SCOPE (A4/D15 — sem venda) |
 
 As prioridades representam o impacto provável sobre o desenvolvimento, não uma obrigação de resolver todas as questões imediatamente.
 
