@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** UI/UX
 > **Versão:** 1.1
-> **Última atualização:** 13/11/2026
+> **Última atualização:** 14/11/2026
 > **Status:** Requisitos confirmados + layouts indefinidos
 > **Referências:** GDD.md, LEVEL_DESIGN.md, ACCESSIBILITY.md, ART_BIBLE.md, DECISIONS.md (D1–D13)
 

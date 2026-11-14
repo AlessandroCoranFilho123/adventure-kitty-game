@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Art Bible
 > **Versão:** 1.0
-> **Última atualização:** 13/11/2026
+> **Última atualização:** 14/11/2026
 > **Status:** Direção confirmada + parâmetros técnicos em aberto
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, TECHNICAL_DESIGN.md
 

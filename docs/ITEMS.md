@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Items
 > **Versão:** 1.0
-> **Última atualização:** 13/11/2026
+> **Última atualização:** 14/11/2026
 > **Status:** Regras confirmadas + catálogo indefinido
 > **Referências:** GDD.md, GAME_BALANCE.md, TECHNICAL_DESIGN.md
 

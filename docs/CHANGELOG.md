@@ -16,6 +16,67 @@
 - Hardening do passo de lock-on do `smoke_proto3d` (falha preexistente, mesma classe da correção do live_validation em 30a0027): Neko é posicionado entre os dois inimigos vivos mais próximos antes de adquirir, garantindo 2 candidatos no raio — da posição de origem só o EnemyA ficava dentro dos 11 m e a troca não tinha par.
 - Documentação: D22 (DECISIONS.md), nota de divergência provisória no canon O5/Q3 e revisão da Parte E (GAME_BALANCE.md §4/§7), regra do alerta vermelho (ENEMIES.md §5 e BOSSES.md §5 — caso 4 aprovado), apontamento de execução no R2.
 
+### Documentação (PROMPT v2 — GRUPOS 3 e 4)
+- GRUPO 3: sincronização documental C1–C13 sem novas decisões — ART_BIBLE (estilo 3D CONFIRMED G31; referência Eastward e geração de imagem encerradas), AUDIO_BIBLE (direção musical CONFIRMED G33; FamiStudio histórico), Pílula Curativa consolidada em GDD/ITEMS/PD, PRODUCT_DEFINITION §16 reclassificada, reinos nomeados (M6) e estrutura híbrida (M4/Q17), ROADMAP Fase 5 (sachês por N25/Q13/R6), LEVEL_DESIGN (Q17), GAME_BALANCE reestruturada, TECHNICAL_AUDIT L9 re-verificado, NARRATIVE §3.2 (R6), AGENTS.md alinhado, cabeçalhos atualizados (6e73cae).
+- GRUPO 4: `SKILL_TREE_DESIGN.md` criado (30 habilidades CONFIRMED em três ramificações, 18 pontos/árvore, 53 a gastar, teto 54 derivado de Q8, acesso R1/pontos de descanso, referência visual Sekiro); A6 propagada (Ignis desbloqueia a árvore de Espada e concede E01 de graça; Postura/Movimentação em Ourobor) em GDD 8.4/CHARACTERS/PRODUCT_DEFINITION/SCOPE/UI_UX/TECHNICAL_DESIGN; Ignis registrado em BOSSES 4.1 e KINGDOMS 2 (D.5); ROADMAP D.4 — ordem de produção (Kirigakure primeiro) e bloqueios válidos da Vertical Slice (6c112e9).
+
+### Fechamento (GRUPO 6)
+- `PENDING_DECISIONS.md` reformulado: PD-05/PD-08/PD-09 resolvidos registrados; novas pendências PD-10 (re-playtest do gate após a Parte E), PD-11 (equipamento de Zuleida — D21) e PR19 (ferramenta 3D que bloqueia a Vertical Slice); seção da árvore de habilidades com os itens abertos da própria spec; nota de que os valores da Parte E ficam fora da classificação de "referência atual"; spec de lojas como próxima entrega.
+
+## 2026-11-13
+
+### Combate e protótipo
+- Colisão nos 19 troncos de Kirigakure (`CollisionShape3D` vazios — bug do gerador); dash refeito como corrida frontal (a rolagem 360° parecia queda); live_validation com verificação endurecida da troca por roda (Neko teleportado entre os dois inimigos vivos mais próximos) e novo check de colisão de tronco — live 59/59 (30a0027).
+
+### Documentação (PROMPT v2 — GRUPOS 1 e 2)
+- GRUPO 1: decisões D16–D21 — sem localização (A1), sem dublagem/vozes/blips (A2), ícone do Crunchies definitivo (A3/D18), reafirmação de não-comercialização (A4/D19), árvore em três ramificações (A5/D20), Ignis e desbloqueio de árvores por reino (A6/D21) — e anotações R1–R8 do playtest do gate (f2f2aa9).
+- GRUPO 2: resíduos comerciais e referências obsoletas limpos em ACCESSIBILITY, PRODUCT_DEFINITION, RELEASE_PLAN, SCOPE, WEBSITE_FUTURE_IMPROVEMENTS, GDD e AGENTS.md (268477d).
+
+## 2026-11-12
+
+### Combate e mundo (respostas Q1–Q12)
+- Ajustes conforme Q1–Q12: cooldown do parry contado do início da tentativa (Q1), dano residual 0% com `chip_damage_ratio` opcional (Q2), override de custo de bloqueio por `AttackData` (Q3), postura de inimigo fraco 40 (Q4), enum mínimo de dano FÍSICO/PROJÉTIL/ESPECIAL (Q9), debounce da roda ~150 ms (Q11), política de segundo plano (Q12) (7fdf51f).
+- Céu procedural e neblina da arena corrigidos (AK-176) (4fed014).
+- Packs 3D CC0 integrados à estrutura definitiva — progresso 2/3 (ad2e189).
+- Kirigakure reformulada com os assets 3D integrados (casa de Sabu, troncos, arena) — progresso 3/3 (e7b8540).
+
+### Documentação
+- Definições Q13–Q17 (Kirigakure/Zuleida sem sachê, sachês por chefe R6, estrutura híbrida M4/Q17, ordem das revelações Q16), classificação dos parâmetros e Pílula Curativa (e46b132, 463fdfd, 98e8313).
+- Bloco C: decisões Q18–Q26 (ataque carregado e arco Q10, segundo plano, backup de saves `.bak` Q26 etc.) e registro do COMBAT_GATE (Q24) com o playtest do criador — caso 4 aprovado, casos 6 e 11 reprovados (f510f22).
+
+## 2026-11-11
+
+### Protótipo
+- Escopo de uso pessoal (D15); pipeline de áudio por eventos (`EventSfx`: início de jogo, game over, baú), tela de Fim de Jogo e baú estilo Zelda (a047ebb).
+- UI de diálogo conforme a referência OoT Remake + avaliação do Yarn Spinner (PR20) (e21b94e).
+
+### Documentação
+- Backlog permanente do site oficial (`WEBSITE_FUTURE_IMPROVEMENTS.md`) (fd539b8).
+- Yarn Spinner registrado como BLOCKED (PD-01) e critérios de playtest do cooldown do parry (PD-07) (477e441).
+- Licenças dos packs 3D preservadas (`docs/licenses/assets-3d-pack/`); `assets/temporario/` removido; skill do projeto atualizada (c3b6266).
+- GDD (morte/baú/música) e asserts de áudio (f421654); auditoria Gemini Parte 4 — cross-check contra o tracker (b21f13b).
+
+## 2026-11-10
+
+### Protótipo (lotes de auditoria L3/L5/L9)
+- Núcleo de combate D1–D4 em 3D: postura por golpe (AK-001), stagger priorizado (AK-002), hitbox única por ataque (AK-003), cadáver (AK-004), buffer de entrada (AK-120) (db6db73).
+- Legibilidade de UI (AK-100..107/041/042/115) e sprites de UI do criador integrados; Kibble → **Crunchies** (D14) (6479429, bd4fb4f).
+- Navegação de menus sem recarregar cena (AK-204/205/145) e minimapa com o pergaminho travado (96caccf, 832fb4d).
+- Correções: layout responsivo da tela de ajustes (AK-206), filtro linear explícito no canvas (AK-107).
+
+### Documentação
+- Auditoria parte 3 (AK-200..206), alinhamento de repositório/documentação (L9/AK-200..203) e registro das texturas de UI derivadas (bd264db, 363a873, 3aaca13).
+- Avaliação da ferramenta de modelagem 3D adicionada ao ROADMAP (PR19) (9da22b3).
+
+## 2026-11-09
+
+### Protótipo
+- Governança de input D5/D6 (AK-020..024): ações canônicas do Input Map, remapeamento e gamepad (76fc982).
+- Testes: slots do `smoke_flow3d` isolados dos saves compartilhados (6913a2d).
+
+### Documentação
+- Tracker de auditoria: L2 (input) marcada como corrigida (43aa7c7).
+
 ## 2026-11-05
 
 ### Protótipo — atualização 2 (tutorial e controles)

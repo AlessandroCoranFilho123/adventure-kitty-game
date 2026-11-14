@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Enemies
 > **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Última atualização:** 14/11/2026
 > **Status:** Arquitetura definida + catálogo indefinido
 > **Referências:** GDD.md, TECHNICAL_DESIGN.md, GAME_BALANCE.md, BOSSES.md
 

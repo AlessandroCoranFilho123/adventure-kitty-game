@@ -1,7 +1,7 @@
 # Adventure Kitty — Pendências do Criador
 
 > **Documento:** decisões e conteúdo que dependem do criador
-> **Última atualização:** 11/11/2026
+> **Última atualização:** 14/11/2026
 > **Regra:** nada daqui é implementado sem resposta; recomendações técnicas ficam marcadas como PROPOSED.
 
 ## 1. Linhas de diálogo (autoria do criador)
@@ -14,30 +14,40 @@
 | DIA-04 | Tutoriais (G11 — carrossel pulável) | NÃO INICIADO | Textos dos pop-ups de tutorial, quando essa fase começar |
 | DIA-05 | Diálogos dos nove futuros sábios (N23/N28) | FUTURO | Um personagem por reino; sem nomes/definições ainda (O31) |
 
-## 2. Perguntas sobre o jogo (decisões)
+## 2. Decisões abertas
 
 | ID | Assunto | Pergunta | Recomendação técnica |
 |---|---|---|---|
-| PD-01 | Yarn Spinner | **BLOCKED (11/11/2026)** — protótipo não realizável: a versão GDScript (a compatível) não tem repositório localizável nem licença declarada (página de instalação 404); a versão C# é MIT verificada, mas exige o build .NET da Godot (incompatível com nosso projeto GDScript-only). Tabela comparativa em TECHNICAL_DESIGN §Diálogos. **Reavaliar** quando a versão GDScript publicar fonte/licença — ou se ramificação virar necessidade narrativa definida antes disso |
+| PD-01 | Yarn Spinner | **BLOCKED (11/11/2026)** — protótipo não realizável: a versão GDScript (a compatível) não tem repositório localizável nem licença declarada (página de instalação 404); a versão C# é MIT verificada, mas exige o build .NET da Godot (incompatível com nosso projeto GDScript-only). Tabela comparativa em TECHNICAL_DESIGN §Diálogos. **Reavaliar** quando a versão GDScript publicar fonte/licença — ou se ramificação virar necessidade narrativa definida antes disso | — |
 | PD-01a | Yarn Spinner | Gatilhos de reavaliação: (a) runtime GDScript publicado com licença e fonte; (b) necessidade definida de ramificação/variáveis nos diálogos (hoje as necessidades definidas — casa, narração — são lineares) | Reavaliar PR20 |
-| PD-02 | Diálogo visual | Aprovar a composição atual contra a referência OoT Remake? (foto `05_dialogo.png`) | Sim — estrutura pronta para ajustes finos |
+| PD-02 | Diálogo visual | Aprovar a composição implementada (11/11 — e21b94e) contra a referência OoT Remake? (foto `05_dialogo.png`) | Sim — estrutura pronta para ajustes finos |
 | PD-03 | Recompensa do baú | Que item/conteúdo os baús concedem? | Placeholder até decisão |
-| PD-04 | Sprites de postura | Nenhum sprite de barra de postura foi fornecido (HUD usa retângulo) | Criar `ui_posture_*` no mesmo estilo |
-| ~~PD-05~~ | ~~N25~~ **RESOLVIDO (Q13, 12/11/2026):** Kirigakure (1º) e Oásis de Zuleida (4º) ficam sem sachê; seus chefes protegem uma habilidade e um equipamento |
+| PD-04 | Sprites de postura | Nenhum sprite de barra de postura foi fornecido (HUD usa retângulo) | Criar `ui_posture_*` no mesmo estilo dos corações |
 | PD-06 | Minimapa | Marcadores do jogador/objetivos sobre o pergaminho: estilo e dados? | Desenhar pontos sobre o `ui_map_locked` quando G28 avançar |
-| PD-07 | Combate | AK-006/D3: duração do cooldown do parry (0,5 s PROPOSTO — O33) | Playtest decide |
+| PD-07 | Combate | AK-006/D3: duração do cooldown do parry (0,5 s PROPOSTO — O33, fechado por Q1) | Playtest decide (critérios PD-07 em GAME_BALANCE §4) |
+| PD-10 | Combate (R2/D22) | **Re-playtest dos casos 6 e 11 do COMBAT_GATE** após a Parte E: janela de parry que sobrevive à soltura (0,30 s completos) + custos padrão 3 (parry imperfeito) / 4 (bloqueio) | Gate segue **PASS CONDICIONAL** até o re-teste; instrumento: `tests/measure_defense_sweep.gd` |
+| PD-11 | Mundo (D21) | Qual **equipamento** o chefe de Zuleida protege (Q13/D21 — a habilidade é de Ignis) | Não inventado; aguarda definição |
+| PR19 | Ferramenta de modelagem 3D | Escolher e documentar a ferramenta (candidatos: Blender, Blockbench, CSG/GridMap, Pixelorama — ROADMAP Fase 2) | **BLOQUEIA a Vertical Slice**: decisão e fluxo documentados antes de produzir os 10 reinos (D9/G31) |
 
-## 3. Assets pendentes de você
+## 3. Árvore de habilidades (spec recebida — A5/D20; itens abertos da própria spec)
 
-| PD-09 | Q13: qual chefe (Kirigakure/Zuleida) protege a **habilidade** e qual o **equipamento** | Não inventado pelo GLM; aguarda definição |
+Especificação recebida (12/11) e documentada em `docs/SKILL_TREE_DESIGN.md`. Pendências
+que a própria spec marca como abertas — não preencher por conta própria:
 
-| PD-08 | Re-download manual dos packs 3D CC0 | Os downloads do Quaternius são por modal/itch.io (não automatizáveis); `assets/temporario/` foi removido após preservação das licenças (`docs/licenses/assets-3d-pack/`) | Baixar de quaternius.com: `packs/universalanimationlibrary2.html` e `packs/stylizednaturemegakit.html` |
+- **Teto de nível 54** é derivado (pontos necessários + 1) — **a confirmar pelo criador** (SKILL_TREE §3).
+- **Pré-requisitos/ordem interna** das 30 habilidades: OPEN (SKILL_TREE §7).
+- **Efeitos numéricos** de cada habilidade: OPEN (SKILL_TREE §8).
+- **Conflitos estruturais a resolver** (SKILL_TREE §8): P01 × O5/G13 (postura máxima é fixa em 60) · P10 × G16 (recuperação pós-derrota já existe) · M05 × G19 (esquiva já é em 8 direções) · P03 × O5 (compatibilidade do custo de bloqueio com habilidade).
 
-- Sprites de postura (PD-04).
+## 4. Assets pendentes de você
+
+- Sprites de postura (PD-04): `ui_posture_*` no mesmo estilo dos corações.
+- Ícone da **Pílula Curativa** (Q5): pílula de medicamento no estilo do inventário.
 - Qualquer revisão da referência OoT aplicada ao diálogo (PD-02).
 
+**Resolvidos recentemente:** PD-05 (Q13 — Kirigakure e Zuleida sem sachê) · PD-08 (packs 3D CC0 re-baixados pelo criador e integrados em 12/11; licenças preservadas em `docs/licenses/assets-3d-pack/`) · PD-09 (D21 — Ignis protege a habilidade, Zuleida o equipamento; o item específico virou PD-11).
 
-## 4. Classificação dos parâmetros atuais (12/11/2026)
+## 5. Classificação dos parâmetros atuais (12/11/2026)
 
 Os valores abaixo são **adotados como referência atual** pelo criador — não são
 pendências nem "aguardando playtest obrigatório"; podem ser ajustados apenas por
@@ -47,10 +57,14 @@ cargas ~40% da vida máxima · XP de inimigo fraco 8–15 (protótipo: 10) · at
 carregado ~0,7 s (2× dano / 1,5× postura) · arco ~50% dano, recarga 4–6 s ·
 debounce da roda ~150 ms · cooldown do parry 0,5 s do início da tentativa (Q1).
 
-## 5. Próxima entrega do criador (não é pendência a inventar)
+**Fora dessa classificação (Parte E — 14/11/2026, D22):** custos defensivos 3/4 e
+janela de parry que sobrevive à soltura são **PROVISÓRIOS aguardando o
+re-playtest do gate** (PD-10) — não são "referência atual" nem balanceamento final.
 
-A especificação completa de **árvore de habilidades** (habilidades, custo por
-tier, ordem de desbloqueio), **pontos por nível/teto** e **lojas (incl. a da
-primeira ilha)** será fornecida pelo criador — XP, Crunchies e preços serão
-integrados em conjunto nessa entrega. Enquanto isso, preservar as decisões
-G22–G24 e não preencher lacunas por conta própria.
+## 6. Próxima entrega do criador (não é pendência a inventar)
+
+A **spec de lojas** (preços, estoque, integração com XP/Crunchies — incl. a loja
+da primeira ilha) segue aguardando; os preços de loja validam a faixa de XP de
+inimigo fraco (Q8). A spec da **árvore de habilidades** já foi entregue (A5/D20 —
+12/11). Enquanto isso, preservar as decisões G22–G24 e não preencher lacunas por
+conta própria.
