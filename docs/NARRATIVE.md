@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Narrative Design
 > **Versão:** 1.1 (final oficial, ciclo dos sábios, transferência dos sachês, nove futuros sábios — N16–N24)
-> **Última atualização:** 12/11/2026
+> **Última atualização:** 13/11/2026
 > **Status:** Narrativa estabelecida + questões em aberto
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, decisions/DECISIONS.md
 
@@ -50,7 +50,7 @@ A premissa também está publicada no site oficial do projeto e deve ser preserv
   - Buscar os dez sachês sozinho.
   - Enfrentar diretamente as forças responsáveis pela ameaça.
   - Resolver a situação por meio de seus poderes dimensionais.
-- A maioria dos sachês está protegida pelos chefes a serviço do antagonista; recuperá-los exigiria derrotá-los.
+- A maioria dos sachês está protegida pelos chefes a serviço do antagonista; recuperá-los exigiria derrotá-los. **(R6, 12/11/2026: os chefes dos 6 reinos intermediários com sachê guardam um sachê cada — Kirigakure (1º) e Zuleida (4º) não têm sachê, Q13; os dois dos reinos do terror são os subordinados de Ryco, N27).**
 - A quantidade de portais que Sabu precisaria abrir para procurar e recuperar os sachês seria suficiente para matá-lo (N20).
 - A jornada de Neko é, portanto, necessária.
 - O jogador não deve conhecer toda a verdade imediatamente.

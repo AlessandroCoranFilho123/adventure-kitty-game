@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Kingdoms
 > **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Última atualização:** 13/11/2026
 > **Status:** Estrutura confirmada + conteúdo indefinido
 > **Referências:** GDD.md, NARRATIVE.md, LEVEL_DESIGN.md, SCOPE.md
 
@@ -11,7 +11,7 @@
 
 # 1. Objetivo
 
-Este documento define a estrutura dos dez reinos de Adventure Kitty. Nenhum reino foi nomeado ou caracterizado ainda: este documento registra o que está confirmado e os requisitos de produção por reino.
+Este documento define a estrutura dos dez reinos de Adventure Kitty. ~~Nenhum reino foi nomeado ainda~~ **M6/Q17 (12/11/2026): os dez reinos têm nomes e ordem oficiais** (tabela §2.1); caracterização detalhada permanece gradual.
 
 # 2. Estrutura confirmada
 
@@ -49,7 +49,7 @@ O país representa a **referência cultural** utilizada no desenvolvimento do re
 
 **Protótipo:** a aldeia inicial do Reino 1 (`scenes/world/village.tscn`) já refletia a temática japonesa com placeholders e foi **removida com o protótipo 2D** (ADR-012); o spawn 3D da campanha será projetado conforme LEVEL_DESIGN quando a fundação estiver validada.
 
-**Status: PROPOSED — estrutura híbrida de mundo**
+**Status: CONFIRMED — M4/Q17 (12/11/2026): hub como cena própria; reinos carregados sob demanda; conectados por rotas; fast travel = abstração de jogo (sem lore — N20)**
 
 Um mundo/hub central conecta os dez reinos; cada reino possui áreas próprias exploráveis. A arquitetura de cenas deve permitir essa estrutura sem carregar o mundo inteiro simultaneamente (ver TECHNICAL_DESIGN.md, seção 14). Fast travel entre reinos respeita a progressão (CONFIRMED — existência; regras de desbloqueio OPEN).
 
@@ -69,7 +69,7 @@ Cada reino deve eventualmente possuir:
 - Puzzles.
 - Dungeon ou área de desafio, quando aplicável.
 - Chefe principal.
-- Sachê místico.
+- Sachês conforme N25/Q13 — **Kirigakure (1º) e Zuleida (4º) sem sachê**; demais reinos com um (Skalheim com dois).
 - Missões secundárias.
 - Segredos.
 - Eventos narrativos.

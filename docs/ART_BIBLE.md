@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Art Bible
 > **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Última atualização:** 13/11/2026
 > **Status:** Direção confirmada + parâmetros técnicos em aberto
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, TECHNICAL_DESIGN.md
 
@@ -18,9 +18,9 @@ Este documento define a direção de arte de Adventure Kitty. As decisões de di
 **Status: CONFIRMED — migração 3D (ADR-012, 05/11/2026); OPEN — estilo 3D definitivo (DECISIONS.md O26)**
 
 - Jogo **3D** com câmera em terceira pessoa atrás de Neko.
-- O **estilo 3D definitivo não foi decidido** (realista, low-poly, estilizado, outra técnica) — nenhum estilo deve ser presumido como canon.
+- ~~O estilo 3D definitivo não foi decidido~~ **CONFIRMED (G31, 07/11/2026): estilizado, geometria simples e legível, escala humana, assets gratuitos adaptados com padronização; sem realismo excessivo.**
 - Referência de experiência de câmera e combate: **Sekiro: Shadows Die Twice** — terceira pessoa com lock-on, preservando identidade própria.
-- Referência conceitual de densidade de detalhes: **Eastward** — não como estilo, mas como objetivo de riqueza e composição.
+- ~~Referência conceitual de densidade: Eastward~~ **V3 DEPRECATED (G31)** — Eastward era referência do 2D; identidade visual 3D própria.
 - Referência de estrutura e linguagem de aventura: The Legend of Zelda: A Link to the Past.
 - O criador pretende investir fortemente em detalhes visuais: cenários ricos, elementos decorativos, variações de iluminação, efeitos ambientais, animações expressivas e boa composição.
 - A quantidade de detalhes **não pode** prejudicar a leitura do cenário, a identificação dos inimigos ou a visibilidade dos ataques a partir da câmera third-person.
@@ -96,7 +96,7 @@ O protótipo 3D utiliza **primitivas legíveis** (cápsulas com orelhas cone par
 **Status: CONFIRMED — preferência por gratuitas; pipeline 3D definitivo depende de O26**
 
 - Blender (gratuito) como candidato principal para modelagem, rigging e animação 3D.
-- Ferramentas de geração de imagem para concept art.
+- ~~Ferramentas de geração de imagem para concept art.~~ (Q20/G31: fluxo deprecado; assets 3D = fontes CC0/CC-BY verificadas + modelagem própria para personagens — ver ASSET_REGISTRY §2.6)
 - Orçamento é R$ 0,00: nenhuma ferramenta paga é dependência obrigatória; ferramentas pagas podem ser citadas como alternativa opcional.
 
 # 8. Regras de manutenção

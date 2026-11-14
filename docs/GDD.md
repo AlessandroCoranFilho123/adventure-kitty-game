@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty  
 > **Documento:** Game Design Document  
 > **Versão:** 2.0 (migração 3D — ADR-012)  
-> **Última atualização:** 05/11/2026  
+> **Última atualização:** 13/11/2026  
 > **Status:** Em desenvolvimento  
 > **Gênero:** Action-adventure  
 > **Engine de referência:** Godot 4.7.2 Stable  
@@ -534,10 +534,12 @@ A cura utiliza um **item principal com cargas limitadas**, seguindo como referê
 - Pode ser **utilizado durante o combate**.
 - A utilização possui **animação**; Neko fica **vulnerável** durante o uso.
 
-**OPEN:** nome, aparência, quantidade de cargas, quantidade de vida restaurada e momento de aquisição. Não considerar outros sistemas de cura como aprovados.
+**CONFIRMED — Q5/G18 (12/11/2026): nome oficial = **Pílula Curativa** (ícone: pílula de medicamento — asset a produzir); **4 cargas fixas**; cada carga cura **~40% da vida máxima**; obtida no reino 1, no tutorial, via Sabu. Usável em combate, com vulnerabilidade durante o uso; cargas restauradas nos pontos de descanso.
 - Cargas limitadas.
 
 ### Alternativas para avaliação
+
+**[SUPERSEDED por Q5/G18 (12/11/2026): o sistema aprovado é o da seção 6.2 — Pílula Curativa, 4 cargas, ~40% da vida máxima; as alternativas abaixo permanecem como histórico da avaliação]**
 
 **Alternativa A — Pontos de descanso**
 
@@ -696,7 +698,7 @@ A decisão de não criar objetos físicos de XP também considera simplicidade d
 
 A moeda de Adventure Kitty será chamada **Crunchies**.
 
-Sua representação visual será baseada em grãos de ração.
+Sua representação visual: **o peixe** (`ui_crunchies_icon.png` — D14/A3).
 
 ## 9.1.1. Morte, Fim de Jogo e baús (spec do criador — 10/11/2026)
 
