@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty  
 > **Documento:** Development Roadmap  
 > **Versão:** 2.0 (migração 3D — ADR-012)  
-> **Última atualização:** 05/11/2026  
+> **Última atualização:** 14/11/2026  
 > **Status:** Planejamento  
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, SCOPE.md, PROJECT_RULES.md
 

@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Level Design
 > **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Última atualização:** 14/11/2026
 > **Status:** Diretrizes confirmadas + conteúdo indefinido
 > **Referências:** GDD.md, KINGDOMS.md, GAME_BALANCE.md, TECHNICAL_DESIGN.md
 

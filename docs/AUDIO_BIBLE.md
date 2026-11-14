@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Audio Bible
 > **Versão:** 1.0
-> **Última atualização:** 13/11/2026
+> **Última atualização:** 14/11/2026
 > **Status:** Requisitos confirmados + direção musical CONFIRMED (G33) + pipeline Q21/Q22
 > **Referências:** GDD.md, TECHNICAL_DESIGN.md, ASSET_REGISTRY.md
 

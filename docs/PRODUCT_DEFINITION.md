@@ -4,7 +4,7 @@
 > **Projeto:** Adventure Kitty  
 > **Status:** Em desenvolvimento  
 > **Versão:** 2.0 (migração 3D — ADR-012)  
-> **Última atualização:** 13/11/2026  
+> **Última atualização:** 14/11/2026  
 > **Tipo:** Definição de produto  
 > **Público:** Desenvolvimento, game design, narrativa, arte e produção.
 

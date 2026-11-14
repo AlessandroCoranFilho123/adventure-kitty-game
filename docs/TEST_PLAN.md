@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Test Plan
 > **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Última atualização:** 10/11/2026
 > **Status:** Estratégia definida + casos em expansão
 > **Referências:** PROJECT_RULES.md, TECHNICAL_DESIGN.md, GDD.md, SCOPE.md
 
