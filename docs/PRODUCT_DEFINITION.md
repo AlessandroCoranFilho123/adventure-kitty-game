@@ -450,7 +450,7 @@ A progressão será dividida em duas categorias.
 - Aumento de vida (corações — O5).
 - Aumento de dano.
 - Melhorias permanentes.
-- **XP aumenta o nível de Neko; level-up concede pontos de habilidade** (G22), usados na árvore de habilidades (técnicas de espada, postura, movimentação, habilidades especiais — G24).
+- **XP aumenta o nível de Neko; level-up concede pontos de habilidade** (G22), usados na árvore de habilidades — **três ramificações (Espada, Postura, Movimentação), 30 habilidades (D20; spec: SKILL_TREE_DESIGN.md)**. Espada desbloqueada ao derrotar Ignis (A6); Postura/Movimentação em Ourobor.
 
 *(Não existe atributo de defesa nem progressão de postura — O5.)*
 

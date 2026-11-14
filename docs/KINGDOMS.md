@@ -24,7 +24,7 @@ Este documento define a estrutura dos dez reinos de Adventure Kitty. ~~Nenhum re
 | Reinos com dois sachês | Um: Fiordes de Skalheim (N25) |
 | Reinos sem sachê | Dois: **Kirigakure (1º)** e **Oásis de Zuleida (4º)** — Q13 (12/11/2026). Os chefes desses reinos protegem **um uma habilidade e o outro um equipamento** (qual chefe protege qual: NÃO definido — PD-09) |
 | Reinos dominados pelo terror | 2 — os **dois últimos**: Domínio de Phra-Siam (9º) e Fiordes de Skalheim (10º), sob controle do antagonista (N25) |
-| Chefes protetores | 2 chefes caninos antropomórficos (**pitbull preto** em Phra-Siam; **pinscher marrom-claro** em Skalheim), servos leais a Ryco (N27) |
+| Chefes protetores | 2 chefes caninos antropomórficos (**pitbull preto** em Phra-Siam; **pinscher marrom-claro** em Skalheim), servos leais a Ryco (N27). **A6 (12/11/2026): o chefe de Kirigakure (1º reino) é Ignis, a Chama Profanada — protege uma habilidade (da árvore de Espada), não um sachê; demais atributos OPEN** |
 | Sachê final | Ryco possui seu próprio sachê em Skalheim (10º reino) — **que também abriga o sachê do segundo chefe: dois sachês no reino final** (N25) |
 | Inspiração cultural | Referências de países e regiões reais, sem representação literal |
 

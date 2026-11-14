@@ -892,3 +892,7 @@ lore (estilo ídolos de Sekiro). Confirma M4. Por quê: portais de Sabu colidem
 com N20 (cada portal o mata). AttackData: `chip_damage_ratio` e
 `block_posture_cost_override` são propriedades **independentes** (dano à vida
 que atravessa o bloqueio ≠ consumo de postura ao bloquear).
+
+# Árvore de habilidades — resumo (D20/A6, 12/11/2026)
+
+Três ramificações (Espada/Postura/Movimentação), 30 habilidades; Espada desbloqueada ao derrotar Ignis; Postura/Movimentação em Ourobor; acesso somente em pontos de descanso (R1). **Especificação completa: `docs/SKILL_TREE_DESIGN.md`** (não duplicada aqui).
