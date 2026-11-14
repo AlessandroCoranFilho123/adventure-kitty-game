@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Items
 > **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Última atualização:** 13/11/2026
 > **Status:** Regras confirmadas + catálogo indefinido
 > **Referências:** GDD.md, GAME_BALANCE.md, TECHNICAL_DESIGN.md
 
@@ -22,7 +22,7 @@ Este documento define as regras de itens de Adventure Kitty. O catálogo de iten
 | Inventário | Sem limite fixo de slots; uma entrada por tipo de item; quantidades acumuláveis |
 | Crafting | Não existirá |
 | Consumíveis | Não fazem parte do escopo inicial |
-| Crunchies | Moeda do jogo, representada por grãos de ração |
+| Crunchies | Moeda do jogo — ícone oficial: **o peixe** (`ui_crunchies_icon.png`, D14/A3) |
 | Itens vendáveis | Definidos por item (permissão de venda nos dados do item) |
 | Identificadores | IDs estáveis independentes do nome traduzido |
 | Save/load | Inventário e quantidades devem sobreviver a salvamento |
@@ -101,7 +101,7 @@ A classificação final acompanhará os itens efetivamente criados.
 
 **Status: CONFIRMED — diretrizes**
 
-- Itens definidos como Resources data-driven, com ID estável (`item_dry_leaf`, `item_kibble`, `map_kingdom_01`).
+- Itens definidos como Resources data-driven, com ID estável (`item_dry_leaf`, `item_kibble` — **ID legado da nomenclatura antiga, mantido (A3)** —, `map_kingdom_01`).
 - Campos mínimos por item: ID, categoria, nome (localizável), descrição (localizável), empilhável (sim/não), quantidade máxima (quando aplicável), permissão de venda e preço base.
 - Dados de item não devem ser duplicados em múltiplos scripts.
 - Segurança numérica: quantidades com limites definidos e tratamento seguro de overflow.
@@ -112,7 +112,7 @@ A classificação final acompanhará os itens efetivamente criados.
 
 - Equipamentos serão comprados, encontrados ou recebidos como recompensa.
 - Equipamentos raros ou melhores devem vir principalmente por compra (podem existir exceções).
-- Podem influenciar defesa, dano, vida e outros atributos aprovados.
+- Podem influenciar dano, vida e outros atributos aprovados (sem atributo de defesa — O5).
 - **OPEN:** slots, categorias definitivas e sistema de modificadores.
 
 # 7. Regras de manutenção

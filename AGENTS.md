@@ -10,7 +10,7 @@ Instruções práticas para qualquer agente de IA trabalhando neste projeto. As 
 - **Protagonista:** Neko (gato laranja antropomórfico, espada, facing contínuo em 3D).
 - **Câmera:** third-person atrás de Neko, controle livre na exploração, lock-on nos combates (referência de experiência: Sekiro, com identidade própria).
 - **Mecânica central:** postura + parry perfeito (parry perfeito não consome a postura de Neko e reduz a do inimigo — regra preservada da migração).
-- **Estrutura:** 10 reinos, 10 sachês místicos (1 por reino), 2 reinos do terror, antagonista no último reino.
+- **Estrutura:** 10 reinos, 10 sachês místicos (N25/Q13 — Kirigakure e Zuleida sem sachê; Skalheim com dois; chefes de Kirigakure/Zuleida protegem habilidade e equipamento), 2 reinos do terror, antagonista no último reino.
 - **Estilo visual 3D:** em aberto (O26) — não presumir estilo; placeholders 3D legíveis durante o desenvolvimento.
 
 ## Hierarquia de documentos

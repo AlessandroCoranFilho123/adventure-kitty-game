@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty  
 > **Documento:** Technical Design  
 > **Versão:** 2.0 (migração 3D — ADR-012)  
-> **Última atualização:** 05/11/2026  
+> **Última atualização:** 13/11/2026  
 > **Status:** Baseline técnica proposta  
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, SCOPE.md, PROJECT_RULES.md
 
@@ -562,7 +562,7 @@ Exemplo:
 
 ```text
 weapon_iron_sword
-item_kibble
+item_kibble (**ID legado — A3/D14; chave de save e IDs mantidos por compatibilidade**)
 enemy_basic_guard
 kingdom_01_map
 ```

@@ -62,7 +62,7 @@ Cada área deve considerar:
 
 **Status: CONFIRMED — sistema (G25/G27, 07/11/2026)**
 
-Os checkpoints são **pontos de descanso** — o mesmo sistema dos pontos de fast travel:
+Os checkpoints são **pontos de descanso** — o mesmo sistema dos pontos de fast travel: **Q17/M4 (12/11/2026): hub como cena própria; reinos carregados sob demanda; fast travel é abstração de jogo sem lore (estilo ídolos de Sekiro) — sem portais de Sabu (N20).**
 - Primeira interação com **E**: desbloqueia o ponto e o integra à rede de fast travel.
 - Ao descansar: vida restaurada, **cargas do item de cura restauradas**, **progresso salvo automaticamente**.
 - **Inimigos comuns reaparecem**; inimigos especiais e chefes derrotados permanecem derrotados.

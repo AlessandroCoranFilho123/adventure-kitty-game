@@ -63,7 +63,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 ## ADR-005 — Combate baseado em componentes com resolução centralizada
 
-**Status:** PROPOSED — validação em protótipo
+**Status:** CONFIRMED — validado em protótipo e aprovado pelo criador (Q23/PR6, 12/11/2026)
 **Data:** 04/11/2026
 
 **Contexto:** Neko e inimigos compartilham interações de combate (hitbox/hurtbox, postura, parry); duplicar a lógica por entidade geraria divergência de regras (TECHNICAL_DESIGN.md 8.3).
@@ -74,7 +74,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 ## ADR-006 — Máquina de estados explícita por entidade
 
-**Status:** PROPOSED
+**Status:** CONFIRMED — aprovado pelo criador (Q23/PR7, 12/11/2026)
 **Data:** 04/11/2026
 
 **Contexto:** estados de Neko e inimigos controlam ações válidas (TECHNICAL_DESIGN.md 7).
@@ -85,7 +85,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 ## ADR-007 — Harness de testes nativo
 
-**Status:** PROPOSED
+**Status:** CONFIRMED — aprovado pelo criador (Q23/PR8, 12/11/2026)
 **Data:** 04/11/2026
 
 **Contexto:** orçamento zero e regra contra dependências não avaliadas (PROJECT_RULES.md 10).
@@ -107,7 +107,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 ## ADR-009 — Sem autoloads no protótipo
 
-**Status:** PROPOSED — revisada em 04/11/2026
+**Status:** CONFIRMED — aprovado pelo criador (Q23/PR9, 12/11/2026); mantida a nota: só o SaveManager é autoload
 **Data:** 04/11/2026
 
 **Contexto:** TECHNICAL_DESIGN.md 11 recomenda moderação com autoloads.

@@ -4,7 +4,7 @@
 > **Projeto:** Adventure Kitty  
 > **Status:** Em desenvolvimento  
 > **Versão:** 2.0 (migração 3D — ADR-012)  
-> **Última atualização:** 05/11/2026  
+> **Última atualização:** 13/11/2026  
 > **Tipo:** Definição de produto  
 > **Público:** Desenvolvimento, game design, narrativa, arte e produção.
 
@@ -541,7 +541,7 @@ As condições específicas de desbloqueio dos pontos de viagem ainda precisam s
 
 A cura utiliza um **item principal com cargas limitadas** (referência funcional: cabaça de Sekiro): utilizações limitadas; cargas restauradas nos pontos de descanso; uso em combate com animação e vulnerabilidade.
 
-**OPEN:** nome, aparência, quantidade de cargas e vida restaurada.
+**CONFIRMED — Q5/G18 (12/11/2026): nome oficial = **Pílula Curativa** (ícone: pílula — asset a produzir); **4 cargas fixas**; cada cura **~40% da vida máxima**; obtida no reino 1 via Sabu. Demais atributos (aparência/efeitos visuais): OPEN.
 
 ---
 
@@ -819,17 +819,17 @@ As seguintes questões permanecem abertas e não devem ser tratadas como funcion
 | Decisão | Status | Prioridade |
 |---|---|---|
 | Sistema de cura | CONFIRMED — cargas limitadas (G18); detalhes OPEN | Alta |
-| Direção visual 3D definitiva (estilo/pipeline) | OPEN | Alta |
+| Direção visual 3D definitiva (estilo/pipeline) | CONFIRMED — G31/Q20 | Alta |
 | Parâmetros finais da câmera (distância, FOV) | OPEN | Alta |
-| Mecânicas de traversal 3D (pulo/escalada/natação) | OPEN | Alta |
-| Mapeamento definitivo de controles (incl. câmera e lock-on) | OPEN | Alta |
-| Resolução de referência e modo de janela | OPEN | Média |
-| Identidade do antagonista | OPEN | Média |
+| Mecânicas de traversal 3D (pulo/escalada/natação) | CONFIRMED — G32 (movimentos básicos) | Alta |
+| Mapeamento definitivo de controles (incl. câmera e lock-on) | CONFIRMED — G29/D6 | Alta |
+| Resolução de referência e modo de janela | CONFIRMED — D7 (nativa, BG_SKY/expand) | Média |
+| Identidade do antagonista | CONFIRMED — Ryco (N10/N21) | Média |
 | História detalhada dos dez reinos | OPEN | Média |
 | Identidade dos outros nove anciões | OPEN | Média |
 | Distribuição narrativa detalhada dos sachês | OPEN | Alta |
 | Identidade dos dois chefes que protegem sachês | OPEN | Média |
-| Momento da revelação de Sabu | OPEN | Média |
+| Momento da revelação de Sabu | CONFIRMED — N28 (fim do arco de Ourobor) + Q16 | Média |
 | Valores de vida (corações) e dano base | CONFIRMED (O5) — ver GAME_BALANCE.md 7 |
 | Dano residual em bloqueios imperfeitos | OPEN | Alta |
 | Regras de recuperação de postura | OPEN | Alta |
