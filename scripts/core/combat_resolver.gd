@@ -65,8 +65,9 @@ static func apply_outcome(defender: Node, attacker: Node, attack: AttackData, ou
 			defender.posture.add_damage(CombatDefaults.PARRY_POSTURE_COST)
 			result["posture_damage_dealt"] = CombatDefaults.PARRY_POSTURE_COST
 		Outcome.BLOCK:
-			# Q2/Q3: custo fixo 6 (O5), com override por ataque (pesados
-			# 12–18); dano residual 0% global, com ratio opcional por ataque.
+			# Q2/Q3: custo padrão (O5 fixava 6; Parte E — caso 11 do gate —
+			# rebaixou o padrão provisório para 4), com override por ataque
+			# (pesados 12–18); dano residual 0% global, ratio opcional.
 			var block_cost := CombatDefaults.BLOCK_POSTURE_COST
 			if attack.block_posture_cost_override > 0.0:
 				block_cost = attack.block_posture_cost_override
