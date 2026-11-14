@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty  
 > **Documento:** Project Scope  
 > **Versão:** 1.1  
-> **Última atualização:** 09/11/2026  
+> **Última atualização:** 13/11/2026  
 > **Status:** Em desenvolvimento  
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, ROADMAP.md
 
@@ -543,7 +543,7 @@ Toda nova funcionalidade deverá ser avaliada considerando:
 | Esquiva/dash (Shift) | Implementada no protótipo (G19) |
 | Item de cura com cargas | P0 — sistema confirmado (G18) |
 | Pontos de descanso e fast travel | P0 — sistema confirmado (G25–G27) |
-| XP, níveis e árvore de habilidades | P0 — sistema confirmado (G22/G24); detalhes OPEN |
+| XP, níveis e árvore de habilidades | P0 — sistema confirmado (G22/G24); **D20: três ramificações, 30 habilidades; A6: Espada via Ignis (1º reino)**; spec em SKILL_TREE_DESIGN.md; efeitos/custos finais e lojas aguardam o criador |
 | Traversal (pulo/escalada/natação) | P1 — confirmado (G32), não implementado |
 | Machado | P3 |
 | New Game Plus | P3 |

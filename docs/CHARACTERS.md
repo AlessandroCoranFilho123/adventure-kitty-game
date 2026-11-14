@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Characters
 > **Versão:** 1.2 (canon N9–N24: mundo, mitologia das posições, final oficial, nove futuros sábios)
-> **Última atualização:** 06/11/2026
+> **Última atualização:** 13/11/2026
 > **Status:** Fichas de personagens
 > **Referências:** NARRATIVE.md, PRODUCT_DEFINITION.md, ART_BIBLE.md
 
@@ -191,7 +191,7 @@ Propostas concretas para essas dimensões devem ser apresentadas ao criador ante
 - No arco final, reúnem-se com Neko e ajudam a reunir os dez sachês.
 - Após a morte de Sabu, são escolhidos pelo destino para ocupar as nove posições restantes, ao lado de Neko (NARRATIVE.md 3.8).
 
-Exemplos ilustrativos mencionados pelo autor (sem atribuir a personagens ou reinos específicos): um excepcionalmente habilidoso com arco; um especialista em combate com espada que ensina Neko a aprimorar suas técnicas — este último é o personagem do **segundo reino visitado, As Terras de Ourobor (Austrália)**, que desbloqueia a árvore de habilidades (GDD.md 8.4).
+Exemplos ilustrativos mencionados pelo autor (sem atribuir a personagens ou reinos específicos): um excepcionalmente habilidoso com arco; um especialista em combate com espada que ensina Neko a aprimorar suas técnicas — este último é o personagem do **segundo reino visitado, As Terras de Ourobor (Austrália)**. **A6 (12/11/2026): o evento narrativo permanece; o desbloqueio da árvore de Espada ocorre ao derrotar Ignis em Kirigakure (1º reino); Postura/Movimentação desbloqueadas em Ourobor** (GDD.md 8.4 / SKILL_TREE_DESIGN.md).
 
 **OPEN:** nomes, espécies, profissões, aparências, habilidades e histórias individuais; qual personagem ocupará qual posição.
 
