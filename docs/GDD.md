@@ -672,21 +672,21 @@ Experiência (XP):
 
 - Todos os monstros concedem experiência ao morrer.
 - A experiência é contabilizada diretamente no jogador no momento da morte do monstro — **não existe item físico de experiência, orbe ou objeto que precise ser coletado**.
-- A quantidade recebida é indicada por um número que aparece acima do monstro derrotado (exemplo visual: `+500 EXP`).
+- A quantidade recebida é indicada por um número que aparece acima do monstro derrotado (referência atual: `+10 EXP` — Q8, 12/11/2026).
 - A experiência é acumulada desde o início do jogo, **mesmo quando a árvore de habilidades ainda está bloqueada**.
 
 Árvore de habilidades:
 
 - O jogo terá uma árvore de habilidades, que começa **bloqueada**.
 - Durante o **segundo reino visitado — As Terras de Ourobor (Austrália)** —, Neko conhece um personagem importante — que posteriormente será um dos novos sábios (CHARACTERS.md 5.1) — muito habilidoso no combate com espada.
-- Esse personagem ensina Neko a aprimorar suas técnicas de combate com espada; esse acontecimento **desbloqueia a árvore de habilidades**.
+- Esse personagem ensina Neko a aprimorar suas técnicas de combate com espada. **A6 (12/11/2026): o desbloqueio da árvore de Espada ocorre ao derrotar Ignis, chefe de Kirigakure (1º reino), com E01 concedida de graça; Postura e Movimentação desbloqueadas em Ourobor.** O evento do espadachim em Ourobor permanece como narrativa (N23/N24).
 - Neko já terá acumulado experiência desde o começo do jogo, mesmo antes do desbloqueio.
 
 A decisão de não criar objetos físicos de XP também considera simplicidade de implementação e otimização (N24).
 
-**Confirmado (G22/G23/G24):** fontes de XP — inimigos, chefes, desafios e exploração/segredos; o XP **aumenta o nível de Neko** e o level-up concede **pontos de habilidade**; a árvore é dividida em **Técnicas de espada, Postura, Movimentação e Habilidades especiais**; **todas as habilidades podem ser desbloqueadas em uma única campanha, sem redefinição**; habilidades aumentam dano/eficiência, desbloqueiam técnicas/movimentos e concedem passivas.
+**Confirmado (G22/G23/G24):** fontes de XP — inimigos, chefes, desafios e exploração/segredos; o XP **aumenta o nível de Neko** e o level-up concede **pontos de habilidade**; a árvore tem **três ramificações** — Espada, Postura (postura e defesa) e Movimentação — com 10 habilidades cada, 30 no total (D20; spec: SKILL_TREE_DESIGN.md); **todas as habilidades podem ser desbloqueadas em uma única campanha, sem redefinição**; habilidades aumentam dano/eficiência, desbloqueiam técnicas/movimentos e concedem passivas.
 
-**OPEN:** quantidade de XP necessária para habilidades, fórmula de XP, níveis do jogador, quantidade de habilidades, categorias ou ramificações da árvore, custo de cada habilidade, interface da árvore, limite de nível, se o XP é utilizado exclusivamente na árvore, tipos de habilidades (passivas, ativas ou especiais).
+**OPEN:** quantidade de XP necessária para habilidades, fórmula de XP, níveis do jogador, custo por habilidade (1–3 — R1), limite de nível (derivado de Q8 = 54, a confirmar), se o XP é utilizado exclusivamente na árvore, tipos de habilidades (passivas, ativas ou especiais). **Definido (D20): 3 ramificações, 30 habilidades — spec em SKILL_TREE_DESIGN.md. Interface (R1): acesso só em pontos de descanso; ref. Sekiro (PD-02-style approval).**
 
 ---
 

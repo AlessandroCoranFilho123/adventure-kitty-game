@@ -236,6 +236,8 @@ padronização).
 
 Construir uma pequena experiência que represente a qualidade pretendida para o jogo completo.
 
+**Ordem de produção (criador, 12/11/2026 — D.4):** a **primeira área a produzir é Kirigakure** (tutorial; Pílula Curativa via Sabu — Q5; casa de Sabu; arena temática já reformulada). **Bloqueios válidos para iniciar a Vertical Slice:** ~~PD-09~~ resolvido (A6); ~~playtest dos 3 casos do gate~~ executado (R2 — 1 aprovado, 2 reprovados → ajustes na Parte E; gate condicional até novo teste); **PR19 (ferramenta de modelagem 3D) ainda BLOQUEIA** — não resolver por conta própria.
+
 ## Conteúdo
 
 - Neko.
