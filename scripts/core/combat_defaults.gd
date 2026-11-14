@@ -14,10 +14,13 @@ const PLAYER_MAX_POSTURE: float = 60.0
 const PLAYER_POSTURE_RECOVERY_RATE: float = 25.0
 const POSTURE_RECOVERY_DELAY: float = 0.8
 
-## Custos defensivos confirmados (O5): parry imperfeito e bloqueio mantido
-## consomem 6 de postura cada — custo fixo, independente do ataque.
-const PARRY_POSTURE_COST: float = 6.0
-const BLOCK_POSTURE_COST: float = 6.0
+## Custos defensivos (O5): custo fixo por ataque, independente do ataque.
+## Parte E (caso 11 do gate — "postura desce rápido"): os 6 originais de
+## O5 rebaixados para parry imperfeito 3 / bloqueio 4 — gradiente
+## parry perfeito (0) < parry imperfeito < bloqueio. PROVISÓRIO até o
+## re-playtest do gate (R2).
+const PARRY_POSTURE_COST: float = 3.0
+const BLOCK_POSTURE_COST: float = 4.0
 
 ## Ataque básico de Neko (fases: startup → active → recovery)
 ## Dano da espada inicial confirmado: 10 (O5).

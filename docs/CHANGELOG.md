@@ -6,6 +6,16 @@
 
 ---
 
+## 2026-11-14
+
+### Combate — Parte E (GRUPO 5, PROMPT v2; D22)
+
+- **Caso 6 do COMBAT_GATE (parry imperfeito difícil):** a janela de parry agora cumpre sua duração completa (0,30 s) mesmo com o botão solto no meio — um toque segue defendendo até o fim da janela; antes, soltar encerrava a defesa e o golpe seguinte era dano total. Regra de resolução do `CombatResolver` intacta; D3/Q1 (cooldown de 0,5 s) preservados (`player_3d.gd`).
+- **Caso 11 (postura desce rápido):** custos defensivos padrão rebaixados de 6/6 (O5/Q3) para **parry imperfeito 3 / bloqueio 4** (`combat_defaults.gd`); mecanismo de custo fixo + override por `AttackData` preservado. Valores PROVISÓRIOS até o re-playtest do gate (gate segue PASS CONDICIONAL).
+- Novo instrumento de medição `tests/measure_defense_sweep.gd`: varredura do desfecho de cada instante de golpe (segurando × soltando) contra o `CombatResolver` real — registrou a defesa de ~0,05 s do toque antes da correção e os 0,30 s completos depois.
+- Hardening do passo de lock-on do `smoke_proto3d` (falha preexistente, mesma classe da correção do live_validation em 30a0027): Neko é posicionado entre os dois inimigos vivos mais próximos antes de adquirir, garantindo 2 candidatos no raio — da posição de origem só o EnemyA ficava dentro dos 11 m e a troca não tinha par.
+- Documentação: D22 (DECISIONS.md), nota de divergência provisória no canon O5/Q3 e revisão da Parte E (GAME_BALANCE.md §4/§7), regra do alerta vermelho (ENEMIES.md §5 e BOSSES.md §5 — caso 4 aprovado), apontamento de execução no R2.
+
 ## 2026-11-05
 
 ### Protótipo — atualização 2 (tutorial e controles)

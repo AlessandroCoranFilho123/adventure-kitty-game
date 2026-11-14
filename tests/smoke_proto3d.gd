@@ -62,7 +62,18 @@ func _run() -> void:
 		return
 	print("2. Câmera OK: segue o player a %.2f m, olhando para ele" % cam_to_player.length())
 
-	# 3. Lock-on: adquirir o mais próximo, trocar e soltar.
+	# 3. Lock-on: adquirir o mais próximo, trocar e soltar. Posiciona Neko
+	# entre os dois inimigos vivos mais próximos para garantir 2 candidatos
+	# no raio do lock-on (mesmo hardening do live_validation — da posição
+	# de origem só o EnemyA fica dentro dos 11 m e a troca não tem par).
+	var living: Array[Node3D] = []
+	for node in enemies:
+		var e := node as Enemy3D
+		if e != null and e.is_lockable():
+			living.append(e)
+	if living.size() >= 2:
+		player.global_position = (living[0].global_position + living[1].global_position) / 2.0 \
+				+ Vector3(0, 0.4, 3)
 	player.lock_on.acquire()
 	if not player.lock_on.has_target():
 		_fail("lock-on não adquiriu alvo")
