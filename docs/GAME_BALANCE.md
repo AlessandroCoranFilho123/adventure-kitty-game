@@ -96,9 +96,9 @@ Os valores abaixo existem apenas para tornar o protótipo jogável e testável. 
 | Dano do ataque básico | 10 | Espada — **confirmado (O5)** |
 | Dano de postura do ataque | 10 | PROPOSTO — aplica-se à postura de **inimigos** (D1: golpes diretos em Neko não geram postura; AK-001: regra ainda não implementada) |
 | Dano do ataque inimigo | 4 meios-corações (2 corações) | PROPOSTO — O5 não define dano dos ataques inimigos |
-| Dano de postura do ataque inimigo | 15 | **Sem efeito** em Neko: golpe direto não gera postura (D1) e bloqueio consome 6 fixo (O5/D2); valor **removido do código** (10/11/2026 — o ataque inimigo carrega posture_damage 0), mantido aqui apenas como referência histórica |
-| Bloqueio | Zera dano de vida; transfere pressão de postura | |
-| Parry (janela normal) | 0,30 s | Ampliado após playtest 04/11/2026 |
+| Dano de postura do ataque inimigo | 15 | **Sem efeito** em Neko: golpe direto não gera postura (D1) e bloqueio consome custo fixo (O5/D2; padrão provisório 4 — Parte E); valor **removido do código** (10/11/2026 — o ataque inimigo carrega posture_damage 0), mantido aqui apenas como referência histórica |
+| Bloqueio | Zera dano de vida; transfere pressão de postura; **custo 4 de postura por golpe** | Era 6 (O5) — rebaixado na Parte E (caso 11 do gate, R2/D22) |
+| Parry (janela normal) | 0,30 s; **custo 3 de postura por golpe**; a janela cumpre a duração completa mesmo com o botão solto | Ampliado após playtest 04/11/2026; custo era 6 (O5) e a soltura encerrava a defesa — ajustes da Parte E (casos 6/11 do gate, R2/D22) |
 | Parry perfeito (janela) | 0,15 s iniciais da janela de parry | Ampliado após playtest; postura de Neko intacta; dano de postura ao inimigo |
 | Cooldown da janela de parry | 0,5 s **do início da tentativa** | Q1 — **complementa D3** (não substitui): soltar antes do fim da janela não reinicia; nova tentativa exige soltar e reapertar. Valor atual de referência (adotado 12/11/2026) |
 | — | **PD-07 (critérios para o valor final):** (a) taxa de parries perfeitos por encontro com e sem cooldown; (b) percepção de punição do spam; (c) legibilidade do bloqueio normal durante o cooldown |
@@ -108,6 +108,8 @@ Os valores abaixo existem apenas para tornar o protótipo jogável e testável. 
 | Recuperação de postura | Após 0,8 s sem dano de postura | Ajustado após playtest |
 
 **Revisão 04/11/2026 (playtest do criador):** janelas de parry ampliadas (0,30/0,15), windup do inimigo mais longo e antecipável (2 fases de animação + indicador "!" + direção travada nos primeiros 40%), quebra de postura mais longa e punitiva (dano ×1,5 durante stagger; reset do inimigo para 35%), recuperação de postura mais rápida (0,8 s). Todos os valores seguem PROPOSED até nova rodada de playtest.
+
+**Revisão 14/11/2026 (Parte E — casos 6 e 11 do COMBAT_GATE reprovados no playtest, R2/D22):** (1) a janela de parry sobrevive à soltura do botão — um toque defende os 0,30 s completos (antes, soltar encerrava a defesa e o golpe seguinte era dano total; medido em `tests/measure_defense_sweep.gd`); (2) custos defensivos padrão rebaixados: parry imperfeito 6→3, bloqueio 6→4 (canon O5/Q3 de 6/6 registrado em §7 com nota de divergência). Valores PROVISÓRIOS até o re-playtest do gate (gate segue PASS CONDICIONAL).
 
 Esses valores devem ser ajustados por playtest. O objetivo do protótipo é validar a sensação do combate, não o balanceamento final.
 
@@ -139,13 +141,15 @@ Esses valores devem ser ajustados por playtest. O objetivo do protótipo é vali
 | Vida máxima de Neko | 20 corações (40 meios-corações) |
 | Melhorias de vida | Itens de +1 coração completo, de minibosses (reinos 1–5: dois por reino; reinos 6–10: um por reino) |
 | Postura máxima de Neko | 60, fixa durante todo o jogo |
-| Parry imperfeito | Consome 6 de postura |
-| Bloqueio mantido | Consome 6 de postura |
+| Parry imperfeito | Consome 6 de postura *(canon O5 — ajuste provisório da Parte E no protótipo: 3; ver nota)* |
+| Bloqueio mantido | Consome 6 de postura *(canon O5 — ajuste provisório da Parte E no protótipo: 4; ver nota)* |
 | Parry perfeito | Sem custo de postura e sem dano de vida |
 | Dano da espada inicial | 10 |
 | HP de inimigos fracos iniciais | 30 |
 
 **Alinhamento (06/11/2026):** o protótipo 3D foi alinhado aos valores confirmados — corações (10 meios iniciais/40 máximos, HUD em corações), postura 60 fixa, parry imperfeito e bloqueio 6, espada 10, inimigo fraco 30 HP, XP direto (+500 EXP flutuante, valor PROPOSTO). Permanecem provisórios: postura do inimigo (80), dano do ataque inimigo (4 meios — PROPOSTO), dano de postura do parry perfeito (20) e fórmulas de XP (O32).
+
+**Divergência provisória da Parte E (14/11/2026 — R2/D22):** o playtest do COMBAT_GATE reprovou o caso 11 ("postura desce rápido"); os custos do protótipo foram rebaixados para **3 (parry imperfeito) e 4 (bloqueio)** como ajuste PROVISÓRIO pendente do re-playtest do gate. O mecanismo de O5/Q3 (custo fixo por ataque, independente do ataque, com override em `AttackData`) permanece. Os valores de 6/6 acima seguem como canon O5; a reavaliação dos números finais acontece no novo playtest com o criador.
 
 **Dano residual em bloqueios imperfeitos: OPEN** — o autor não definiu porcentagem; nenhuma recomendação técnica deve ser registrada como canon (qualquer proposta futura será `PROPOSED`, considerando balanceamento de inimigos, dano dos ataques e frequência de bloqueios).
 

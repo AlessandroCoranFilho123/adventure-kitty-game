@@ -260,12 +260,12 @@ func _process_parry_window() -> void:
 	velocity.x = 0.0
 	velocity.z = 0.0
 	_parry_window_elapsed += get_physics_process_delta_time()
-	if not Input.is_action_pressed("block"):
-		# Q1: o cooldown já corre desde o início da tentativa — soltar
-		# antes de a janela acabar não o reinicia.
-		_set_state(State.IDLE)
-	elif _parry_window_elapsed >= CombatDefaults.PARRY_WINDOW:
-		_set_state(State.BLOCKING)
+	if _parry_window_elapsed >= CombatDefaults.PARRY_WINDOW:
+		# Parte E (caso 6 do gate): a janela cumpre sua duração completa
+		# mesmo que o botão seja solto no meio — um toque segue defendendo
+		# até o fim da janela em vez de expor Neko ao golpe. Q1 segue
+		# valendo: o cooldown já corre desde o início da tentativa.
+		_set_state(State.BLOCKING if Input.is_action_pressed("block") else State.IDLE)
 
 
 func _process_blocking() -> void:
