@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty  
 > **Documento:** Game Design Document  
 > **Versão:** 2.0 (migração 3D — ADR-012)  
-> **Última atualização:** 13/11/2026  
+> **Última atualização:** 14/11/2026  
 > **Status:** Em desenvolvimento  
 > **Gênero:** Action-adventure  
 > **Engine de referência:** Godot 4.7.2 Stable  

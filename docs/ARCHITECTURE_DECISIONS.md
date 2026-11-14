@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Architecture Decisions
 > **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Última atualização:** 14/11/2026
 > **Status:** Registro vivo
 > **Referências:** TECHNICAL_DESIGN.md, PROJECT_RULES.md, decisions/DECISIONS.md
 

@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Accessibility
 > **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Última atualização:** 13/11/2026
 > **Status:** Requisitos confirmados + implementação gradual
 > **Referências:** GDD.md, UI_UX.md, GAME_BALANCE.md
 

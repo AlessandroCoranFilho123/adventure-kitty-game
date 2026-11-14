@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Game Balance
 > **Versão:** 1.1
-> **Última atualização:** 09/11/2026
+> **Última atualização:** 14/11/2026
 > **Status:** Restrições confirmadas + valores indefinidos
 > **Referências:** GDD.md, SCOPE.md, ENEMIES.md, BOSSES.md, DECISIONS.md (D1–D13)
 

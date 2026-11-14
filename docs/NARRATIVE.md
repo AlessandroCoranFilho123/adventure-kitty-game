@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Narrative Design
 > **Versão:** 1.1 (final oficial, ciclo dos sábios, transferência dos sachês, nove futuros sábios — N16–N24)
-> **Última atualização:** 13/11/2026
+> **Última atualização:** 14/11/2026
 > **Status:** Narrativa estabelecida + questões em aberto
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, decisions/DECISIONS.md
 

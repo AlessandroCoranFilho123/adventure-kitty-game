@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Characters
 > **Versão:** 1.2 (canon N9–N24: mundo, mitologia das posições, final oficial, nove futuros sábios)
-> **Última atualização:** 13/11/2026
+> **Última atualização:** 14/11/2026
 > **Status:** Fichas de personagens
 > **Referências:** NARRATIVE.md, PRODUCT_DEFINITION.md, ART_BIBLE.md
 

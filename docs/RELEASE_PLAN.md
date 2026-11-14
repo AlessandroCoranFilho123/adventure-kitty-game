@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Release Plan
 > **Versão:** 1.0
-> **Última atualização:** 04/11/2026
+> **Última atualização:** 13/11/2026
 > **Status:** Planejamento inicial — **SUPERSEDED por D15 (10/11/2026): escopo alterado para uso pessoal, sem comercialização; este documento permanece como histórico.**
 > **Referências:** PRODUCT_DEFINITION.md, SCOPE.md, ROADMAP.md, ASSET_REGISTRY.md, THIRD_PARTY_LICENSES.md
 
