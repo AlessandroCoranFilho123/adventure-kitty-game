@@ -84,6 +84,7 @@ Todo chefe deve definir:
 - Parry perfeito contra chefes segue a regra confirmada: sem consumo de postura de Neko; dano de postura ao chefe.
 - Quebra de postura de chefe não pode permitir derrota por sequência única injusta (regras específicas de chefe a definir).
 - Ataques não bloqueáveis e não parryáveis, quando existirem, devem ser telegraphados de forma inequívoca.
+- **Alerta vermelho (R2 — caso 4 do COMBAT_GATE, 12/11/2026):** reservado aos **ataques fortes de chefes/minibosses**; ataques de inimigos comuns não o usam e não há som por ataque (regra espelhada em ENEMIES §5).
 
 # 6. Portão de produção
 
