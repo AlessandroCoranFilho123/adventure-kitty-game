@@ -78,6 +78,7 @@ Regras:
 - Todo ataque deve apresentar preparação legível (animação de windup, efeito visual, sinal sonoro ou combinação).
 - Ataques não bloqueáveis devem ser distinguíveis visualmente dos bloqueáveis.
 - O tempo de windup deve permitir reação coerente com a dificuldade e velocidade do ataque.
+- **Alerta vermelho (R2 — caso 4 do COMBAT_GATE, 12/11/2026):** reservado a **ataques fortes de chefes/minibosses**. Ataques de inimigos comuns **não** usam alerta especial e **não há som por ataque** — o telegraph atual do protótipo (windup em 2 fases + "!") permanece inalterado.
 
 # 6. Interação com o combate de Neko
 
