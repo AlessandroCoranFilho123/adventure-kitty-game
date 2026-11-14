@@ -3,8 +3,8 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Audio Bible
 > **Versão:** 1.0
-> **Última atualização:** 04/11/2026
-> **Status:** Requisitos confirmados + direção musical em aberto
+> **Última atualização:** 13/11/2026
+> **Status:** Requisitos confirmados + direção musical CONFIRMED (G33) + pipeline Q21/Q22
 > **Referências:** GDD.md, TECHNICAL_DESIGN.md, ASSET_REGISTRY.md
 
 ---
@@ -41,7 +41,7 @@ Este documento define a direção sonora de Adventure Kitty. A identidade musica
 
 # 4. Em aberto
 
-**Status: OPEN**
+**Status: CONFIRMED (G33, 07/11/2026) — orquestral + acústica + elementos culturais dos reinos; trilha dinâmica; composição própria pelo criador (Q21), com cadeia gratuita: DAW + bibliotecas orquestrais gratuitas (licença comercial verificada — verificação dos termos oficiais dos candidatos pendente: BBCSO Discover/Spitfire LABS/VSCO CE; DAWs candidatas: Cakewalk/LMMS)
 
 - Direção musical (instrumentação, gêneros, referências sonoras).
 - Método de produção (composição própria, ferramentas, contratação).
@@ -72,7 +72,7 @@ O protótipo técnico utiliza efeitos sonoros sintéticos gerados programaticame
 **Status: PROPOSED — todas gratuitas**
 
 - Audacity: edição e conversão de áudio.
-- FamiStudio: trilhas em estilo chiptune, caso a direção musical siga por esse caminho.
+- ~~FamiStudio: trilhas em estilo chiptune~~ (incompatível com a direção G33 — orquestral; registrado como histórico)
 - Ferramentas nativas da Godot para buses e mixagem.
 
 # 8. Regras de manutenção

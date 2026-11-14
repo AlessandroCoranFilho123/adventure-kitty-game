@@ -357,7 +357,7 @@ Cada reino deverá ter sua própria documentação e incluir, conforme seu papel
 - Missões.
 - Estruturas importantes.
 - Conexões com a narrativa.
-- Um sachê místico.
+- Sachês conforme N25/Q13/R6 — Kirigakure (1º) e Zuleida (4º) sem sachê; Skalheim com dois; os demais reinos com um, protegido pelo chefe.
 
 Não é necessário que todos os reinos tenham exatamente a mesma quantidade de conteúdo.
 
