@@ -83,7 +83,7 @@ Não haverá:
 - Sistemas de monetização baseados em gacha.
 - ~~Conteúdo obrigatório vendido separadamente.~~ (A4/D15 — sem venda)
 
-O preço inicial desejado é aproximadamente R$ 10,00, mas esse valor ainda não está definido oficialmente.
+~~O preço inicial desejado é aproximadamente R$ 10,00, mas esse valor ainda não está definido oficialmente.~~ **[SUPERSEDED POR D15/A4 (10–12/11/2026): sem venda — o jogo é de uso pessoal do criador.]**
 
 ~~A estratégia de publicação... taxa de publicação da Steam.~~ **Superseded por D15 (10/11/2026): sem publicação — o jogo é de uso pessoal.**
 

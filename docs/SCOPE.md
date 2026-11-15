@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty  
 > **Documento:** Project Scope  
-> **Versão:** 1.1  
-> **Última atualização:** 14/11/2026  
+> **Versão:** 1.2  
+> **Última atualização:** 15/11/2026  
 > **Status:** Em desenvolvimento  
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, ROADMAP.md
 
@@ -636,12 +636,12 @@ Adventure Kitty estará pronto para lançamento quando:
 - Interface estiver funcional.
 - Licenças de recursos externos estiverem verificadas.
 
-## Comercial — ~~SUPERSEDED por D15/A4 (12/11/2026): sem comercialização; conteúdo abaixo é histórico.~~ Critério de versão final (R3): campanha principal completa e jogável (modo história, chefes obrigatórios, diálogos completos) — opcionais não obrigatórios.
-- Página de distribuição preparada.
-- Materiais promocionais disponíveis.
-- Preço definido.
-- Classificação indicativa avaliada.
-- Licenças e avisos necessários incluídos.
+## Comercial — **SUPERSEDED POR D15/A4 (12/11/2026): sem comercialização.** Critério de versão final (R3): campanha principal completa e jogável (modo história, chefes obrigatórios, diálogos completos) — opcionais não obrigatórios.
+- ~~Página de distribuição preparada.~~ (D15 — sem distribuição)
+- ~~Materiais promocionais disponíveis.~~ (D15)
+- ~~Preço definido.~~ (D15 — sem venda)
+- ~~Classificação indicativa avaliada.~~ (D15)
+- Licenças e avisos necessários incluídos. *(permanece como item de qualidade — R4/Q21: proveniência registrada mesmo em uso pessoal)*
 - Build final validada.
 
 # 13. Relação com outros documentos

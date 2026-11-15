@@ -1,8 +1,8 @@
 # Adventure Kitty — Melhorias Futuras do Site Oficial
 
 > **Documento:** backlog permanente de oportunidades de melhoria para o site oficial do jogo
-> **Versão:** 1.0
-> **Última atualização:** 11/11/2026
+> **Versão:** 1.1
+> **Última atualização:** 15/11/2026
 > **Status:** backlog de ideias — nada aqui é requisito implementado nem decisão confirmada
 
 ## Regras deste backlog
@@ -16,10 +16,10 @@
    sobre cada melhoria fica no item.
 5. Este backlog NÃO se mistura com o backlog de desenvolvimento do jogo
    (ROADMAP.md) nem vira requisito sem decisão do criador.
-6. O site oficial ainda não existe — tudo aqui é futuro, relativo ao site que
-   virá a ser criado. Escopo de distribuição: uso pessoal (D15) — **a existência e o propósito do
-   site seguem em aberto (WS-000), sem presumir que será mantido ou removido;**
-   nota reforçada por B8 (12/11/2026).
+6. A existência e o propósito do site oficial seguem em aberto (WS-000) — tudo aqui é
+   futuro, relativo a um site que venha a existir; nada é requisito implementado nem decisão
+   confirmada. Escopo de distribuição: uso pessoal (D15) — **sem presumir que o site será
+   mantido, removido ou criado;** nota reforçada por B8 (12/11/2026).
 
 ## Backlog
 
@@ -89,7 +89,7 @@
 
 ### WS-013 · Corrigir requisitos públicos (Q19 — prioritário quando o site existir)
 - **Status:** Aguardando análise · **Prioridade:** importante · **Complexidade:** baixa
-- **Oportunidade:** o site anunciava Intel HD 4000 e Windows 7 — incompatível com o jogo 3D e o ADR-011 (Win10 22H2+). Publicar: requisitos **definidos** (Win10 22H2+), **estimados** (GPU compatível com GL 3.3) e **testados** (vazio até validação real). Diferenciar as três categorias.
+- **Oportunidade:** segundo o registro anterior, o site anunciava Intel HD 4000 e Windows 7 — incompatível com o jogo 3D e o ADR-011 (Win10 22H2+); existência/estado atual do site: WS-000. Se vier a existir, publicar: requisitos **definidos** (Win10 22H2+), **estimados** (GPU compatível com GL 3.3) e **testados** (vazio até validação real). Diferenciar as três categorias.
 - **Origem:** Q19/GLM, 12/11/2026. **Nota B8: a correção só se aplica se o site vier a existir (uso pessoal, D15).**
 
 ### WS-011 · Compatibilidade entre navegadores

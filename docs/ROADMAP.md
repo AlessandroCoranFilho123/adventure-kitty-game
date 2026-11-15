@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty  
 > **Documento:** Development Roadmap  
-> **Versão:** 2.0 (migração 3D — ADR-012)  
-> **Última atualização:** 14/11/2026  
+> **Versão:** 2.1 (migração 3D — ADR-012)  
+> **Última atualização:** 15/11/2026  
 > **Status:** Planejamento  
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, SCOPE.md, PROJECT_RULES.md
 
@@ -511,12 +511,12 @@ A build deve estar pronta para distribuição, sem problemas críticos conhecido
 
 ## Tarefas
 
-- Publicar a build.
-- Disponibilizar os materiais de apresentação.
+- ~~Publicar a build.~~ (superseded por D15/A4 — uso pessoal)
+- ~~Disponibilizar os materiais de apresentação.~~ (superseded por D15/A4)
 - Verificar instalação.
 - Verificar execução.
-- Monitorar problemas reportados.
-- Preparar processo de correção.
+- ~~Monitorar problemas reportados.~~ (sem distribuição — D15; validação na máquina do criador, R8)
+- Preparar processo de correção *(correções para uso pessoal — D15)*.
 
 A distribuição será inicialmente direcionada ao Windows.
 
