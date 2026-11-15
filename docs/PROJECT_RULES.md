@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty  
 > **Documento:** Project Rules  
-> **Versão:** 1.0  
-> **Última atualização:** 04/11/2026  
+> **Versão:** 1.1  
+> **Última atualização:** 15/11/2026  
 > **Status:** Regras de desenvolvimento
 
 ---
@@ -27,13 +27,16 @@ As regras deste documento são obrigatórias, salvo autorização explícita do 
 Em caso de divergência entre documentos, utilizar a seguinte ordem:
 
 1. Decisões explícitas e recentes do responsável pelo projeto.
-2. `PRODUCT_DEFINITION.md`.
-3. `SCOPE.md`.
-4. `GDD.md`.
-5. `PROJECT_RULES.md`.
-6. `TECHNICAL_DESIGN.md`.
-7. Documentos específicos de sistemas e conteúdos.
-8. Implementação atual do código.
+2. `docs/decisions/DECISIONS.md`.
+3. `PRODUCT_DEFINITION.md`.
+4. `SCOPE.md`.
+5. `GDD.md`.
+6. `PROJECT_RULES.md`.
+7. `TECHNICAL_DESIGN.md`.
+8. Documentos específicos de sistemas e conteúdos.
+9. Implementação atual do código.
+
+Uma decisão só é considerada propagada quando todos os documentos que a mencionam foram atualizados ou receberam banner `SUPERSEDED POR <ID>`.
 
 A implementação existente não é automaticamente considerada correta apenas porque já existe.
 
@@ -73,13 +76,14 @@ Utilizar os seguintes estados:
 | CONFIRMED | Decisão aprovada pelo responsável |
 | PROPOSED | Proposta aguardando aprovação |
 | OPEN | Decisão ainda não tomada |
+| BLOCKED | Decisão necessária para avançar em determinada implementação, com bloqueio ativo |
 | IMPLEMENTED | Implementação concluída e validada |
 | DEPRECATED | Decisão ou funcionalidade substituída |
 | OUT OF SCOPE | Fora do escopo atual |
 
 Uma funcionalidade só poderá ser considerada `CONFIRMED` mediante decisão explícita.
 
-`IMPLEMENTED` não significa automaticamente `APPROVED`: uma implementação pode existir e ainda precisar de validação.
+`IMPLEMENTED` não significa automaticamente `CONFIRMED`: uma implementação pode existir e ainda precisar de validação.
 
 ## 3.3. Não tomar decisões criativas definitivas
 

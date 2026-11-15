@@ -6,6 +6,12 @@
 
 ---
 
+## 2026-11-15
+
+### Documentação — sincronização documental (auditoria documental, lotes A1–I)
+
+- **A1 (autorização explícita do criador):** `PROJECT_RULES.md` §2 — `docs/decisions/DECISIONS.md` inserido na hierarquia imediatamente abaixo das decisões do criador, com a regra de propagação ("uma decisão só é considerada propagada quando todos os documentos que a mencionam foram atualizados ou receberam banner `SUPERSEDED POR <ID>`"); §3.2 — estado `BLOCKED` adicionado à tabela e a menção a `APPROVED` (inexistente na tabela) substituída por `CONFIRMED`.
+
 ## 2026-11-14
 
 ### Combate — Parte E (GRUPO 5, PROMPT v2; D22)
