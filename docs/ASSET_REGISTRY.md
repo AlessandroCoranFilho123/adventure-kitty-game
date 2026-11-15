@@ -51,6 +51,24 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 | `assets/sprites/ui_map_locked.png` (512×512) | Pergaminho-base do mapa (bloqueado) | Minimapa da HUD, canto inferior esquerdo, 128×128 (spec: SPRITE_INTEGRATION_SPEC.md) |
 | `assets/ui/generated/container1_half.png` (141×146) | Container1.png | Nine-patch de painéis |
 | `assets/ui/generated/hotbar_slot.png` (69×74) | Hotbar.png | Casa dos slots do inventário (AK-105) |
+## 2.0.2. Sprites pixel art de gameplay — autoria do criador confirmada (10/11/2026)
+
+**Origem:** criados pelo próprio criador (autoria CONFIRMADA — Q22, 12/11/2026; distinção
+dos sprites do pacote de UI de §2.0.1, cuja proveniência original segue DESCONHECIDA — PD-12).
+Formato dos campos conforme §3.
+
+| Arquivo | Tipo | Origem | Licença | Uso comercial | Registro |
+|---|---|---|---|---|---|
+| `assets/sprites/ui_heart_full.png` (32×32) | sprite | criador (autoria própria) | do criador | proveniência registrada (D15: sem venda) | 10/11/2026, SPRITE_INTEGRATION_SPEC.md §2 |
+| `assets/sprites/ui_heart_half.png` (32×32) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 |
+| `assets/sprites/ui_heart_empty.png` (32×32) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 |
+| `assets/sprites/ui_hotbar_primary.png` (96×96) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 |
+| `assets/sprites/ui_hotbar_secondary.png` (80×80) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 |
+| `assets/sprites/item_sword.png` (64×64) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 |
+| `assets/sprites/item_bow.png` (64×64) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 |
+| `assets/sprites/ui_crunchies_icon.png` (32×32) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 (ícone oficial — D14/A3) |
+| `assets/sprites/ui_map_locked.png` (512×512) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 (minimapa — §2.1 do SPRITE_INTEGRATION_SPEC) |
+
 ## 2.1. Áudio — placeholders do protótipo
 
 **Origem:** gerados programaticamente por script Python (stdlib `wave`/`math`), 2026-11-04 (combate) e `tools/asset_generation/generate_cinematic_sfx.py`, 06/11/2026 (cinemática). Sem conteúdo de terceiros. Uso: apenas feedback provisório do protótipo; não são a identidade sonora final (direção musical OPEN — O18).
@@ -73,6 +91,19 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 | `assets/audio/sfx/cinematic/chime.wav` | Sineta brilhante | Beams de luz, visão dimensional, título |
 | `assets/audio/sfx/cinematic/thud.wav` | Impacto grave | Guerras (CENA 4) e demonstração de Ryco (CENA 6) |
 
+## 2.1.1. Áudio — eventos integrados fornecidos pelo criador (10/11/2026)
+
+**Origem:** fornecidos pelo criador; tocados via `scripts/core/event_sfx.gd` (tabela oficial
+em AUDIO_BIBLE.md). **Proveniência ORIGINAL DESCONHECIDA** até o criador informar (PD-13) —
+o backup original em `assets/temporario/sons/` não permanece no disco (pasta removida em
+11/11/2026). Formato MP3; durações 2,88/3,08/3,29 s.
+
+| Arquivo | Tipo | Origem | Licença | Uso comercial | Registro |
+|---|---|---|---|---|---|
+| `assets/audio/sfx/events/game_start.mp3` | áudio | criador (proveniência original desconhecida — PD-13) | a confirmar (PD-13) | proveniência registrada (D15: sem venda); não redistribuir até esclarecer | 10/11/2026 |
+| `assets/audio/sfx/events/game_over.mp3` | áudio | idem | idem | idem | 10/11/2026 |
+| `assets/audio/sfx/events/chest_open.mp3` | áudio | idem | idem | idem | 10/11/2026 |
+
 ## 2.2. Visual — placeholders 3D (rigs articulados procedurais)
 
 **Origem:** primitivas da Godot (`MeshInstance3D`: cápsulas, esferas, cones, caixas) organizadas em rigs articulados nas cenas do protótipo 3D, animados por código (`player_visual_3d.gd`, `enemy_visual_3d.gd`) — 05/11/2026. Sem arquivo de asset externo; substituir por modelos com esqueleto quando o pipeline 3D for definido (DECISIONS.md O26).
@@ -93,6 +124,19 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 
 **Em 05/11/2026 (ADR-012), os placeholders 2D abaixo saíram da árvore ativa junto com a implementação 2D.** Estão recuperáveis no histórico Git (comits anteriores a `47961bc`): `neko_sheet.png`, `sabu_sheet.png`, `enemy_sheet.png`, tiles (grama/pedra/terra), `rock.png`, `lantern.png`, `torii.png`, folhas de NPC e os derivados de packs (`assets/sprites/village/`). Os packs de base (não-redistributivos) nunca estiveram no repositório; a nota de §4 de THIRD_PARTY_LICENSES permanece válida para quaisquer derivados futuros.
 
+## 2.5. Packs 3D integrados (12/11/2026)
+
+Modelos glTF/GLB integrados à árvore ativa; licenças/readmes originais preservados em
+`docs/licenses/assets-3d-pack/` (verificação prévia antes de qualquer re-download).
+
+| Pacote | Caminho | Autor (comprovado pelos arquivos de licença) | Licença | Conteúdo integrado | Pendência |
+|---|---|---|---|---|---|
+| Stylized Nature MegaKit (Standard) | `assets/environment/nature/` | **Quaternius** (`quaternius_stylized_nature_megakit_standard_license.txt`: "Models by @Quaternius", CC0; versão FREE com 68/116 modelos) | CC0 1.0 | 68 glTF (árvores, pedras, plantas — escala métrica) | — |
+| Universal Animation Library 2 + manequins | `assets/characters/animation_library/` | Modelos por **@Quaternius** (texto dentro de `kenney_universal_animation_library_license.txt`, CC0), distribuídos no conjunto de arquivos Kenney (`kenney_*.url`; readme do manequim confirma **rig compartilhado** — retargeting viável) | CC0 1.0 | `Mannequin_F.glb`, `UAL2_Standard.glb`, `UAL2_Standard_RM.glb` (root motion) | Retargeting UAL2→Neko |
+| Nature Kit (2.1) | (licença no pack) | **Kenney** (`kenney_model_kit_license.txt` — o arquivo nomeado "model_kit" contém a licença do Nature Kit 2.1) | CC0 1.0 | referência de model kits (kenney.nl) | — |
+| Nobiax (Yughues) — arcos/arquitetura | (licença no pack) | **Nobiax** (`nobiax_readme_cc0.txt`) — cobre arcos/rochas/peças afins | CC0 1.0 | referência | — |
+| Medieval Village MegaKit — 176 módulos | `assets/environment/buildings/glTF/` | **ORIGEM NÃO COMPROVADA** — nenhum arquivo de licença/readme do pack foi preservado; Nobiax cobre apenas arcos/arquitetura | **A confirmar — PD-14** | 176 módulos (kit modular, sem casas prontas) | **Confirmar origem/licença antes de qualquer redistribuição** |
+
 # 3. Estrutura de registro para assets futuros
 
 Cada asset futuro deve ser registrado com:
@@ -106,6 +150,16 @@ Licença:          ...
 Uso comercial:    permitido | com atribuição | não permitido
 Registro:         data e responsável
 ```
+
+## 2.6. Política de licenciamento (Q20, 12/11/2026)
+
+- **CC0:** aceito sem restrições.
+- **CC-BY:** aceito **com atribuição completa** registrada aqui e em THIRD_PARTY_LICENSES.md.
+- **NC (NonCommercial): VETADO** — mesmo no escopo pessoal (D15); critério conservador mantido (Q21).
+- Todo asset registrado com: nome, autor, fonte/URL, licença, data, modificações, atribuição exigida, local no repositório e evidência (arquivo de licença).
+- **Mixamo:** avaliação pendente (termos oficiais; licença de personagem ≠ de animação).
+- **Personagens (Neko, Sabu, Ryco, cães, nove sábios): exigirão modelagem própria** (Q20) — gato antropomórfico gratuito é raro.
+- **D15 não é autorização automática de direitos autorais:** uso pessoal não elimina proveniência nem restrições; sprites/áudios de proveniência desconhecida (PD-12/PD-13/PD-14) **não devem ser redistribuídos** (site/galeria) até esclarecer.
 
 # 4. Regras
 
