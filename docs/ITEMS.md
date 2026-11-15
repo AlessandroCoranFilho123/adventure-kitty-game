@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Items
-> **Versão:** 1.0
-> **Última atualização:** 14/11/2026
+> **Versão:** 1.1
+> **Última atualização:** 15/11/2026
 > **Status:** Regras confirmadas + catálogo indefinido
 > **Referências:** GDD.md, GAME_BALANCE.md, TECHNICAL_DESIGN.md
 
@@ -35,8 +35,8 @@ Este documento define as regras de itens de Adventure Kitty. O catálogo de iten
 
 - Moeda principal do jogo.
 - Fontes: quebrar vegetação, resolver puzzles, abrir baús, completar missões secundárias, descobrir recompensas.
-- Usos: lojas (itens, equipamentos, melhorias de vida, mapas).
-- Perda de ~5% ao morrer (GAME_BALANCE.md).
+- Usos: lojas (itens, equipamentos, mapas — a vida máxima só aumenta por minibosses, G13; catálogo das lojas aguarda a spec do criador).
+- Perda de **exatamente 5%** do Crunchies total carregado ao morrer (G23).
 - Representação consistente na UI e no inventário.
 
 ## 3.2. Folha seca
@@ -101,7 +101,7 @@ A classificação final acompanhará os itens efetivamente criados.
 
 **Status: CONFIRMED — diretrizes**
 
-- Itens definidos como Resources data-driven, com ID estável (`item_dry_leaf`, `item_kibble` — **ID legado da nomenclatura antiga, mantido (A3)** —, `map_kingdom_01`).
+- Itens definidos como Resources data-driven, com ID estável (`item_dry_leaf`, `item_crunchies` — exemplo na nomenclatura atual; **chave de save histórica `kibble` preservada (D14/A3)**; IDs legados, se existirem em dados reais, recebem nota de legado sem renomear — D18 —, `map_kingdom_01`).
 - Campos mínimos por item: ID, categoria, nome (localizável), descrição (localizável), empilhável (sim/não), quantidade máxima (quando aplicável), permissão de venda e preço base.
 - Dados de item não devem ser duplicados em múltiplos scripts.
 - Segurança numérica: quantidades com limites definidos e tratamento seguro de overflow.

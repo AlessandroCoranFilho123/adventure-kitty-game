@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** UI/UX
-> **Versão:** 1.1
-> **Última atualização:** 14/11/2026
+> **Versão:** 1.2
+> **Última atualização:** 15/11/2026
 > **Status:** Requisitos confirmados + layouts indefinidos
 > **Referências:** GDD.md, LEVEL_DESIGN.md, ACCESSIBILITY.md, ART_BIBLE.md, DECISIONS.md (D1–D13)
 
@@ -73,7 +73,7 @@ Elementos principais:
   alternável com M/dpad↑ (D6) — conteúdo descoberto conforme G28.
 - **Hotbars de equipamento** no canto superior direito: principal (96×96, espada) e secundária (80×80, arco), moldura e ícone independentes (spec: SPRITE_INTEGRATION_SPEC.md).
 - Barra de postura de Neko.
-- Indicador de Crunchies com ícone oficial **definitivo: o peixe** (`ui_crunchies_icon.png` — D14/A3/Q21), junto à quantidade no **canto inferior direito** da HUD, consistente em todas as telas que exibem Crunchies; economia inalterada (G23). (O36 resolvido — o criador entregou o ícone.)
+- Indicador de Crunchies com ícone oficial **definitivo: o peixe** (`ui_crunchies_icon.png` — D14/A3), junto à quantidade no **canto inferior direito** da HUD, consistente em todas as telas que exibem Crunchies; economia inalterada (G23). (O36 resolvido — o criador entregou o ícone.)
 - Barra de postura de inimigos/chefes durante confrontos (formato a definir).
 - Informações contextuais de combate (ex.: feedback de parry perfeito).
 - Dicas de interação (interagir, comprar, conversar).

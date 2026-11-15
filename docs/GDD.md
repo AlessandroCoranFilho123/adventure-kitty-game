@@ -734,8 +734,9 @@ Existirão lojas nos reinos e vendedores ambulantes.
 As lojas poderão comercializar:
 - Itens.
 - Equipamentos.
-- Melhorias de vida.
 - Mapas.
+
+*(A vida máxima só aumenta pelos itens de +1 coração de minibosses — G13/6.1; "melhorias de vida" não são produto de loja. O catálogo completo das lojas aguarda a spec do criador — PENDING_DECISIONS.md §6.)*
 
 A disponibilidade de produtos deverá variar conforme a progressão.
 
@@ -753,11 +754,9 @@ Não criar um sistema de crafting.
 
 ## 9.5. Perda de Crunchies ao morrer
 
-**Status: CONFIRMED — percentual aproximado**
+**Status: CONFIRMED — exato (G23)**
 
-Ao morrer, Neko perderá aproximadamente 5% do Crunchies acumulado.
-
-O percentual definitivo permanece sujeito a balanceamento.
+Ao morrer, Neko perde **exatamente 5% do Crunchies total carregado** (G23).
 
 A penalidade não deverá remover:
 - Armas.
