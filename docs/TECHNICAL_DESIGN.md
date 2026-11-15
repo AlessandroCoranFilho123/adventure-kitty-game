@@ -694,7 +694,7 @@ Não espalhar verificações de teclas físicas por toda a lógica do jogo.
 
 # 16. Renderização 3D
 
-**Migração 2D→3D (ADR-012):** os requisitos de pixel art (nearest-neighbor, escalonamento inteiro, grid de pixels) eram específicos do protótipo 2D e foram aposentados junto com ele. A direção visual 3D definitiva está em aberto (O26) e definirá requisitos de renderização.
+**Migração 2D→3D (ADR-012):** os requisitos de pixel art (nearest-neighbor, escalonamento inteiro, grid de pixels) eram específicos do protótipo 2D e foram aposentados junto com ele. A direção visual 3D está confirmada (G31 — estilizado, escala humana, assets gratuitos adaptados); as especificações detalhadas permanecem OPEN (O26 parcial) e definirão requisitos de renderização finos.
 
 Princípios atuais:
 - Renderizador Compatibility (ADR-003) suporta 3D; reavaliar com a direção visual e validação em hardware (O24).
@@ -807,17 +807,17 @@ As seguintes decisões deverão ser tomadas conforme o desenvolvimento avançar:
 |---|---|
 | Versão definitiva da Godot | CONFIRMED (ADR-001: 4.7.2 Stable, verificada no ambiente) |
 | Migração 2D→3D | CONFIRMED (ADR-012) |
-| Renderizador do projeto | PROPOSED (ADR-003: Compatibility — reavaliar para 3D com O24/O26) |
-| Direção visual 3D (estilo, pipeline de modelos/animação) | OPEN (O26) |
+| Renderizador do projeto | CONFIRMED (Q19, 12/11/2026 — ADR-003: Compatibility, incluindo o 3D; sem migração preventiva para Forward+; gate de medição em hardware intermediário — O24) |
+| Direção visual 3D (estilo, pipeline de modelos/animação) | CONFIRMED — estilo/pipeline (G31); especificações detalhadas OPEN (O26 parcial) |
 | Parâmetros finais da câmera (distância, FOV, sensibilidade) | OPEN (O28 + playtest) |
 | Navegação 3D (NavigationAgent3D/navmesh) | OPEN — entra com geometria de mundo real |
 | Animação definitiva (AnimationTree, estados) | OPEN — entra com modelos reais (O26) |
 | Validação do requisito Windows 10 22H2+ em hardware real | OPEN (requisito pretendido — ADR-011) |
 | Implementação definitiva da máquina de estados | OPEN |
 | Framework de testes | CONFIRMED — harness nativo headless (ADR-007/PR8), 7 suítes |
-| Schema definitivo de save | OPEN |
-| Estratégia de carregamento dos reinos | OPEN |
-| Quantidade de autoloads | OPEN |
+| Schema definitivo de save | Implementação em evolução — schema v2 documentado em `docs/SAVE_SCHEMA.md` (política G30/Q26/D11) |
+| Estratégia de carregamento dos reinos | CONFIRMED — Q17/M4 (hub como cena própria; reinos carregados sob demanda) |
+| Quantidade de autoloads | CONFIRMED — PR9: apenas `SaveManager` (verificado no `project.godot` em 15/11/2026; `GameSettings` é classe estática, `EventSfx` é nó por cena) |
 | Formato definitivo dos dados de conteúdo | OPEN |
 
 Não antecipar decisões que dependam de protótipos.
