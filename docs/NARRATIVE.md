@@ -3,7 +3,7 @@
 > **Projeto:** Adventure Kitty
 > **Documento:** Narrative Design
 > **Versão:** 1.1 (final oficial, ciclo dos sábios, transferência dos sachês, nove futuros sábios — N16–N24)
-> **Última atualização:** 14/11/2026
+> **Última atualização:** 15/11/2026
 > **Status:** Narrativa estabelecida + questões em aberto
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, decisions/DECISIONS.md
 
@@ -25,7 +25,7 @@ Após conhecer Sabu, um gato ancião, Neko descobre que precisará se aventurar 
 
 Querendo voltar para casa, Neko embarca nessa jornada com Sabu, mas ele não sabe que tem bem menos tempo do que imagina.
 
-A premissa também está publicada no site oficial do projeto e deve ser preservada sem reescrita.
+A premissa também foi publicada no site oficial do projeto (origem: site anterior — WS-000; existência/estado atual do site permanecem em aberto) e deve ser preservada sem reescrita.
 
 # 3. Regras narrativas confirmadas
 
