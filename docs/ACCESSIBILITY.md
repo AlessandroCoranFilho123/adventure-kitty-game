@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Accessibility
-> **Versão:** 1.0
-> **Última atualização:** 13/11/2026
+> **Versão:** 1.1
+> **Última atualização:** 15/11/2026
 > **Status:** Requisitos confirmados + implementação gradual
 > **Referências:** GDD.md, UI_UX.md, GAME_BALANCE.md
 
@@ -37,14 +37,14 @@ Este documento define os requisitos de acessibilidade de Adventure Kitty. O púb
 | **Remapeamento de controles — OBRIGATÓRIO para a versão final (Q25/R3)** | Controles |
 | Suporte a controles (gamepad) | Controles |
 | **Volumes por bus (Master/Music/SFX/Ambience) — OBRIGATÓRIO (Q25)** | Áudio |
-| **Legendas para conteúdos narrativos falados — OBRIGATÓRIO (Q25)** | Narrativa |
+| **Legendas para conteúdos narrativos — OBRIGATÓRIO (Q25)** | Narrativa |
 | **Redução de screen shake — OBRIGATÓRIO (Q25; AK-172: hit-stop/shake devem respeitar a opção)** | Efeitos |
 | **Redução de flash/estímulos intensos — OBRIGATÓRIO (Q25)** | Efeitos |
 | **Escala de UI — OBRIGATÓRIO (Q25; ≠ tamanho de fonte, que segue PROPOSED)** | UI |
-|
-|
 | Pausa disponível em jogo | Sistema |
 | Checkpoints frequentes (GAME_BALANCE.md/LEVEL_DESIGN.md) | Progressão |
+
+*(Nota R7/D17: não haverá conteúdo falado — o texto é o canal narrativo; o requisito de legendas permanece por Q25. Linhas duplicadas de volumes/legendas/remapeamento/shake/flash foram fundidas nas versões OBRIGATÓRIO (Q25) — 15/11/2026.)*
 
 # 4. Requisitos propostos
 
@@ -59,13 +59,13 @@ Este documento define os requisitos de acessibilidade de Adventure Kitty. O púb
 
 # 5. Controles
 
-**Status: CONFIRMED — mapeamento definitivo (G29/D6, 12/11/2026)**
+**Status: CONFIRMED — teclado/mouse CONFIRMED (G29); gamepad CONFIRMED (D6)**
 
-- O mapeamento final de teclado e controles não está aprovado.
+- Mapeamento aprovado: teclado/mouse por G29 (+D5: roda alterna alvos) e gamepad integral por D6 (tabela completa em DECISIONS.md). Tabela ação × dispositivo em `docs/CONTROLS.md` — linhas sem tecla decidida estão marcadas `OPEN` (PD-21: teclas de cura, arco e troca de equipamento).
 - O sistema de entrada deve usar o Input Map da Godot, com remapeamento avaliado no escopo de acessibilidade (TECHNICAL_DESIGN.md, seção 15).
 - Movimentação 3D relativa à câmera deve ser acessível tanto no stick analógico quanto no teclado.
 - Ações previstas: mover, ataque básico, ataque carregado, ataque à distância, bloqueio/parry, esquiva, interagir, inventário, mapa, pausa, controle de câmera e lock-on/troca de alvo.
-- Mapeamento do protótipo 3D (G29/D5/D6): WASD/setas mover; botão esquerdo/RT atacar; botão direito/LT bloquear-parry; Shift/B esquivar; Q/botão do meio/R3 lock-on; roda do mouse ou LB/RB trocar alvo; mouse/analógico direito câmera; E/X interagir; R/Y inventário; Tab resumo; Esc/Start pausa.
+- Mapeamento do protótipo 3D (G29/D5/D6): WASD/setas mover; botão esquerdo/RT atacar; botão direito/LT bloquear-parry; Shift/B esquivar; **Q/R3 lock-on** (o botão do meio NÃO está confirmado — Q11); roda do mouse (baixo = próximo, cima = anterior — Q11) ou LB/RB trocar alvo; mouse/analógico direito câmera; E/X interagir; R/Y inventário; Tab/View resumo; Esc/Start pausa; M/dpad↑ mapa.
 
 # 6. Regras de manutenção
 
