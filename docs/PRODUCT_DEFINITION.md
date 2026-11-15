@@ -3,8 +3,8 @@
 > **Documento:** Product Definition  
 > **Projeto:** Adventure Kitty  
 > **Status:** Em desenvolvimento  
-> **Versão:** 2.0 (migração 3D — ADR-012)  
-> **Última atualização:** 14/11/2026  
+> **Versão:** 2.1 (migração 3D — ADR-012)  
+> **Última atualização:** 15/11/2026  
 > **Tipo:** Definição de produto  
 > **Público:** Desenvolvimento, game design, narrativa, arte e produção.
 
@@ -316,7 +316,7 @@ Quando reunidos, podem conceder um desejo.
 
 Regras estabelecidas:
 - Existem dez sachês.
-- Cada reino possui exatamente um.
+- Distribuição conforme N25/Q13/R6 (~~cada reino possui exatamente um~~ → N25/Q13): **nem todo reino possui sachê** — Kirigakure (1º) e Zuleida (4º) sem sachê; Skalheim (10º) com dois; os demais reinos com um, protegido pelo chefe.
 - A reunião dos dez permite realizar um desejo.
 - Neko precisa reuni-los para conseguir retornar para casa.
 - O antagonista também deseja reuni-los.

@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty  
 > **Documento:** Game Design Document  
-> **Versão:** 2.0 (migração 3D — ADR-012)  
-> **Última atualização:** 14/11/2026  
+> **Versão:** 2.1 (migração 3D — ADR-012)  
+> **Última atualização:** 15/11/2026  
 > **Status:** Em desenvolvimento  
 > **Gênero:** Action-adventure  
 > **Engine de referência:** Godot 4.7.2 Stable  
@@ -84,7 +84,7 @@ O ciclo principal proposto é:
 5. Descobrir caminhos e áreas novas.
 6. Comprar melhorias e mapas.
 7. Desbloquear ferramentas e habilidades.
-8. Avançar na história e conquistar o sachê do reino.
+8. Avançar na história e conquistar o sachê do reino, quando o reino possuir sachê (N25/Q13).
 9. Acessar novos desafios e reinos.
 
 O ciclo deverá ser variado. Nem todas as regiões devem utilizar a mesma sequência de desafios.
@@ -971,7 +971,7 @@ Cada reino deverá possuir:
 - Puzzles.
 - NPCs.
 - Desafios.
-- Um sachê místico.
+- ~~Um sachê místico.~~ Sachê conforme N25/Q13 — nem todo reino possui (Kirigakure e Zuleida sem sachê; Skalheim com dois; demais reinos com um).
 
 Os reinos terão referências culturais e geográficas de países reais, mas não serão representações literais desses países.
 
