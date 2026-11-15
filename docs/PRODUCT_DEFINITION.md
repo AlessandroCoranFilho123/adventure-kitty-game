@@ -542,7 +542,7 @@ As condições específicas de desbloqueio dos pontos de viagem ainda precisam s
 
 A cura utiliza um **item principal com cargas limitadas** (referência funcional: cabaça de Sekiro): utilizações limitadas; cargas restauradas nos pontos de descanso; uso em combate com animação e vulnerabilidade.
 
-**CONFIRMED — Q5/G18 (12/11/2026): nome oficial = **Pílula Curativa** (ícone: pílula — asset a produzir); **4 cargas fixas**; cada cura **~40% da vida máxima**; obtida no reino 1 via Sabu. Demais atributos (aparência/efeitos visuais): OPEN.
+**CONFIRMED — Q5/G18 (12/11/2026): nome oficial = Pílula Curativa** (ícone: pílula — asset a produzir); **4 cargas fixas**; cada cura **~40% da vida máxima**; obtida no reino 1 via Sabu. Demais atributos (aparência/efeitos visuais): OPEN.
 
 ---
 
@@ -831,7 +831,7 @@ As seguintes questões permanecem abertas e não devem ser tratadas como funcion
 | Distribuição narrativa detalhada dos sachês | CONFIRMED — N25/Q13/R6; detalhes de cena OPEN | Alta |
 | Identidade dos dois chefes que protegem sachês | CONFIRMED — N27 parcial (pitbull preto em Phra-Siam; pinscher marrom-claro em Skalheim); nomes/histórias OPEN | Média |
 | Momento da revelação de Sabu | CONFIRMED — N28 (fim do arco de Ourobor) + Q16 | Média |
-| Valores de vida (corações) e dano base | CONFIRMED (O5) — ver GAME_BALANCE.md 7 |
+| Valores de vida (corações) e dano base | CONFIRMED (O5) — ver GAME_BALANCE.md 7 | — |
 | Dano residual em bloqueios imperfeitos | CONFIRMED — 0% global + `chip_damage_ratio` por ataque (Q2) | Alta |
 | Regras de recuperação de postura | CONFIRMED — G16 (automática, também segurando defesa, −50% do acumulado por abate); taxas provisórias | Alta |
 | Regras de desbloqueio do fast travel | CONFIRMED — E no ponto de descanso (G27) | Média |
