@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Release Plan
-> **Versão:** 1.0
-> **Última atualização:** 13/11/2026
+> **Versão:** 1.1
+> **Última atualização:** 15/11/2026
 > **Status:** Planejamento inicial — **SUPERSEDED por D15 (10/11/2026): escopo alterado para uso pessoal, sem comercialização; este documento permanece como histórico.**
 > **Referências:** PRODUCT_DEFINITION.md, SCOPE.md, ROADMAP.md, ASSET_REGISTRY.md, THIRD_PARTY_LICENSES.md
 
@@ -53,7 +53,7 @@ Antes de definir o preço, pesquisar:
 **Status: OPEN — estabelecer por testes**
 
 - **Decisão do criador (04/11/2026): Windows 10 22H2 ou superior é o sistema operacional mínimo pretendido.** Windows 7, 8 e 8.1 não são suportados oficialmente (ADR-011).
-- **Inconsistência documentada:** o site atual ainda lista Windows 7 como mínimo — a página deve ser atualizada para refletir esta decisão.
+- **Inconsistência documentada (registro anterior):** segundo o registro anterior, o site anunciava Windows 7 como mínimo — existência/estado atual do site permanecem em aberto (WS-000, WEBSITE_FUTURE_IMPROVEMENTS.md); se vier a existir, a página deve refletir esta decisão (WS-013).
 - Mínimos de GPU/CPU/RAM anunciados no site (Intel HD 4000, RX Vega 5 etc.) continuam sendo referências de apresentação, **não** requisitos validados.
 - A compatibilidade real (versão da engine + renderizador + build exportada) deve ser validada em hardware representativo antes da publicação.
 - Não inventar requisitos mínimos: estabelecê-los por testes em hardware real.
@@ -118,3 +118,14 @@ Regra: materiais de marketing devem representar a qualidade real do jogo; não a
 
 1. Este documento é atualizado conforme decisões comerciais forem tomadas.
 2. Nenhuma data de lançamento artificial deve ser assumida (decisão do criador).
+
+# 10. Pré-requisitos caso o escopo mude (reversibilidade)
+
+**Registro apenas — não decide distribuir (D15/D19 permanecem).** Se o criador
+um dia rever o escopo para distribuição pública, revisar antes de qualquer
+publicação:
+
+- **Revisão de licenças** — THIRD_PARTY_LICENSES.md e ASSET_REGISTRY.md, item a item: obrigações de atribuição (CC-BY), bases não-redistributivas (Cute Fantasy e similares — R4), proveniência desconhecida pendente (Q22/PD-12, MP3s — PD-13, módulos medievais — PD-14) e os direitos autorais das fontes (OFL: Cinzel/Nunito Sans).
+- **Requisitos de hardware reais** — validar a build exportada em hardware representativo (ADR-011/R8 hoje limitam à máquina do criador); diferenciar requisitos definidos × estimados × testados (WS-013).
+- **Créditos** — tela/arquivo de créditos completo com todas as atribuições registradas.
+- **Licenças OFL/MIT na build** — incluir os textos OFL (fontes) e MIT (Godot) distribuídos com o produto (THIRD_PARTY_LICENSES §2.1/§4.1).
