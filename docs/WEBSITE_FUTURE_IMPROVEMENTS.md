@@ -101,3 +101,9 @@
 - **Status:** Ideia registrada · **Prioridade:** estética · **Complexidade:** média
 - **Descrição:** microinterações inspiradas nos sistemas do jogo (ex.: contador de Crunchies animado, corações de carregamento da página) — só após identidade e stack definidos (WS-000/WS-001).
 - **Origem:** GLM, 11/11/2026.
+
+### WS-014 · Página de controles/acessibilidade derivada de CONTROLS.md
+- **Status:** Ideia registrada · **Prioridade:** média · **Complexidade:** baixa
+- **Descrição:** `docs/CONTROLS.md` (criado em 15/11/2026 — tabela ação × teclado/mouse × gamepad × estado) e ACCESSIBILITY.md são fontes prontas para uma página de controles/acessibilidade do site, omitindo os itens OPEN até decisão (PD-21).
+- **Dependências:** WS-000 (site existir); PD-21 (teclas de cura/arco/troca).
+- **Origem:** GLM, 15/11/2026 (lote documental).
