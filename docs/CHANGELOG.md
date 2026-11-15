@@ -21,6 +21,17 @@
 - **Lote I:** DECISIONS — G34 reescrito em linha válida (referência G11→T3), Q1–Q17 movidos para a nova seção 2.6, índice Q18–Q26, PR19/PR20 em ordem, D14 com coluna Fonte; CHANGELOG reordenado cronologicamente + backfill 08–09/11 (L0/L1/L4/D7/D1–D13) com hashes reais do `git log`, "Registered"→"Registrado", nota de correção da "cena principal"; OPENING_CUTSCENE sem o rodapé obsoleto e com typos corrigidos fora das narrações; TEST_PLAN consolidado numa lista única + classificações do COMBAT_GATE no §4; ENEMIES 8.1 reposicionada; ROADMAP Fase 0 marcado com evidências e smoke 8→11; PENDING com PD-12..PD-29.
 - Verificações de leitura (sem alteração de código): autoloads = só `SaveManager` (PR9 conforme); renderizador Compatibility confirmado; pausa tem "Salvar e Sair" e "Menu Principal" sai sem salvar/confirmação (C-26 — relatado, não corrigido); protótipo usa 10 XP e postura de inimigo 40; nenhum uso de "kibble" fora da chave legada; sem `export_presets.cfg`, sem ícone de projeto e sem `.gitattributes` (AK-083).
 
+### Assets — integração do staging do criador (assets/temp/ → estrutura definitiva; pasta temp excluída)
+
+- **Renomeação para o padrão do projeto (snake_case):** `grass_assets.png` → `grass_kirigakure_ground.png`; `TelaInicial.mp3` → `main_menu_theme.mp3`; `treasure-chest.glb` → `treasure_chest.glb`; `fallen-woodland-oak-log.glb`/`hollow-veteran-oak-stump.glb` → snake_case; `Dialog.png` → `ui_dialog_background.png`; pasta `pixel-fantasy-modular-home-kit/` → `pixel_fantasy_modular_home_kit/` (arquivos internos do kit mantêm os nomes originais — proveniência).
+- **Tema do menu** (`assets/audio/music/main_menu_theme.mp3`): loop no menu principal (`main_menu.gd _setup_menu_theme`); encerra ao entrar no mundo (novo jogo/continuar) ou ao sair — a troca de cena libera o nó.
+- **Baú real** (`assets/environment/props/treasure_chest.glb`): substitui os meshes procedurais em `chest.tscn`; a tampa é o nó `ChestLid` do GLB (origem na dobradiça) — mesma animação/fluxo de interação; colisão ajustada ao modelo.
+- **Decoração de Kirigakure:** 2 instâncias do tronco caído e 2 do toco em `kirigakure_environment.tscn` (sem colisão por enquanto — pendência de medição/ajuste).
+- **Chão de Kirigakure:** `grass_kirigakure_ground.png` como albedo do `grassmat` com tiling 16×16.
+- **Fundo de diálogo pergaminho** (`ui_dialog_background.png`): DialogueBox e Barra do Cronista passam a usar o pergaminho do criador (textura esticada proporcionalmente ao painel — o 9-slice deformava os furos do desenho) com texto em tinta escura (a estrutura OoT — nome no canto superior esquerdo, texto centralizado — é mantida); PD-02 atualizada para aprovação da composição final.
+- **Kit modular de casas** (`pixel_fantasy_modular_home_kit/`, CC0 comprovado pelo LICENSE.txt do pack): movido para `assets/environment/buildings/` — montagem das casas continua pendente de level design.
+- **Proveniência:** registrada em ASSET_REGISTRY §2.0.3/§2.5 e PD-30 (autoria original a confirmar arquivo a arquivo; kit = CC0 comprovado). `assets/temp/` excluída e adicionada ao `.gitignore` como padrão de staging futuro.
+
 ## 2026-11-14
 
 ### Combate — Parte E (GRUPO 5, PROMPT v2; D22)

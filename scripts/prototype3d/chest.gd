@@ -10,7 +10,10 @@ signal opened
 
 const REWARD_ID := "chest_reward"
 
-@onready var lid: Node3D = $Lid
+## Tampa do modelo GLB (treasure_chest.glb): o nó ChestLid tem origem no
+## eixo da dobradiça (traseira do baú), então a rotação em X abre a tampa
+## como na versão procedural.
+@onready var lid: Node3D = $Model/ChestLid
 @onready var prompt: Label3D = $Prompt
 @onready var event_sfx: EventSfx = $EventSfx
 

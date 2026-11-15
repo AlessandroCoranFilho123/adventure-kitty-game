@@ -2,7 +2,7 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Asset Registry
-> **Versão:** 2.1 (migração 3D — ADR-012)
+> **Versão:** 2.2 (migração 3D — ADR-012)
 > **Última atualização:** 15/11/2026
 > **Status:** Registro vivo
 > **Referências:** ART_BIBLE.md, THIRD_PARTY_LICENSES.md
@@ -68,6 +68,22 @@ Formato dos campos conforme §3.
 | `assets/sprites/item_bow.png` (64×64) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 |
 | `assets/sprites/ui_crunchies_icon.png` (32×32) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 (ícone oficial — D14/A3) |
 | `assets/sprites/ui_map_locked.png` (512×512) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 (minimapa — §2.1 do SPRITE_INTEGRATION_SPEC) |
+
+## 2.0.3. Assets entregues pelo criador em 14–15/11/2026 (integrados — ex-staging `assets/temp/`)
+
+Entregues pelo criador em staging e integrados em 15/11/2026 (nomes renomeados para o
+padrão snake_case do projeto). **Proveniência ORIGINAL a confirmar arquivo a arquivo
+(PD-30)** — o kit modular trouxe LICENSE/README próprios (CC0 comprovado); os demais não
+declaram origem. Não redistribuir (site/galeria) até esclarecer (Q22/D15).
+
+| Arquivo | Tipo | Origem | Licença | Uso | Registro |
+|---|---|---|---|---|---|
+| `assets/sprites/ui_dialog_background.png` (1090×330) | sprite | criador (proveniência a confirmar — PD-30) | a confirmar | fundo pergaminho do DialogueBox e da barra de narração da cutscene (textura esticada proporcionalmente ao painel; texto em tinta escura) | 15/11/2026 |
+| `assets/environment/kirigakure/grass_kirigakure_ground.png` (1024×1024) | textura | criador (a confirmar — PD-30) | a confirmar | albedo do chão de Kirigakure (tiling 16×16 — `kirigakure_environment.tscn`) | 15/11/2026 |
+| `assets/audio/music/main_menu_theme.mp3` | áudio | criador (a confirmar — PD-30) | a confirmar | tema do menu principal em loop (AUDIO_BIBLE §Música integrada) | 15/11/2026 |
+| `assets/environment/props/treasure_chest.glb` | modelo 3D | criador (a confirmar — PD-30; material do pack declara "Pixel Chest — baked Blendkit experiment (Royalty Free)") | a confirmar | visual do baú interativo (`chest.tscn` — tampa animada via nó `ChestLid` do GLB) | 15/11/2026 |
+| `assets/environment/props/fallen_woodland_oak_log.glb` | modelo 3D | criador (a confirmar — PD-30; material "FGA119_DECAYED_OAK_NEAREST") | a confirmar | decoração de Kirigakure — 2 instâncias em `kirigakure_environment.tscn` (sem colisão por enquanto) | 15/11/2026 |
+| `assets/environment/props/hollow_veteran_oak_stump.glb` | modelo 3D | criador (a confirmar — PD-30; material "FGA117_AGED_OAK_NEAREST") | a confirmar | decoração de Kirigakure — 2 instâncias em `kirigakure_environment.tscn` (sem colisão por enquanto) | 15/11/2026 |
 
 ## 2.1. Áudio — placeholders do protótipo
 
@@ -136,6 +152,7 @@ Modelos glTF/GLB integrados à árvore ativa; licenças/readmes originais preser
 | Nature Kit (2.1) | (licença no pack) | **Kenney** (`kenney_model_kit_license.txt` — o arquivo nomeado "model_kit" contém a licença do Nature Kit 2.1) | CC0 1.0 | referência de model kits (kenney.nl) | — |
 | Nobiax (Yughues) — arcos/arquitetura | (licença no pack) | **Nobiax** (`nobiax_readme_cc0.txt`) — cobre arcos/rochas/peças afins | CC0 1.0 | referência | — |
 | Medieval Village MegaKit — 176 módulos | `assets/environment/buildings/glTF/` | **ORIGEM NÃO COMPROVADA** — nenhum arquivo de licença/readme do pack foi preservado; Nobiax cobre apenas arcos/arquitetura | **A confirmar — PD-14** | 176 módulos (kit modular, sem casas prontas) | **Confirmar origem/licença antes de qualquer redistribuição** |
+| Pixel Fantasy Modular Home Kit | `assets/environment/buildings/pixel_fantasy_modular_home_kit/` | **Autor original a confirmar (PD-30)** — o pacote inclui LICENSE.txt (CC0) e README próprios | **CC0 1.0 (comprovado pelo LICENSE.txt do pack)** | 13 módulos + 5 fachadas + 8 presets de piso + 4 assemblies + helpers (41 glTF) | Montagem das casas do mundo (não iniciada) |
 
 # 3. Estrutura de registro para assets futuros
 

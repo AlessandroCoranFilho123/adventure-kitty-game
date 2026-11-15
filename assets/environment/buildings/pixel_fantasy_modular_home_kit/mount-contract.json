@@ -1,0 +1,650 @@
+{
+  "schema": "fga-house-attachment-contract/1",
+  "revision": "house-awning-timber-tone-v001",
+  "units": "metres",
+  "houseFront": "+Z",
+  "standalonePropFront": "-Z; imported root retained",
+  "groundY": 0,
+  "foundationBottomY": -0.8,
+  "attachmentScale": [
+    1,
+    1,
+    1
+  ],
+  "preserveImportedHierarchy": true,
+  "noApprovalTransferred": true,
+  "assemblies": [
+    {
+      "stableReviewId": "worker-8m",
+      "variantKey": "launch-no-porch-v001",
+      "reviewStatus": "needs-review",
+      "assembledFile": "assemblies/worker-facade-example.glb",
+      "sha256": "67366081836573946c574c8a348e9a8f2c0f4c31ddda3d424a962519c51194a9",
+      "bytes": 1465936,
+      "sourceFloorCandidate": {
+        "id": "worker-8m",
+        "role": "floor-candidate-preset",
+        "path": "presets/worker-8m-v005--long-floorboards-v008.glb",
+        "sourcePath": "data/model-review/pixel-fantasy-worker-house/v1/extensions/evidence/long-floorboards-v008/consumer/worker-8m-v005--long-floorboards-v008.glb",
+        "sourceCommit": "651e55870fbcf37c8457a82df0723af14bb8ec8d",
+        "bytes": 859108,
+        "sha256": "c83d53dfef3554e07572a0af665371d4a9e05b095acb5ef7e4fe2ed5f7c90bda",
+        "gitBlobSha1": "e3500266eb691bd3053a468b584693a9ea521d61",
+        "variantKey": "long-floorboards-v008",
+        "reviewStatus": "needs-review",
+        "priorApprovalsTransferred": false
+      },
+      "hostAdapter": null,
+      "mounts": [
+        {
+          "name": "Door_Main_Mount",
+          "id": "pixel-fantasy-rustic-plank-door",
+          "partRef": "parts/pixel-fantasy-rustic-plank-door.glb",
+          "sha256": "a2286643672cace6828f766c7b6929a51423134439ae93efa5ef0f9527956533",
+          "position": [
+            1.6,
+            0,
+            4
+          ],
+          "rotationY": 3.141592653589793,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Window_Front_01_Mount",
+          "id": "pixel-fantasy-rustic-shuttered-window",
+          "partRef": "parts/pixel-fantasy-rustic-shuttered-window.glb",
+          "sha256": "cc0bdf375f90ecca2eb228c3d4ddee6fe61d9440d434c0c09632fd6d21462f29",
+          "position": [
+            -1.6,
+            1,
+            3.9
+          ],
+          "rotationY": 3.141592653589793,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Window_Rear_01_Mount",
+          "id": "pixel-fantasy-rustic-shuttered-window",
+          "partRef": "parts/pixel-fantasy-rustic-shuttered-window.glb",
+          "sha256": "cc0bdf375f90ecca2eb228c3d4ddee6fe61d9440d434c0c09632fd6d21462f29",
+          "position": [
+            1.6,
+            1,
+            -3.9
+          ],
+          "rotationY": 6.283185307179586,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "motion": {
+        "doorDegrees": [
+          0,
+          -110
+        ],
+        "shutterDegrees": [
+          0,
+          -155,
+          155
+        ],
+        "sampleStepDegrees": 5,
+        "movingNodes": 5,
+        "samples": 151,
+        "hostAndOtherAttachmentIntersections": 0
+      },
+      "openingOwnership": "Window/door fittings own openings; exact 588 mapped trim triangles excluded from compiled shop host.",
+      "collisionOwnership": "Consumer/runtime owns colliders. Discrete surface checks do not certify own hinge mechanics or continuous collision."
+    },
+    {
+      "stableReviewId": "pixel-fantasy-rustic-shop-house",
+      "variantKey": "feedback-correction-v001",
+      "reviewStatus": "needs-review",
+      "assembledFile": "assemblies/shop-facade-example.glb",
+      "sha256": "42fe4c668d399e40a613dea89d8c879cdecdb042f730740e1a3a8ad636984bc3",
+      "bytes": 6180032,
+      "sourceFloorCandidate": {
+        "id": "pixel-fantasy-rustic-shop-house",
+        "role": "floor-candidate-preset",
+        "path": "presets/pixel-fantasy-rustic-shop-house--long-floorboards-v008.glb",
+        "sourcePath": "data/model-review/pixel-fantasy-worker-house/v1/extensions/evidence/long-floorboards-v008/consumer/pixel-fantasy-rustic-shop-house--long-floorboards-v008.glb",
+        "sourceCommit": "651e55870fbcf37c8457a82df0723af14bb8ec8d",
+        "bytes": 3695888,
+        "sha256": "6c4f3aa1c27a0f7ee79a21387ecd96859e7af13f488a3b5830687cfb61654264",
+        "gitBlobSha1": "679ba1dcf1ec347f2c56e83d170906e49578a33e",
+        "variantKey": "long-floorboards-v008",
+        "reviewStatus": "needs-review",
+        "priorApprovalsTransferred": false
+      },
+      "hostAdapter": {
+        "schema": "fga-house-host-adapter/1",
+        "sourceSha256": "6c4f3aa1c27a0f7ee79a21387ecd96859e7af13f488a3b5830687cfb61654264",
+        "outputSha256": "45dd23a60c9699c55518978ecfd6e699207420da8e3f43baaad84614ed6cf926",
+        "bytes": 3701000,
+        "stableReviewId": "pixel-fantasy-rustic-shop-house",
+        "catalogEntryAdded": false,
+        "ownershipMap": {
+          "sourcePath": "data/model-review/pixel-fantasy-worker-house/v1/extensions/evidence/floorboards-v007/portable/shop-house-v005-compiled.metadata.json",
+          "sourceCommit": "651e55870fbcf37c8457a82df0723af14bb8ec8d",
+          "sha256": "7c170be6c4bdd4364af79371c035abc3618b1ccb9ea33b6b956211756e79ba8b"
+        },
+        "removed": [
+          {
+            "primitive": 4,
+            "positionAccessor": 21,
+            "removedTriangles": 12,
+            "sourceNodes": [
+              102,
+              103,
+              117,
+              118,
+              165,
+              166
+            ],
+            "sourceTriangleOrdinalRangesInclusive": [
+              [
+                32,
+                35
+              ],
+              [
+                38,
+                41
+              ],
+              [
+                46,
+                49
+              ]
+            ]
+          },
+          {
+            "primitive": 13,
+            "positionAccessor": 51,
+            "removedTriangles": 76,
+            "sourceNodes": [
+              40,
+              41,
+              42,
+              44,
+              45,
+              46,
+              47
+            ],
+            "sourceTriangleOrdinalRangesInclusive": [
+              [
+                0,
+                75
+              ]
+            ]
+          },
+          {
+            "primitive": 15,
+            "positionAccessor": 61,
+            "removedTriangles": 16,
+            "sourceNodes": [
+              44,
+              45,
+              131,
+              132,
+              146,
+              147,
+              186,
+              187
+            ],
+            "sourceTriangleOrdinalRangesInclusive": [
+              [
+                0,
+                3
+              ],
+              [
+                14,
+                17
+              ],
+              [
+                20,
+                23
+              ],
+              [
+                28,
+                31
+              ]
+            ]
+          },
+          {
+            "primitive": 16,
+            "positionAccessor": 66,
+            "removedTriangles": 28,
+            "sourceNodes": [
+              46,
+              47,
+              104,
+              105,
+              119,
+              120,
+              133,
+              134,
+              148,
+              149,
+              167,
+              168,
+              188,
+              189
+            ],
+            "sourceTriangleOrdinalRangesInclusive": [
+              [
+                0,
+                7
+              ],
+              [
+                10,
+                17
+              ],
+              [
+                20,
+                31
+              ]
+            ]
+          },
+          {
+            "primitive": 34,
+            "positionAccessor": 156,
+            "removedTriangles": 76,
+            "sourceNodes": [
+              98,
+              99,
+              100,
+              102,
+              103,
+              104,
+              105
+            ],
+            "sourceTriangleOrdinalRangesInclusive": [
+              [
+                0,
+                35
+              ],
+              [
+                46,
+                85
+              ]
+            ]
+          },
+          {
+            "primitive": 36,
+            "positionAccessor": 166,
+            "removedTriangles": 76,
+            "sourceNodes": [
+              113,
+              114,
+              115,
+              117,
+              118,
+              119,
+              120
+            ],
+            "sourceTriangleOrdinalRangesInclusive": [
+              [
+                0,
+                35
+              ],
+              [
+                46,
+                85
+              ]
+            ]
+          },
+          {
+            "primitive": 38,
+            "positionAccessor": 176,
+            "removedTriangles": 76,
+            "sourceNodes": [
+              127,
+              128,
+              129,
+              131,
+              132,
+              133,
+              134
+            ],
+            "sourceTriangleOrdinalRangesInclusive": [
+              [
+                0,
+                35
+              ],
+              [
+                46,
+                85
+              ]
+            ]
+          },
+          {
+            "primitive": 40,
+            "positionAccessor": 186,
+            "removedTriangles": 76,
+            "sourceNodes": [
+              142,
+              143,
+              144,
+              146,
+              147,
+              148,
+              149
+            ],
+            "sourceTriangleOrdinalRangesInclusive": [
+              [
+                0,
+                35
+              ],
+              [
+                46,
+                85
+              ]
+            ]
+          },
+          {
+            "primitive": 44,
+            "positionAccessor": 206,
+            "removedTriangles": 76,
+            "sourceNodes": [
+              161,
+              162,
+              163,
+              165,
+              166,
+              167,
+              168
+            ],
+            "sourceTriangleOrdinalRangesInclusive": [
+              [
+                0,
+                35
+              ],
+              [
+                46,
+                85
+              ]
+            ]
+          },
+          {
+            "primitive": 48,
+            "positionAccessor": 226,
+            "removedTriangles": 76,
+            "sourceNodes": [
+              182,
+              183,
+              184,
+              186,
+              187,
+              188,
+              189
+            ],
+            "sourceTriangleOrdinalRangesInclusive": [
+              [
+                0,
+                35
+              ],
+              [
+                46,
+                85
+              ]
+            ]
+          }
+        ],
+        "removedTriangles": 588,
+        "positionsNormalsUvsImagesOriginalBinaryPrefixPreserved": true,
+        "reviewStatus": "needs-review"
+      },
+      "mounts": [
+        {
+          "name": "Door_Front_0_Mount",
+          "id": "pixel-fantasy-rustic-plank-door",
+          "partRef": "parts/pixel-fantasy-rustic-plank-door.glb",
+          "sha256": "a2286643672cace6828f766c7b6929a51423134439ae93efa5ef0f9527956533",
+          "position": [
+            -2.5,
+            0,
+            4
+          ],
+          "rotationY": 3.141592653589793,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Door_Rear_0_Mount",
+          "id": "pixel-fantasy-rustic-plank-door",
+          "partRef": "parts/pixel-fantasy-rustic-plank-door.glb",
+          "sha256": "a2286643672cace6828f766c7b6929a51423134439ae93efa5ef0f9527956533",
+          "position": [
+            1.25,
+            0,
+            -4
+          ],
+          "rotationY": 6.283185307179586,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Window_Rear_1_Mount",
+          "id": "pixel-fantasy-rustic-shuttered-window",
+          "partRef": "parts/pixel-fantasy-rustic-shuttered-window.glb",
+          "sha256": "cc0bdf375f90ecca2eb228c3d4ddee6fe61d9440d434c0c09632fd6d21462f29",
+          "position": [
+            -1.2000000476837158,
+            1,
+            -3.9000000953674316
+          ],
+          "rotationY": 6.283185307179586,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Window_Upper__1__0__0_Mount",
+          "id": "pixel-fantasy-rustic-shuttered-window",
+          "partRef": "parts/pixel-fantasy-rustic-shuttered-window.glb",
+          "sha256": "cc0bdf375f90ecca2eb228c3d4ddee6fe61d9440d434c0c09632fd6d21462f29",
+          "position": [
+            -2,
+            3.680000066757202,
+            3.9000000953674316
+          ],
+          "rotationY": 3.141592653589793,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Window_Upper__1__1__0_Mount",
+          "id": "pixel-fantasy-rustic-shuttered-window",
+          "partRef": "parts/pixel-fantasy-rustic-shuttered-window.glb",
+          "sha256": "cc0bdf375f90ecca2eb228c3d4ddee6fe61d9440d434c0c09632fd6d21462f29",
+          "position": [
+            2,
+            3.680000066757202,
+            3.9000000953674316
+          ],
+          "rotationY": 3.141592653589793,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Window_Upper_1__0__0_Mount",
+          "id": "pixel-fantasy-rustic-shuttered-window",
+          "partRef": "parts/pixel-fantasy-rustic-shuttered-window.glb",
+          "sha256": "cc0bdf375f90ecca2eb228c3d4ddee6fe61d9440d434c0c09632fd6d21462f29",
+          "position": [
+            -2,
+            3.680000066757202,
+            -3.9000000953674316
+          ],
+          "rotationY": 6.283185307179586,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Window_Upper_1__1__0_Mount",
+          "id": "pixel-fantasy-rustic-shuttered-window",
+          "partRef": "parts/pixel-fantasy-rustic-shuttered-window.glb",
+          "sha256": "cc0bdf375f90ecca2eb228c3d4ddee6fe61d9440d434c0c09632fd6d21462f29",
+          "position": [
+            2,
+            3.680000066757202,
+            -3.9000000953674316
+          ],
+          "rotationY": 6.283185307179586,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Window_UpperSide__1__1__0_Mount",
+          "id": "pixel-fantasy-rustic-shuttered-window",
+          "partRef": "parts/pixel-fantasy-rustic-shuttered-window.glb",
+          "sha256": "cc0bdf375f90ecca2eb228c3d4ddee6fe61d9440d434c0c09632fd6d21462f29",
+          "position": [
+            -3.9000000953674316,
+            3.680000066757202,
+            -2
+          ],
+          "rotationY": 1.5707963267948966,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Window_UpperSide_1__1__0_Mount",
+          "id": "pixel-fantasy-rustic-shuttered-window",
+          "partRef": "parts/pixel-fantasy-rustic-shuttered-window.glb",
+          "sha256": "cc0bdf375f90ecca2eb228c3d4ddee6fe61d9440d434c0c09632fd6d21462f29",
+          "position": [
+            3.9000000953674316,
+            3.680000066757202,
+            -2
+          ],
+          "rotationY": 4.71238898038469,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Chimney_01_Mount",
+          "id": "pixel-fantasy-rustic-roof-chimney",
+          "partRef": "parts/pixel-fantasy-rustic-roof-chimney.glb",
+          "sha256": "d6b72a048e5a5c6c181e03f22dca6f50fc8f609c1950e3f1abd49f8c2271cb2a",
+          "position": [
+            1.84,
+            7.363200000000001,
+            -2.16
+          ],
+          "rotationY": 3.141592653589793,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "TradeSign_Pilot",
+          "id": "pixel-fantasy-rustic-hanging-trade-sign",
+          "partRef": "parts/pixel-fantasy-rustic-hanging-trade-sign.glb",
+          "sha256": "850b23ae7b4696bb1815658f3e840b2577106458e1bb09c61450d001147306f1",
+          "position": [
+            -3.1,
+            3.2,
+            4.04
+          ],
+          "rotationY": 3.141592653589793,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Awning_Pilot",
+          "id": "pixel-fantasy-rustic-shop-awning",
+          "partRef": "parts/pixel-fantasy-rustic-shop-awning.glb",
+          "sha256": "d76744224eb95e6b9abf32d6fab5ac10670711d986106152b328bd0117b9ee08",
+          "position": [
+            0.9,
+            2.17,
+            4.06
+          ],
+          "rotationY": 3.141592653589793,
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "motion": {
+        "doorDegrees": [
+          0,
+          -110
+        ],
+        "shutterDegrees": [
+          0,
+          -155,
+          155
+        ],
+        "sampleStepDegrees": 5,
+        "movingNodes": 16,
+        "samples": 494,
+        "hostAndOtherAttachmentIntersections": 0
+      },
+      "openingOwnership": "Window/door fittings own openings; exact 588 mapped trim triangles excluded from compiled shop host.",
+      "collisionOwnership": "Consumer/runtime owns colliders. Discrete surface checks do not certify own hinge mechanics or continuous collision."
+    }
+  ],
+  "awningMaterialOptions": [
+    {
+      "id": "pixel-fantasy-rustic-shop-awning",
+      "role": "attachment",
+      "path": "parts/pixel-fantasy-rustic-shop-awning.glb",
+      "bytes": 262988,
+      "sha256": "859b58fbd0bd29ee1d149c2db434214f32059286c8ff4bf7fd242824e3a93931",
+      "variantKey": "house-awning-timber-tone-v001"
+    }
+  ],
+  "excludedAttachmentIds": [
+    "pixel-fantasy-rustic-doorway-porch"
+  ],
+  "authorization": {
+    "action": "publish-reviewed-house-kit",
+    "reference": "Sentinel_8be21f6c055c819192193ba6e16a0fee",
+    "quote": "reviewed the house and awning, i think its good like that. kit can go live.",
+    "relayThread": "01a0f4c3-b765-77f9-bba8-f732e88200f4"
+  }
+}
