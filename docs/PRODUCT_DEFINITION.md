@@ -819,7 +819,7 @@ As seguintes questões permanecem abertas e não devem ser tratadas como funcion
 
 | Decisão | Status | Prioridade |
 |---|---|---|
-| Sistema de cura | CONFIRMED — cargas limitadas (G18); detalhes OPEN | Alta |
+| Sistema de cura | CONFIRMED — **Pílula Curativa**: 4 cargas, ~40% da vida máxima, via Sabu no reino 1 (G18/Q5); aparência/ícone OPEN | Alta |
 | Direção visual 3D definitiva (estilo/pipeline) | CONFIRMED — G31/Q20 | Alta |
 | Parâmetros finais da câmera (distância, FOV) | OPEN | Alta |
 | Mecânicas de traversal 3D (pulo/escalada/natação) | CONFIRMED — G32 (movimentos básicos) | Alta |
@@ -827,18 +827,18 @@ As seguintes questões permanecem abertas e não devem ser tratadas como funcion
 | Resolução de referência e modo de janela | CONFIRMED — D7 (nativa, BG_SKY/expand) | Média |
 | Identidade do antagonista | CONFIRMED — Ryco (N10/N21) | Média |
 | História detalhada dos dez reinos | OPEN | Média |
-| Identidade dos outros nove anciões | OPEN | Média |
-| Distribuição narrativa detalhada dos sachês | OPEN | Alta |
-| Identidade dos dois chefes que protegem sachês | OPEN | Média |
+| Identidade dos outros nove anciões | CONFIRMED — nomes definidos (N13); histórias individuais OPEN | Média |
+| Distribuição narrativa detalhada dos sachês | CONFIRMED — N25/Q13/R6; detalhes de cena OPEN | Alta |
+| Identidade dos dois chefes que protegem sachês | CONFIRMED — N27 parcial (pitbull preto em Phra-Siam; pinscher marrom-claro em Skalheim); nomes/histórias OPEN | Média |
 | Momento da revelação de Sabu | CONFIRMED — N28 (fim do arco de Ourobor) + Q16 | Média |
 | Valores de vida (corações) e dano base | CONFIRMED (O5) — ver GAME_BALANCE.md 7 |
-| Dano residual em bloqueios imperfeitos | OPEN | Alta |
-| Regras de recuperação de postura | OPEN | Alta |
+| Dano residual em bloqueios imperfeitos | CONFIRMED — 0% global + `chip_damage_ratio` por ataque (Q2) | Alta |
+| Regras de recuperação de postura | CONFIRMED — G16 (automática, também segurando defesa, −50% do acumulado por abate); taxas provisórias | Alta |
 | Regras de desbloqueio do fast travel | CONFIRMED — E no ponto de descanso (G27) | Média |
 | Percentual definitivo de Crunchies perdido | CONFIRMED — exatamente 5% (G23) | Média |
-| Direção musical | OPEN | Baixa |
-| ~~Classificação indicativa oficial~~ | OUT OF SCOPE (A4/D15 — sem venda) |
-| ~~Preço definitivo~~ | OUT OF SCOPE (A4/D15 — sem venda) |
+| Direção musical | CONFIRMED — G33 (orquestral+acústica+cultural, trilha dinâmica, composição própria — D15); produção ainda não começou | Baixa |
+| ~~Classificação indicativa oficial~~ | OUT OF SCOPE (A4/D15 — sem venda) | — |
+| ~~Preço definitivo~~ | OUT OF SCOPE (A4/D15 — sem venda) | — |
 
 As prioridades representam o impacto provável sobre o desenvolvimento, não uma obrigação de resolver todas as questões imediatamente.
 

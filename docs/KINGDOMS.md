@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Kingdoms
-> **Versão:** 1.0
-> **Última atualização:** 14/11/2026
+> **Versão:** 1.1
+> **Última atualização:** 15/11/2026
 > **Status:** Estrutura confirmada + conteúdo indefinido
 > **Referências:** GDD.md, NARRATIVE.md, LEVEL_DESIGN.md, SCOPE.md
 
@@ -51,7 +51,7 @@ O país representa a **referência cultural** utilizada no desenvolvimento do re
 
 **Status: CONFIRMED — M4/Q17 (12/11/2026): hub como cena própria; reinos carregados sob demanda; conectados por rotas; fast travel = abstração de jogo (sem lore — N20)**
 
-Um mundo/hub central conecta os dez reinos; cada reino possui áreas próprias exploráveis. A arquitetura de cenas deve permitir essa estrutura sem carregar o mundo inteiro simultaneamente (ver TECHNICAL_DESIGN.md, seção 14). Fast travel entre reinos respeita a progressão (CONFIRMED — existência; regras de desbloqueio OPEN).
+Um mundo/hub central conecta os dez reinos; cada reino possui áreas próprias exploráveis. A arquitetura de cenas deve permitir essa estrutura sem carregar o mundo inteiro simultaneamente (ver TECHNICAL_DESIGN.md, seção 14). Fast travel entre reinos: desbloqueio pela primeira interação com **E** no ponto de descanso; viagem livre entre todos os reinos **já visitados**, sem restrições adicionais (CONFIRMED — G27); quantidades de pontos por reino permanecem OPEN (G26).
 
 # 3. Requisitos por reino
 

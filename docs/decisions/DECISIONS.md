@@ -211,7 +211,7 @@ Respostas do criador às 13 questões levantadas pela auditoria técnica estáti
 | PR1 | Ordem das grandes revelações — **CONFIRMED e reordenada por Q16** (Ourobor → cutscene N26 com devastação → reinos 9–10); ver NARRATIVE.md 6.1 | NARRATIVE.md 6.1 |
 | PR2 | Apresentação indireta do antagonista antes de aparições diretas | NARRATIVE.md 6.2 |
 | PR3 | Ordem sugerida de produção dos reinos (inicial simples → intermediário → terror) | KINGDOMS.md 6 |
-| PR4 | Renderizador Compatibility (GPU mínima do site + 2D) | ADR-003 |
+| PR4 | **CONFIRMED (Q19, 12/11/2026)** — renderizador Compatibility do projeto, incluindo o 3D; sem migração preventiva para Forward+; gate de medição em hardware intermediário (O24). Motivo original ("GPU mínima do site") obsoleto com D15/WS-000 | ADR-003 / Q19 |
 | PR5 | ~~Resolução interna provisória 640×360 + nearest + escala inteira~~ *(**DEPRECATED** — ver G14 e D7: resolução nativa com `aspect = expand`)* | ADR-004 / G14 (07/11/2026) / D7 (09/11/2026) |
 | PR6 | **CONFIRMED (Q23)** — combate por componentes com `CombatResolver` central, implementado e testado | ADR-005 |
 | PR7 | **CONFIRMED (Q23)** — FSM explícita por entidade, implementada e testada | ADR-006 |

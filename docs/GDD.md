@@ -134,7 +134,7 @@ O jogador precisa conseguir:
 - Conversar com NPCs.
 - Utilizar ferramentas de exploração.
 
-**Status:** as ações estão previstas, mas o mapeamento definitivo dos controles ainda está `OPEN`.
+**Status:** mapeamento CONFIRMED — teclado/mouse (G29, atualizado por D5) e gamepad (D6); tabela completa em `docs/CONTROLS.md`.
 
 ### Direções de movimento
 
@@ -351,7 +351,7 @@ Essa reação não deve ser confundida com uma quebra automática de postura. O 
 
 **Status: CONFIRMED — mecânica implementada (G19, 07/11/2026)**
 
-- Tecla **Shift** (teclado); mapeamento equivalente de gamepad: OPEN.
+- Tecla **Shift** (teclado); gamepad: **B** (contextual — D6).
 - Direção **relativa à câmera** e à direção pressionada, em **8 direções**; sem direção pressionada, segue a orientação atual de Neko.
 - **Pequena janela de invulnerabilidade** independente da duração total da esquiva.
 - **Sem consumo de postura** e **sem sistema de stamina**.
@@ -864,13 +864,7 @@ A apresentação visual deverá ser definida na documentação de UI/UX.
 
 O mapa deverá possuir uma opção para mostrar a porcentagem de exploração.
 
-**OPEN:** o critério de cálculo.
-
-Possibilidades:
-- Percentual de salas descobertas.
-- Percentual de regiões exploradas.
-- Percentual de pontos de interesse encontrados.
-- Sistema combinado.
+**Confirmado (G28):** o cálculo considera **categorias separadas** — área do mapa descoberta, chefes derrotados, inimigos especiais derrotados e áreas secretas descobertas (obrigatórias); as categorias são exibidas ao jogador.
 
 A métrica deverá ser consistente e não incentivar exploração artificial de espaços sem conteúdo.
 
@@ -898,7 +892,7 @@ O jogador poderá viajar rapidamente entre os reinos.
 
 O sistema deverá respeitar a progressão da campanha.
 
-**OPEN:** regras de desbloqueio, pontos disponíveis e eventuais restrições.
+**Confirmado (G27):** desbloqueio pela primeira interação com **E** no ponto de descanso; viagem livre entre todos os reinos já visitados. **OPEN:** quantidades de pontos por reino (G26) e eventuais restrições durante dungeons.
 
 ---
 
@@ -1181,7 +1175,7 @@ Principalmente:
 - Que não consegue resolver a situação sozinho.
 - Que o reino de Neko será devastado.
 
-O momento exato de cada revelação permanece `OPEN`.
+O momento de parte das revelações está confirmado (N28/Q16: "é um sábio" + "transportou Neko" no fim do arco de Ourobor; cutscene do N26 após o 5º sachê de reino); as demais permanecem `OPEN`.
 
 ## 16.4. Diálogos
 
@@ -1317,15 +1311,15 @@ A implementação deverá considerar:
 - Migração de versões antigas.
 - Salvamento consistente.
 
-As regras específicas de salvamento automático e manual ainda precisam ser definidas.
+As regras específicas de salvamento automático e manual estão **confirmadas (G30)** — automático nos pontos de descanso; manual somente via **Salvar e Sair**; schema técnico documentado em `docs/SAVE_SCHEMA.md`.
 
 ---
 
 # 20. Acessibilidade e controles
 
-**Status: CONFIRMED — teclado/mouse (G29); gamepad e especificação detalhada OPEN**
+**Status: CONFIRMED — teclado/mouse (G29, atualizado por D5) e gamepad (D6)**
 
-**Mapeamento confirmado (teclado/mouse):** WASD mover · Mouse câmera · Botão esquerdo atacar · Botão direito defender · Q lock-on · Shift esquiva/dash · Espaço pular · E interagir · R inventário · M mapa · Tab resumo · Esc pausa. O **resumo não usa Esc** — Esc abre o menu de pausa, que possui **Salvar e Sair**. Mapeamento equivalente de gamepad: OPEN.
+**Mapeamento confirmado (teclado/mouse):** WASD mover · Mouse câmera · Botão esquerdo atacar · Botão direito defender · Q lock-on · Shift esquiva/dash · Espaço pular · E interagir · R inventário · M mapa · Tab resumo · Roda do mouse alternar alvos (D5/Q11: baixo = próximo, cima = anterior) · Esc pausa. O **resumo não usa Esc** — Esc abre o menu de pausa, que possui **Salvar e Sair**. **Gamepad: mapeamento integral aprovado (D6)** — tabela completa em DECISIONS.md e em `docs/CONTROLS.md`.
 
 O jogo deverá considerar:
 - Remapeamento de controles, se viável.
@@ -1341,7 +1335,7 @@ A dificuldade será única.
 
 Não implementar opções de dificuldade como substituição de soluções de acessibilidade.
 
-O mapeamento de controles e os requisitos de suporte a dispositivos ainda precisam ser definidos.
+O mapeamento de controles está confirmado (G29/D5/D6); teclas ainda não decididas (cura, arco, troca de equipamento) estão registradas em `docs/CONTROLS.md` como OPEN (PD-21).
 
 ---
 
@@ -1404,9 +1398,9 @@ Jogo 3D com câmera em terceira pessoa atrás de Neko.
 
 ## 22.2. Direção visual 3D
 
-**Status: OPEN — estilo definitivo (DECISIONS.md O26); CONFIRMED — identidade própria**
+**Status: CONFIRMED — estilo e pipeline (G31, 07/11/2026); OPEN — especificações detalhadas (O26 parcial)**
 
-O jogo é 3D. O estilo definitivo (realista, low-poly, estilizado, outra técnica) não foi decidido e não deve ser presumido. A identidade de Neko e do mundo (cores, formas, personalidade) deve ser preservada na transição. Eastward permanece referência conceitual de densidade e composição.
+O jogo é 3D. Estilo confirmado (G31): personagens e cenários **estilizados**, geometria simples e legível, escala próxima à humana (Neko ≈1,80 m), pipeline de **assets gratuitos adaptados com padronização** (geração de modelos por IA não é requisito). A identidade de Neko e do mundo (cores, formas, personalidade) deve ser preservada. Especificações detalhadas de modelos/materiais/animação permanecem OPEN (O26 parcial).
 
 ## 22.3. Câmera
 
@@ -1642,22 +1636,20 @@ O roadmap não possui datas obrigatórias.
 As seguintes decisões ainda precisam ser tomadas:
 
 ## Combate
-- Janela de parry perfeito.
+- Janela de parry perfeito (valores provisórios em `combat_defaults.gd`).
 - Valores de dano e postura — base confirmada (O5: espada 10, inimigos fracos 30 HP, postura de Neko 60 fixa, parry imperfeito/bloqueio 6); demais valores em aberto.
-- Recuperação de postura.
-- Condições de quebra de postura.
-- Efeitos da quebra de postura.
-- Tipos de dano definitivos.
-- Funcionamento dos ataques à distância.
+- ~~Recuperação de postura.~~ **Regras CONFIRMED (G16)** — recuperação automática, também segurando defesa, −50% do acumulado por abate; taxas provisórias em `combat_defaults.gd`.
+- ~~Condições de quebra de postura.~~ **CONFIRMED (G17)** — postura cheia quebra.
+- ~~Efeitos da quebra de postura.~~ **CONFIRMED (G17)** — Neko cai de joelhos, vulnerável, levantamento acelerável por botão.
+- ~~Tipos de dano definitivos.~~ **CONFIRMED (Q9)** — enum mínimo FÍSICO/PROJÉTIL/ESPECIAL, só feedback/VFX (4.12).
+- ~~Funcionamento dos ataques à distância.~~ **CONFIRMED (G20/Q10)** — arco, ~50% do dano da espada, recarga 4–6 s (4.5); implementação futura.
 - ~~Sistema de cura.~~ **CONFIRMED (G18/Q5)** — Pílula Curativa (6.2).
 - ~~Dano residual em bloqueios imperfeitos (OPEN — O5).~~ **CONFIRMED (Q2)** — 0% global + `chip_damage_ratio` por ataque.
 
 ## Personagem
-- Velocidade de movimento.
-- Velocidade de ataque.
-- Duração da esquiva.
-- Quantidade de vida inicial.
-- Quantidade de postura inicial.
+- ~~Velocidade de movimento.~~ / ~~Velocidade de ataque.~~ / ~~Duração da esquiva.~~ — valores provisórios centralizados em `combat_defaults.gd` (G19); ajuste por decisão do criador.
+- ~~Quantidade de vida inicial.~~ **CONFIRMED (O5)** — 5 corações (10 meios).
+- ~~Quantidade de postura inicial.~~ **CONFIRMED (O5)** — 60, fixa.
 - Sistema de habilidades — existência, gatilho de desbloqueio e acúmulo de XP confirmados (8.4); fórmulas, custos, níveis, categorias e interface permanecem em aberto.
 
 ## Equipamentos
@@ -1669,20 +1661,20 @@ As seguintes decisões ainda precisam ser tomadas:
 
 ## Exploração
 - Ferramentas especiais.
-- Critério da porcentagem de exploração.
-- Regras de desbloqueio de mapas.
-- Regras de desbloqueio do fast travel.
-- Distribuição de checkpoints.
+- ~~Critério da porcentagem de exploração.~~ **CONFIRMED (G28)** — categorias separadas (11.5).
+- ~~Regras de desbloqueio de mapas.~~ **CONFIRMED (G28)** — compra desbloqueia a visualização; exploração sem mapa permanece possível.
+- ~~Regras de desbloqueio do fast travel.~~ **CONFIRMED (G27)** — E no ponto de descanso; livre entre reinos visitados.
+- ~~Distribuição de checkpoints.~~ **Sistema CONFIRMED (G25/G26)** — frequentes em áreas comuns, espaçados em dungeons; quantidades por reino OPEN.
 
 ## Mundo
-- Identidade dos dez reinos.
-- Ordem da campanha.
+- ~~Identidade dos dez reinos.~~ **Nomes e ordem CONFIRMED (M6/O25)**; ambientação/detalhes internos permanecem OPEN.
+- ~~Ordem da campanha.~~ **CONFIRMED (M6/O25; revelações por Q16/N26)**.
 - Dungeons.
 - Chefes.
 - Inimigos.
 - NPCs.
 - Puzzles.
-- Localização dos sachês.
+- ~~Localização dos sachês.~~ **CONFIRMED (N25/Q13/R6)** — Kirigakure e Zuleida sem sachê; Skalheim com dois.
 
 ## Interface
 - Layout da HUD.
@@ -1692,10 +1684,7 @@ As seguintes decisões ainda precisam ser tomadas:
 - Indicadores de combate.
 
 ## Técnica
-- Resolução interna.
-- Tile size.
-- Escala dos sprites.
-- Zoom.
+- ~~Resolução interna.~~ / ~~Tile size.~~ / ~~Escala dos sprites.~~ / ~~Zoom.~~ — itens da direção 2D, **DEPRECATED** (resolução nativa do monitor — G14/D7/ADR-013).
 - Estrutura definitiva de cenas.
 - Arquitetura de sistemas.
 
