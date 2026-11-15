@@ -81,11 +81,11 @@ Preparar a estrutura de desenvolvimento antes da implementação de sistemas com
 - [x] Confirmar versão da engine. (4.7.2.stable.official — verificada)
 - [x] Configurar Git. (ADR-010; repositório GitHub ativo)
 - [x] Criar `.gitignore`. (no repositório)
-- [ ] Definir estrutura inicial de pastas.
-- [ ] Configurar resolução de teste.
-- [ ] Configurar controles.
-- [ ] Criar cena inicial.
-- [ ] Validar execução de uma build Windows.
+- [x] Definir estrutura inicial de pastas. (evidência: `assets/`, `scenes/`, `scripts/`, `tests/`, `data/`, `docs/` em uso — TECHNICAL_DESIGN §4)
+- [x] Configurar resolução de teste. (evidência: D7/ADR-013 — nativa com `aspect=expand`, commit `148a73d`)
+- [x] Configurar controles. (evidência: Input Map com as ações G29/D5/D6 — commit `76fc982`; entrada validada pela live_validation)
+- [x] Criar cena inicial. (evidência: `scenes/ui3d/main_menu.tscn` é a `run/main_scene` — `project.godot`)
+- [ ] Validar execução de uma build Windows. (sem `export_presets.cfg` ainda — permanece)
 
 ## Critérios de conclusão
 
@@ -97,7 +97,7 @@ Preparar a estrutura de desenvolvimento antes da implementação de sistemas com
 
 # 5. Fase 1 — Core Prototype
 
-**Atualização 05/11/2026 (ADR-012):** a fase foi executada no espaço 3D. O protótipo 2D original validou as regras de combate em 04/11/2026 e permanece no histórico Git. O protótipo 3D (`scenes/prototype3d/`) revalidou as mesmas regras com movimento/câmera third-person — smoke test headless com 8 verificações (`tests/smoke_proto3d.gd`). Playtest manual de sensação de combate/câmera permanece pendente.
+**Atualização 05/11/2026 (ADR-012):** a fase foi executada no espaço 3D. O protótipo 2D original validou as regras de combate em 04/11/2026 e permanece no histórico Git. O protótipo 3D (`scenes/prototype3d/`) revalidou as mesmas regras com movimento/câmera third-person — smoke test headless com **11 verificações** (contagem atual de 15/11/2026; o smoke original tinha 8 e cresceu com as suítes G19/L3 — `tests/smoke_proto3d.gd`). Playtest manual de sensação de combate/câmera permanece pendente.
 
 ## Objetivo
 

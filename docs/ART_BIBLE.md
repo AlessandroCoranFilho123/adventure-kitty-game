@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Art Bible
-> **Versão:** 1.0
-> **Última atualização:** 14/11/2026
+> **Versão:** 1.1
+> **Última atualização:** 15/11/2026
 > **Status:** Direção confirmada + parâmetros técnicos em aberto
 > **Referências:** PRODUCT_DEFINITION.md, GDD.md, TECHNICAL_DESIGN.md
 
@@ -15,7 +15,7 @@ Este documento define a direção de arte de Adventure Kitty. As decisões de di
 
 # 2. Direção visual geral
 
-**Status: CONFIRMED — migração 3D (ADR-012, 05/11/2026); OPEN — estilo 3D definitivo (DECISIONS.md O26)**
+**Status: CONFIRMED — migração 3D (ADR-012, 05/11/2026) e estilo/pipeline (G31, 07/11/2026); OPEN — especificações detalhadas (O26 parcial)**
 
 - Jogo **3D** com câmera em terceira pessoa atrás de Neko.
 - ~~O estilo 3D definitivo não foi decidido~~ **CONFIRMED (G31, 07/11/2026): estilizado, geometria simples e legível, escala humana, assets gratuitos adaptados com padronização; sem realismo excessivo.**
@@ -37,7 +37,7 @@ Este documento define a direção de arte de Adventure Kitty. As decisões de di
 
 **Status: OPEN — parâmetros técnicos (3D)**
 
-- Estilo visual 3D definitivo e pipeline de modelos/materiais (O26).
+- Especificações detalhadas de modelos/materiais (estilo e pipeline confirmados em G31 — O26 parcial).
 - Proporções e escala dos personagens 3D.
 - Rig e conjunto de animações por personagem.
 - Paletas e materiais definitivos.
