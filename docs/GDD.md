@@ -243,19 +243,13 @@ Essa estrutura é `PROPOSED` e deverá ser validada durante o protótipo.
 
 ## 4.4. Ataques carregados
 
-**Status: CONFIRMED**
+**Status: CONFIRMED — design (Q10, 12/11/2026); implementação futura**
 
 Neko poderá executar ataques carregados.
 
 A mecânica deverá oferecer uma alternativa aos ataques básicos.
 
-Possibilidades de design:
-- Maior dano.
-- Maior dano de postura.
-- Animação de preparação.
-- Maior comprometimento durante a execução.
-
-A relação entre tempo de carregamento, dano e risco ainda está `OPEN`.
+**Confirmado (Q10):** segurar o botão de ataque por **~0,7 s** carrega o golpe — **2× dano** e **1,5× dano de postura**, com startup vulnerável; o ataque carregado **continua bloqueável e parryável** e **não quebra postura automaticamente**. Os valores são de referência (ajustáveis somente por decisão do criador — PENDING_DECISIONS.md §5).
 
 Não estabeleça que todo ataque carregado deverá interromper inimigos ou quebrar postura automaticamente.
 
@@ -263,9 +257,11 @@ Não estabeleça que todo ataque carregado deverá interromper inimigos ou quebr
 
 **Confirmado (G20/O21):** o **arco** é a ferramenta de ataque à distância de Neko; ferramentas possuem uso ilimitado com tempo de recarga relativamente alto; o arco não substitui a espada.
 
-**Status: CONFIRMED**
+**Status: CONFIRMED — design (Q10, 12/11/2026); implementação futura**
 
 O sistema contemplará ataques à distância.
+
+**Confirmado (Q10 — arco):** ~**50% do dano da espada**; **recarga de 4–6 s**; **mira auxiliada pelo lock-on** — ferramenta para punir telegraphs à distância e acionar mecanismos. Sem munição nem consumo de recursos (uso ilimitado com recarga — G20). Os valores são de referência (ajustáveis somente por decisão do criador — PENDING_DECISIONS.md §5).
 
 A implementação deverá considerar:
 - Origem do projétil.
@@ -276,10 +272,6 @@ A implementação deverá considerar:
 - Dano.
 - Efeitos visuais.
 - Efeitos sonoros.
-
-O tipo de ferramenta ou arma utilizada para os ataques à distância ainda precisa ser definido.
-
-Não invente munição, consumo de recursos ou recargas como regras confirmadas.
 
 ## 4.6. Bloqueio
 
@@ -299,7 +291,7 @@ A mecânica deverá considerar:
 
 **PROPOSTA:** ataques bloqueados podem causar pressão na postura de Neko, enquanto ataques não bloqueáveis exigem esquiva ou outra resposta específica.
 
-**Confirmado (O5):** o bloqueio mantido consome **6** pontos de postura de Neko. O dano residual em bloqueios imperfeitos permanece `OPEN` — nenhuma porcentagem foi definida pelo autor.
+**Confirmado (O5):** o bloqueio mantido consome **6** pontos de postura de Neko. **Confirmado (Q2):** o dano residual em bloqueio é **0% global** — o campo opcional `chip_damage_ratio` em `AttackData` (padrão 0) existe para ataques pesados específicos.
 
 **Confirmado (G16):** segurar o botão de defesa também permite **recuperar postura** (além da recuperação automática fora de combate).
 
@@ -403,17 +395,9 @@ Evite colisões excessivamente generosas ou inconsistentes.
 
 ## 4.12. Tipos de dano
 
-**Status: CONFIRMED — necessidade do sistema; categorias OPEN**
+**Status: CONFIRMED — enum mínimo (Q9, 12/11/2026; implementado em `AttackData`)**
 
-O jogo deverá possuir um sistema de tipos de dano.
-
-As categorias definitivas ainda não foram escolhidas.
-
-Possíveis categorias a avaliar:
-- Dano físico.
-- Dano elemental.
-- Dano de projétil.
-- Dano especial.
+O jogo utiliza um enum mínimo de tipos de dano — **FÍSICO, PROJÉTIL e ESPECIAL** (Q9) — **apenas para feedback/VFX**; não define resistências nem multiplicadores.
 
 Não implemente resistências elementais, fraquezas ou multiplicadores sem uma necessidade concreta de design.
 
@@ -534,38 +518,7 @@ A cura utiliza um **item principal com cargas limitadas**, seguindo como referê
 - Pode ser **utilizado durante o combate**.
 - A utilização possui **animação**; Neko fica **vulnerável** durante o uso.
 
-**CONFIRMED — Q5/G18 (12/11/2026): nome oficial = **Pílula Curativa** (ícone: pílula de medicamento — asset a produzir); **4 cargas fixas**; cada carga cura **~40% da vida máxima**; obtida no reino 1, no tutorial, via Sabu. Usável em combate, com vulnerabilidade durante o uso; cargas restauradas nos pontos de descanso.
-- Cargas limitadas.
-
-### Alternativas para avaliação
-
-**[SUPERSEDED por Q5/G18 (12/11/2026): o sistema aprovado é o da seção 6.2 — Pílula Curativa, 4 cargas, ~40% da vida máxima; as alternativas abaixo permanecem como histórico da avaliação]**
-
-**Alternativa A — Pontos de descanso**
-
-A recuperação ocorre em pontos específicos do mundo.
-
-Vantagem: facilita o controle do ritmo de progressão.
-
-Risco: pode tornar o retorno a áreas difíceis excessivamente punitivo.
-
-**Alternativa B — Cura limitada**
-
-O jogador possui uma quantidade limitada de utilizações.
-
-Vantagem: cria decisões durante confrontos e exploração.
-
-Risco: exige balanceamento cuidadoso entre quantidade de usos e checkpoints.
-
-**Alternativa C — Sistema híbrido**
-
-A cura depende de pontos de descanso e de uma habilidade limitada.
-
-Vantagem: permite maior flexibilidade.
-
-Risco: adiciona complexidade ao sistema.
-
-Nenhuma alternativa está aprovada.
+**CONFIRMED — Q5/G18 (12/11/2026): nome oficial = Pílula Curativa** (ícone: pílula de medicamento — asset a produzir); **4 cargas fixas**; cada carga cura **~40% da vida máxima**; obtida no reino 1, no tutorial, via Sabu. Usável em combate, com vulnerabilidade durante o uso; cargas restauradas nos pontos de descanso.
 
 ---
 
@@ -1696,8 +1649,8 @@ As seguintes decisões ainda precisam ser tomadas:
 - Efeitos da quebra de postura.
 - Tipos de dano definitivos.
 - Funcionamento dos ataques à distância.
-- Sistema de cura.
-- Dano residual em bloqueios imperfeitos (OPEN — O5).
+- ~~Sistema de cura.~~ **CONFIRMED (G18/Q5)** — Pílula Curativa (6.2).
+- ~~Dano residual em bloqueios imperfeitos (OPEN — O5).~~ **CONFIRMED (Q2)** — 0% global + `chip_damage_ratio` por ataque.
 
 ## Personagem
 - Velocidade de movimento.
