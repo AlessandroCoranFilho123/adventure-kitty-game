@@ -482,8 +482,9 @@ Fontes de Crunchies:
 O jogador poderá utilizar Crunchies em lojas para adquirir:
 - Itens.
 - Equipamentos.
-- Melhorias de vida.
 - Mapas.
+
+*(A vida máxima só aumenta por minibosses — G13/6.1; o catálogo completo das lojas aguarda a spec do criador — PENDING_DECISIONS.md §6.)*
 
 Existirão lojas nos reinos e vendedores ambulantes.
 

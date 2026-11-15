@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Level Design
-> **Versão:** 1.0
-> **Última atualização:** 14/11/2026
+> **Versão:** 1.1
+> **Última atualização:** 15/11/2026
 > **Status:** Diretrizes confirmadas + conteúdo indefinido
 > **Referências:** GDD.md, KINGDOMS.md, GAME_BALANCE.md, TECHNICAL_DESIGN.md
 
@@ -58,7 +58,7 @@ Cada área deve considerar:
 - Objetivo: evitar grande perda de progresso após a morte, sem eliminar a importância de sobreviver aos encontros.
 - A distribuição deve considerar: dificuldade da região, presença de inimigos, chefes, dungeons, distância entre desafios e tempo de retorno após a morte.
 - Não estabelecer distância fixa entre checkpoints sem analisar o ritmo de cada área.
-- A morte também implica perda de ~5% de Crunchies (GAME_BALANCE.md); a frequência de checkpoints e essa penalidade devem ser avaliadas em conjunto para não gerar frustração composta.
+- A morte também implica perda de **exatamente 5%** do Crunchies carregado (G23); a frequência de checkpoints e essa penalidade devem ser avaliadas em conjunto para não gerar frustração composta.
 
 **Status: CONFIRMED — sistema (G25/G27, 07/11/2026)**
 
