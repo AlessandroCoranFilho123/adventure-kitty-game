@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Test Plan
-> **Versão:** 1.0
-> **Última atualização:** 10/11/2026
+> **Versão:** 1.1
+> **Última atualização:** 15/11/2026
 > **Status:** Estratégia definida + casos em expansão
 > **Referências:** PROJECT_RULES.md, TECHNICAL_DESIGN.md, GDD.md, SCOPE.md
 
@@ -21,13 +21,22 @@ Este documento define a estratégia de testes de Adventure Kitty. Toda alteraç�
 - Motivo: orçamento R$ 0,00 e regra de evitar dependências sem avaliação de manutenção (PROJECT_RULES.md 10).
 - Frameworks externos (GUT, gdUnit4) podem ser avaliados no futuro, mas não são dependências do projeto atual.
 
-## 2.1. Camadas de validação
+## 2.1. Camadas de validação — suítes automatizadas (AK-197) + playtest manual
 
-1. **Parsing/import:** `godot --headless --import` — projeto importa sem erros.
-2. **Testes unitários:** `godot --headless --script res://tests/run_tests.gd` — regras isoladas.
-3. **Smoke 3D (arena):** `godot --headless --path . --script res://tests/smoke_proto3d.gd` — executa a arena 3D real e valida movimento relativo à câmera, câmera (follow/orientação), lock-on (adquirir/trocar/soltar), detecção espacial, regra do parry perfeito (G3), i-frames, quebra de postura e a cadeia IA→telegraph→ataque→dano.
-4. **Execução headless da cena principal (arena 3D):** `godot --headless --path . --quit-after N` — rodar sem nenhum erro de runtime (verificar ausência de `SCRIPT ERROR` no log).
-5. **Playtest manual:** sensação de combate, leitura visual e áudio — não substituível por automação.
+**Lista única consolidada (15/11/2026 — antes havia duas listas divergentes neste
+documento).** Execução a partir do diretório do projeto; Godot 4.7.2:
+
+1. **Import/parsing:** `godot --headless --path . --import` — projeto importa sem erros.
+2. **Testes unitários:** `godot --headless --path . --script res://tests/run_tests.gd` — postura, regras de combate (D1–D4) e SaveManager (escrita atômica/corrupção).
+3. **Smoke 3D:** `godot --headless --path . --script res://tests/smoke_proto3d.gd` — fundação 3D (11 verificações): movimento relativo à câmera, câmera, lock-on, detecção espacial, regra G3, esquiva (G19), cadeia IA e suíte L3 (AK-002..004/008/009/120, D1/D3/D4).
+4. **Cutscene 3D:** `godot --headless --path . --script res://tests/smoke_cutscene3d.gd` — os 8 atos sem erros de runtime.
+5. **Fluxo:** `godot --headless --path . res://tests/smoke_flow3d.tscn` — menu, saves v2, casa/diálogo, morte de inimigo, inventário, O5.
+6. **Aceitação do Novo Jogo:** `godot --headless --path . res://tests/smoke_newgame_flow.tscn` — menu → slots → cutscene → casa → arena → Continuar restaura.
+7. **Menu headless:** `godot --headless --path . --quit-after 300` — verificar AUSÊNCIA de `SCRIPT ERROR` no log.
+8. **Validação ao vivo:** `godot --path . res://tests/live_validation.tscn` — janela real, input injetado, **59 verificações** (contagem atual de 15/11/2026) + screenshots em `build/captures/live/`.
+9. **Playtest manual:** sensação de combate, leitura visual e áudio — não substituível por automação.
+
+As suítes usam `user://test_saves` (`SaveManager.save_dir` injetável) — o save real fica intacto.
 
 # 3. Casos críticos
 
@@ -82,49 +91,35 @@ Este documento define a estratégia de testes de Adventure Kitty. Toda alteraç�
 
 **Status: CONFIRMED — critérios manuais**
 
-Checklist manual do protótipo técnico (SCOPE.md 4.4):
+Checklist manual do protótipo técnico (SCOPE.md 4.4) — **caixas manuais permanecem NÃO
+marcadas** (o playtest do criador é irredutível); ao lado de cada item, a classificação
+formal do `docs/COMBAT_GATE.md` (Q24 — PASS = evidência de automação; MANUAL-PIVOT = exige
+playtest do criador):
 
-- [ ] Neko se movimenta corretamente de forma relativa à câmera (3D).
-- [ ] Câmera mantém enquadramento adequado.
-- [ ] Ataques atingem somente com hitbox ativa.
-- [ ] Inimigo apresenta telegraph compreensível.
-- [ ] Bloqueio funciona consistentemente.
-- [ ] Parry e parry perfeito são distinguíveis (visual e sonoro).
-- [ ] Parry perfeito não consome postura de Neko.
-- [ ] Parry perfeito reduz postura do inimigo.
-- [ ] Esquiva evita ataques durante i-frames.
-- [ ] Quebra de postura testável nos dois lados.
-- [ ] Feedback de combate suficiente para entender cada ação.
-- [ ] Sem erros críticos que impeçam o teste.
+- [ ] Neko se movimenta corretamente de forma relativa à câmera (3D). *(COMBAT_GATE caso 1 — PASS)*
+- [ ] Câmera mantém enquadramento adequado. *(COMBAT_GATE caso 2 — PASS)*
+- [ ] Ataques atingem somente com hitbox ativa. *(COMBAT_GATE caso 3 — PASS)*
+- [ ] Inimigo apresenta telegraph compreensível. *(COMBAT_GATE caso 4 — MANUAL-PIVOT)*
+- [ ] Bloqueio funciona consistentemente. *(COMBAT_GATE caso 5 — PASS)*
+- [ ] Parry e parry perfeito são distinguíveis (visual e sonoro). *(COMBAT_GATE caso 6 — PASS na mecânica; MANUAL na percepção)*
+- [ ] Parry perfeito não consome postura de Neko. *(COMBAT_GATE caso 7 — PASS)*
+- [ ] Parry perfeito reduz postura do inimigo. *(COMBAT_GATE caso 8 — PASS)*
+- [ ] Esquiva evita ataques durante i-frames. *(COMBAT_GATE caso 9 — PASS)*
+- [ ] Quebra de postura testável nos dois lados. *(COMBAT_GATE caso 10 — PASS)*
+- [ ] Feedback de combate suficiente para entender cada ação. *(COMBAT_GATE caso 11 — MANUAL-PIVOT)*
+- [ ] Sem erros críticos que impeçam o teste. *(critério geral — fora da tabela do gate)*
+
+**Estado do gate (12/11/2026, R2): PASS CONDICIONAL 8/11** — re-playtest dos casos 6/11
+ajustados pela Parte E pendente (PD-10).
 
 # 5. Processo
 
-1. Antes de finalizar uma alteração: executar camadas 1–3 e registrar resultado.
+1. Antes de finalizar uma alteração: executar as suítes aplicáveis da seção 2.1 e registrar resultado.
 2. Falhas conhecidas não podem ser ocultadas nem ter testes removidos para passar.
 3. Tarefas só são concluídas sem falhas críticas não resolvidas (PROJECT_RULES.md 14).
 4. Registrar em ASSET_REGISTRY.md/CHANGELOG.md quando testes não puderem ser executados e o risco remanescente.
 
-# 6. Cobertura atual
-
-**Status: implementação acompanhando o protótipo**
-
-- Harness nativo implementado (`tests/`): suíte unitária de postura/vida (dano, quebra única, recuperação com atraso, reset por fração) e suíte de regras de combate (janelas de parry/perfeito, bloqueio, i-frames, não bloqueável/não parryável, aplicação via componentes — incluindo a regra G3 do parry perfeito).
-- Smoke 3D (`tests/smoke_proto3d.gd`, headless): movimento relativo à câmera, câmera (follow/orientação), lock-on, detecção espacial, regra G3, i-frames, quebra de postura e cadeia completa de IA na arena 3D. (O smoke 2D anterior e o smoke da vila foram aposentados com a migração; roundtrip de save/respawn em cena real serão recriados junto com o fluxo de jogo 3D.)
-- **Feedback de playtest do criador (04/11/2026) — registrado e tratado:** respawn inexistente → implementado; falta de tela de saves → 3 slots + Continuar no menu; falta de pausa → menu de pausa; quebra de postura fraca → stagger mais longo/punitivo + feedback visual; parry com timing esquisito → janelas ampliadas + windup antecipável (2 fases + "!" + direção travada); sprites → refinados + derivados de packs.
-- Playtest manual contínuo do criador (checklist da seção 4).
-- Casos de inventário/economia/progresão serão adicionados conforme as fases avançem (ROADMAP.md).
-
-
-# Suítes automatizadas (10/11/2026 — AK-197)
-
-Execução (a partir do diretório do projeto; Godot 4.7.2):
-
-1. `godot --headless --path . --script res://tests/run_tests.gd` — unitários: postura, regras de combate (D1–D4) e SaveManager (escrita atômica/corrupção).
-2. `godot --headless --path . --script res://tests/smoke_proto3d.gd` — fundação 3D: movimento, câmera, lock-on, combate, esquiva (G19) e suíte L3 (AK-002..004/008/009/120, D1/D3/D4).
-3. `godot --headless --path . --script res://tests/smoke_cutscene3d.gd` — os 8 atos da cutscene.
-4. `godot --headless --path . res://tests/smoke_flow3d.tscn` — menu, saves v2, casa/diálogo, morte de inimigo, inventário, O5.
-5. `godot --headless --path . res://tests/smoke_newgame_flow.tscn` — aceitação do fluxo de Novo Jogo (menu → slots → cutscene → casa → arena → Continuar restaura).
-6. `godot --headless --path . --quit-after 300` — menu headless; verificar AUSÊNCIA de `SCRIPT ERROR`.
-7. `godot --path . res://tests/live_validation.tscn` — janela real, input injetado, 50 verificações + screenshots em `build/captures/live/`.
-
-As suítes usam `user://test_saves` (`SaveManager.save_dir` injetável) — o save real fica intacto.
+*(O apêndice "Suítes automatizadas" e a antiga seção 6 "Cobertura atual" foram
+consolidados na lista única da seção 2.1 em 15/11/2026; o feedback de playtest de
+04/11/2026 permanece registrado no CHANGELOG. O smoke 2D e o smoke da vila foram
+aposentados com a migração 3D.)*
