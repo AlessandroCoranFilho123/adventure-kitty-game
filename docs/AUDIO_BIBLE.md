@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Audio Bible
-> **Versão:** 1.0
-> **Última atualização:** 14/11/2026
+> **Versão:** 1.1
+> **Última atualização:** 15/11/2026
 > **Status:** Requisitos confirmados + direção musical CONFIRMED (G33) + pipeline Q21/Q22
 > **Referências:** GDD.md, TECHNICAL_DESIGN.md, ASSET_REGISTRY.md
 
@@ -112,3 +112,11 @@ G33 não proíbe bibliotecas — a decisão atual é incorporá-las ao pipeline.
 
 Origem dos três arquivos: fornecidos pelo criador (`assets/temporario/sons/`,
 mantidos como backup). Formato MP3; durações 2,88/3,08/3,29 s.
+
+**Música integrada (15/11/2026):**
+
+| Evento | Arquivo | Momento |
+|---|---|---|
+| Tema do menu principal | `assets/audio/music/main_menu_theme.mp3` | Em loop no menu principal (`main_menu.gd`); encerra ao entrar no mundo (novo jogo OU continuar) ou ao sair do jogo — a troca de cena libera o nó de áudio, sem stop manual |
+
+Origem: fornecido pelo criador — proveniência original a confirmar (PD-30). Reprodução no bus Master até a implementação dos buses (AK-080).
