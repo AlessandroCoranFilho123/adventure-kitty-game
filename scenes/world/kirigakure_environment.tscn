@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=32 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Pine_4.gltf" id="res10"]
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Pine_2.gltf" id="res11"]
@@ -20,9 +20,13 @@
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Flower_4_Group.gltf" id="res27"]
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Flower_3_Group.gltf" id="res28"]
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Fern_1.gltf" id="res29"]
+[ext_resource type="Texture2D" path="res://assets/environment/kirigakure/grass_kirigakure_ground.png" id="res30"]
+[ext_resource type="PackedScene" path="res://assets/environment/props/fallen_woodland_oak_log.glb" id="res31"]
+[ext_resource type="PackedScene" path="res://assets/environment/props/hollow_veteran_oak_stump.glb" id="res32"]
 
 [sub_resource type="StandardMaterial3D" id="grassmat"]
-albedo_color = Color(0.3, 0.38, 0.28, 1)
+albedo_texture = ExtResource("res30")
+uv1_scale = Vector3(16, 16, 1)
 
 [sub_resource type="BoxMesh" id="floormesh"]
 material = SubResource("grassmat")
@@ -452,3 +456,21 @@ rotation.y = 4.691
 position = Vector3(7.32, 0, -8.72)
 rotation.y = 1.352
 [node name="Model" parent="Smalls/Small49" instance=ExtResource("res29")]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="FallenLog" parent="Props" instance=ExtResource("res31")]
+position = Vector3(-19.5, 0.02, -14.5)
+rotation.y = 0.7
+
+[node name="FallenLog2" parent="Props" instance=ExtResource("res31")]
+position = Vector3(20.0, 0.02, 12.5)
+rotation.y = -1.15
+
+[node name="OakStump" parent="Props" instance=ExtResource("res32")]
+position = Vector3(-13.5, 0.02, -17.5)
+rotation.y = 0.4
+
+[node name="OakStump2" parent="Props" instance=ExtResource("res32")]
+position = Vector3(17.5, 0.02, -22.5)
+rotation.y = 2.1

@@ -1,24 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://chest0000001"]
+[gd_scene load_steps=6 format=3 uid="uid://chest0000001"]
 
 [ext_resource type="Script" path="res://scripts/prototype3d/chest.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/core/event_sfx.gd" id="2"]
-
-[sub_resource type="StandardMaterial3D" id="wood"]
-albedo_color = Color(0.45, 0.3, 0.15, 1)
-
-[sub_resource type="StandardMaterial3D" id="lid"]
-albedo_color = Color(0.35, 0.22, 0.1, 1)
-
-[sub_resource type="BoxMesh" id="base_mesh"]
-material = SubResource("wood")
-size = Vector3(0.9, 0.5, 0.6)
-
-[sub_resource type="BoxMesh" id="lid_mesh"]
-material = SubResource("lid")
-size = Vector3(0.9, 0.25, 0.6)
+[ext_resource type="PackedScene" path="res://assets/environment/props/treasure_chest.glb" id="3"]
 
 [sub_resource type="BoxShape3D" id="body_shape"]
-size = Vector3(0.9, 0.75, 0.6)
+size = Vector3(1.0, 0.75, 0.8)
 
 [sub_resource type="SphereShape3D" id="interact_shape"]
 radius = 1.7
@@ -30,16 +17,7 @@ script = ExtResource("1")
 position = Vector3(0, 0.375, 0)
 shape = SubResource("body_shape")
 
-[node name="Base" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.25, 0)
-mesh = SubResource("base_mesh")
-
-[node name="Lid" type="Node3D" parent="."]
-position = Vector3(0, 0.5, -0.3)
-
-[node name="LidMesh" type="MeshInstance3D" parent="Lid"]
-position = Vector3(0, 0.125, 0.3)
-mesh = SubResource("lid_mesh")
+[node name="Model" parent="." instance=ExtResource("3")]
 
 [node name="InteractArea" type="Area3D" parent="."]
 collision_layer = 0

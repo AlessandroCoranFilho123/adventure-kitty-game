@@ -8,6 +8,7 @@ const SAVE_SLOTS_SCENE := "res://scenes/ui3d/save_slots.tscn"
 const SETTINGS_SCENE := "res://scenes/ui3d/settings_menu.tscn"
 const CUTSCENE_SCENE := "res://scenes/cinematics3d/opening_cutscene_3d.tscn"
 const ARENA_SCENE := "res://scenes/prototype3d/arena_3d.tscn"
+const MENU_THEME := "res://assets/audio/music/main_menu_theme.mp3"
 
 var _ui: CanvasLayer
 ## AK-100: guarda contra abertura dupla da tela de slots.
@@ -25,6 +26,23 @@ func _ready() -> void:
 	get_tree().paused = false
 	_build_backdrop()
 	_build_ui()
+	_setup_menu_theme()
+
+
+## Tema do menu (asset do criador, 15/11/2026): toca em loop enquanto o
+## menu está aberto. A troca de cena para o mundo (novo jogo/continuar)
+## libera este nó e encerra o áudio — sem stop manual; ao sair do jogo idem.
+func _setup_menu_theme() -> void:
+	var stream: AudioStreamMP3 = load(MENU_THEME)
+	if stream == null:
+		push_warning("main_menu: tema do menu ausente (%s)" % MENU_THEME)
+		return
+	stream.loop = true
+	var player := AudioStreamPlayer.new()
+	player.name = "MenuTheme"
+	player.stream = stream
+	add_child(player)
+	player.play()
 
 
 func _build_backdrop() -> void:
