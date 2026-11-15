@@ -70,7 +70,7 @@ O projeto deve documentar e testar:
 
 **Economia**
 - Recompensas de Crunchies por fonte (vegetação, puzzles, baús, missões).
-- Preços de lojas: itens, equipamentos, melhorias de vida, mapas.
+- Preços de lojas: itens, equipamentos, mapas *(a vida máxima só aumenta por minibosses — G13; catálogo das lojas aguarda a spec do criador — PENDING_DECISIONS.md §6)*.
 - Preço de venda de itens (ex.: folha seca).
 - Custo de morte (percentual de Crunchies).
 - Ritmo de acúmulo versus progressão de preços.

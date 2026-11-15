@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Asset Registry
-> **Versão:** 2.0 (migração 3D — ADR-012)
-> **Última atualização:** 05/11/2026
+> **Versão:** 2.1 (migração 3D — ADR-012)
+> **Última atualização:** 15/11/2026
 > **Status:** Registro vivo
 > **Referências:** ART_BIBLE.md, THIRD_PARTY_LICENSES.md
 
@@ -26,11 +26,11 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 
 ## 2.0.1. Sprites de interface — pacote de UI do criador (07/11/2026)
 
-**Origem:** fornecidos pelo criador. Integrados conforme a tabela; formatos RGBA com transparência, verificados visualmente.
+**Origem:** fornecidos pelo criador. Integrados conforme a tabela; formatos RGBA com transparência, verificados visualmente. **Proveniência ORIGINAL DESCONHECIDA (Q22, 12/11/2026 — PD-12):** o criador deve confirmar arquivo a arquivo (autoria própria no LibreSprite vs. pack de terceiros); os sprites NÃO devem ser redistribuídos (site/galeria) até esclarecer.
 
 | Arquivo | Descrição | Uso |
 |---|---|---|
-| `assets/sprites/Crunchies.png (arquivo histórico, substituído por ui_crunchies_icon.png)` (48×48) | Ícone pixel-art de petisco (moeda) | Contador de Crunchies na HUD, canto inferior direito |
+| `assets/sprites/Kibble.png` (48×48 — nome REAL no disco) | Ícone pixel-art de petisco (moeda) — **arquivo histórico NÃO utilizado**, substituído por `ui_crunchies_icon.png` (D14/A3); mantido não-utilizado | Nenhum (histórico) |
 | `assets/sprites/MenuButton.png` (1510×206) | Barra de madeira larga | Nine-patch dos botões de menu (tema Button) |
 | `assets/sprites/Container1.png` (281×292) | Painel de madeira arredondado | Nine-patch de painéis (pausa, inventário, resumo, diálogo, descrição) |
 | `assets/sprites/SquareMenuButton.png` (152×160) | Slot quadrado de madeira | Slots do inventário |
