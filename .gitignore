@@ -21,4 +21,8 @@ build/
 # NOTA: export_presets.cfg NÃO é ignorado — quando a exportação for
 # configurada, ele deve ser versionado (exportações reproduzíveis).
 
-# (assets/temporario/ foi removido após preservação das licenças — re-baixar de kenney.nl/quaternius.com quando a seleção 3D retomar)
+# Staging de assets novos do criador (assets/temp/) fica FORA do Git até a
+# integração final (renomeados, registrados no ASSET_REGISTRY e movidos para
+# assets/<domínio>/) — mesmo padrão do antigo assets/temporario/ (os zips de
+# 153 MB que rejeitaram o push em 12/11/2026 entraram por descuido aqui).
+assets/temp/
