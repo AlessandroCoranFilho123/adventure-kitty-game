@@ -83,6 +83,118 @@
 ### Documentação
 - Tracker de auditoria: L2 (input) marcada como corrigida (43aa7c7).
 
+### Persistência, fontes e decisões da auditoria (backfill 15/11/2026 — hashes do `git log`)
+
+- **L4 — persistência durável (AK-030..035, 133, 137, 138):** escrita atômica (.tmp → rename com validação por re-leitura), cópia `.bak` por slot, ponto único de serialização (`Player3D.to_save_data`/`load_save_data` com sinais), quarentena `.corrupt`, sanitização de não-finitos e clamps (9c58fb9).
+- **L1 — fontes reais (AK-040/110/111/043):** Nunito Sans variável com pesos 500/600 via `FontVariation` + Cinzel Bold nos títulos; HUD e `Label3D` com fonte (b3dbabd).
+- **D1–D13 consolidados** no DECISIONS §2.5 — respostas do criador às 13 questões da auditoria técnica (b602d94).
+- **D7 (AK-082):** resolução nativa com `aspect=expand`; escala inteira removida (148a73d).
+- Auditoria técnica arquivada em `docs/TECHNICAL_AUDIT.md` com rastreador vivo de status por lote (4113da3); suíte de SaveManager + uid (6913a2d, 7f82a27).
+## 2026-11-08
+
+### Testes (backfill 15/11/2026 — hash do `git log`)
+
+- **L0 (AK-036):** suítes de teste isoladas em `user://test_saves` (`SaveManager.save_dir` injetável) — o save real fica intacto (ec7d639).
+
+## 2026-11-07 — Captura visual do jogo e redesign do menu principal
+
+- **Movie Maker como ferramenta de visão:** o jogo agora pode ser capturado em frames PNG (`--write-movie`) e inspecionado — descobriu-se assim que a arena renderizava vermelho no run com janela: burst inicial de mouse girava a câmera e o SpringArm empurrava a câmera para dentro do corpo do Neko. Corrigido no `CameraRig` (delta gigante ignorado; player excluído da colisão da mola).
+- **Redesign do menu principal** com composição em terços: título/subtítulo e coluna de botões à esquerda; cenário respirando à direita (torii, caminho, lanternas em postes com luz, Neko em 3/4 com respiração). Iterado por capturas até o enquadramento.
+- **Infraestrutura de assets de UI:** `assets/ui/fonts/` (main.ttf/title.ttf aplicados automaticamente pelo `UiTheme` se presentes) e `assets/ui/` para texturas de interface — o criador pode soltar fontes próprias sem tocar em código.
+- Removido o scaffolding de diagnóstico da arena; `build/` ignorado pelo Git.
+
+## 2026-11-07 — Consolidação de decisões (N25–N30, G14–G34) e esquiva/dash
+
+- **DECISIONS.md:** N25 (distribuição definitiva dos 10 sachês; N6 deprecada), N26 (revelação dos 3 de Ryco após o 6º sachê), N27 (chefes caninos: pitbull preto/Phra-Siam, pinscher marrom-claro/Skalheim), N28 (revelação de Sabu no fim do arco de Ourobor), N29 (sacrifício detalhado), N30 (posição/poder/sachê independentes + resistência à transferência); G14–G34 (resolução nativa + escala 1,80 m, câmera, postura com redução de 50% por abate e recuperação segurando defesa, quebra de postura, cura com cargas, esquiva/dash, arco, categorias de inventário, XP/níveis/pontos, Crunchies=XP×2 e 5% na morte, árvore em 4 ramos, pontos de descanso=fast travel, exploração por categorias, controles, saves, direção visual, traversal, música, distribuição paga); O1–O4/O6/O9–O13/O15/O16/O18/O21/O26–O28 encerrados ou atualizados; PR5 deprecada (ADR-013).
+- **Documentos atualizados:** NARRATIVE, CHARACTERS, KINGDOMS, GAME_BALANCE, GDD, ITEMS, ENEMIES, LEVEL_DESIGN, UI_UX, TEST_PLAN, SCOPE, PRODUCT_DEFINITION, ARCHITECTURE_DECISIONS (ADR-013), OPENING_CUTSCENE, SKILL.md.
+- **Implementação:** esquiva/dash remapeada para **Shift** (G19) com suíte de testes no smoke do protótipo.
+
+## 2026-11-07 — Tipografia (Cinzel + Nunito Sans), sprites de UI e Crunchies na HUD
+
+- **Tipografia centralizada no UiTheme:** Cinzel Bold nos títulos ("ADVENTURE KITTY", telas, cabeçalhos) e Nunito Sans Variable nos textos (botões, diálogos, HUD, descrições); carregadas de `assets/fontes/` (OFL) com fallback seguro.
+- **Sprites de UI integrados:** MenuButton (nine-patch dos botões de menu), Container1 (painéis de pausa/inventário/resumo/descrição), SquareMenuButton (slots do inventário), Selected.png (indicador de seleção), MenuButton2 (barra de descrição). Texto sobre madeira em marrom-escuro.
+- **Contador de Crunchies na HUD** (canto inferior direito, ícone + quantidade), alimentado pela economia real G23 (Crunchies = XP × 2, creditado automaticamente; −5% na morte).
+- **Bug corrigido:** a caixa de diálogo nunca ficava visível (painel oculto no `_ready` sem reexibição no `start`).
+- Registrado: ASSET_REGISTRY §2.0/§2.0.1, THIRD_PARTY_LICENSES §4.1 (OFL).
+- Não utilizados com justificativa: RoundMenuButton (reservado), Hotbar (reservado), Map (tela de mapa futura), Setting menu.png (texto pré-renderizado em inglês, conflito com tipografia própria).
+## 2026-11-06 — Camada visual e de animação do protótipo 3D
+
+### Protótipo
+
+- Rigs placeholder articulados e animação 100% procedural (ART_BIBLE 6): poses de guarda alta (janela de parry), guarda de bloqueio com agachamento, golpe em três fases (antecipação → corte com rastro → follow-through), flick de deflexão em parry/perfeito, rolamento de esquiva, cambalheota de postura quebrada, quedas de morte, corrida e idle com cauda; cabeça de Neko acompanha o alvo travado.
+- Inimigo com windup legível reforçado: garra erguida com pulso emissivo além do "!" em Label3D; arco de golpe; flinch, stagger e desmoronamento.
+- Efeitos one-shot (`CombatFx3D`): faíscas de parry (dourado/perfeito, azul/normal, cinza/bloqueio), anel de choque do parry perfeito e impactos.
+- Marcador de lock-on ("▼" dourado) sobre o alvo travado, controlado pelo LockOnComponent.
+- Arena ambientada com o tema do Reino 1 (Japão — M5): torii vermelho no spawn, lanternas de pedra emissivas, caminho de terra, tufos de grama, sol mais quente.
+- FSMs, tempos de combate e regras inalterados — a camada visual apenas apresenta o estado (smoke 3D com 8 verificações segue passando, agora sem nenhum erro de runtime).
+
+## 2026-11-06 — Roteiro da cutscene de abertura (documentação)
+
+- Criado `docs/narrative/OPENING_CUTSCENE.md` (v1.0, aguardando aprovação): roteiro narrativo e cinematográfico completo em 6 partes (conceito, 8 cenas detalhadas com direção de câmera/trilha/interface, narração contínua, sugestões pendentes, contradições e avaliação crítica). Nada implementado no Godot.
+- Canon novo do criador registrado em DECISIONS.md: Zephyros e Sorypez (N9), Ryco e próteses (N10), aparência de Sabu (N11), mitologia dos sábios em gerações sucessivas (N12), nomes dos dez anciões (N13). Contradição N8×N12 registrada como O29.
+
+## 2026-11-06 — Resolução das contradições da cutscene (decisões do criador)
+
+- **N14 (novo):** mitologia oficial das posições — dez posições permanentes de sábios; os dez primeiros criaram os dez sachês (um por sábio, armazenando o próprio poder); poderes permanentes vinculados às posições, herdados pelos sucessores escolhidos pelo destino; o destino escolhe sábios, não Neko. **Encerra O29** (contradição N8×N12); N8 atualizado com o texto refinado.
+- **NARRATIVE.md:** nova seção 3.7 (instituição dos sábios); mistério 4 reformulado (fate macro dos nove anciões é público desde a abertura); proposta 6.1 revisada — "Sabu é o último ancião" deixou de ser revelação do fim da campanha (apresentada na cutscene); o segredo do transporte de Neko permanece.
+- **PRODUCT_DEFINITION.md 6.3 e CHARACTERS.md:** criação dos sachês atribuída aos dez primeiros sábios; nomes dos dez anciões; aparência de Sabu (N11) e apresentação de Ryco (N10) absorvidas nas fichas; origem de Neko = Sorypez (N9).
+- **OPENING_CUTSCENE.md v1.1:** narração da CENA 3 reescrita (criação + herança das posições); frase final da CENA 8 reformulada (sem predestinação de Neko); Parte V com as três contradições marcadas como resolvidas. Duração estimada: ≈4:30.
+
+## 2026-11-06 — N15: destino dos sachês após a morte do sábio
+
+- **N15 (novo, criador):** quando um sábio morre, seu sachê permanece fisicamente com ele; o sucessor recebe apenas o poder da posição vaga; os sachês podem ser protegidos, roubados ou encontrados independentemente dos sábios; Ryco pode reuni-los sem derrotar os sábios atuais. Sucessão de poderes e localização dos sachês são processos independentes.
+- Registrado em NARRATIVE.md 3.7 e no mistério 4 (§4) — mecanismo macro da distribuição definido; histórico específico de cada sachê permanece em aberto.
+
+## 2026-11-06 — Implementação da cutscene de abertura (protótipo 3D)
+
+- Nova cutscene 3D jogável (`scenes/cinematics3d/opening_cutscene_3d.tscn`) implementando o roteiro OPENING_CUTSCENE.md v1.1: 8 atos construídos proceduralmente (preto/poeira, voo sobre dois reinos, mural dos sábios, guerras, geração dos anciões, Ryco, decisão de Sabu com a visão dimensional, estrela + título).
+- Diretor cinematográfico por código (`opening_cutscene_3d.gd`): câmera com movimentos scriptados, humor visual por ato (ambiente/luz), narração sincronizada via `DialogueSequence` (`data/dialogue/opening_narration.tres` — padrão PR18).
+- Interface "Barra do Cronista" (`narrator_bar.gd` — SUGESTÃO aguardando aprovação): barra dourada com revelação palavra a palavra, fades, cartela de título e dica de controles.
+- Controles: E/Enter/clique aceleram o bloco; ESC pula tudo; ao terminar, transição para a arena do protótipo. **Cena principal do projeto agora é a cutscene** (flow: abertura → arena). *(Registro histórico de 06/11; atualmente a cena principal é o menu principal — `scenes/ui3d/main_menu.tscn`, verificado no `project.godot` em 15/11/2026.)*
+- SFX cinematográficos sintéticos (`generate_cinematic_sfx.py`: bell, bell_deep, drone_dark, whoosh_long, chime, thud) registrados no ASSET_REGISTRY; trilha musical continua OPEN (O18) — nenhum tema implementado.
+- Smoke test `tests/smoke_cutscene3d.gd`: cutscene completa os 8 atos em velocidade acelerada sem erros de runtime.
+
+## 2026-11-06 — Atualização narrativa: final oficial, ciclo dos sábios, XP e árvore
+
+- **DECISIONS.md:** N16–N24 registrados (ciclo dos sábios, transferência dos sachês no encerramento da geração, final oficial único, sacrifício de Sabu, limitações de Sabu, Ryco e os dois mundos, estrutura 7+2+1 da campanha, nove futuros sábios, XP e árvore de habilidades); O30–O32 abertos; N15 anotado como válido para vagas durante a geração.
+- **NARRATIVE.md:** §3.2 (limitações), §3.4 (dois mundos), §3.6 (7+2+1, chefes servos), §3.7 (regra de transferência atualizada), novas seções 3.8 (ciclo/encerramento de geração e sacrifício de Sabu), 3.9 (desejo e dispersão dos sachês) e 3.10 (final oficial único); mistérios atualizados (10 resolvido; 11–14 novos); eventos fixos anotados em 6.1.
+- **CHARACTERS.md:** Neko (defeitos, evolução, potencial detalhado, destino — 2.4/2.5); Sabu (personalidade, participação, arco final com sacrifício); Ryco (personalidade, seguidores, conhecimento dos dois mundos); nova seção 5.1 (os nove futuros sábios, conceito coletivo); chefes como servos leais (§6).
+- **GDD.md:** nova seção 8.4 (experiência e árvore de habilidades — CONFIRMED; detalhes OPEN); §26 atualizado.
+- **PRODUCT_DEFINITION.md:** escopo de progressão atualizado (12.1).
+
+## 2026-11-06 — Consolidação documental: O5 e O25 confirmados
+
+- **O5 CONFIRMED (G13):** vida em corações (inicial 5 = 10 meios; máxima 20 = 40 meios) com itens de +1 coração de minibosses (reinos 1–5: dois por reino; 6–10: um por reino — 15 corações no 5º reino, 20 no final); espada inicial 10 de dano; inimigos fracos iniciais 30 HP; postura máxima de Neko fixa em 60 (sem progressão); parry imperfeito e bloqueio consomem 6 de postura; parry perfeito sem custo de postura e sem dano de vida; **sem armaduras e sem atributo de defesa separado**; dano residual em bloqueios permanece OPEN.
+- **O25 CONFIRMED (M6):** nomes e ordem oficial dos dez reinos (Kirigakure/Japão → Ourobor/Austrália → Brasa-Verde/Brasil → Zuleida/Marrocos → Kazlora/Chile → Khem-Amun/Egito → Elderglen/Irlanda → Veridia/Costa Rica → Phra-Siam/Tailândia → Skalheim/Noruega).
+- **N18 complementado:** Neko pode visitar Sorypez após o final — um dos novos sábios herdou o poder dos portais (identidade OPEN).
+- Atualizados: DECISIONS (O5/O25 movidos para CONFIRMED; G6 sem defesa; M5/M6; N18/N24), GDD (4.6/4.7/4.8, 5.2, 6.1, 7.3, 8.4, 26), GAME_BALANCE (§2/§3 reformulados; nova §7 valores confirmados com nota de divergência do protótipo), KINGDOMS (§2.1 tabela oficial), NARRATIVE (3.10), CHARACTERS (2.5/5.1), PRODUCT_DEFINITION (8.2/8.3/6.6/16), SCOPE, BOSSES, UI_UX (corações no HUD), OPENING_CUTSCENE (pendência de nomes resolvida).
+- Auditoria global de consistência executada (resíduos de "defesa"/"armadura"/"barra de vida"/nomes de reinos OPEN: zero após correções).
+
+## 2026-11-06 — Protótipo alinhado ao O5 + sistema de XP
+
+- Vida de Neko migrada para corações (10 meios iniciais = 5 corações; máxima 40 meios = 20 corações via `HealthComponent.increase_max`, pronto para itens de miniboss); HUD redesenhada em grade de corações com metades.
+- Postura de Neko fixa em 60 (O5); parry imperfeito e bloqueio mantido passam a consumir custo fixo de 6 (O5) — `CombatResolver` atualizado e testes unitários ajustados ao novo comportamento documentado.
+- Inimigo de teste com 30 HP (O5); dano do ataque inimigo reescalado para 4 meios-corações (PROPOSTO — O5 não define dano inimigo).
+- XP (N24): morte de monstro contabiliza XP diretamente no jogador (`Player3D.add_xp`) com indicador flutuante "+500 EXP" acima do derrotado (valor PROPOSTO — exemplo ilustrativo de formato; o valor adotado de referência para inimigo fraco é 10 XP, Q8); árvore de habilidades permanece bloqueada — XP só acumula.
+- Smoke do protótipo ampliado para 9 verificações (XP + valores do O5). GAME_BALANCE atualizado (§4 alinhado; §7 nota de alinhamento).
+
+## 2026-11-06 — Sessão intensiva: menu, saves v2, casa, diálogos, morte de inimigos, inventário
+
+- **Menu principal** com fundo 3D (torii, lanternas, Neko ao entardecer) e botões funcionais: Novo Jogo, Continuar (habilita com save existente), Selecionar Jogo, Configurações (sensibilidade/inversão Y persistidas em settings.cfg, aplicadas ao CameraRig) e Sair.
+- **Saves v2** (SaveManager): 3 slots com metadados (personagem, localização, progresso, tempo de jogo, data), playtime por sessão, has_any_save/most_recent_slot, migração v1→v2.
+- **Fluxo completo:** Menu → Novo Jogo (slot) → cutscene → **casa de Sabu** (interior 3D procedural com móveis, janela, vela e os dois personagens) → **primeiro diálogo Neko↔Sabu** (10 falas provisórias via DialogueBox compartilhada) → arena. Continuar → arena com estado restaurado (posição, corações, XP).
+- **Morte de inimigos corrigida (§8):** colisão física e detecção desativadas na morte (o jogador atravessa o corpo), corpo permanece 6 s e desvanece com remoção controlada; garra do inimigo ganhou material próprio (brilho de telegraph agora funciona).
+- **Inventário (I)** funcional: grade 4×3, seleção por teclado/mouse, descrição, estado vazio legível, pausa o jogo; `Inventory` component com add/remove/roundtrip de save. **Resumo** (via pausa): corações, XP, tempo, localização, progresso, itens, inimigos derrotados. **Pausa (ESC)**: Retomar/Resumo/Salvar no slot da sessão/Menu Principal.
+- **Arena expandida** (40→55): platô elevado com rampa, 10 rochas, 14 árvores, 26 tufos, caminho de terra — distribuição determinística (semente fixa) evitando spawn/combate.
+- **Tema de UI centralizado** (`UiTheme`): painéis, botões e tipografia padronizados em todos os menus e caixas.
+- Smoke de fluxo novo (`tests/smoke_flow3d.tscn`): menu, saves v2, casa/diálogo, morte+colisão, inventário, valores O5. Suíte completa verde (unit 2/2, smoke 9/9, cutscene 8/8, fluxo, headless).
+
+## 2026-11-06 — Correção do fluxo de Novo Jogo (adendo crítico)
+
+- **Causa raiz do crash no Novo Jogo:** em `main_menu.gd`, o `SaveSlotsUi` (CanvasLayer) era atribuído a uma variável tipada `Control` — erro de tipo em runtime abortava o handler e a troca de cena nunca ocorria. Corrigido na origem (tipagem correta) e varrido o projeto: nenhum outro ponto com o mesmo padrão.
+- Teste de aceitação do fluxo completo (`tests/smoke_newgame_flow.tscn`): menu → Novo Jogo → slot → cutscene → **casa com Sabu fisicamente presente** (manto roxo nomeado na cena) → diálogo começa/avança/finaliza → arena com controle ao jogador → reinício volta ao menu → **Continuar** restaura posição/corações/XP do slot 1 e os slots permanecem independentes. 12 verificações passando.
+- Nodes da casa nomeados (Robe/Head/Sash/Staff/Body/Head) para inspeção e testes.
+
 ## 2026-11-05
 
 ### Protótipo — atualização 2 (tutorial e controles)
@@ -100,6 +212,26 @@
   - Diálogo data-driven: `DialogueLine`/`DialogueSequence` (`scripts/dialogue/`); roteiro da cutscene de abertura movido para `data/dialogue/intro_cutscene.tres` (texto provisório preservado; última linha corrigida de "arena de teste" para "vila", refletindo o fluxo real).
   - Limites de mapa exportados (`room_half_size`) em `village.gd`/`arena.gd` — novos mapas de teste não exigem editar script.
   - Convenção de placeholders documentada (ASSET_REGISTRY.md 5) e decisão PR18 registrada (DECISIONS.md 3).
+
+## 2026-11-05 — Migração 2D→3D (ADR-012)
+
+### Decisão
+
+- O criador definiu definitivamente: Adventure Kitty é um **jogo 3D de ação-aventura em terceira pessoa**, com câmera atrás de Neko, controle livre de câmera e lock-on nos combates. Referência de experiência: Sekiro, com identidade própria. Engine, linguagem, plataforma, orçamento e modelo de distribuição permanecem (G12, ADR-012).
+
+### Protótipo
+
+- Nova fundação 3D jogável (`scenes/prototype3d/`): `Player3D` (movimento relativo à câmera com aceleração, FSM de combate preservada), `CameraRig3D` (SpringArm3D + mouse + enquadramento de lock-on), `LockOnComponent` (adquirir/trocar/soltar), `Enemy3D` (telegraph Label3D, barras billboard, postura), `Hitbox3D` (Area3D), `Arena3D` e HUD.
+- Regras de combate reutilizadas sem alteração: CombatResolver, Health/Posture, AttackData, tempos de combate — regra G3 (parry perfeito) intacta.
+- Remapeamento: ataque = botão esquerdo do mouse; bloqueio = K ou botão direito; lock-on = Q/botão do meio; troca de alvo = Tab; câmera no mouse.
+- Implementação 2D removida da árvore ativa (cenas, scripts, sprites, smokes) — preservada no histórico Git.
+- Smoke test 3D (`tests/smoke_proto3d.gd`): 8 verificações headless passando (movimento, câmera, lock-on, detecção espacial, G3, i-frames, quebra de postura, cadeia de IA).
+
+### Documentação
+
+- PRODUCT_DEFINITION, GDD, TECHNICAL_DESIGN, SCOPE, ROADMAP, ART_BIBLE, LEVEL_DESIGN, ENEMIES, BOSSES, GAME_BALANCE, UI_UX, ACCESSIBILITY, TEST_PLAN, ASSET_REGISTRY, PROJECT_RULES (via AGENTS.md), README e SKILL.md atualizados para 3D.
+- DECISIONS.md: G12 (migração) CONFIRMED; O26/O27/O28 abertos; G4/V4/O2 movidas para DEPRECATED com justificativa.
+- ARCHITECTURE_DECISIONS.md: ADR-012 adicionado.
 
 ## 2026-11-04
 
@@ -162,122 +294,3 @@
 - Neko refinado (cabeça maior, brilho nos olhos, arco de corte no ataque); inimigo com 2 fases de windup.
 - Validação: import, testes unitários, smoke de combate, **smoke da vila** (spawn seguro, save/load, respawn) e runs headless — sem erros.
 
-## 2026-11-05 — Migração 2D→3D (ADR-012)
-
-### Decisão
-
-- O criador definiu definitivamente: Adventure Kitty é um **jogo 3D de ação-aventura em terceira pessoa**, com câmera atrás de Neko, controle livre de câmera e lock-on nos combates. Referência de experiência: Sekiro, com identidade própria. Engine, linguagem, plataforma, orçamento e modelo de distribuição permanecem (G12, ADR-012).
-
-### Protótipo
-
-- Nova fundação 3D jogável (`scenes/prototype3d/`): `Player3D` (movimento relativo à câmera com aceleração, FSM de combate preservada), `CameraRig3D` (SpringArm3D + mouse + enquadramento de lock-on), `LockOnComponent` (adquirir/trocar/soltar), `Enemy3D` (telegraph Label3D, barras billboard, postura), `Hitbox3D` (Area3D), `Arena3D` e HUD.
-- Regras de combate reutilizadas sem alteração: CombatResolver, Health/Posture, AttackData, tempos de combate — regra G3 (parry perfeito) intacta.
-- Remapeamento: ataque = botão esquerdo do mouse; bloqueio = K ou botão direito; lock-on = Q/botão do meio; troca de alvo = Tab; câmera no mouse.
-- Implementação 2D removida da árvore ativa (cenas, scripts, sprites, smokes) — preservada no histórico Git.
-- Smoke test 3D (`tests/smoke_proto3d.gd`): 8 verificações headless passando (movimento, câmera, lock-on, detecção espacial, G3, i-frames, quebra de postura, cadeia de IA).
-
-### Documentação
-
-- PRODUCT_DEFINITION, GDD, TECHNICAL_DESIGN, SCOPE, ROADMAP, ART_BIBLE, LEVEL_DESIGN, ENEMIES, BOSSES, GAME_BALANCE, UI_UX, ACCESSIBILITY, TEST_PLAN, ASSET_REGISTRY, PROJECT_RULES (via AGENTS.md), README e SKILL.md atualizados para 3D.
-- DECISIONS.md: G12 (migração) CONFIRMED; O26/O27/O28 abertos; G4/V4/O2 movidas para DEPRECATED com justificativa.
-- ARCHITECTURE_DECISIONS.md: ADR-012 adicionado.
-
-## 2026-11-06 — Camada visual e de animação do protótipo 3D
-
-### Protótipo
-
-- Rigs placeholder articulados e animação 100% procedural (ART_BIBLE 6): poses de guarda alta (janela de parry), guarda de bloqueio com agachamento, golpe em três fases (antecipação → corte com rastro → follow-through), flick de deflexão em parry/perfeito, rolamento de esquiva, cambalheota de postura quebrada, quedas de morte, corrida e idle com cauda; cabeça de Neko acompanha o alvo travado.
-- Inimigo com windup legível reforçado: garra erguida com pulso emissivo além do "!" em Label3D; arco de golpe; flinch, stagger e desmoronamento.
-- Efeitos one-shot (`CombatFx3D`): faíscas de parry (dourado/perfeito, azul/normal, cinza/bloqueio), anel de choque do parry perfeito e impactos.
-- Marcador de lock-on ("▼" dourado) sobre o alvo travado, controlado pelo LockOnComponent.
-- Arena ambientada com o tema do Reino 1 (Japão — M5): torii vermelho no spawn, lanternas de pedra emissivas, caminho de terra, tufos de grama, sol mais quente.
-- FSMs, tempos de combate e regras inalterados — a camada visual apenas apresenta o estado (smoke 3D com 8 verificações segue passando, agora sem nenhum erro de runtime).
-
-## 2026-11-06 — Roteiro da cutscene de abertura (documentação)
-
-- Criado `docs/narrative/OPENING_CUTSCENE.md` (v1.0, aguardando aprovação): roteiro narrativo e cinematográfico completo em 6 partes (conceito, 8 cenas detalhadas com direção de câmera/trilha/interface, narração contínua, sugestões pendentes, contradições e avaliação crítica). Nada implementado no Godot.
-- Canon novo do criador registrado em DECISIONS.md: Zephyros e Sorypez (N9), Ryco e próteses (N10), aparência de Sabu (N11), mitologia dos sábios em gerações sucessivas (N12), nomes dos dez anciões (N13). Contradição N8×N12 registrada como O29.
-
-## 2026-11-06 — Resolução das contradições da cutscene (decisões do criador)
-
-- **N14 (novo):** mitologia oficial das posições — dez posições permanentes de sábios; os dez primeiros criaram os dez sachês (um por sábio, armazenando o próprio poder); poderes permanentes vinculados às posições, herdados pelos sucessores escolhidos pelo destino; o destino escolhe sábios, não Neko. **Encerra O29** (contradição N8×N12); N8 atualizado com o texto refinado.
-- **NARRATIVE.md:** nova seção 3.7 (instituição dos sábios); mistério 4 reformulado (fate macro dos nove anciões é público desde a abertura); proposta 6.1 revisada — "Sabu é o último ancião" deixou de ser revelação do fim da campanha (apresentada na cutscene); o segredo do transporte de Neko permanece.
-- **PRODUCT_DEFINITION.md 6.3 e CHARACTERS.md:** criação dos sachês atribuída aos dez primeiros sábios; nomes dos dez anciões; aparência de Sabu (N11) e apresentação de Ryco (N10) absorvidas nas fichas; origem de Neko = Sorypez (N9).
-- **OPENING_CUTSCENE.md v1.1:** narração da CENA 3 reescrita (criação + herança das posições); frase final da CENA 8 reformulada (sem predestinação de Neko); Parte V com as três contradições marcadas como resolvidas. Duração estimada: ≈4:30.
-
-## 2026-11-06 — N15: destino dos sachês após a morte do sábio
-
-- **N15 (novo, criador):** quando um sábio morre, seu sachê permanece fisicamente com ele; o sucessor recebe apenas o poder da posição vaga; os sachês podem ser protegidos, roubados ou encontrados independentemente dos sábios; Ryco pode reuni-los sem derrotar os sábios atuais. Sucessão de poderes e localização dos sachês são processos independentes.
-- Registrado em NARRATIVE.md 3.7 e no mistério 4 (§4) — mecanismo macro da distribuição definido; histórico específico de cada sachê permanece em aberto.
-
-## 2026-11-06 — Implementação da cutscene de abertura (protótipo 3D)
-
-- Nova cutscene 3D jogável (`scenes/cinematics3d/opening_cutscene_3d.tscn`) implementando o roteiro OPENING_CUTSCENE.md v1.1: 8 atos construídos proceduralmente (preto/poeira, voo sobre dois reinos, mural dos sábios, guerras, geração dos anciões, Ryco, decisão de Sabu com a visão dimensional, estrela + título).
-- Diretor cinematográfico por código (`opening_cutscene_3d.gd`): câmera com movimentos scriptados, humor visual por ato (ambiente/luz), narração sincronizada via `DialogueSequence` (`data/dialogue/opening_narration.tres` — padrão PR18).
-- Interface "Barra do Cronista" (`narrator_bar.gd` — SUGESTÃO aguardando aprovação): barra dourada com revelação palavra a palavra, fades, cartela de título e dica de controles.
-- Controles: E/Enter/clique aceleram o bloco; ESC pula tudo; ao terminar, transição para a arena do protótipo. **Cena principal do projeto agora é a cutscene** (flow: abertura → arena).
-- SFX cinematográficos sintéticos (`generate_cinematic_sfx.py`: bell, bell_deep, drone_dark, whoosh_long, chime, thud) registrados no ASSET_REGISTRY; trilha musical continua OPEN (O18) — nenhum tema implementado.
-- Smoke test `tests/smoke_cutscene3d.gd`: cutscene completa os 8 atos em velocidade acelerada sem erros de runtime.
-
-## 2026-11-06 — Atualização narrativa: final oficial, ciclo dos sábios, XP e árvore
-
-- **DECISIONS.md:** N16–N24 registrados (ciclo dos sábios, transferência dos sachês no encerramento da geração, final oficial único, sacrifício de Sabu, limitações de Sabu, Ryco e os dois mundos, estrutura 7+2+1 da campanha, nove futuros sábios, XP e árvore de habilidades); O30–O32 abertos; N15 anotado como válido para vagas durante a geração.
-- **NARRATIVE.md:** §3.2 (limitações), §3.4 (dois mundos), §3.6 (7+2+1, chefes servos), §3.7 (regra de transferência atualizada), novas seções 3.8 (ciclo/encerramento de geração e sacrifício de Sabu), 3.9 (desejo e dispersão dos sachês) e 3.10 (final oficial único); mistérios atualizados (10 resolvido; 11–14 novos); eventos fixos anotados em 6.1.
-- **CHARACTERS.md:** Neko (defeitos, evolução, potencial detalhado, destino — 2.4/2.5); Sabu (personalidade, participação, arco final com sacrifício); Ryco (personalidade, seguidores, conhecimento dos dois mundos); nova seção 5.1 (os nove futuros sábios, conceito coletivo); chefes como servos leais (§6).
-- **GDD.md:** nova seção 8.4 (experiência e árvore de habilidades — CONFIRMED; detalhes OPEN); §26 atualizado.
-- **PRODUCT_DEFINITION.md:** escopo de progressão atualizado (12.1).
-
-## 2026-11-06 — Consolidação documental: O5 e O25 confirmados
-
-- **O5 CONFIRMED (G13):** vida em corações (inicial 5 = 10 meios; máxima 20 = 40 meios) com itens de +1 coração de minibosses (reinos 1–5: dois por reino; 6–10: um por reino — 15 corações no 5º reino, 20 no final); espada inicial 10 de dano; inimigos fracos iniciais 30 HP; postura máxima de Neko fixa em 60 (sem progressão); parry imperfeito e bloqueio consomem 6 de postura; parry perfeito sem custo de postura e sem dano de vida; **sem armaduras e sem atributo de defesa separado**; dano residual em bloqueios permanece OPEN.
-- **O25 CONFIRMED (M6):** nomes e ordem oficial dos dez reinos (Kirigakure/Japão → Ourobor/Austrália → Brasa-Verde/Brasil → Zuleida/Marrocos → Kazlora/Chile → Khem-Amun/Egito → Elderglen/Irlanda → Veridia/Costa Rica → Phra-Siam/Tailândia → Skalheim/Noruega).
-- **N18 complementado:** Neko pode visitar Sorypez após o final — um dos novos sábios herdou o poder dos portais (identidade OPEN).
-- Atualizados: DECISIONS (O5/O25 movidos para CONFIRMED; G6 sem defesa; M5/M6; N18/N24), GDD (4.6/4.7/4.8, 5.2, 6.1, 7.3, 8.4, 26), GAME_BALANCE (§2/§3 reformulados; nova §7 valores confirmados com nota de divergência do protótipo), KINGDOMS (§2.1 tabela oficial), NARRATIVE (3.10), CHARACTERS (2.5/5.1), PRODUCT_DEFINITION (8.2/8.3/6.6/16), SCOPE, BOSSES, UI_UX (corações no HUD), OPENING_CUTSCENE (pendência de nomes resolvida).
-- Auditoria global de consistência executada (resíduos de "defesa"/"armadura"/"barra de vida"/nomes de reinos OPEN: zero após correções).
-
-## 2026-11-06 — Protótipo alinhado ao O5 + sistema de XP
-
-- Vida de Neko migrada para corações (10 meios iniciais = 5 corações; máxima 40 meios = 20 corações via `HealthComponent.increase_max`, pronto para itens de miniboss); HUD redesenhada em grade de corações com metades.
-- Postura de Neko fixa em 60 (O5); parry imperfeito e bloqueio mantido passam a consumir custo fixo de 6 (O5) — `CombatResolver` atualizado e testes unitários ajustados ao novo comportamento documentado.
-- Inimigo de teste com 30 HP (O5); dano do ataque inimigo reescalado para 4 meios-corações (PROPOSTO — O5 não define dano inimigo).
-- XP (N24): morte de monstro contabiliza XP diretamente no jogador (`Player3D.add_xp`) com indicador flutuante "+500 EXP" acima do derrotado (valor PROPOSTO — exemplo ilustrativo de formato; o valor adotado de referência para inimigo fraco é 10 XP, Q8); árvore de habilidades permanece bloqueada — XP só acumula.
-- Smoke do protótipo ampliado para 9 verificações (XP + valores do O5). GAME_BALANCE atualizado (§4 alinhado; §7 nota de alinhamento).
-
-## 2026-11-06 — Sessão intensiva: menu, saves v2, casa, diálogos, morte de inimigos, inventário
-
-- **Menu principal** com fundo 3D (torii, lanternas, Neko ao entardecer) e botões funcionais: Novo Jogo, Continuar (habilita com save existente), Selecionar Jogo, Configurações (sensibilidade/inversão Y persistidas em settings.cfg, aplicadas ao CameraRig) e Sair.
-- **Saves v2** (SaveManager): 3 slots com metadados (personagem, localização, progresso, tempo de jogo, data), playtime por sessão, has_any_save/most_recent_slot, migração v1→v2.
-- **Fluxo completo:** Menu → Novo Jogo (slot) → cutscene → **casa de Sabu** (interior 3D procedural com móveis, janela, vela e os dois personagens) → **primeiro diálogo Neko↔Sabu** (10 falas provisórias via DialogueBox compartilhada) → arena. Continuar → arena com estado restaurado (posição, corações, XP).
-- **Morte de inimigos corrigida (§8):** colisão física e detecção desativadas na morte (o jogador atravessa o corpo), corpo permanece 6 s e desvanece com remoção controlada; garra do inimigo ganhou material próprio (brilho de telegraph agora funciona).
-- **Inventário (I)** funcional: grade 4×3, seleção por teclado/mouse, descrição, estado vazio legível, pausa o jogo; `Inventory` component com add/remove/roundtrip de save. **Resumo** (via pausa): corações, XP, tempo, localização, progresso, itens, inimigos derrotados. **Pausa (ESC)**: Retomar/Resumo/Salvar no slot da sessão/Menu Principal.
-- **Arena expandida** (40→55): platô elevado com rampa, 10 rochas, 14 árvores, 26 tufos, caminho de terra — distribuição determinística (semente fixa) evitando spawn/combate.
-- **Tema de UI centralizado** (`UiTheme`): painéis, botões e tipografia padronizados em todos os menus e caixas.
-- Smoke de fluxo novo (`tests/smoke_flow3d.tscn`): menu, saves v2, casa/diálogo, morte+colisão, inventário, valores O5. Suíte completa verde (unit 2/2, smoke 9/9, cutscene 8/8, fluxo, headless).
-
-## 2026-11-06 — Correção do fluxo de Novo Jogo (adendo crítico)
-
-- **Causa raiz do crash no Novo Jogo:** em `main_menu.gd`, o `SaveSlotsUi` (CanvasLayer) era atribuído a uma variável tipada `Control` — erro de tipo em runtime abortava o handler e a troca de cena nunca ocorria. Corrigido na origem (tipagem correta) e varrido o projeto: nenhum outro ponto com o mesmo padrão.
-- Teste de aceitação do fluxo completo (`tests/smoke_newgame_flow.tscn`): menu → Novo Jogo → slot → cutscene → **casa com Sabu fisicamente presente** (manto roxo nomeado na cena) → diálogo começa/avança/finaliza → arena com controle ao jogador → reinício volta ao menu → **Continuar** restaura posição/corações/XP do slot 1 e os slots permanecem independentes. 12 verificações passando.
-- Nodes da casa nomeados (Robe/Head/Sash/Staff/Body/Head) para inspeção e testes.
-
-## 2026-11-07 — Captura visual do jogo e redesign do menu principal
-
-- **Movie Maker como ferramenta de visão:** o jogo agora pode ser capturado em frames PNG (`--write-movie`) e inspecionado — descobriu-se assim que a arena renderizava vermelho no run com janela: burst inicial de mouse girava a câmera e o SpringArm empurrava a câmera para dentro do corpo do Neko. Corrigido no `CameraRig` (delta gigante ignorado; player excluído da colisão da mola).
-- **Redesign do menu principal** com composição em terços: título/subtítulo e coluna de botões à esquerda; cenário respirando à direita (torii, caminho, lanternas em postes com luz, Neko em 3/4 com respiração). Iterado por capturas até o enquadramento.
-- **Infraestrutura de assets de UI:** `assets/ui/fonts/` (main.ttf/title.ttf aplicados automaticamente pelo `UiTheme` se presentes) e `assets/ui/` para texturas de interface — o criador pode soltar fontes próprias sem tocar em código.
-- Removido o scaffolding de diagnóstico da arena; `build/` ignorado pelo Git.
-
-## 2026-11-07 — Consolidação de decisões (N25–N30, G14–G34) e esquiva/dash
-
-- **DECISIONS.md:** N25 (distribuição definitiva dos 10 sachês; N6 deprecada), N26 (revelação dos 3 de Ryco após o 6º sachê), N27 (chefes caninos: pitbull preto/Phra-Siam, pinscher marrom-claro/Skalheim), N28 (revelação de Sabu no fim do arco de Ourobor), N29 (sacrifício detalhado), N30 (posição/poder/sachê independentes + resistência à transferência); G14–G34 (resolução nativa + escala 1,80 m, câmera, postura com redução de 50% por abate e recuperação segurando defesa, quebra de postura, cura com cargas, esquiva/dash, arco, categorias de inventário, XP/níveis/pontos, Crunchies=XP×2 e 5% na morte, árvore em 4 ramos, pontos de descanso=fast travel, exploração por categorias, controles, saves, direção visual, traversal, música, distribuição paga); O1–O4/O6/O9–O13/O15/O16/O18/O21/O26–O28 encerrados ou atualizados; PR5 deprecada (ADR-013).
-- **Documentos atualizados:** NARRATIVE, CHARACTERS, KINGDOMS, GAME_BALANCE, GDD, ITEMS, ENEMIES, LEVEL_DESIGN, UI_UX, TEST_PLAN, SCOPE, PRODUCT_DEFINITION, ARCHITECTURE_DECISIONS (ADR-013), OPENING_CUTSCENE, SKILL.md.
-- **Implementação:** esquiva/dash remapeada para **Shift** (G19) com suíte de testes no smoke do protótipo.
-
-## 2026-11-07 — Tipografia (Cinzel + Nunito Sans), sprites de UI e Crunchies na HUD
-
-- **Tipografia centralizada no UiTheme:** Cinzel Bold nos títulos ("ADVENTURE KITTY", telas, cabeçalhos) e Nunito Sans Variable nos textos (botões, diálogos, HUD, descrições); carregadas de `assets/fontes/` (OFL) com fallback seguro.
-- **Sprites de UI integrados:** MenuButton (nine-patch dos botões de menu), Container1 (painéis de pausa/inventário/resumo/descrição), SquareMenuButton (slots do inventário), Selected.png (indicador de seleção), MenuButton2 (barra de descrição). Texto sobre madeira em marrom-escuro.
-- **Contador de Crunchies na HUD** (canto inferior direito, ícone + quantidade), alimentado pela economia real G23 (Crunchies = XP × 2, creditado automaticamente; −5% na morte).
-- **Bug corrigido:** a caixa de diálogo nunca ficava visível (painel oculto no `_ready` sem reexibição no `start`).
-- Registered: ASSET_REGISTRY §2.0/§2.0.1, THIRD_PARTY_LICENSES §4.1 (OFL).
-- Não utilizados com justificativa: RoundMenuButton (reservado), Hotbar (reservado), Map (tela de mapa futura), Setting menu.png (texto pré-renderizado em inglês, conflito com tipografia própria).

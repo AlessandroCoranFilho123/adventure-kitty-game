@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Roteiro da cutscene de abertura
-> **Versão:** 1.1 — contradições resolvidas pelo criador em 06/11/2026
-> **Última atualização:** 06/11/2026
+> **Versão:** 1.2 — contradições resolvidas pelo criador em 06/11/2026
+> **Última atualização:** 15/11/2026
 > **Status:** DOCUMENTAÇÃO NARRATIVA E CINEMATOGRÁFICA — implementada como cinemática 3D (8 atos, `opening_cutscene_3d`); roteiro v1.1 com revisões do criador pendentes de acerto fino
 > **Referências:** NARRATIVE.md, CHARACTERS.md, KINGDOMS.md, PRODUCT_DEFINITION.md, GDD.md, ART_BIBLE.md, AUDIO_BIBLE.md, decisions/DECISIONS.md
 
@@ -74,7 +74,7 @@ Convenções: narração em *itálico integral* nos blocos "Narração"; todos o
 **5. Direção de câmera:** travelling aéreo contínuo (plano-sequência) com duas "dobras" por nuvens como transições internas; primeiro plano médio-rasante (leitura de gente e comida), final em plano geral altíssimo (escala do mundo). Nenhum corte seco; o mundo escorre.
 **6. Narração:**
 *"Existia um mundo chamado Zephyros. Dez nações teciam suas vidas sobre ele — cada uma com seu ritmo, seu sabor, sua maneira de celebrar. E juntas mantinham uma promessa antiga: que a paz seria de todos."*
-**7. Diálogos:** nenhum (apenas " rumor" de falas ambientes, sem língua inteligível).
+**7. Diálogos:** nenhum (apenas "rumor" de falas ambientes, sem língua inteligível).
 **8. Expressões e linguagem corporal:** moradores em atividade cotidiana genuína — ninguém posa para a câmera: um vendedor ri de uma piada que não ouvimos; uma mulher equilibra uma bandeja sem olhar; uma criança tropeça e é puxada no último segundo.
 **9. Iluminação e atmosfera:** golden hour persistente; névoa baixa nas transições; cores saturadas mas não neon (legibilidade de combate e identidade própria — ART_BIBLE).
 **10. Trilha sonora:** tema flui com cor local: cordas + instrumentos de sopro com sotaque do primeiro reino, mutando para percussão levinha e palmas no segundo (intenções — O18 aberto; nada definitivo de método/instrumentação).
@@ -127,14 +127,14 @@ Convenções: narração em *itálico integral* nos blocos "Narração"; todos o
 **1. Identificação:** CENA 5 — "Os dez, e o que restou". Objetivo: pesar da perda dos nove anciões e a solidão de Sabu.
 **2. Duração estimada:** 0:50.
 **3. Imagem inicial:** clareira-templo ao entardecer, com dez pedestres de pedra em círculo; o time-lapse da erosão se resolve em imagens "reais" (do afresco para a matéria).
-**4. Desenvolvimento visual:** dez gatos anciões idosos de mantos distintos ocupam os pedestres, em vida (apresentados como grupo, sem individualização). Entre a narração dos nomes, **entre cada nome, um flash distante de batalha e um sino grave — e um ancião se desfaz em brasas cinzas que o vento leva**, com o manto pousando vazio sobre o pedestal. Não vemos nenhuma morte de perto; vemos o tempo e a guerra consumindo a fileira. Termina com Sabu sozinho no círculo: close nas patas negras segurando o cajado-fecha, que treme um grau a mais do que deveria; a cinta verde com frascos estala ao se mover; plano médio: um gato negro de manto roxo, envelhecido além do que os anos explicam, de pé diante de nove pedestres vazios.
+**4. Desenvolvimento visual:** dez gatos anciões idosos de mantos distintos ocupam os pedestres, em vida (apresentados como grupo, sem individualização). Entre a narração dos nomes, **entre cada nome, um flash distante de batalha e um sino grave — e um ancião se desfaz em brasas cinzas que o vento leva**, com o manto pousando vazio sobre o pedestal. Não vemos nenhuma morte de perto; vemos o tempo e a guerra consumindo a fileira. Termina com Sabu sozinho no círculo: close nas patas negras segurando o cajado, que treme um grau a mais do que deveria; a cinta verde com frascos estala ao se mover; plano médio: um gato negro de manto roxo, envelhecido além do que os anos explicam, de pé diante de nove pedestres vazios.
 **5. Direção de câmera:** plano geral orbital lento do círculo (uma volta completa enquanto os nomes são ditos — cada fade apaga um pedestal); termina em closes encadeados (patas → cinta → rosto) e um plano final largo: um ponto de manto roxo entre dez pedestres, nove vazios.
 **6. Narração:**
 *"O tempo, porém, cobra até dos guardiões. Esta foi a última geração: dez anciões, escolhidos como todos os anteriores. Kaj. Bipo. Coby. Auri. Equi. Fabu. Geti. Hiku. Joup. Um a um, apagaram-se — não por falta de coragem, mas pelo peso dos próprios poderes. Restou um. Sabu. O último dos anciões."*
 **7. Diálogos:** nenhum.
 **8. Expressões e linguagem corporal:** Sabu não chora; ele **sustenta** — coluna reta demais, respiração contida, o tremor só nas patas. Peso, não melancolia.
 **9. Iluminação e atmosfera:** entardecer longo e frio; luz lateral rebaixa; os fades dos anciões em contraluz, nunca explícitos.
-**10. Trilha sonora:** Tema dos Sábios em tom menor, arranjo rarefeito; um toque de sino por ancião (sino distinto do "sino de guerra" da cena anterior — mesmo material, intención oposta).
+**10. Trilha sonora:** Tema dos Sábios em tom menor, arranjo rarefeito; um toque de sino por ancião (sino distinto do "sino de guerra" da cena anterior — mesmo material, intenção oposta).
 **11. Efeitos sonoros:** flash de batalha abafado a cada fade; brasas ao vento; o clink discreto dos frascos da cinta; vento no fim.
 **12. Interface:** barra entra em blocos curtos sincronizados aos nomes (um nome por "batida"); em "Sabu. O último dos anciões", a barra esvazia e exibe apenas o nome, centralizado, maior.
 **13. Transição:** a noite cai de vez sobre a clareira. Um vento frio atravessa — e o som do mundo muda (CENA 6).
@@ -146,7 +146,7 @@ Convenções: narração em *itálico integral* nos blocos "Narração"; todos o
 **1. Identificação:** CENA 6 — "O nome fora das canções". Objetivo: apresentar a ameaça como real, parcial e icônica — sem explicar.
 **2. Duração estimada:** 0:40.
 **3. Imagem inicial:** noite. Uma torre de vigia semidesertada, porta aberta range ao vento. **Primeiro ouvimos, depois vemos:** um passo — *clunk* metálico, mais pesado que o outro.
-**4. Desenvolvimento visual:** uma silhueta vaga dentro da porta; a câmera não se aproxima — é o mundo que se aproxima dela (nuvens passam e a lua a recorta em fragmentos): pelagem **azul** capturando a luz fria; o **braço direito** inteiro em placas metálicas fosquez, articulações finas demais para serem obra de ferreiro; o **pé esquerdo** metálico explica o passo torto; uma cicatriz de solda desce do ombro. Ele caminha até a beira da torre quebrada e, sem cerimônia, encosta a mão metálica num pilar de pedra — **o pilar racha em rede e desaba** sem um gesto dramático, como quem testa o peso de um objeto. As extremidades da prótese cintilam com o resíduo do impacto. Ele olha o horizonte — na direção de algo que ainda não vimos — e a cena termina antes de qualquer resposta.
+**4. Desenvolvimento visual:** uma silhueta vaga dentro da porta; a câmera não se aproxima — é o mundo que se aproxima dela (nuvens passam e a lua a recorta em fragmentos): pelagem **azul** capturando a luz fria; o **braço direito** inteiro em placas metálicas foscas, articulações finas demais para serem obra de ferreiro; o **pé esquerdo** metálico explica o passo torto; uma cicatriz de solda desce do ombro. Ele caminha até a beira da torre quebrada e, sem cerimônia, encosta a mão metálica num pilar de pedra — **o pilar racha em rede e desaba** sem um gesto dramático, como quem testa o peso de um objeto. As extremidades da prótese cintilam com o resíduo do impacto. Ele olha o horizonte — na direção de algo que ainda não vimos — e a cena termina antes de qualquer resposta.
 **5. Direção de câmera:** contraplongamento contido (ameaça sem icônica de cartaz); a lua usada como "corte de luz" (revelação em pedaços); NENHUM close no rosto — apenas o brilho dos olhos num único frame entre nuvens.
 **6. Narração:**
 *"E o mundo ainda guardava um nome que nenhuma lenda ousava contar. Chamavam-no Ryco. Ninguém sabia o que ele buscava. Sabia-se apenas que, para o que ele queria, os dez sachês não seriam muitos."*
@@ -264,7 +264,3 @@ Avaliação honesta desta primeira versão — problemas reais, sem autopromoç�
 5. **Ryco sem voz e sem rosto funciona, mas é convenção batida.** A especificidade salva a cena (as próteses, o passo torto, o desabamento casual), porém se a execução visual não for precisa, o resultado genérico é um "vulto sombrio" que o jogador já viu cem vezes. O close-que-nunca-acontece é aposta alta: se a modelagem não sustentar, vale antecipar um frame de olhos como único rosto.
 6. **A frase "os dez sachês não seriam muitos"** é propositalmente vaga sobre o objetivo de Ryco — protege o mistério, mas pode soar como evasiva barata se o jogador reler depois de saber da meta (destruição da humanidade). A releitura pretendida é "para destruir tudo, dez desejos ainda seriam pouco" — se essa releitura não acontecer naturalmente, a frase precisa ser reescrita.
 7. **Ponto forte a preservar:** a narração, sozinha (Parte III), conta uma história completa em ~280 palavras sem explicar mecanismo algum — o que era o requisito mais difícil. O custo dessa economia é a CENA 7 depender muito da atuação visual de Sabu (a visão, o recuo da pata, o punho fechado); em placeholder isso será difícil de avaliar antes de modelos reais.
-
----
-
-*Fim do documento. Nada deste roteiro está implementado; nenhuma cena, script ou recurso de jogo foi criado.*

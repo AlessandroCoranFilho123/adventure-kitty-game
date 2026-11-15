@@ -1,7 +1,7 @@
 # Adventure Kitty — Pendências do Criador
 
 > **Documento:** decisões e conteúdo que dependem do criador
-> **Última atualização:** 14/11/2026
+> **Última atualização:** 15/11/2026
 > **Regra:** nada daqui é implementado sem resposta; recomendações técnicas ficam marcadas como PROPOSED.
 
 ## 1. Linhas de diálogo (autoria do criador)
@@ -32,6 +32,19 @@
 | PD-14 | Assets | **Origem/licença do Medieval Village MegaKit** (176 módulos em `assets/environment/buildings/`) — nenhum arquivo de licença foi preservado no pack | Origem não comprovada em THIRD_PARTY_LICENSES §Assets 3D; confirmar antes de qualquer redistribuição |
 | PD-15 | Combate (C-25) | Q4 afirma "parry perfeito de 20 quebra postura de 40 em 2 acertos"; com os valores atuais do protótipo (recuperação do inimigo 12/s após 0,8 s; ciclo de ataque ≈1,5 s entre impactos), a quebra ocorre no **3º** parry perfeito consecutivo — ver conta em GAME_BALANCE §8. Confirmar o critério do criador (a recuperação entre golpes conta?) | Estimativa registrada; Q4 não alterado (a recuperação entre golpes conta?) |
 | PD-28 | Combate (C-17*) | G13/GDD 6.1: "15 corações ao chegar ao 5º reino" — confirmar se é **ao chegar** (acumulado antes dos minibosses do 5º) ou **ao concluí-lo** (10 reinos 1–4 × 2 + ... = contas diferentes) | Ambas as leituras plausíveis; aguarda critério do criador |
+| PD-16 | Narrativa | Os sachês que Neko carrega **somem ou não** quando Sabu morre? (o parêntese de N18/NARRATIVE 3.10 "os 7 que ele carrega não teleportam antes do desejo ser recusado" × a linha de transferência Q14/NARRATIVE — a cena da morte de Sabu deve MOSTRAR os sachês de Neko sumindo) | Contradição interna registrada; não resolvida aqui |
+| PD-17 | Narrativa | Por que Sabu não devolve Neko com **um portal** (motivo que torna a jornada necessária)? | N20 cobre a busca pelos sachês; o transporte de volta não foi endereçado |
+| PD-18 | Narrativa | Ryco **se inclui em "humanidade"** (os povos sencientes — Q15)? | Definição de Q15 cobre "humanidade"; se Ryco conta para o próprio desejo não foi dito |
+| PD-19 | Narrativa | Premissa (Neko brincando no quintal — **tarde**) × CENAS 7/8 da cutscene (**noite**, "o gato que dormia") | Ambas canônicas; conciliar é decisão do criador (DIA-02 na revisão fina) |
+| PD-20 | Narrativa | **Quando** Neko recebe o sachê de Sabu; **em quais reinos** moram os nove sábios; posição/poder de cada um (O31) | Não inventar; só Ourobor (espadachim) tem vínculo definido |
+| PD-21 | Controles | **Teclas de cura, arco e troca de equipamento** (linhas OPEN em docs/CONTROLS.md) | Teclas sugeridas por auditorias (F, C, 1/2, D-pad) são só propostas |
+| PD-22 | Combate | **Valores de dano de postura** dos ataques (parry perfeito 20 é PROPOSTO), meta de parries para quebrar (ver PD-15) e critérios finais do playtest do gate (casos 4/6-percepção/11 — MANUAL-PIVOT) | Gate PASS CONDICIONAL (COMBAT_GATE.md); playtest do criador irredutível |
+| PD-23 | Terminologia | **"Chefe opcional" × miniboss**: os dois termos estão em uso no mesmo sentido (G6/G13 × BOSSES §4.3/GDD 8.3) — unificar ou manter ambos? (pendência P-11 da auditoria) | Nota registrada em docs/GLOSSARY.md §3; não unificar sem decisão |
+| PD-24 | Mundo | **Quantidade de chefes de reino**: Q18/G6 declara "8–10 chefes de reino"; o "8" da matriz de CAMPAIGN_BEATS.md é DERIVADO (reinos 1–8) — confirmar a contagem explícita | Marcar como DERIVADO; não confirmado |
+| PD-25 | Economia | **O que as lojas vendem** (catálogo além de itens/equipamentos/mapas) — aguarda a spec de lojas do criador | Melhorias de vida NÃO são produto de loja (G13); spec pendente (PENDING §6) |
+| PD-26 | Exploração | **Ferramentas de exploração: existem ou não** além do arco (G20: "nenhuma outra ferramenta de exploração aprovada por enquanto"; O23) | Lista permanece em construção; não inventar |
+| PD-27 | Mundo/UI | **Minimapa × mapa comprado** (o minimapa é alternável — D6; a relação com os mapas compráveis G28 — o mapa comprado "gated pela compra"? é a mesma tela?) e o **conteúdo do "hub"** (Q17 confirmou estrutura; o que o hub contém permanece OPEN) | Existência dos dois níveis de mapa registrada; detalhes OPEN |
+| PD-29 | Escopo (D15) | **O que D15 muda além do já descrito**: existência do site (WS-000), validação de hardware (R8), redistribuição de assets de proveniência desconhecida (PD-12/13/14) | D15/D19 definidos; aberturas acima aguardam o criador |
 | PR19 | Ferramenta de modelagem 3D | Escolher e documentar a ferramenta (candidatos: Blender, Blockbench, CSG/GridMap, Pixelorama — ROADMAP Fase 2) | **BLOQUEIA a Vertical Slice**: decisão e fluxo documentados antes de produzir os 10 reinos (D9/G31) |
 
 ## 3. Árvore de habilidades (spec recebida — A5/D20; itens abertos da própria spec)
