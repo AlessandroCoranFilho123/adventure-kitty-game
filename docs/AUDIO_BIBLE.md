@@ -41,7 +41,7 @@ Este documento define a direção sonora de Adventure Kitty. A identidade musica
 
 # 4. Em aberto
 
-**Status: CONFIRMED (G33, 07/11/2026) — orquestral + acústica + elementos culturais dos reinos; trilha dinâmica; composição própria pelo criador (Q21), com cadeia gratuita: DAW + bibliotecas orquestrais gratuitas (licença comercial verificada — verificação dos termos oficiais dos candidatos pendente: BBCSO Discover/Spitfire LABS/VSCO CE; DAWs candidatas: Cakewalk/LMMS)
+**Status: CONFIRMED (G33, 07/11/2026) — orquestral + acústica + elementos culturais dos reinos; trilha dinâmica; composição própria pelo criador (Q21), com cadeia gratuita: DAW + bibliotecas orquestrais gratuitas (licença comercial verificada — verificação dos termos oficiais dos candidatos pendente: BBCSO Discover/Spitfire LABS/VSCO CE; DAWs candidatas: Cakewalk/LMMS)** *(a direção está confirmada; os itens abaixo são o que permanece em aberto)*
 
 - Direção musical (instrumentação, gêneros, referências sonoras).
 - Método de produção (composição própria, ferramentas, contratação).

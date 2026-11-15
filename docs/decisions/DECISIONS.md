@@ -269,8 +269,8 @@ exceto Q26 (linha acima, complementando D11). Remissões conferidas em 15/11/202
 
 ## Podem aguardar fases posteriores
 
-| # | Questão |
-|---|---|
+| # | Questão | Ref. |
+|---|---|---|
 | O6 | ~~Sistema de cura~~ **CONFIRMED** — item principal com cargas limitadas (G18); nome, cargas e valores OPEN |
 | O7 | Distribuição dos 3 sachês de Ryco definida (N25: dois com chefes subordinados em Phra-Siam/Skalheim, um com Ryco); **momento da revelação definido** após o 6º sachê (N26); detalhes de cena e narrativa por reino permanecem OPEN |
 | O8 | Chefes identificados quanto à espécie/aparência de referência (N27: pitbull preto em Phra-Siam; pinscher marrom-claro em Skalheim); **nomes, personalidade, história, poderes e armas permanecem OPEN** |
@@ -297,9 +297,9 @@ exceto Q26 (linha acima, complementando D11). Remissões conferidas em 15/11/202
 | O30 | **Sacrifício confirmado em detalhe** (N29): usa todo o poder restante abrindo um portal sabendo que morrerá, antes de Ryco, Neko presencia, cena longa com diálogo; **gatilho específico, ataque e conteúdo do diálogo permanecem OPEN** |
 | O31 | Nove futuros sábios: nomes, espécies, profissões, aparências, habilidades, histórias individuais e posição de cada um |
 | O32 | **Fontes de XP, níveis, pontos de habilidade, desbloqueio e as 4 categorias da árvore confirmados** (G22–G24); fórmula de XP, custos, quantidade, interface e limite de nível permanecem OPEN |
-| ~~O33~~ **CONFIRMED/ENCERRADO por Q1 (12/11/2026):** cooldown de 0,5 s do início da tentativa; soltar antes do fim da janela não reinicia; nova tentativa exige soltar e reapertar |
-| ~~O34~~ **CONFIRMED/ENCERRADO por Q11 (12/11/2026):** roda para baixo = próximo, cima = anterior; debounce de 150 ms por notch |
-| ~~O35~~ **ENCERRADO por Q12 (12/11/2026):** áudio continua (opção de silenciar, padrão off); ao perder foco, liberar mouse/ações; física/timers continuam (D13). Otimização de renderização minimizada: fora de escopo (uso pessoal) |
+| ~~O33~~ **CONFIRMED/ENCERRADO por Q1 (12/11/2026):** cooldown de 0,5 s do início da tentativa; soltar antes do fim da janela não reinicia; nova tentativa exige soltar e reapertar | — |
+| ~~O34~~ **CONFIRMED/ENCERRADO por Q11 (12/11/2026):** roda para baixo = próximo, cima = anterior; debounce de 150 ms por notch | — |
+| ~~O35~~ **ENCERRADO por Q12 (12/11/2026):** áudio continua (opção de silenciar, padrão off); ao perder foco, liberar mouse/ações; física/timers continuam (D13). Otimização de renderização minimizada: fora de escopo (uso pessoal) | — |
 | O36 | ~~Produção do ícone da moeda~~ **CONFIRMED** — o criador entregou `ui_crunchies_icon.png` (peixe) e a nomenclatura Crunchies (D14); integrado à HUD |
 
 # 5. Bloqueadas (BLOCKED)
