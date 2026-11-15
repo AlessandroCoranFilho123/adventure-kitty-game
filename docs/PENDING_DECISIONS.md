@@ -24,9 +24,11 @@
 | PD-03 | Recompensa do baú | Que item/conteúdo os baús concedem? | Placeholder até decisão |
 | PD-04 | Sprites de postura | Nenhum sprite de barra de postura foi fornecido (HUD usa retângulo) | Criar `ui_posture_*` no mesmo estilo dos corações |
 | PD-06 | Minimapa | Marcadores do jogador/objetivos sobre o pergaminho: estilo e dados? | Desenhar pontos sobre o `ui_map_locked` quando G28 avançar |
-| PD-07 | Combate | AK-006/D3: duração do cooldown do parry (0,5 s PROPOSTO — O33, fechado por Q1) | Playtest decide (critérios PD-07 em GAME_BALANCE §4) |
+| PD-07 | Combate | Cooldown do parry: **valor de 0,5 s adotado (Q1, do início da tentativa); playtest só para AJUSTE** (critérios em GAME_BALANCE §4) — não reabre a decisão | Ajuste fino por playtest |
 | PD-10 | Combate (R2/D22) | **Re-playtest dos casos 6 e 11 do COMBAT_GATE** após a Parte E: janela de parry que sobrevive à soltura (0,30 s completos) + custos padrão 3 (parry imperfeito) / 4 (bloqueio) | Gate segue **PASS CONDICIONAL** até o re-teste; instrumento: `tests/measure_defense_sweep.gd` |
 | PD-11 | Mundo (D21) | Qual **equipamento** o chefe de Zuleida protege (Q13/D21 — a habilidade é de Ignis) | Não inventado; aguarda definição |
+| PD-15 | Combate (C-25) | Q4 afirma "parry perfeito de 20 quebra postura de 40 em 2 acertos"; com os valores atuais do protótipo (recuperação do inimigo 12/s após 0,8 s; ciclo de ataque ≈1,5 s entre impactos), a quebra ocorre no **3º** parry perfeito consecutivo — ver conta em GAME_BALANCE §8. Confirmar o critério do criador (a recuperação entre golpes conta?) | Estimativa registrada; Q4 não alterado (a recuperação entre golpes conta?) |
+| PD-28 | Combate (C-17*) | G13/GDD 6.1: "15 corações ao chegar ao 5º reino" — confirmar se é **ao chegar** (acumulado antes dos minibosses do 5º) ou **ao concluí-lo** (10 reinos 1–4 × 2 + ... = contas diferentes) | Ambas as leituras plausíveis; aguarda critério do criador |
 | PR19 | Ferramenta de modelagem 3D | Escolher e documentar a ferramenta (candidatos: Blender, Blockbench, CSG/GridMap, Pixelorama — ROADMAP Fase 2) | **BLOQUEIA a Vertical Slice**: decisão e fluxo documentados antes de produzir os 10 reinos (D9/G31) |
 
 ## 3. Árvore de habilidades (spec recebida — A5/D20; itens abertos da própria spec)

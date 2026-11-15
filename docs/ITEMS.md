@@ -63,13 +63,15 @@ Este documento define as regras de itens de Adventure Kitty. O catálogo de iten
 - Desbloqueiam a visualização da área correspondente na interface do mapa.
 - Não são necessários para explorar (LEVEL_DESIGN.md).
 
-## 3.5. Item principal de cura
+## 3.5. Item principal de cura — **Pílula Curativa**
 
-**Status: CONFIRMED — sistema (G18, 07/11/2026)**
+**Status: CONFIRMED — sistema (G18, 07/11/2026) + valores (Q5, 12/11/2026)**
 
 - Item principal de cura com **cargas limitadas** (referência funcional: cabaça de Sekiro).
+- **Nome oficial: Pílula Curativa**; **4 cargas fixas**; cada carga cura **~40% da vida máxima** (não corações fixos).
+- **Aquisição:** reino 1 (Kirigakure), no tutorial, via Sabu.
 - Cargas restauradas nos pontos de descanso; uso em combate com animação e vulnerabilidade.
-- Categoria: **Acessórios**. Nome, aparência, cargas e vida restaurada: OPEN.
+- Categoria: **Acessórios**. Ícone (pílula de medicamento): asset a produzir pelo criador. Aparência/efeitos visuais: OPEN. (Ficha completa no fim deste documento.)
 
 # 4. Categorias confirmadas (G21, 07/11/2026)
 
