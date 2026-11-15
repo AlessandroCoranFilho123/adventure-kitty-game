@@ -251,7 +251,7 @@ A Vertical Slice deverá ser avaliada antes de iniciar a produção em larga esc
 - Progressão de atributos.
 - Equipamentos.
 
-O machado é uma possibilidade futura e não é obrigatório para o lançamento inicial.
+O machado é uma possibilidade futura e não é obrigatório para a versão final (R3).
 
 ## 6.2. Combate
 
@@ -349,7 +349,7 @@ Progressão vertical:
 - Organização por categorias, conforme necessidade.
 - Gerenciamento de equipamentos.
 
-Não haverá crafting no lançamento inicial.
+Não haverá crafting (fora do escopo confirmado).
 
 Consumíveis também não fazem parte do escopo confirmado.
 
@@ -430,7 +430,7 @@ Todos os recursos deverão possuir **licença verificada e registrada, critério
 
 # 7. Funcionalidades opcionais
 
-As seguintes funcionalidades não são obrigatórias para o primeiro lançamento, mesmo que possam ser interessantes.
+As seguintes funcionalidades não são obrigatórias, mesmo que possam ser interessantes.
 
 | Funcionalidade | Status |
 |---|---|
@@ -469,7 +469,7 @@ As funcionalidades abaixo não fazem parte da proposta atual.
 
 Uma mudança nessas decisões exige revisão formal do escopo e aprovação do criador.
 
-# 9. Conteúdo mínimo do lançamento
+# 9. Conteúdo mínimo da versão final (R3)
 
 O jogo completo deverá possuir:
 
@@ -609,7 +609,7 @@ Não transformar:
 
 # 12. Critérios de conclusão do projeto
 
-Adventure Kitty estará pronto para lançamento quando:
+Adventure Kitty estará pronto para a versão final (R3) quando:
 
 ## Gameplay
 - Combate estiver funcional e balanceado.
