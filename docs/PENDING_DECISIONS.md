@@ -11,7 +11,7 @@
 | DIA-01 | `data/dialogue/house_intro.tres` (10 falas Sabu/Neko) | **RESOLVIDO (15/11/2026)** | Roteiro DEFINITIVO entregue pelo criador (editado no .tres; canon registrado como N31). Fixes mecânicos aplicados sem tocar no texto criativo: escape de aspas internas (`\"`) e "pacífico" |
 | DIA-02 | `data/dialogue/opening_narration.tres` (8 blocos de narração) | **PROVISÓRIO** | Narração definitiva da abertura (roteiro v1.1 em `docs/narrative/OPENING_CUTSCENE.md` — aguarda seu acerto fino, incluindo a Parte III que pediu revisão) |
 | DIA-03 | Baú (recompensa) | **PARCIALMENTE RESOLVIDO (15/11/2026)** | O baú da mata de Kirigakure guarda a **Espada Comum** (`weapon_common_sword` — G35); demais baús do jogo continuam sem conteúdo definido (OPEN) |
-| DIA-04 | Tutoriais (G11 — carrossel pulável) | **PROVISÓRIO (criado 15/11/2026)** | Tutorial carrossel implementado na fundação 3D (`tutorial_carousel.gd`) — 6 páginas: frase oficial do criador + 5 páginas de mecânicas escritas por IA (ataque, bloqueio, parry imperfeito/perfeito, dinâmicas de postura). **Textos aguardam o acerto fino do criador** |
+| DIA-04 | Tutoriais (G11 — carrossel pulável) | **RESOLVIDO (15/11/2026)** | Tutorial carrossel implementado na fundação 3D (`tutorial_carousel.gd`); **textos oficiais das páginas 2–6 entregues pelo criador** (página 1 = frase oficial de G35). Referências ao mouse nas falas: gamepad fica implícito no remapeamento/controles (D6) |
 | DIA-05 | Diálogos dos nove futuros sábios (N23/N28) | FUTURO | Um personagem por reino; sem nomes/definições ainda (O31) |
 
 ## 2. Decisões abertas

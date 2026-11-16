@@ -76,9 +76,15 @@ func _ready() -> void:
 
 	_confirm = _make_confirm(root)
 
+	# Foco inicial após _back_button existir: no modo Gerenciar sem saves
+	# nenhum slot é utilizável e o foco cai no "Voltar" (correção 15/11/2026).
+	_focus_first_usable()
+
 
 ## AK-023: o foco inicial vai ao primeiro slot utilizável (não a "Voltar",
-## que cancelava com Enter na primeira interação).
+## que cancelava com Enter na primeira interação). Guard no _back_button:
+## no modo Gerenciar sem nenhum save não há slot utilizável, e o chamador
+## inicial roda antes de _back_button existir (bug do foco em null).
 func _focus_first_usable() -> void:
 	for panel in _panels:
 		for node in panel.find_children("*", "Button", true, false):
@@ -86,7 +92,8 @@ func _focus_first_usable() -> void:
 			if button != null and not button.disabled:
 				button.grab_focus()
 				return
-	_back_button.grab_focus()
+	if _back_button != null:
+		_back_button.grab_focus()
 
 
 ## AK-023: Esc/B cancela a tela (ou fecha a confirmação aberta).

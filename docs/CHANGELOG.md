@@ -40,6 +40,13 @@
 - **Testes:** `smoke_newgame_flow` e `live_validation` atualizados ao novo fluxo (casa → porta → fase de abertura → baú → tutorial); bateria headless verde (unit 3/3, smoke 11/11, cutscene 8 atos, fluxo, aceitação, menu 0 SCRIPT ERROR).
 - Pendências novas: PD-31 (retrato do Sabu — placeholder da era 2D); props sem colisão; estado da espada não persistido (lacuna G30 — equipamentos).
 
+### Correções do criador (15/11/2026 — tutorial e menu)
+
+- **DIA-04 resolvido:** os textos oficiais das páginas 2–6 do tutorial foram entregues pelo criador e substituem os provisórios em `tutorial_carousel.gd` (página 1 segue com a frase oficial de G35).
+- **Bug visual do menu corrigido:** "Selecionar Jogo" → "Voltar" apenas emitiam `canceled` — ninguém fechava o overlay de slots, que permanecia sobre o menu (com `_ui_root` oculto). O menu agora fecha o overlay, restaura a interface e devolve o foco (`_on_slots_canceled`).
+- **Crash de foco corrigido:** abrir "Selecionar Jogo" sem nenhum save derrubava `_focus_first_usable()` em `_back_button.grab_focus()` (null — `_rebuild_slots` roda antes de `_back_button` existir e era o único caminho que chegava até lá). Guard + chamada de foco ao final do `_ready` da tela de slots.
+- **Regressão no teste de aceitação:** novo bloco "Selecionar Jogo → Voltar fecha os slots e devolve o menu" (`smoke_newgame_flow`).
+
 ## 2026-11-14
 
 ### Combate — Parte E (GRUPO 5, PROMPT v2; D22)

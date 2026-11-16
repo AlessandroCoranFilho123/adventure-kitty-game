@@ -16,15 +16,15 @@ const PARCHMENT := "res://assets/sprites/ui_dialog_background.png"
 const INK := Color(0.24, 0.12, 0.06, 1)
 const INK_DIM := Color(0.33, 0.2, 0.125, 1)
 
-## Primeira página: frase oficial do criador (15/11/2026, verbatim).
-## Demais: mecânicas confirmadas (O5/G13/G16/G17/D3/Q1) em texto provisório.
+## Página 1: frase oficial do criador. Páginas 2–6: textos OFICIAIS
+## entregues pelo criador (15/11/2026 — DIA-04 resolvido).
 const PAGES: Array[String] = [
 	"Muito bem! vejo que conseguiu sua primeira espada, agora é hora de eu te ensinar o básico de combate",
-	"Atacar: pressione o botão de ataque para golpear. Cada golpe causa dano de vida e pressão de postura ao inimigo.",
-	"Defender: segure o botão de defesa para bloquear. Um bloqueio evita dano de vida, mas consome a sua postura.",
-	"Parry imperfeito: aperte a defesa durante o golpe inimigo, fora do instante perfeito. Custa menos postura que o bloqueio.",
-	"Parry perfeito: aperte a defesa logo no início do golpe. Você não sofre dano, não gasta postura e ainda fere a postura do inimigo.",
-	"Dinâmicas: postura cheia quebra — quem cai de joelhos fica vulnerável. Fora de perigo a postura recupera; derrotar um inimigo perdoa metade do dano acumulado. Após um parry, aguarde o cooldown antes de tentar de novo.",
+	"Atacar: para atacar, clique com o botão esquerdo do mouse. Cada golpe acertado causa dano de vida e pressão de postura ao inimigo.",
+	"Defender: para se defender de ataques, segure o botão direito do mouse. Bloquear evita tomar dano, mas consome a sua postura.",
+	"Parry Imperfeito: clique com o botão direito do mouse durante o ataque inimigo, fora do instante perfeito. Custa menos postura que o bloqueio.",
+	"Parry Perfeito: clique com o botão direito do mouse no momento certo. Você não sofre dano, não gasta postura e ainda fere a postura do inimigo.",
+	"Postura cheia quebra! Quem cai de joelhos fica vulnerável a ataques por um tempo. Fora de combate a postura é recuperada e derrotar um inimigo perdoa metade do dano acumulado!",
 ]
 
 var _root: Control
