@@ -84,6 +84,14 @@ func stand() -> void:
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	visual.set_seated(false)
 
+
+## Levanta direto em uma posição (viagem rápida — G36): sem tween, o
+## jogador aparece de pé no destino.
+func stand_at(stand_position: Vector3) -> void:
+	sitting = false
+	visual.set_seated(false)
+	global_position = stand_position
+
 var _state_time: float = 0.0
 var _parry_window_elapsed: float = 0.0
 ## D3: cooldown de reabertura da janela de parry perfeito.
@@ -546,6 +554,7 @@ func to_save_data() -> Dictionary:
 		"max_health": health.max_health,
 		"xp": xp_total,
 		"kibble": crunchies_total,  # chave histórica de serialização (nome exibido: Crunchies)
+		"has_sword": has_sword,     # v3 (G36): posse da espada persistida
 		"inventory": inventory.to_save_data(),
 	}
 
@@ -562,6 +571,9 @@ func load_save_data(data: Dictionary) -> void:
 	xp_total = maxf(_finite_or(data.get("xp"), 0.0), 0.0)
 	crunchies_total = maxf(_finite_or(data.get("kibble"), 0.0), 0.0)
 	crunchies_changed.emit(crunchies_total)
+	# v3 (G36): posse da espada persistida; saves antigos sem o campo
+	# tinham a espada equipada (default true).
+	has_sword = bool(data.get("has_sword", true))
 	var inventory_data: Variant = data.get("inventory", {})
 	if typeof(inventory_data) == TYPE_DICTIONARY:
 		inventory.load_save_data(inventory_data)

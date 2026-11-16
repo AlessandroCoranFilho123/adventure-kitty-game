@@ -127,4 +127,4 @@ Origem: fornecido pelo criador — proveniência original a confirmar (PD-30). R
 |---|---|---|
 | Tema de Kirigakure | `assets/audio/music/kirigakure_theme.mp3` | Em loop no mundo de Kirigakure E na casa de Sabu (G36); a troca de cena reinicia a faixa — sem gestor de música global enquanto PR9 veta autoloads além do SaveManager |
 
-Origem: fornecido pelo criador — proveniência original a confirmar (PD-30). Reprodução no bus Master até AK-080.
+Origem: fornecido pelo criador — proveniência original a confirmar (PD-30). Reprodução no bus Master até AK-080. **Fades (criador, 16/11/2026):** as faixas de região usam `RegionMusic` — fade-in suave ao começar e fade-out antes de qualquer troca de cena (sem cortes secos).
