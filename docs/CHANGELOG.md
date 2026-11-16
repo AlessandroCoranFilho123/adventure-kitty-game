@@ -22,7 +22,7 @@
 - **Banco de descanso ("ídolo do escultor" — G36):** surge perto do baú junto com a dica pós-tutorial ("Quando se sentir cansado, pode usar o banco para descansar" — não obrigatória, fecha com E); interagir → animação rápida de sentar → menu **Descansar / Árvore de habilidades / Sair**; Descansar segue G25 (vida + auto-save; cargas da cura ainda não aplicáveis); Árvore abre o **visualizador de leitura** (30 habilidades D20 com custos; compra/efeitos OPEN); fora da abertura o banco é mobília fixa do mundo.
 - **Minimapa desbloqueado na primeira interação com o banco:** vista 2D de topo sobre o pergaminho com marcos fixos e **ponto laranja = Neko** (G36 refina G28 para este primeiro ponto).
 - **Testes:** smoke_newgame_flow estendido (dica → banco → sentar → menu → árvore → minimapa → sair; Descansar cura e salva após Continuar) — ACEITAÇÃO OK; bateria headless verde (unit 3/3, smoke 11/11, fluxo, cutscene 8 atos, menu 0 SCRIPT ERROR).
-- ~~Pendências novas: PD-32 (fast travel ausente no menu do banco — G25/G27);~~ resolvida no mesmo dia (Viajar implementado) · desbloqueio do mapa/espada não persistidos (lacuna G30) → **persistidos na v3 (16/11)** · proveniência do pacote de mobília (PD-30).
+- ~~Pendências novas: PD-32 (fast travel ausente no menu do banco — G25/G27);~~ resolvida no mesmo dia (Viajar implementado) · desbloqueio do mapa/espada não persistidos (lacuna G30) → **persistidos na v3 (16/11)** · ~~proveniência do pacote de mobília (PD-30)~~ **resolvida: Fantasy Props MegaKit (Standard), @Quaternius, CC0 1.0** — licença preservada em `docs/licenses/assets-3d-pack/quaternius_fantasy_props_megakit_standard_license.txt` e registrada em ASSET_REGISTRY/THIRD_PARTY_LICENSES (PD-30 segue aberta só para os assets ainda sem origem).
 
 ## 2026-11-15
 

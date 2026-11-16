@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Third-Party Licenses
-> **Versão:** 1.1
-> **Última atualização:** 15/11/2026
+> **Versão:** 1.2
+> **Última atualização:** 16/11/2026
 > **Status:** Registro vivo
 > **Referências:** ASSET_REGISTRY.md, RELEASE_PLAN.md
 
@@ -109,6 +109,7 @@ preservado** (15/11/2026):
 | Nature Kit (2.1) | **Kenney** — o arquivo `kenney_model_kit_license.txt` contém a licença do *Nature Kit (2.1)*, criado/distribuído por Kenney | CC0 1.0 | Model kits (referência) — `kenney_model_kit_license.txt`, `kenney_instructions.url` | kenney.nl |
 | Arcos/arquitetura | **Nobiax (Yughues)** — `nobiax_readme_cc0.txt` ("Provided by Nobiax") | CC0 1.0 | Arch/HedgeArch e peças afins | (Nobiax/asset packs) |
 | Medieval Village MegaKit — 176 módulos | **ORIGEM NÃO COMPROVADA** — nenhum arquivo de licença/readme deste pack foi preservado; Nobiax cobre apenas arcos/arquitetura | **A confirmar — PD-14** | 176 módulos (kit modular) integrados em `assets/environment/buildings/` | — |
+| Fantasy Props MegaKit (Standard) | **@Quaternius** — `quaternius_fantasy_props_megakit_standard_license.txt` ("Models by @Quaternius"; versão FREE com parte dos modelos) | CC0 1.0 | 156 gltf de mobília integrados em `assets/environment/furniture/` (16/11/2026 — casa de Sabu + uso futuro); re-download em quaternius.com | quaternius.com |
 
 Observações: (1) a pasta original misturava arquivos de autores distintos; as cópias em
 `docs/licenses/assets-3d-pack/` identificam cada atribuição; (2) os três primeiros são CC0
