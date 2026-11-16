@@ -2,7 +2,7 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Registro central de decisões
-> **Versão:** 1.5
+> **Versão:** 1.6
 > **Última atualização:** 16/11/2026
 > **Status:** Registro vivo
 > **Fontes:** Prompt mestre, decisões de ambiente, consolidação da auditoria D1–D13 (09/11/2026), Bloco A/B Q1–Q17 (12/11/2026), Bloco C/GRUPO 1 A1–A6 + R1–R8 (12/11/2026)
@@ -255,7 +255,7 @@ exceto Q26 (linha acima, complementando D11). Remissões conferidas em 15/11/202
 | PR16 | Requisitos de acessibilidade adicionais (alto contraste, fonte, daltonismo) | ACCESSIBILITY.md 4 |
 | PR17 | **CONFIRMED (Q23)** — versionamento semântico de builds | RELEASE_PLAN.md 6 |
 | PR18 | **CONFIRMED (Q23)** — conteúdo temporário data-driven: SFX via `SfxPlayer` (mapeamento na cena), diálogo via `DialogueSequence`/`DialogueLine` (`data/dialogue/*.tres`); convenção de placeholders em ASSET_REGISTRY.md 5. Valores de balanceamento permanecem centralizados em `combat_defaults.gd` | Preparação para desenvolvimento dirigido por placeholders (05/11/2026) |
-| PR19 | Fluxo de criação de assets: avaliar e adotar ferramenta de modelagem 3D compatível com Godot 4.7.2 (exportação glTF 2.0), em licença gratuita, avaliando também a substituição do fluxo de sprites 2D no mesmo software; decisão e fluxo documentados antes da produção dos 10 reinos (D9/G31). Candidatos em avaliação no ROADMAP Fase 2 (Blender, Blockbench, CSG/GridMap, Pixelorama) | Solicitação do criador (10/11/2026) |
+| PR19 | **CONFIRMED/IMPLEMENTADO (16/11/2026) — Blender 5.3 + pipeline de scripts headless:** o criador instalou o Blender (`C:\Program Files\Blender Foundation\Blender 5.3`) e comissionou o piloto; fluxo: scripts Python versionados em `tools/blender/` rodando via `blender --background --python <script> -- <saída.glb>` → glb em `assets/environment/props/` → import Godot. Piloto: **Espada Comum** modelada por script e aplicada no WeaponPivot do player (meshes procedurais ocultas, swoosh/anim preserved) — screenshot verificado. Modelagem por script cobre props/hard-surface; orgânico/personagens seguem modelagem própria (Q20). Bloco 8b do smoke_newgame_flow cobre o fluxo desde o diálogo | Solicitação do criador (10/11/2026) / Piloto (16/11/2026) |
 | PR20 | ~~Diálogos: adoção do Yarn Spinner~~ **BLOCKED (11/11/2026) — verificado antes do protótipo:** versão GDScript sem fonte/licença localizáveis (instalação 404); versão C# MIT porém exige build .NET da Godot (incompatível com GDScript-only). Sistema atual (DialogueSequence/DialogueBox) permanece; reavaliar conforme PD-01a | Avaliação GLM (11/11/2026) |
 
 # 4. Decisões em aberto (OPEN)

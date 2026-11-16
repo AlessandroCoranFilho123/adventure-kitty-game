@@ -90,7 +90,7 @@ Regras:
 | GDScript | Programação |
 | Git | Versionamento |
 | GitHub | Repositório remoto |
-| Blender ou alternativa gratuita | Modelagem, rigging e animação 3D (a definir com o estilo — O26) |
+| Blender 5.3 (instalado) | Modelagem, rigging e animação 3D — **PR19 confirmado (16/11/2026)**: props gerados por scripts Python headless (`tools/blender/` → glb → import Godot); piloto: Espada Comum |
 | Audacity | Edição de áudio |
 | draw.io | Diagramas técnicos |
 | VS Code ou editor compatível | Edição de código |
