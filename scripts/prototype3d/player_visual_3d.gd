@@ -303,3 +303,11 @@ func _blend_all(delta: float) -> void:
 	var rate := 1.0 - exp(-BLEND_RATE * delta)
 	for joint: Node3D in [tail_b]:
 		joint.rotation = joint.rotation.lerp(Vector3(0.1, 0.2 * sin(_clock * 1.6), 0.0), rate)
+
+
+## Pose sentada (G36 — banco de descanso): abaixa o corpo levemente sobre o
+## assento; reversível ao levantar.
+func set_seated(value: bool) -> void:
+	var tween := create_tween()
+	tween.tween_property(root, "position:y", -0.3 if value else 0.0, 0.25) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)

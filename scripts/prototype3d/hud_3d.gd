@@ -21,6 +21,7 @@ var _message_tween: Tween
 var _hearts_root: Control
 var _crunchies_label: Label
 var minimap: Control
+var _map_overlay: MinimapMapOverlay
 var _event_sfx: EventSfx
 var _game_over_active: bool = false
 var _banner_label: Label
@@ -111,6 +112,22 @@ func _build_minimap() -> void:
 	frame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	minimap.add_child(frame)
+
+
+## Desbloqueio do mapa no minimapa (G36 — criador, 16/11/2026): a primeira
+## interação com o banco de descanso libera a vista 2D de topo com o ponto
+## laranja de Neko sobre o pergaminho. Estado de sessão (persistência:
+## lacuna G30 — mapa).
+func unlock_minimap(player: Player3D) -> void:
+	if _map_overlay != null:
+		return
+	_map_overlay = MinimapMapOverlay.new()
+	_map_overlay.name = "MapOverlay"
+	_map_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_map_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_map_overlay.tracked_player = player
+	_map_overlay.visible = false
+	minimap.add_child(_map_overlay)
 
 
 ## D6/G29: M/dpad↑ alterna a exibição do minimapa.
