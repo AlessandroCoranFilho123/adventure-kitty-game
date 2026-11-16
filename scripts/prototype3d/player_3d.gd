@@ -36,6 +36,20 @@ var xp_total: float = 0.0
 ## creditado automaticamente; na morte, perde exatamente 5% do carregado.
 var crunchies_total: float = 0.0
 
+## Espada equipada (criador, 15/11/2026): Neko começa SEM espada na fase de
+## abertura (casa → Kirigakure) e o ataque fica bloqueado até o baú da mata.
+## O default true mantém o protótipo e as suítes com a espada equipada.
+var has_sword: bool = true:
+	set(value):
+		has_sword = value
+		if visual != null:
+			visual.weapon_pivot.visible = value
+
+
+## Concede a espada (baú da mata) — habilita o ataque e o visual.
+func gain_sword() -> void:
+	has_sword = true
+
 var _state_time: float = 0.0
 var _parry_window_elapsed: float = 0.0
 ## D3: cooldown de reabertura da janela de parry perfeito.
@@ -93,8 +107,9 @@ func _physics_process(delta: float) -> void:
 
 	var input_vec := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
-	# Buffers de entrada (mesmo padrão do protótipo 2D).
-	if Input.is_action_just_pressed("attack"):
+	# Buffers de entrada (mesmo padrão do protótipo 2D). Sem espada
+	# equipada, o ataque não é bufferizado nem executado.
+	if has_sword and Input.is_action_just_pressed("attack"):
 		_attack_buffer_left = CombatDefaults.INPUT_BUFFER_WINDOW
 	if Input.is_action_just_pressed("dodge"):
 		_dodge_buffer_left = CombatDefaults.INPUT_BUFFER_WINDOW
@@ -315,6 +330,8 @@ func _build_basic_attack() -> AttackData:
 
 
 func _start_attack() -> void:
+	if not has_sword:
+		return
 	hitbox.end_attack()
 	_set_state(State.ATTACKING)
 	velocity.x = 0.0

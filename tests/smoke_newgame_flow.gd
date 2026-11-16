@@ -119,22 +119,88 @@ func _run() -> void:
 		_check(failures, "diálogo não terminou após avançar tudo", not dialogue.visible)
 		print("OK: diálogo avançou e finalizou")
 
-	# 7. Após o diálogo, a arena assumi (fade de 1 s) e o controle retorna.
+	# 7. Fim do diálogo: o controle começa DENTRO da casa (criador,
+	# 15/11/2026) — Neko sem espada; a saída pela porta leva a Kirigakure.
+	var house_player := house.get_node_or_null("Player") as Player3D
+	_check(failures, "controle não começou dentro da casa (jogador ausente)",
+			house_player != null)
+	_check(failures, "Neko deveria estar sem espada dentro da casa",
+			house_player != null and house_player.has_sword == false)
+	_check(failures, "figuras do diálogo deveriam ter sido liberadas",
+			house.get_node_or_null("Neko") == null)
+	if failures.is_empty():
+		print("OK: controle dentro da casa (sem espada)")
+	# Sair pela porta: teleporta o jogador para o vão e aguarda a troca.
+	if house_player != null:
+		house_player.global_position = Vector3(-3.5, 0.5, -3.4)
 	var arena_frames := 0
 	var arena := tree.current_scene
-	while arena_frames < 240 and (arena == null or arena.scene_file_path != "res://scenes/prototype3d/arena_3d.tscn"):
+	while arena_frames < 300 and (arena == null or arena.scene_file_path != "res://scenes/prototype3d/arena_3d.tscn"):
 		await tree.process_frame
 		arena_frames += 1
 		arena = tree.current_scene
-	_check(failures, "arena não assumiu a cena após o diálogo",
+	_check(failures, "Kirigakure não assumiu a cena após sair pela porta",
 			arena != null and arena.scene_file_path == "res://scenes/prototype3d/arena_3d.tscn")
 	if failures.is_empty():
 		_check(failures, "áudio de início consumido ao entrar no mundo",
 			SaveManager.pending_start_audio == false
 			and arena.get_node_or_null("EventSfx") != null)
-		print("OK: arena assumiu a cena (controle ao jogador)")
+		print("OK: Kirigakure assumiu a cena (saída pela porta)")
 	var arena_player := arena.get_node_or_null("Player") as Player3D
 	_check(failures, "jogador ausente na arena", arena_player != null)
+	if failures.is_empty():
+		# Fase de abertura: spawn na saída da casa, sem monstros, sem espada.
+		_check(failures, "spawn da fase de abertura não é a saída da casa",
+				arena_player.global_position.distance_to(Vector3(0.0, 0.5, 30.0)) < 3.0)
+		_check(failures, "fase de abertura deveria estar sem monstros",
+				get_tree().get_nodes_in_group("enemies").is_empty())
+		_check(failures, "espada deveria estar bloqueada antes do baú",
+				arena_player.has_sword == false)
+		print("OK: fase de abertura (spawn na casa, sem monstros, sem espada)")
+
+	# 7b. Baú da espada na mata: interação concede a Espada Comum, mostra o
+	# banner e abre o tutorial carrossel (G11) com a frase oficial.
+	var chest := arena.get_node_or_null("Chest") as Node3D
+	_check(failures, "baú ausente na mata", chest != null)
+	if chest != null and arena_player != null:
+		_check(failures, "baú deveria estar na mata (fase de abertura)",
+				chest.global_position.distance_to(Vector3(55.0, 0.02, -35.0)) < 1.0)
+		arena_player.global_position = chest.global_position + Vector3(0.0, 0.4, 1.4)
+		# Aguarda o InteractArea registrar a chegada (física + overlap).
+		for wait_frame in 12:
+			await tree.process_frame
+		var press := InputEventAction.new()
+		press.action = "interact"
+		press.pressed = true
+		Input.parse_input_event(press)
+		await tree.process_frame
+		await tree.process_frame
+		_check(failures, "baú não abriu com interação", chest.get("_opened") == true)
+		_check(failures, "Espada Comum não entrou no inventário",
+				arena_player.inventory.get_item_count("weapon_common_sword") == 1)
+		_check(failures, "espada não foi equipada após o baú",
+				arena_player.has_sword == true)
+		var tutorial: TutorialCarousel = null
+		# Espera por TEMPO (3 s > banner 0,4+1,6+0,4 s) — headless não casa
+		# contagem de frames com o relógio dos tweens.
+		var timer := tree.create_timer(3.0)
+		while tutorial == null and timer.time_left > 0.0:
+			await tree.process_frame
+			tutorial = tree.current_scene.get_node_or_null("TutorialCarousel") as TutorialCarousel
+		_check(failures, "tutorial carrossel não abriu após o banner", tutorial != null)
+		if tutorial != null:
+			_check(failures, "tutorial deveria pausar o jogo", get_tree().paused == true)
+			_check(failures, "primeira página não é a frase oficial do criador",
+					tutorial.get("_text").text.begins_with("Muito bem! vejo que conseguiu sua primeira espada"))
+			while get_tree().paused:
+				var skip := InputEventAction.new()
+				skip.action = "ui_accept"
+				skip.pressed = true
+				Input.parse_input_event(skip)
+				await tree.process_frame
+			_check(failures, "tutorial não encerrou ao avançar todas as páginas",
+					tutorial.visible == false and get_tree().paused == false)
+			print("OK: baú da espada, banner e tutorial carrossel")
 
 	# 8. Reiniciar para o menu: fluxo continua funcionando.
 	get_tree().paused = false

@@ -7,9 +7,13 @@ extends Node3D
 
 const MAIN_MENU_SCENE := "res://scenes/ui3d/main_menu.tscn"
 const SPAWN_POSITION := Vector3(0.0, 0.5, 8.0)
-## Meio-extensão jogável (chão 55×55, muros em ±27): limite do clamp de
+## Fase de abertura (criador, 15/11/2026): o jogador sai da casa de Sabu
+## direto para o mundo — sem monstros e sem espada até o baú da mata.
+const HOUSE_EXIT_SPAWN := Vector3(0.0, 0.5, 30.0)
+const CHEST_FOREST_POSITION := Vector3(55.0, 0.02, -35.0)
+## Meio-extensão jogável (chão 220×220, muros em ±110): limite do clamp de
 ## carga para saves fora da área construída não teleportarem (AK-035).
-const PLAYABLE_HALF_EXTENT: float = 26.0
+const PLAYABLE_HALF_EXTENT: float = 108.0
 
 @onready var player: Player3D = $Player
 @onready var hud: CanvasLayer = $HUD
@@ -20,6 +24,9 @@ var summary_ui: SummaryUi
 var enemies_defeated: int = 0
 var _event_sfx: EventSfx
 var _mouse_captured: bool = true
+## Fase de abertura ativa: sem inimigos, espada bloqueada até o baú da mata
+## com banner + tutorial (G11). Consumida ao pegar a espada.
+var _intro_phase: bool = false
 
 
 func _ready() -> void:
@@ -27,11 +34,21 @@ func _ready() -> void:
 	_event_sfx.name = "EventSfx"
 	add_child(_event_sfx)
 	hud.setup(player)
-	for enemy in get_tree().get_nodes_in_group("enemies"):
-		if enemy is Enemy3D:
-			(enemy as Enemy3D).set_player(player)
-			(enemy as Enemy3D).combat_message.connect(hud.show_message)
-			(enemy as Enemy3D).enemy_died.connect(_on_enemy_died)
+	_intro_phase = SaveManager.pending_intro_phase
+	SaveManager.pending_intro_phase = false
+	if _intro_phase:
+		# Fase de abertura: sem monstros perto (não há espada ainda) e Neko
+		# surge na saída da casa de Sabu, sem espada equipada.
+		for enemy in get_tree().get_nodes_in_group("enemies"):
+			enemy.queue_free()
+		player.global_position = HOUSE_EXIT_SPAWN
+		player.has_sword = false
+	else:
+		for enemy in get_tree().get_nodes_in_group("enemies"):
+			if enemy is Enemy3D:
+				(enemy as Enemy3D).set_player(player)
+				(enemy as Enemy3D).combat_message.connect(hud.show_message)
+				(enemy as Enemy3D).enemy_died.connect(_on_enemy_died)
 	player.player_died.connect(_on_player_died)
 	pause_menu = PauseMenu.new()
 	add_child(pause_menu)
@@ -52,10 +69,34 @@ func _ready() -> void:
 		SaveManager.pending_start_audio = false
 		_event_sfx.play(load("res://assets/audio/sfx/events/game_start.mp3"))
 	var chest: Node3D = (load("res://scenes/prototype3d/chest.tscn") as PackedScene).instantiate()
-	chest.position = Vector3(2.0, 0.0, 4.0)
+	if _intro_phase:
+		# Baú da espada: escondido na mata ao redor, longe da trilha.
+		chest.position = CHEST_FOREST_POSITION
+		chest.reward_id = "weapon_common_sword"
+		chest.reward_name = "Espada Comum"
+		chest.reward_desc = "Uma espada simples encontrada na mata de Kirigakure."
+		chest.reward_color = Color(0.75, 0.72, 0.68)
+		chest.opened.connect(_on_sword_chest_opened)
+	else:
+		chest.position = Vector3(2.0, 0.0, 4.0)
 	add_child(chest)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	print("[arena3d] Protótipo 3D carregado. Neko em ", player.global_position)
+
+
+## Abertura do baú da espada (fase de abertura): concede a espada, mostra o
+## banner "Espada Comum Encontrada" e abre o tutorial carrossel do Sabu
+## (G11) com a frase oficial — na sequência do banner.
+func _on_sword_chest_opened(reward_name: String) -> void:
+	if not _intro_phase:
+		return
+	_intro_phase = false
+	player.gain_sword()
+	hud.show_item_banner("%s Encontrada" % reward_name, func() -> void:
+		var tutorial := TutorialCarousel.new()
+		tutorial.name = "TutorialCarousel"
+		add_child(tutorial)
+		tutorial.start())
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -24,6 +24,12 @@ var pending_load: Dictionary = {}
 ## início (save aberto ou novo jogo) — nunca o menu/executável.
 var pending_start_audio: bool = false
 
+## Fase de abertura da campanha (criador, 15/11/2026): a casa de Sabu encerra
+## com o jogador saindo pela porta para Kirigakure — mundo ampliado, SEM
+## monstros e SEM espada até o baú da mata. Definida pela casa e consumida
+## pela arena no primeiro load (padrão pending_start_audio).
+var pending_intro_phase: bool = false
+
 ## Tempo de jogo da sessão atual, em segundos (contabilizado sempre que
 ## o jogo roda; consolidado no slot ao salvar).
 var _session_seconds: float = 0.0
