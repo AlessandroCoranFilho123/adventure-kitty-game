@@ -50,6 +50,40 @@ var has_sword: bool = true:
 func gain_sword() -> void:
 	has_sword = true
 
+
+## Sentado no banco de descanso (G36, criador 16/11/2026): movimento e
+## ações bloqueados; o RestMenu controla sentar/levantar.
+var sitting: bool = false
+var _sit_base_y: float = 0.0
+
+
+## Animação rápida de sentar no banco (G36): Neko se assenta no assento e
+## trava ações; o RestMenu cuida do menu e do levantar.
+func sit(seat_position: Vector3) -> void:
+	if sitting:
+		return
+	sitting = true
+	_sit_base_y = global_position.y
+	velocity = Vector3.ZERO
+	if lock_on.has_target():
+		lock_on.toggle()
+	var tween := create_tween()
+	tween.tween_property(self, "global_position", seat_position, 0.25) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	visual.set_seated(true)
+
+
+## Levanta do banco — volta ao chão com a postura normal.
+func stand() -> void:
+	if not sitting:
+		return
+	var ground := Vector3(global_position.x, _sit_base_y, global_position.z)
+	sitting = false
+	var tween := create_tween()
+	tween.tween_property(self, "global_position", ground, 0.25) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	visual.set_seated(false)
+
 var _state_time: float = 0.0
 var _parry_window_elapsed: float = 0.0
 ## D3: cooldown de reabertura da janela de parry perfeito.
@@ -87,6 +121,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if sitting:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		return
 	_dodge_cooldown_left = maxf(_dodge_cooldown_left - delta, 0.0)
 	_parry_cooldown_left = maxf(_parry_cooldown_left - delta, 0.0)
 	_target_switch_debounce = maxf(_target_switch_debounce - delta, 0.0)

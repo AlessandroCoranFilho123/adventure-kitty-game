@@ -120,3 +120,11 @@ mantidos como backup). Formato MP3; durações 2,88/3,08/3,29 s.
 | Tema do menu principal | `assets/audio/music/main_menu_theme.mp3` | Em loop no menu principal (`main_menu.gd`); encerra ao entrar no mundo (novo jogo OU continuar) ou ao sair do jogo — a troca de cena libera o nó de áudio, sem stop manual |
 
 Origem: fornecido pelo criador — proveniência original a confirmar (PD-30). Reprodução no bus Master até a implementação dos buses (AK-080).
+
+**Música por região (16/11/2026):**
+
+| Evento | Arquivo | Momento |
+|---|---|---|
+| Tema de Kirigakure | `assets/audio/music/kirigakure_theme.mp3` | Em loop no mundo de Kirigakure E na casa de Sabu (G36); a troca de cena reinicia a faixa — sem gestor de música global enquanto PR9 veta autoloads além do SaveManager |
+
+Origem: fornecido pelo criador — proveniência original a confirmar (PD-30). Reprodução no bus Master até AK-080.
