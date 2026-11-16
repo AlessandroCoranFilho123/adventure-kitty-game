@@ -248,15 +248,35 @@ func _run() -> void:
 					var tree_view := rest_menu.get_node_or_null("SkillTreeView") as SkillTreeView
 					_check(failures, "visualizador da árvore não abriu",
 							tree_view != null and tree_view.visible)
+					var tree_view_after: SkillTreeView = null
 					if tree_view != null and tree_view.visible:
 						var tree_back := _find_button(tree_view, "Voltar (ESC)")
 						if tree_back != null:
 							tree_back.pressed.emit()
 						await tree.process_frame
-						var tree_view_after := rest_menu.get_node_or_null("SkillTreeView") as SkillTreeView
-						_check(failures, "visualizador não voltou ao menu de descanso",
-								rest_menu.visible and tree_view_after != null
-								and not tree_view_after.visible)
+						tree_view_after = rest_menu.get_node_or_null("SkillTreeView") as SkillTreeView
+					_check(failures, "visualizador não voltou ao menu de descanso",
+							rest_menu.visible and tree_view_after != null
+							and not tree_view_after.visible)
+				# Viajar (G36 — ref. Sekiro): região à esquerda, pontos à
+				# direita; o ponto atual aparece BLOQUEADO.
+				var travel_button := _find_button(rest_menu, "Viajar")
+				_check(failures, "opção Viajar ausente", travel_button != null)
+				if travel_button != null:
+					travel_button.pressed.emit()
+					await tree.process_frame
+					var travel_panel := rest_menu.get_node_or_null("TravelPanel")
+					_check(failures, "painel de viagem não abriu", travel_panel != null and travel_panel.visible)
+					var current_point := _find_button(rest_menu, "Floresta de Kirigakure (atual)")
+					_check(failures, "ponto atual não apareceu bloqueado na lista",
+							current_point != null and current_point.disabled)
+					var esc := InputEventAction.new()
+					esc.action = "ui_cancel"
+					esc.pressed = true
+					Input.parse_input_event(esc)
+					await tree.process_frame
+					_check(failures, "ESC não voltou do painel de viagem ao banco",
+							rest_menu.visible and get_tree().paused)
 				var exit_button := _find_button(rest_menu, "Sair")
 				_check(failures, "opção Sair ausente", exit_button != null)
 				if exit_button != null:
@@ -385,6 +405,14 @@ func _run() -> void:
 							loaded_player.health.current_health == 12.0)
 					_check(failures, "auto-save do descanso não gravou o slot (G25)",
 							not SaveManager.load_slot(1).is_empty())
+					var reloaded: Dictionary = SaveManager.load_slot(1)
+					_check(failures, "posse da espada não foi persistida (v3)",
+							bool(reloaded.get("player", {}).get("has_sword", false)) == true)
+					var reloaded_world: Dictionary = reloaded.get("world", {})
+					_check(failures, "desbloqueio do mapa não foi persistido (v3)",
+							bool(reloaded_world.get("map_unlocked", false)) == true)
+					_check(failures, "ponto de descanso não foi persistido (v3)",
+							"kirigakure_forest" in reloaded_world.get("rest_points", []))
 					_check(failures, "Neko deveria estar de pé após descansar", loaded_player.sitting == false)
 					if failures.is_empty():
 						print("OK: Descansar restaurou a vida e salvou o slot")

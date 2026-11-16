@@ -33,7 +33,11 @@ var _mouse_captured: bool = true
 var _intro_phase: bool = false
 var _rest_hint_active: bool = false
 var _bench_map_unlocked: bool = false
+## IDs de pontos de descanso desbloqueados (persistidos — world.rest_points,
+## v3/G36); a rede de fast travel do RestMenu só lista estes.
+var _unlocked_rest_points: Array[String] = []
 var rest_menu: RestMenu
+var region_music: RegionMusic
 
 
 func _ready() -> void:
@@ -70,6 +74,8 @@ func _ready() -> void:
 	pause_menu.resumed.connect(func() -> void: _mouse_captured = true)
 	pause_menu.summary_requested.connect(_open_summary)
 	pause_menu.menu_requested.connect(func() -> void:
+		region_music.fade_out()
+		await get_tree().create_timer(0.8).timeout
 		get_tree().change_scene_to_file(MAIN_MENU_SCENE))
 	inventory_ui = InventoryUi.new()
 	add_child(inventory_ui)
@@ -106,19 +112,14 @@ func _ready() -> void:
 	print("[arena3d] Protótipo 3D carregado. Neko em ", player.global_position)
 
 
-## Tema da região de Kirigakure (asset do criador, 16/11/2026): em loop
-## durante toda a permanência no mundo; a troca de cena encerra.
+## Tema da região de Kirigakure (asset do criador, 16/11/2026): em loop com
+## fade-in; ao sair do mundo, `region_music.fade_out()` desce o volume antes
+## da troca de cena (G36 — sem corte seco).
 func _setup_region_theme() -> void:
-	var stream: AudioStreamMP3 = load("res://assets/audio/music/kirigakure_theme.mp3")
-	if stream == null:
-		push_warning("arena3d: tema de Kirigakure ausente")
-		return
-	stream.loop = true
-	var music := AudioStreamPlayer.new()
-	music.name = "RegionTheme"
-	music.stream = stream
-	add_child(music)
-	music.play()
+	region_music = RegionMusic.new()
+	region_music.name = "RegionTheme"
+	add_child(region_music)
+	region_music.play("res://assets/audio/music/kirigakure_theme.mp3")
 
 
 ## Abertura do baú da espada (fase de abertura): concede a espada, mostra o
@@ -158,16 +159,30 @@ func _after_combat_tutorial() -> void:
 
 
 ## Interação com o banco: Neko senta (animação rápida), a PRIMEIRA
-## interação desbloqueia o mapa no minimapa e o RestMenu abre.
+## interação desbloqueia o ponto na rede de fast travel e o mapa no
+## minimapa, e o RestMenu abre.
 func _on_bench_interacted(seated_player: Player3D) -> void:
 	if _rest_hint_active:
 		return
 	seated_player.sit(BENCH_POSITION + BENCH_SEAT_OFFSET)
+	if not (_unlocked_rest_points.has("kirigakure_forest")):
+		_unlocked_rest_points.append("kirigakure_forest")
 	if not _bench_map_unlocked:
 		_bench_map_unlocked = true
 		hud.unlock_minimap(seated_player)
 		hud.show_message("Mapa de Kirigakure desbloqueado")
+	rest_menu.set_travel_state(_unlocked_rest_points, "kirigakure_forest")
 	rest_menu.open()
+
+
+## Viagem rápida (G36 — ref. Sekiro): levanta Neko direto no ponto de
+## destino; o RestMenu só oferece pontos desbloqueados e bloqueia o atual.
+func _on_travel_requested(point: Dictionary) -> void:
+	if player == null:
+		return
+	var pos: Vector3 = point["position"]
+	player.stand_at(Vector3(pos.x, 0.5, pos.z + 1.5))
+	hud.show_message("Viajou para %s" % point["name"])
 
 
 ## Descansar (G25): vida restaurada (cargas da cura: nada a restaurar
@@ -254,7 +269,11 @@ func collect_save_data() -> Dictionary:
 			"playtime_seconds": SaveManager.get_total_playtime(),
 		},
 		"player": player.to_save_data(),
-		"world": {"enemies_defeated": enemies_defeated},
+		"world": {
+			"enemies_defeated": enemies_defeated,
+			"map_unlocked": _bench_map_unlocked,       # v3 (G36)
+			"rest_points": _unlocked_rest_points,      # v3 (G36)
+		},
 	}
 
 
@@ -266,6 +285,13 @@ func _apply_pending_load() -> void:
 	var world: Variant = data.get("world", {})
 	if typeof(world) == TYPE_DICTIONARY:
 		enemies_defeated = maxi(int(world.get("enemies_defeated", 0)), 0)
+		# v3 (G36): desbloqueios de mapa e pontos de descanso persistidos.
+		if bool(world.get("map_unlocked", false)) and not _bench_map_unlocked:
+			_bench_map_unlocked = true
+			hud.unlock_minimap(player)
+		for point_id: Variant in world.get("rest_points", []):
+			if not (str(point_id) in _unlocked_rest_points):
+				_unlocked_rest_points.append(str(point_id))
 	# Mantém a posição dentro da área jogável e acopla a câmera sem a
 	# varrida do lerp (AK-035).
 	player.global_position = Vector3(

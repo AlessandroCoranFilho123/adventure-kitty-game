@@ -4,7 +4,7 @@ extends Node
 ## Slots em user://saves/slot_N.json, validação e versionamento.
 ## Autoload registrado em project.godot (primeiro autoload — ADR-009).
 
-const SAVE_VERSION: int = 2
+const SAVE_VERSION: int = 3
 const SLOT_COUNT: int = 3
 const DEFAULT_SAVE_DIR: String = "user://saves"
 
@@ -141,6 +141,18 @@ func load_slot(slot: int) -> Dictionary:
 		player_v1["xp"] = 0.0
 		player_v1["pos"] = [float(player_v1.get("x", 0.0)), 0.4, float(player_v1.get("y", 8.0))]
 		data["player"] = player_v1
+	# v2 → v3 (G36 — criador 16/11/2026): espada equipada e estado do
+	# mundo (mapa desbloqueado, pontos de descanso na rede de fast travel).
+	# Saves da era v2 sempre tinham a espada equipada e nada desbloqueado.
+	if version >= 2 and version < SAVE_VERSION:
+		var player_v3: Dictionary = data.get("player", {})
+		if not player_v3.has("has_sword"):
+			player_v3["has_sword"] = true
+			data["player"] = player_v3
+		var world_v3: Dictionary = data.get("world", {})
+		world_v3["map_unlocked"] = false
+		world_v3["rest_points"] = []
+		data["world"] = world_v3
 	return data
 
 
