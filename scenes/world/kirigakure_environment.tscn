@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3]
+[gd_scene load_steps=40 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Pine_4.gltf" id="res10"]
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Pine_2.gltf" id="res11"]
@@ -20,6 +20,9 @@
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Flower_4_Group.gltf" id="res27"]
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Flower_3_Group.gltf" id="res28"]
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Fern_1.gltf" id="res29"]
+[ext_resource type="PackedScene" path="res://assets/environment/buildings/pixel_fantasy_modular_home_kit/assemblies/worker-facade-example.glb" id="res40"]
+[ext_resource type="PackedScene" path="res://assets/environment/buildings/pixel_fantasy_modular_home_kit/assemblies/module-worker-facade-example.glb" id="res41"]
+[ext_resource type="PackedScene" path="res://assets/environment/buildings/pixel_fantasy_modular_home_kit/assemblies/shop-facade-example.glb" id="res42"]
 [ext_resource type="Texture2D" path="res://assets/environment/kirigakure/grass_kirigakure_ground.png" id="res30"]
 [ext_resource type="PackedScene" path="res://assets/environment/props/fallen_woodland_oak_log.glb" id="res31"]
 [ext_resource type="PackedScene" path="res://assets/environment/props/hollow_veteran_oak_stump.glb" id="res32"]
@@ -55,6 +58,15 @@ size = Vector3(222, 8, 1)
 
 [sub_resource type="StandardMaterial3D" id="mountainmat"]
 albedo_color = Color(0.36, 0.4, 0.34, 1)
+
+[sub_resource type="BoxShape3D" id="house_shape_a"]
+size = Vector3(10.87, 8, 15)
+
+[sub_resource type="BoxShape3D" id="house_shape_b"]
+size = Vector3(10.95, 8, 15)
+
+[sub_resource type="BoxShape3D" id="house_shape_c"]
+size = Vector3(9.26, 8, 10.42)
 
 [sub_resource type="CylinderMesh" id="mountainmesh"]
 material = SubResource("mountainmat")
@@ -605,6 +617,34 @@ position = Vector3(130.7, 15.6, -43.6)
 rotation.y = 4.81
 scale = Vector3(23.4, 35.3, 23.4)
 mesh = SubResource("mountainmesh")
+
+[node name="Village" type="Node3D" parent="."]
+
+[node name="SabuHouse" type="Node3D" parent="Village"]
+position = Vector3(0, 0.8, 41)
+[node name="Model" parent="Village/SabuHouse" instance=ExtResource("res40")]
+[node name="Collider" type="StaticBody3D" parent="Village/SabuHouse"]
+[node name="Shape" type="CollisionShape3D" parent="Village/SabuHouse/Collider"]
+position = Vector3(0, 4.07, 0)
+shape = SubResource("house_shape_a")
+
+[node name="WorkerHouse" type="Node3D" parent="Village"]
+position = Vector3(15, 0.8, 33)
+rotation.y = -0.5
+[node name="Model" parent="Village/WorkerHouse" instance=ExtResource("res41")]
+[node name="Collider" type="StaticBody3D" parent="Village/WorkerHouse"]
+[node name="Shape" type="CollisionShape3D" parent="Village/WorkerHouse/Collider"]
+position = Vector3(0, 4.07, 0)
+shape = SubResource("house_shape_b")
+
+[node name="Shop" type="Node3D" parent="Village"]
+position = Vector3(-15, 0.8, 30)
+rotation.y = 0.6
+[node name="Model" parent="Village/Shop" instance=ExtResource("res42")]
+[node name="Collider" type="StaticBody3D" parent="Village/Shop"]
+[node name="Shape" type="CollisionShape3D" parent="Village/Shop/Collider"]
+position = Vector3(0, 4.07, 0)
+shape = SubResource("house_shape_c")
 
 [node name="Forest" type="Node3D" parent="."]
 [node name="ForestTree21" type="Node3D" parent="Forest"]
