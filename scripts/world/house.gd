@@ -33,6 +33,7 @@ const DOOR_GAP_MAX_X := -3.1
 var _faded: bool = false
 var _cinematic_camera: Camera3D
 var _neko_figure: Node3D
+var region_music: RegionMusic
 
 
 func _ready() -> void:
@@ -50,19 +51,13 @@ func _ready() -> void:
 	_setup_region_theme()
 
 
-## Tema da região de Kirigakure (G36) em loop na casa — a troca de cena
-## para o mundo encerra este player e o mundo abre o seu.
+## Tema da região de Kirigakure (G36) em loop na casa, com fade-in; ao
+## sair pela porta, fade-out em paralelo ao fade visual antes da troca.
 func _setup_region_theme() -> void:
-	var stream: AudioStreamMP3 = load(REGION_THEME)
-	if stream == null:
-		push_warning("house: tema de Kirigakure ausente")
-		return
-	stream.loop = true
-	var music := AudioStreamPlayer.new()
-	music.name = "RegionTheme"
-	music.stream = stream
-	add_child(music)
-	music.play()
+	region_music = RegionMusic.new()
+	region_music.name = "RegionTheme"
+	add_child(region_music)
+	region_music.play(REGION_THEME)
 	_cinematic_camera = Camera3D.new()
 	_cinematic_camera.position = Vector3(0, 1.7, 3.6)
 	_cinematic_camera.fov = 55.0
@@ -112,6 +107,7 @@ func _start_gameplay() -> void:
 func _on_door_entered(body: Node3D) -> void:
 	if _faded and body is Player3D:
 		_faded = false
+		region_music.fade_out()
 		var fade := ColorRect.new()
 		fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 		fade.color = Color(0, 0, 0, 0)

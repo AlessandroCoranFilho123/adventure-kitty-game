@@ -8,6 +8,13 @@
 
 ## 2026-11-16
 
+### Viajar (fast travel), persistência v3 e fades de região (G36 — respostas do criador)
+
+- **"Viajar" implementado no menu do banco (PD-32 resolvida):** painel no estilo Sekiro — reinos à esquerda, pontos desbloqueados à direita (ex.: Kirigakure → "Floresta de Kirigakure"); **só pontos desbloqueados aparecem** (o desbloqueio pelo E é o que libera o teletransporte) e **o ponto atual aparece bloqueado**; viajar levanta Neko direto no destino. Registro de pontos: REST_POINTS (`rest_menu.gd`) — novos bancos entram conforme criados.
+- **Persistência v3 do save (SAVE_VERSION 3):** `player.has_sword`, `world.map_unlocked` e `world.rest_points` persistidos — espada, desbloqueio do mapa e pontos de descanso sobrevivem a load (fecha a lacuna G30 apontada); migração v2→v3 com defaults (espada equipada, nada desbloqueado). SAVE_SCHEMA.md atualizado.
+- **Fades de música:** novo `RegionMusic` (`scripts/core/`) — fade-in suave ao começar e fade-out antes de qualquer troca de cena (mundo ↔ casa ↔ menu sem cortes secos; resposta ao feedback do criador sobre reinício de faixa).
+- **Testes:** smoke_newgame_flow cobre painel de viagem (ponto atual bloqueado), ESC volta ao banco e a persistência v3 (espada/mapa/pontos no save re-lido) — ACEITAÇÃO OK; bateria headless verde (unit 3/3, smoke 11/11, fluxo, cutscene 8 atos, menu 0 SCRIPT ERROR).
+
 ### Banco de descanso, casa mobiliada e tema da região (G36/N31 — criador)
 
 - **Novos assets do criador integrados (staging excluído):** `1.jpg` → `assets/environment/kirigakure/sabu_house_floor.jpg` (piso da casa, tiling 4×3); `Kirigakure.mp3` → `assets/audio/music/kirigakure_theme.mp3` (tema da região em loop no mundo E na casa); **pacote de mobília 3D** (156 gltf + bins + atlas T_Trim_*) → `assets/environment/furniture/` — proveniência a confirmar (PD-30; sem licença/readme no pack).
@@ -15,7 +22,7 @@
 - **Banco de descanso ("ídolo do escultor" — G36):** surge perto do baú junto com a dica pós-tutorial ("Quando se sentir cansado, pode usar o banco para descansar" — não obrigatória, fecha com E); interagir → animação rápida de sentar → menu **Descansar / Árvore de habilidades / Sair**; Descansar segue G25 (vida + auto-save; cargas da cura ainda não aplicáveis); Árvore abre o **visualizador de leitura** (30 habilidades D20 com custos; compra/efeitos OPEN); fora da abertura o banco é mobília fixa do mundo.
 - **Minimapa desbloqueado na primeira interação com o banco:** vista 2D de topo sobre o pergaminho com marcos fixos e **ponto laranja = Neko** (G36 refina G28 para este primeiro ponto).
 - **Testes:** smoke_newgame_flow estendido (dica → banco → sentar → menu → árvore → minimapa → sair; Descansar cura e salva após Continuar) — ACEITAÇÃO OK; bateria headless verde (unit 3/3, smoke 11/11, fluxo, cutscene 8 atos, menu 0 SCRIPT ERROR).
-- Pendências novas: PD-32 (fast travel ausente no menu do banco — G25/G27); proveniência do pacote de mobília (PD-30); desbloqueio do mapa/espada não persistidos (lacuna G30).
+- ~~Pendências novas: PD-32 (fast travel ausente no menu do banco — G25/G27);~~ resolvida no mesmo dia (Viajar implementado) · desbloqueio do mapa/espada não persistidos (lacuna G30) → **persistidos na v3 (16/11)** · proveniência do pacote de mobília (PD-30).
 
 ## 2026-11-15
 

@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty  
 > **Documento:** Schema REAL de save (descrição do código — não é decisão)  
-> **Versão:** 1.0  
-> **Última atualização:** 15/11/2026  
+> **Versão:** 1.1
+> **Última atualização:** 16/11/2026
 > **Status:** descrição da implementação atual (`scripts/save/save_manager.gd`, `scripts/prototype3d/arena_3d.gd`, `scripts/prototype3d/player_3d.gd`, `scripts/core/inventory.gd`)  
 > **Referências:** G30 (política), Q26 (.bak), D11 (quarentena), D14 (chave legada), TECHNICAL_DESIGN.md §13
 
@@ -13,7 +13,7 @@
 
 - **Formato:** JSON (`JSON.stringify` com indentação), um arquivo por slot.
 - **Localização:** `user://saves/slot_N.json` (N = 0..2 — três slots; `SLOT_COUNT = 3`).
-- **Versão do schema:** `SAVE_VERSION = 2` (`"save_version"` no payload). Save de versão
+- **Versão do schema:** `SAVE_VERSION = 3` (`"save_version"` no payload). Save de versão
   **mais nova** que a do jogo é recusado com aviso (`push_warning`) e tratado como não carregável.
 - **Escrita atômica (AK-030/L4):** grava em `slot_N.json.tmp`, valida relendo o `.tmp`
   (JSON parseável + `save_version` presente) e só então promove com rename; o slot anterior
@@ -47,10 +47,13 @@
     "max_health": <meios-corações máximos>,
     "xp": 0.0,
     "kibble": 0.0,
+    "has_sword": true,
     "inventory": { "<item_id>": { "count": 1 } }
   },
   "world": {
-    "enemies_defeated": 0
+    "enemies_defeated": 0,
+    "map_unlocked": false,
+    "rest_points": ["kirigakure_forest"]
   }
 }
 ```
@@ -59,13 +62,18 @@ Notas:
 - **`player.kibble` é a chave de serialização histórica da moeda** — o nome exibido é
   **Crunchies** (D14/A3). A chave permanece por compatibilidade; não renomear sem migração
   documentada.
+- **`player.has_sword` (v3, G36):** posse da espada — o ataque fica bloqueado enquanto
+  `false` (fase de abertura). Saves antigos sem o campo: migrado para `true`.
+- **`world.map_unlocked` / `world.rest_points` (v3, G36):** desbloqueio do minimapa
+  (vista 2D) e da rede de fast travel (ids de pontos desbloqueados, ex. `kirigakure_forest`).
+  A primeira interação com um banco de descanso desbloqueia ambos.
 - **`player.inventory`:** dicionário `id → {count}`; ids desconhecidos no load são
   preservados com id e contagem (não descartados silenciosamente).
 - **`meta`/`player` com tipo inválido** no nível principal → slot tratado como corrompido (AK-138).
 - No load, `max_health` é clampeado a `[1, 40]` (PLAYER_MAX_HEALTH_MAX), `health` a
   `[1, max_health]`, `xp`/`kibble` a `≥ 0`, posição dentro da área jogável (AK-034/035).
 
-# 3. Migração v1 → v2
+# 3. Migração v1 → v2 → v3
 
 Saves v1 (sem `"meta"`) são normalizados no load (`load_slot`):
 
@@ -83,6 +91,10 @@ O tempo de jogo é contabilizado por sessão (`_session_seconds`) e consolidado 
 do slot (`_slot_base_seconds`) em `get_total_playtime()`; `start_session()` reinicia a
 contagem (novo jogo) ou parte do tempo gravado (continuar).
 
+**v2 → v3 (16/11/2026 — G36):** saves v2 ganham `player.has_sword = true` (a era v2
+sempre tinha a espada equipada), `world.map_unlocked = false` e `world.rest_points = []`.
+A aplicação dos campos acontece no consumo (`player.load_save_data` / arena).
+
 # 4. Fluxo de salvamento (G30)
 
 - **Automático:** nos pontos de descanso (G25 — previsto; o protótipo salva via pausa).
@@ -97,14 +109,16 @@ contagem (novo jogo) ou parte do tempo gravado (continuar).
 
 # 5. O que o G30 exige e ainda NÃO é persistido
 
-Lista comparativa entre G30 ("Persistir: ...") e o schema atual:
+Lista comparativa entre G30 ("Persistir: ...") e o schema atual (v3):
 
-- Equipamentos (sem sistema ainda — G1/G20; ícones estáticos).
+- ~~Equipamentos~~ — **a Espada Comum persiste desde a v3 (G36)**; equipamentos futuros
+  entram conforme implementados.
+- ~~Pontos de descanso descobertos / rede de fast travel~~ — **persistidos desde a v3**
+  (`world.rest_points`), junto com o desbloqueio do minimapa (`world.map_unlocked`).
 - Progresso dos reinos (o protótipo tem apenas a arena — `meta.location` é fixo do protótipo).
 - Sachês recuperados.
 - Chefes derrotados (`world.enemies_defeated` conta apenas inimigos comuns da arena).
 - Habilidades desbloqueadas e pontos de habilidade (só XP acumulado).
-- Pontos de descanso descobertos / rede de fast travel.
 - Progresso de exploração (categorias G28) e mapas comprados.
 - Missões (ativas/concluídas).
 
