@@ -212,6 +212,30 @@ func _run() -> void:
 	if failures.is_empty():
 		print("OK: reinício volta ao menu")
 
+	# 8b. Correção do criador (15/11/2026): "Selecionar Jogo" → "Voltar"
+	# deve FECHAR o overlay de slots e devolver o menu visível.
+	var select_button := _find_button(tree.current_scene, "Selecionar Jogo")
+	_check(failures, "botão Selecionar Jogo não encontrado", select_button != null)
+	if select_button != null:
+		select_button.pressed.emit()
+		await tree.process_frame
+		var slots := _find_save_slots(tree.current_scene)
+		_check(failures, "tela de slots não abriu com Selecionar Jogo", slots != null)
+		if slots != null:
+			var back := _find_button(slots, "Voltar")
+			_check(failures, "botão Voltar não encontrado na tela de slots", back != null)
+			if back != null:
+				back.pressed.emit()
+				await tree.process_frame
+				await tree.process_frame
+			_check(failures, "overlay de slots permaneceu após Voltar (bug visual)",
+					_find_save_slots(tree.current_scene) == null)
+			var new_game_after := _find_button(tree.current_scene, "Novo Jogo")
+			_check(failures, "menu não voltou a ficar visível após Voltar",
+					new_game_after != null and new_game_after.is_visible_in_tree())
+			if failures.is_empty():
+				print("OK: Selecionar Jogo → Voltar fecha os slots e devolve o menu")
+
 	# 9. Independência: o fluxo de novo jogo não salva automaticamente no
 	# slot 0 (G30 — auto-save apenas nos pontos de descanso), então o slot
 	# permanece vazio até um Salvar e Sair.

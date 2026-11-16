@@ -292,8 +292,23 @@ func _open_slots(mode: int) -> void:
 	slots_ui.layer = 10
 	_ui.add_child(slots_ui)
 	_ui_root.visible = false
-	slots_ui.canceled.connect(_refresh_continue)
+	slots_ui.canceled.connect(_on_slots_canceled.bind(slots_ui))
 	slots_ui.slot_chosen.connect(_on_slot_chosen.bind(mode))
+
+
+## Correção do criador (15/11/2026): "Voltar"/Esc na tela de slots apenas
+## emitiam `canceled` — ninguém fechava o overlay, que permanecia sobre o
+## menu (com _ui_root oculto). Fechar é responsabilidade do menu, que é
+## quem instanciou o overlay.
+func _on_slots_canceled(slots_ui: SaveSlotsUi) -> void:
+	if not _slots_open or slots_ui == null or not is_instance_valid(slots_ui):
+		return
+	_slots_open = false
+	slots_ui.queue_free()
+	_ui_root.visible = true
+	_refresh_continue()
+	if _continue_button != null:
+		_continue_button.grab_focus()
 
 
 func _refresh_continue() -> void:
