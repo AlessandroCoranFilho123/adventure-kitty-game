@@ -2,7 +2,7 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Asset Registry
-> **Versão:** 2.2 (migração 3D — ADR-012)
+> **Versão:** 2.3 (migração 3D — ADR-012)
 > **Última atualização:** 15/11/2026
 > **Status:** Registro vivo
 > **Referências:** ART_BIBLE.md, THIRD_PARTY_LICENSES.md
@@ -81,6 +81,7 @@ declaram origem. Não redistribuir (site/galeria) até esclarecer (Q22/D15).
 | `assets/sprites/ui_dialog_background.png` (1090×330) | sprite | criador (proveniência a confirmar — PD-30) | a confirmar | fundo pergaminho do DialogueBox e da barra de narração da cutscene (textura esticada proporcionalmente ao painel; texto em tinta escura) | 15/11/2026 |
 | `assets/environment/kirigakure/grass_kirigakure_ground.png` (1024×1024) | textura | criador (a confirmar — PD-30) | a confirmar | albedo do chão de Kirigakure (tiling 16×16 — `kirigakure_environment.tscn`) | 15/11/2026 |
 | `assets/audio/music/main_menu_theme.mp3` | áudio | criador (a confirmar — PD-30) | a confirmar | tema do menu principal em loop (AUDIO_BIBLE §Música integrada) | 15/11/2026 |
+| `assets/sprites/sabu_portrait.png` (19×24) | sprite | **placeholder** — frame frontal recuperado do `sabu_sheet.png` da era 2D (histórico Git, sprite gerado por ferramenta — ASSET_REGISTRY §2.3) | do projeto | retrato do Sabu nos pop-ups do tutorial (G35); **substituir por arte do criador (PD-31)** | 15/11/2026 |
 | `assets/environment/props/treasure_chest.glb` | modelo 3D | criador (a confirmar — PD-30; material do pack declara "Pixel Chest — baked Blendkit experiment (Royalty Free)") | a confirmar | visual do baú interativo (`chest.tscn` — tampa animada via nó `ChestLid` do GLB) | 15/11/2026 |
 | `assets/environment/props/fallen_woodland_oak_log.glb` | modelo 3D | criador (a confirmar — PD-30; material "FGA119_DECAYED_OAK_NEAREST") | a confirmar | decoração de Kirigakure — 2 instâncias em `kirigakure_environment.tscn` (sem colisão por enquanto) | 15/11/2026 |
 | `assets/environment/props/hollow_veteran_oak_stump.glb` | modelo 3D | criador (a confirmar — PD-30; material "FGA117_AGED_OAK_NEAREST") | a confirmar | decoração de Kirigakure — 2 instâncias em `kirigakure_environment.tscn` (sem colisão por enquanto) | 15/11/2026 |

@@ -7,37 +7,37 @@
 script = ExtResource("2")
 speaker = "Sabu"
 portrait = &""
-text = "Ah, você acordou. Bem-vindo à minha humilde casa — tome chá, vai. Ajuda a organizar as ideias."
+text = "Ah, você finalmente acordou! Como se sente?"
 
 [sub_resource type="Resource" id="2"]
 script = ExtResource("2")
 speaker = "Neko"
 portrait = &""
-text = "Onde... onde eu estou? Isso não é o meu quintal!"
+text = "Quem é você? Onde eu estou? Que estranho, não reconheço esse lugar."
 
 [sub_resource type="Resource" id="3"]
 script = ExtResource("2")
 speaker = "Sabu"
 portrait = &""
-text = "Zephyros. Um mundo tão grande que até a curiosidade se perde nele."
+text = "Perdoe a minha falta de educação em não me apresentar. Meu nome é Sabu, sou apenas um velho morador de Kirigakure, um dos dez reinos do mundo de Zephyros, como você já deve saber. E esta é a minha casa."
 
 [sub_resource type="Resource" id="4"]
 script = ExtResource("2")
 speaker = "Neko"
 portrait = &""
-text = "Eu quero voltar para casa. Tem como?"
+text = "Kirigakure? Mundo de Zephyros? Será que bati a cabeça? Tenho certeza que o mundo se chama Sorypez!"
 
 [sub_resource type="Resource" id="5"]
 script = ExtResource("2")
 speaker = "Sabu"
 portrait = &""
-text = "Hm. Talvez haja um jeito — mas não será fácil, nem rápido."
+text = "Sorypez? Hmm, já ouvi esse nome antes... Já sei! Olha, pode parecer estranho, mas acredite, existe mais de um mundo. Aqui em Zephyros existem diversos livros que citam a existência de um mundo paralelo chamado Sorypez. Mundo ao qual só pode ser acessado através de um portal criado exclusivamente com os poderes de sachê. Não sei como esse portal foi ativado nem como você veio para aqui. Mas se quiser voltar a Sorypez, não será fácil, nem rápido."
 
 [sub_resource type="Resource" id="6"]
 script = ExtResource("2")
 speaker = "Sabu"
 portrait = &""
-text = "Dez sachês místicos existem, espalhados por Zephyros. Reunidos... realizam um desejo."
+text = "Existem ao todo dez sachês místicos espalhados por Zephyros. Quando reunidos... eles realizam um desejo."
 
 [sub_resource type="Resource" id="7"]
 script = ExtResource("2")
@@ -49,7 +49,7 @@ text = "Então é isso. Eu reúno os dez e peço pra ir embora!"
 script = ExtResource("2")
 speaker = "Sabu"
 portrait = &""
-text = "Animado, pelo menos, você tem de sobra. Amanhã, antes do sol nascer, começamos seu treinamento."
+text = "Hehe jovens, parece que não se importou muito com \"não será fácil, nem rápido\". Mas te adianto, se quiser realmente iniciar uma jornada em busca dos sachês, é preciso estar minimamente preparado. Você não tem sequer uma arma para combate. Sabe, Zephyros não anda sendo um mundo tão pacífico quanto um dia foi. Infelizmente, não posso te ajudar quanto a localização dos sachês, não sei onde estão, mas se conseguir uma arma, posso te ensinar o básico. Aqui, leve esse dispositivo, ele vai garantir a nossa comunicação a distância."
 
 [sub_resource type="Resource" id="9"]
 script = ExtResource("2")
@@ -61,7 +61,7 @@ text = "Combinado. E... obrigado, Sr. Sabu."
 script = ExtResource("2")
 speaker = "Sabu"
 portrait = &""
-text = "Sr. Sabu, que nada. Me chame de Sabu — 'senhor' me faz parecer tão velho quanto sou."
+text = "Sr. Sabu, que nada. Pode me chamar de Sabu."
 
 [resource]
 script = ExtResource("1")

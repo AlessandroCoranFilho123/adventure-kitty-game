@@ -2,7 +2,7 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Items
-> **Versão:** 1.1
+> **Versão:** 1.2
 > **Última atualização:** 15/11/2026
 > **Status:** Regras confirmadas + catálogo indefinido
 > **Referências:** GDD.md, GAME_BALANCE.md, TECHNICAL_DESIGN.md
@@ -39,7 +39,16 @@ Este documento define as regras de itens de Adventure Kitty. O catálogo de iten
 - Perda de **exatamente 5%** do Crunchies total carregado ao morrer (G23).
 - Representação consistente na UI e no inventário.
 
-## 3.2. Folha seca
+## 3.2. Espada Comum
+
+**Status: CONFIRMED — nome oficial do criador (15/11/2026, G35)**
+
+- **ID:** `weapon_common_sword` · **Categoria:** Armas (G21) · **Dano:** 10 (O5 — é a espada inicial).
+- **Origem em jogo:** baú escondido na mata de Kirigakure (fase de abertura — G35); concedida com o banner "Espada Comum Encontrada" e o tutorial do Sabu.
+- **Descrição (provisória — DIA-03):** "Uma espada simples encontrada na mata de Kirigakure."
+- Enquanto Neko não a possui, o ataque fica bloqueado (G35).
+
+## 3.3. Folha seca
 
 **Status: CONFIRMED — exemplo de item vendável**
 
@@ -47,7 +56,7 @@ Este documento define as regras de itens de Adventure Kitty. O catálogo de iten
 - Pode ser vendida a mercadores.
 - Serve como exemplo do padrão de itens vendáveis.
 
-## 3.3. Sachês místicos
+## 3.4. Sachês místicos
 
 **Status: CONFIRMED**
 
@@ -55,7 +64,7 @@ Este documento define as regras de itens de Adventure Kitty. O catálogo de iten
 - Itens de progressão narrativa central, não itens de inventário convencionais.
 - Não podem ser vendidos, perdidos ao morrer ou descartados.
 
-## 3.4. Mapas
+## 3.5. Mapas
 
 **Status: CONFIRMED**
 
@@ -63,7 +72,7 @@ Este documento define as regras de itens de Adventure Kitty. O catálogo de iten
 - Desbloqueiam a visualização da área correspondente na interface do mapa.
 - Não são necessários para explorar (LEVEL_DESIGN.md).
 
-## 3.5. Item principal de cura — **Pílula Curativa**
+## 3.6. Item principal de cura — **Pílula Curativa**
 
 **Status: CONFIRMED — sistema (G18, 07/11/2026) + valores (Q5, 12/11/2026)**
 

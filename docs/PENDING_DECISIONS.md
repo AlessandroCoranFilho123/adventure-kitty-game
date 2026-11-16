@@ -8,10 +8,10 @@
 
 | ID | Onde | Estado | O que se precisa |
 |---|---|---|---|
-| DIA-01 | `data/dialogue/house_intro.tres` (10 falas Sabu/Neko) | **PROVISÓRIO** | Roteiro definitivo do primeiro diálogo (a conversa da casa). N25: a fala sobre sachês já foi corrigida; o resto continua placeholder |
+| DIA-01 | `data/dialogue/house_intro.tres` (10 falas Sabu/Neko) | **RESOLVIDO (15/11/2026)** | Roteiro DEFINITIVO entregue pelo criador (editado no .tres; canon registrado como N31). Fixes mecânicos aplicados sem tocar no texto criativo: escape de aspas internas (`\"`) e "pacífico" |
 | DIA-02 | `data/dialogue/opening_narration.tres` (8 blocos de narração) | **PROVISÓRIO** | Narração definitiva da abertura (roteiro v1.1 em `docs/narrative/OPENING_CUTSCENE.md` — aguarda seu acerto fino, incluindo a Parte III que pediu revisão) |
-| DIA-03 | Baú (recompensa) | **PLACEHOLDER** | Nome/descrição do item de baú ("Recompensa do Baú" é genérico) e qual conteúdo os baús guardam |
-| DIA-04 | Tutoriais (G11 — carrossel pulável) | NÃO INICIADO | Textos dos pop-ups de tutorial, quando essa fase começar |
+| DIA-03 | Baú (recompensa) | **PARCIALMENTE RESOLVIDO (15/11/2026)** | O baú da mata de Kirigakure guarda a **Espada Comum** (`weapon_common_sword` — G35); demais baús do jogo continuam sem conteúdo definido (OPEN) |
+| DIA-04 | Tutoriais (G11 — carrossel pulável) | **PROVISÓRIO (criado 15/11/2026)** | Tutorial carrossel implementado na fundação 3D (`tutorial_carousel.gd`) — 6 páginas: frase oficial do criador + 5 páginas de mecânicas escritas por IA (ataque, bloqueio, parry imperfeito/perfeito, dinâmicas de postura). **Textos aguardam o acerto fino do criador** |
 | DIA-05 | Diálogos dos nove futuros sábios (N23/N28) | FUTURO | Um personagem por reino; sem nomes/definições ainda (O31) |
 
 ## 2. Decisões abertas
@@ -31,6 +31,7 @@
 | PD-13 | Assets | **Proveniência original dos 3 MP3s de eventos** (`game_start.mp3`, `game_over.mp3`, `chest_open.mp3` — fornecidos pelo criador; backup original não permanece no disco) | Registro completo em ASSET_REGISTRY §2.1.1; não redistribuir até esclarecer |
 | PD-14 | Assets | **Origem/licença do Medieval Village MegaKit** (176 módulos em `assets/environment/buildings/`) — nenhum arquivo de licença foi preservado no pack | Origem não comprovada em THIRD_PARTY_LICENSES §Assets 3D; confirmar antes de qualquer redistribuição |
 | PD-30 | Assets | **Proveniência original dos assets entregues em 14–15/11** (`ui_dialog_background`, `grass_kirigakure_ground`, `main_menu_theme.mp3`, `treasure_chest.glb`, log/stump de carvalho): autoria própria vs. pack de terceiros? O kit Pixel Fantasy tem LICENSE CC0 próprio (comprovado); o material do baú declara "Royalty Free"; os materiais dos glbs de carvalho usam prefixo "FGA" | Registro completo em ASSET_REGISTRY §2.0.3; não redistribuir (site/galeria) até esclarecer |
+| PD-31 | Assets | **Retrato do Sabu para os pop-ups de tutorial** (G35): usar o placeholder da era 2D (`sabu_portrait.png`) ou o criador fornece arte própria? | Placeholder funcional; substituir quando houver arte |
 | PD-15 | Combate (C-25) | Q4 afirma "parry perfeito de 20 quebra postura de 40 em 2 acertos"; com os valores atuais do protótipo (recuperação do inimigo 12/s após 0,8 s; ciclo de ataque ≈1,5 s entre impactos), a quebra ocorre no **3º** parry perfeito consecutivo — ver conta em GAME_BALANCE §8. Confirmar o critério do criador (a recuperação entre golpes conta?) | Estimativa registrada; Q4 não alterado (a recuperação entre golpes conta?) |
 | PD-28 | Combate (C-17*) | G13/GDD 6.1: "15 corações ao chegar ao 5º reino" — confirmar a leitura: **ao concluir o 5º** (5 iniciais + reinos 1–5 × 2 = 15) ou **ao chegar nele** (reinos 1–4 × 2 = 8 → 13 corações) | Ambas as leituras plausíveis; aguarda critério do criador |
 | PD-16 | Narrativa | Os sachês que Neko carrega **somem ou não** quando Sabu morre? (o parêntese de N18/NARRATIVE 3.10 "os 7 que ele carrega não teleportam antes do desejo ser recusado" × a linha de transferência Q14/NARRATIVE — a cena da morte de Sabu deve MOSTRAR os sachês de Neko sumindo) | Contradição interna registrada; não resolvida aqui |
@@ -62,6 +63,7 @@ que a própria spec marca como abertas — não preencher por conta própria:
 
 - Sprites de postura (PD-04): `ui_posture_*` no mesmo estilo dos corações.
 - Ícone da **Pílula Curativa** (Q5): pílula de medicamento no estilo do inventário.
+- **Retrato do Sabu para os tutoriais** (PD-31): o carrossel usa placeholder recuperado do sheet da era 2D (`assets/sprites/sabu_portrait.png`); arte própria do criador substitui.
 - Qualquer revisão da referência OoT aplicada ao diálogo (PD-02).
 
 **Resolvidos recentemente:** PD-05 (Q13 — Kirigakure e Zuleida sem sachê) · PD-08 (packs 3D CC0 re-baixados pelo criador e integrados em 12/11; licenças preservadas em `docs/licenses/assets-3d-pack/`) · PD-09 (D21 — Ignis protege a habilidade, Zuleida o equipamento; o item específico virou PD-11).

@@ -32,6 +32,14 @@
 - **Kit modular de casas** (`pixel_fantasy_modular_home_kit/`, CC0 comprovado pelo LICENSE.txt do pack): movido para `assets/environment/buildings/` — montagem das casas continua pendente de level design.
 - **Proveniência:** registrada em ASSET_REGISTRY §2.0.3/§2.5 e PD-30 (autoria original a confirmar arquivo a arquivo; kit = CC0 comprovado). `assets/temp/` excluída e adicionada ao `.gitignore` como padrão de staging futuro.
 
+### Diálogo oficial da casa + fluxo de abertura da campanha (G35/N31)
+
+- **house_intro.tres OFICIAL (DIA-01 resolvido):** roteiro de 10 falas entregue pelo criador (editado direto no .tres); fixes mecânicos sem tocar no texto criativo — escape das aspas internas da fala 8 (quebrava o parse do .tres) e "pacifico"→"pacífico". Canon registrado em DECISIONS N31 (portal de Sorypez exclusivamente por poder de sachê — o do portador atual ou o desejo dos 10; dispositivo de comunicação entregue por Sabu).
+- **Fase de abertura implementada (G35):** fim do diálogo → controle de Neko dentro da casa (colisões, porta com gatilho de saída); sair pela porta → Kirigakure ampliado (terreno 55→220 = 4×, montanhas-placeholder escondendo a barreira, +40 árvores com colisão de tronco, trilha estendida); **sem monstros** e **ataque bloqueado sem espada** (`player_3d.has_sword`; visual da espada oculto).
+- **Baú da espada na mata:** `weapon_common_sword` — "Espada Comum" (ITEMS §3.2); ao abrir, banner "Espada Comum Encontrada" na HUD e **tutorial carrossel G11 recriado na fundação 3D** (`tutorial_carousel.gd` — 6 páginas com retrato do Sabu; primeira página com a frase oficial do criador; pulável com ESC; textos provisórios — DIA-04).
+- **Testes:** `smoke_newgame_flow` e `live_validation` atualizados ao novo fluxo (casa → porta → fase de abertura → baú → tutorial); bateria headless verde (unit 3/3, smoke 11/11, cutscene 8 atos, fluxo, aceitação, menu 0 SCRIPT ERROR).
+- Pendências novas: PD-31 (retrato do Sabu — placeholder da era 2D); props sem colisão; estado da espada não persistido (lacuna G30 — equipamentos).
+
 ## 2026-11-14
 
 ### Combate — Parte E (GRUPO 5, PROMPT v2; D22)

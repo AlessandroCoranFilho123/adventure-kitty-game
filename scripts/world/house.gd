@@ -1,16 +1,23 @@
 extends Node3D
 
 ## Cena inicial da campanha: interior da casa onde Neko conhece Sabu.
-## Diálogo de apresentação usando a DialogueBox compartilhada; ao terminar
-## (ou ser pulado), a experiência segue para a arena jogável.
-## Os textos do diálogo são PROVISÓRIOS (roteiro definitivo pendente) —
-## contêm apenas a premissa confirmada e as personalidades estabelecidas.
+## Diálogo de apresentação (roteiro OFICIAL do criador — 15/11/2026) usando
+## a DialogueBox compartilhada; ao terminar (ou ser pulado), o controle é
+## entregue a Neko DENTRO da casa e a saída pela porta conduz a
+## Kirigakure (criador, 15/11/2026 — SaveManager.pending_intro_phase).
 
 const ARENA_SCENE := "res://scenes/prototype3d/arena_3d.tscn"
+const PLAYER_SCENE := "res://scenes/prototype3d/player_3d.tscn"
+## Porta de saída (parede dos fundos, ao lado da estante) e vão sem colisão.
+const DOOR_POSITION := Vector3(-3.5, 1.05, -3.95)
+const DOOR_GAP_MIN_X := -3.9
+const DOOR_GAP_MAX_X := -3.1
 
 @onready var dialogue_box: DialogueBox = $DialogueBox
 
 var _faded: bool = false
+var _cinematic_camera: Camera3D
+var _neko_figure: Node3D
 
 
 func _ready() -> void:
@@ -23,12 +30,13 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = false
 	_build_interior()
+	_build_colliders()
 	_build_figures()
-	var camera := Camera3D.new()
-	camera.position = Vector3(0, 1.7, 3.6)
-	camera.fov = 55.0
-	add_child(camera)
-	camera.look_at(Vector3(0, 1.0, -1.2))
+	_cinematic_camera = Camera3D.new()
+	_cinematic_camera.position = Vector3(0, 1.7, 3.6)
+	_cinematic_camera.fov = 55.0
+	add_child(_cinematic_camera)
+	_cinematic_camera.look_at(Vector3(0, 1.0, -1.2))
 	var fade := ColorRect.new()
 	fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	fade.color = Color(0, 0, 0, 1)
@@ -42,23 +50,108 @@ func _ready() -> void:
 
 func _start_dialogue() -> void:
 	var sequence: DialogueSequence = load("res://data/dialogue/house_intro.tres")
-	dialogue_box.finished.connect(_go_arena)
+	dialogue_box.finished.connect(_start_gameplay)
 	dialogue_box.start(sequence.lines)
 
 
-func _go_arena() -> void:
+## Fim do diálogo (criador, 15/11/2026): o jogo inicia DENTRO da casa —
+## controle a Neko; a saída pela porta leva a Kirigakure.
+func _start_gameplay() -> void:
 	if _faded:
 		return
 	_faded = true
-	var fade := ColorRect.new()
-	fade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	fade.color = Color(0, 0, 0, 0)
-	var layer := CanvasLayer.new()
-	layer.add_child(fade)
-	add_child(layer)
-	var tween := create_tween()
-	tween.tween_property(fade, "color:a", 1.0, 1.0)
-	tween.tween_callback(func() -> void: get_tree().change_scene_to_file(ARENA_SCENE))
+	if _cinematic_camera != null:
+		_cinematic_camera.queue_free()
+		_cinematic_camera = null
+	if _neko_figure != null:
+		_neko_figure.queue_free()
+		_neko_figure = null
+	var player: Player3D = (load(PLAYER_SCENE) as PackedScene).instantiate()
+	player.name = "Player"
+	player.position = Vector3(0.6, 0.5, 1.2)
+	add_child(player)
+	player.has_sword = false
+	if player.camera_rig != null and player.camera_rig.camera != null:
+		player.camera_rig.camera.current = true
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+## Saída pela porta (criador, 15/11/2026): atravessar a porta encaminha a
+## Kirigakure na fase de abertura (sem monstros, sem espada — baú na mata).
+func _on_door_entered(body: Node3D) -> void:
+	if _faded and body is Player3D:
+		_faded = false
+		var fade := ColorRect.new()
+		fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+		fade.color = Color(0, 0, 0, 0)
+		var layer := CanvasLayer.new()
+		layer.add_child(fade)
+		add_child(layer)
+		var tween := create_tween()
+		tween.tween_property(fade, "color:a", 1.0, 0.8)
+		tween.tween_callback(func() -> void:
+			SaveManager.pending_intro_phase = true
+			get_tree().change_scene_to_file(ARENA_SCENE))
+
+
+## Colisões do interior (o jogador agora caminha aqui): piso, paredes com
+## o vão da porta, móveis grandes. Porta visual + gatilho de saída.
+func _build_colliders() -> void:
+	_static_box(Vector3(10, 0.3, 8), Vector3(0, -0.15, 0))
+	_static_box(Vector3(1.1, 3.0, 0.2), Vector3(-4.45, 1.5, -4.0))
+	_static_box(Vector3(8.1, 3.0, 0.2), Vector3(0.95, 1.5, -4.0))
+	_static_box(Vector3(0.2, 3.0, 8), Vector3(-5.0, 1.5, 0))
+	_static_box(Vector3(0.2, 3.0, 8), Vector3(5.0, 1.5, 0))
+	_static_box(Vector3(10, 3.0, 0.2), Vector3(0, 1.5, 4.0))
+	_static_box(Vector3(0.4, 2.2, 1.6), Vector3(-3.6, 1.1, -3.0))
+	_static_box(Vector3(1.2, 0.4, 2.4), Vector3(3.4, 0.2, 1.4))
+	_static_box(Vector3(2.4, 0.8, 1.1), Vector3(0.6, 0.42, -2.4))
+	# Vão da porta: colunas laterais estreitas para o jogador não sair
+	# pelas bordas da abertura.
+	_static_box(Vector3(0.1, 3.0, 0.2), Vector3(DOOR_GAP_MIN_X, 1.5, -4.0))
+	_static_box(Vector3(0.1, 3.0, 0.2), Vector3(DOOR_GAP_MAX_X, 1.5, -4.0))
+	# Batente/portal visual + rótulo.
+	var door_frame := _box(self, Vector3(1.0, 2.3, 0.14), Vector3(DOOR_POSITION.x, 1.15, -3.96),
+			Color(0.2, 0.14, 0.1), "DoorFrame")
+	door_frame.name = "DoorFrame"
+	var door_leaf := _box(self, Vector3(0.82, 2.1, 0.08), Vector3(DOOR_POSITION.x, 1.1, -4.02),
+			Color(0.16, 0.11, 0.08), "DoorLeaf")
+	door_leaf.name = "DoorLeaf"
+	var label := Label3D.new()
+	label.text = "Sair"
+	label.font_size = 26
+	label.outline_size = 6
+	label.pixel_size = 0.01
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.position = Vector3(DOOR_POSITION.x, 2.5, -3.8)
+	label.modulate = Color(1.0, 0.84, 0.3, 1)
+	add_child(label)
+	# Gatilho: atravessar o vão encerra a casa (E não é necessário — o
+	# criador descreveu "saindo pela porta, somos jogados no cenário").
+	var area := Area3D.new()
+	area.name = "DoorExit"
+	area.collision_layer = 0
+	area.collision_mask = 2
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(0.9, 2.0, 0.8)
+	shape.shape = box
+	shape.position = Vector3(DOOR_POSITION.x, 1.0, -3.7)
+	area.add_child(shape)
+	area.body_entered.connect(_on_door_entered)
+	add_child(area)
+
+
+func _static_box(size: Vector3, pos: Vector3) -> void:
+	var body := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	shape.shape = box
+	body.position = pos
+	shape.position = Vector3.ZERO
+	body.add_child(shape)
+	add_child(body)
 
 
 func _mat(color: Color, unshaded: bool = false) -> StandardMaterial3D:
@@ -214,12 +307,14 @@ func _build_figures() -> void:
 	staff.rotation.z = -0.12
 	staff.material_override = _mat(Color(0.3, 0.22, 0.15))
 	sabu.add_child(staff)
-	# Neko — gato laranja.
+	# Neko — gato laranja (figura do diálogo; liberada quando o controle
+	# começa e o jogador assume o papel de Neko).
 	var neko := Node3D.new()
 	neko.name = "Neko"
 	neko.position = Vector3(1.1, 0, -2.2)
 	neko.rotation.y = -0.5
 	add_child(neko)
+	_neko_figure = neko
 	var body := MeshInstance3D.new()
 	var body_mesh := CapsuleMesh.new()
 	body_mesh.radius = 0.26
