@@ -202,6 +202,73 @@ func _run() -> void:
 					tutorial.visible == false and get_tree().paused == false)
 			print("OK: baú da espada, banner e tutorial carrossel")
 
+	# 7b. Dica do banco (G36): 1,5 s após o carrossel surge a dica (não
+	# obrigatória) e o banco de descanso perto do baú; sentar abre o
+	# RestMenu e a PRIMEIRA interação desbloqueia o minimapa.
+	var rest_hint: RestHint = null
+	var hint_timer := tree.create_timer(3.0)
+	while rest_hint == null and hint_timer.time_left > 0.0:
+		await tree.process_frame
+		rest_hint = tree.current_scene.get_node_or_null("RestHint") as RestHint
+	_check(failures, "dica do banco não apareceu após o tutorial", rest_hint != null)
+	if rest_hint != null:
+		_check(failures, "dica deveria estar visível", rest_hint.visible)
+		var close_hint := InputEventAction.new()
+		close_hint.action = "interact"
+		close_hint.pressed = true
+		Input.parse_input_event(close_hint)
+		await tree.process_frame
+		await tree.process_frame
+		_check(failures, "dica não fechou com E", rest_hint.visible == false)
+		var bench := tree.current_scene.get_node_or_null("BenchRest") as Node3D
+		_check(failures, "banco de descanso não surgiu perto do baú",
+				bench != null and bench.global_position.distance_to(Vector3(57.0, 0.02, -33.0)) < 1.0)
+		if bench != null and arena_player != null:
+			arena_player.global_position = bench.global_position + Vector3(0.0, 0.4, 1.6)
+			for bench_wait in 12:
+				await tree.process_frame
+			var sit_press := InputEventAction.new()
+			sit_press.action = "interact"
+			sit_press.pressed = true
+			Input.parse_input_event(sit_press)
+			await tree.process_frame
+			await tree.process_frame
+			_check(failures, "Neko não sentou no banco", arena_player.sitting)
+			var rest_menu := tree.current_scene.get_node_or_null("RestMenu") as RestMenu
+			_check(failures, "menu de descanso não abriu ao sentar",
+					rest_menu != null and rest_menu.visible)
+			var map_overlay := tree.current_scene.get_node_or_null("HUD/MinimapDisplay/MapOverlay")
+			_check(failures, "minimapa não desbloqueou na primeira interação", map_overlay != null)
+			if rest_menu != null and rest_menu.visible:
+				var tree_button := _find_button(rest_menu, "Árvore de habilidades")
+				_check(failures, "opção Árvore de habilidades ausente", tree_button != null)
+				if tree_button != null:
+					tree_button.pressed.emit()
+					await tree.process_frame
+					var tree_view := rest_menu.get_node_or_null("SkillTreeView") as SkillTreeView
+					_check(failures, "visualizador da árvore não abriu",
+							tree_view != null and tree_view.visible)
+					if tree_view != null and tree_view.visible:
+						var tree_back := _find_button(tree_view, "Voltar (ESC)")
+						if tree_back != null:
+							tree_back.pressed.emit()
+						await tree.process_frame
+						var tree_view_after := rest_menu.get_node_or_null("SkillTreeView") as SkillTreeView
+						_check(failures, "visualizador não voltou ao menu de descanso",
+								rest_menu.visible and tree_view_after != null
+								and not tree_view_after.visible)
+				var exit_button := _find_button(rest_menu, "Sair")
+				_check(failures, "opção Sair ausente", exit_button != null)
+				if exit_button != null:
+					exit_button.pressed.emit()
+					await tree.process_frame
+					await tree.process_frame
+				_check(failures, "menu não fechou com Sair",
+						rest_menu.visible == false and get_tree().paused == false)
+				_check(failures, "Neko deveria estar de pé após Sair", arena_player.sitting == false)
+				if failures.is_empty():
+					print("OK: banco de descanso (dica, sentar, menu, árvore, minimapa, sair)")
+
 	# 8. Reiniciar para o menu: fluxo continua funcionando.
 	get_tree().paused = false
 	tree.change_scene_to_file("res://scenes/ui3d/main_menu.tscn")
@@ -291,6 +358,36 @@ func _run() -> void:
 				_check(failures, "HUD não refletiu o Crunchies do save (AK-032)",
 						crunchies_label != null and crunchies_label.text == "1000")
 				print("OK: Continuar restaurou posição, corações, Crunchies e XP do slot 1")
+				# Descansar no banco (G25/G36): cura até a vida máxima e
+				# salva o slot atual. O banco é mobília fixa fora da
+				# abertura.
+				var loaded_bench := loaded_arena.get_node_or_null("BenchRest") as Node3D
+				_check(failures, "banco de descanso ausente ao continuar", loaded_bench != null)
+				if loaded_bench != null:
+					loaded_player.health.apply_state(4.0, 12.0)
+					loaded_player.global_position = loaded_bench.global_position + Vector3(0.0, 0.4, 1.6)
+					for rest_wait in 12:
+						await tree.process_frame
+					var rest_press := InputEventAction.new()
+					rest_press.action = "interact"
+					rest_press.pressed = true
+					Input.parse_input_event(rest_press)
+					await tree.process_frame
+					await tree.process_frame
+					_check(failures, "Neko não sentou no banco ao continuar", loaded_player.sitting)
+					var rest_button := _find_button(loaded_arena.get_node_or_null("RestMenu"), "Descansar")
+					_check(failures, "opção Descansar ausente no menu", rest_button != null)
+					if rest_button != null:
+						rest_button.pressed.emit()
+						await tree.process_frame
+						await tree.process_frame
+					_check(failures, "Descansar não restaurou a vida (G25)",
+							loaded_player.health.current_health == 12.0)
+					_check(failures, "auto-save do descanso não gravou o slot (G25)",
+							not SaveManager.load_slot(1).is_empty())
+					_check(failures, "Neko deveria estar de pé após descansar", loaded_player.sitting == false)
+					if failures.is_empty():
+						print("OK: Descansar restaurou a vida e salvou o slot")
 
 	if failures.is_empty():
 		print("ACEITAÇÃO OK: fluxo de Novo Jogo completo sem quebras.")

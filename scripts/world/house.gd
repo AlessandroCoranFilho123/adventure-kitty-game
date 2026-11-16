@@ -8,6 +8,21 @@ extends Node3D
 
 const ARENA_SCENE := "res://scenes/prototype3d/arena_3d.tscn"
 const PLAYER_SCENE := "res://scenes/prototype3d/player_3d.tscn"
+## Mobília gltf do criador (16/11/2026 — assets/environment/furniture/).
+const FURNITURE_TABLE := "res://assets/environment/furniture/Table_Large.gltf"
+const FURNITURE_BED := "res://assets/environment/furniture/Bed_Twin1.gltf"
+const FURNITURE_CABINET := "res://assets/environment/furniture/Cabinet.gltf"
+const FURNITURE_LANTERN := "res://assets/environment/furniture/Lantern_Wall.gltf"
+const FURNITURE_BOOKGROUP := "res://assets/environment/furniture/BookGroup_Small_1.gltf"
+const FURNITURE_BOOKSTACK := "res://assets/environment/furniture/Book_Stack_1.gltf"
+const FURNITURE_SCROLL := "res://assets/environment/furniture/Scroll_1.gltf"
+const FURNITURE_SCROLL2 := "res://assets/environment/furniture/Scroll_2.gltf"
+const FURNITURE_POTION := "res://assets/environment/furniture/Potion_1.gltf"
+const FURNITURE_POTION2 := "res://assets/environment/furniture/Potion_2.gltf"
+const FURNITURE_CANDLESTICK := "res://assets/environment/furniture/CandleStick.gltf"
+const FURNITURE_VASE := "res://assets/environment/furniture/Vase_2.gltf"
+const HOUSE_FLOOR_TEXTURE := "res://assets/environment/kirigakure/sabu_house_floor.jpg"
+const REGION_THEME := "res://assets/audio/music/kirigakure_theme.mp3"
 ## Porta de saída (parede dos fundos, ao lado da estante) e vão sem colisão.
 const DOOR_POSITION := Vector3(-3.5, 1.05, -3.95)
 const DOOR_GAP_MIN_X := -3.9
@@ -32,6 +47,22 @@ func _ready() -> void:
 	_build_interior()
 	_build_colliders()
 	_build_figures()
+	_setup_region_theme()
+
+
+## Tema da região de Kirigakure (G36) em loop na casa — a troca de cena
+## para o mundo encerra este player e o mundo abre o seu.
+func _setup_region_theme() -> void:
+	var stream: AudioStreamMP3 = load(REGION_THEME)
+	if stream == null:
+		push_warning("house: tema de Kirigakure ausente")
+		return
+	stream.loop = true
+	var music := AudioStreamPlayer.new()
+	music.name = "RegionTheme"
+	music.stream = stream
+	add_child(music)
+	music.play()
 	_cinematic_camera = Camera3D.new()
 	_cinematic_camera.position = Vector3(0, 1.7, 3.6)
 	_cinematic_camera.fov = 55.0
@@ -104,8 +135,9 @@ func _build_colliders() -> void:
 	_static_box(Vector3(0.2, 3.0, 8), Vector3(5.0, 1.5, 0))
 	_static_box(Vector3(10, 3.0, 0.2), Vector3(0, 1.5, 4.0))
 	_static_box(Vector3(0.4, 2.2, 1.6), Vector3(-3.6, 1.1, -3.0))
-	_static_box(Vector3(1.2, 0.4, 2.4), Vector3(3.4, 0.2, 1.4))
+	_static_box(Vector3(1.6, 0.5, 2.05), Vector3(3.4, 0.25, 1.4))
 	_static_box(Vector3(2.4, 0.8, 1.1), Vector3(0.6, 0.42, -2.4))
+	_static_box(Vector3(1.36, 1.0, 0.36), Vector3(3.9, 0.5, -3.3))
 	# Vão da porta: colunas laterais estreitas para o jogador não sair
 	# pelas bordas da abertura.
 	_static_box(Vector3(0.1, 3.0, 0.2), Vector3(DOOR_GAP_MIN_X, 1.5, -4.0))
@@ -186,7 +218,18 @@ func _build_interior() -> void:
 
 	var wood := Color(0.36, 0.26, 0.18)
 	var wood_dark := Color(0.24, 0.17, 0.12)
-	_box(self, Vector3(10, 0.3, 8), Vector3(0, -0.15, 0), Color(0.42, 0.3, 0.2), "Floor")
+	# Piso texturizado (asset do criador, 16/11/2026 — sabu_house_floor.jpg).
+	var floor := MeshInstance3D.new()
+	floor.name = "Floor"
+	var floor_mesh := BoxMesh.new()
+	floor_mesh.size = Vector3(10, 0.3, 8)
+	floor_mesh.material = _mat(Color(0.42, 0.3, 0.2))
+	var floor_mat := floor_mesh.material as StandardMaterial3D
+	floor_mat.albedo_texture = load(HOUSE_FLOOR_TEXTURE)
+	floor_mat.uv1_scale = Vector3(4, 3, 1)
+	floor.mesh = floor_mesh
+	floor.position = Vector3(0, -0.15, 0)
+	add_child(floor)
 	_box(self, Vector3(10, 3.0, 0.2), Vector3(0, 1.5, -4.0), Color(0.5, 0.4, 0.28), "WallBack")
 	_box(self, Vector3(0.2, 3.0, 8), Vector3(-5.0, 1.5, 0), Color(0.46, 0.36, 0.25), "WallL")
 	_box(self, Vector3(0.2, 3.0, 8), Vector3(5.0, 1.5, 0), Color(0.46, 0.36, 0.25), "WallR")
@@ -205,24 +248,34 @@ func _build_interior() -> void:
 	shaft.omni_range = 5.0
 	shaft.position = Vector3(-2.6, 1.7, -3.0)
 	add_child(shaft)
-	# Mesa, chávenas e estante.
-	_box(self, Vector3(2.4, 0.14, 1.1), Vector3(0.6, 0.62, -2.4), wood, "Table")
-	for side in [-1.0, 1.0]:
-		var leg := _box(self, Vector3(0.1, 0.56, 0.1), Vector3(0.6 + side * 1.0, 0.28, -2.4), wood_dark, "Leg")
-		leg.name = "TableLeg"
-	for side in [-1.0, 1.0]:
-		_box(self, Vector3(0.12, 0.1, 0.12), Vector3(0.6 + side * 0.4, 0.74, -2.4),
-				Color(0.8, 0.78, 0.7), "Cup")
+	# Mobília gltf do criador (16/11/2026): mesa grande com castiçal,
+	# frascos de poção e livros; estante com livros e pergaminhos; cama;
+	# cabideiro/lanterna acesa sobre a mesa (ambiente Kirigakure).
+	_furniture(FURNITURE_TABLE, Vector3(0.6, 0.0, -2.4), 0.85)
+	_furniture(FURNITURE_CANDLESTICK, Vector3(0.25, 0.69, -2.55), 1.0)
+	_furniture(FURNITURE_POTION, Vector3(0.95, 0.69, -2.25), 1.0)
+	_furniture(FURNITURE_POTION2, Vector3(1.15, 0.69, -2.4), 1.0)
+	_furniture(FURNITURE_BED, Vector3(3.4, 0.0, 1.4), 0.85, 0.0)
+	_furniture(FURNITURE_CABINET, Vector3(3.9, 0.0, -3.3), 1.0)
+	_furniture(FURNITURE_SCROLL, Vector3(3.6, 1.0, -3.3), 1.0)
+	_furniture(FURNITURE_SCROLL2, Vector3(3.95, 1.0, -3.4), 1.0)
+	_furniture(FURNITURE_BOOKGROUP, Vector3(-3.7, 2.2, -3.05), 1.0)
+	_furniture(FURNITURE_BOOKSTACK, Vector3(-3.4, 2.2, -2.85), 1.0)
+	_furniture(FURNITURE_VASE, Vector3(-2.8, 0.0, -3.35), 1.0)
+	_furniture(FURNITURE_LANTERN, Vector3(0.6, 1.62, -2.4), 0.4)
+	var lantern_light := OmniLight3D.new()
+	lantern_light.light_color = Color(1.0, 0.78, 0.45)
+	lantern_light.light_energy = 1.0
+	lantern_light.omni_range = 4.0
+	lantern_light.position = Vector3(0.6, 1.7, -2.4)
+	add_child(lantern_light)
 	_box(self, Vector3(0.4, 2.2, 1.6), Vector3(-3.6, 1.1, -3.0), wood_dark, "Shelf")
 	for i in 7:
 		_box(self, Vector3(0.08, 0.24, 0.16),
 				Vector3(-3.55, 0.5 + (i % 3) * 0.34, -3.5 + (i / 3) * 0.22),
 				[Color(0.6, 0.3, 0.25), Color(0.3, 0.45, 0.55), Color(0.55, 0.5, 0.3)][i % 3],
 				"Book%d" % i)
-	# Cama e tapete.
-	_box(self, Vector3(1.2, 0.4, 2.4), Vector3(3.4, 0.2, 1.4), wood, "Bed")
-	_box(self, Vector3(1.0, 0.14, 0.5), Vector3(3.4, 0.46, 0.5), Color(0.8, 0.78, 0.72), "Pillow")
-	_box(self, Vector3(1.0, 0.16, 1.6), Vector3(3.4, 0.48, 1.9), Color(0.45, 0.3, 0.35), "Blanket")
+	# Tapete.
 	var rug := MeshInstance3D.new()
 	var rug_mesh := CylinderMesh.new()
 	rug_mesh.top_radius = 1.6
@@ -232,22 +285,16 @@ func _build_interior() -> void:
 	rug.position = Vector3(0, 0.02, 0.6)
 	rug.material_override = _mat(Color(0.4, 0.2, 0.22))
 	add_child(rug)
-	# Vela na mesa.
-	var candle := MeshInstance3D.new()
-	var candle_mesh := CylinderMesh.new()
-	candle_mesh.top_radius = 0.05
-	candle_mesh.bottom_radius = 0.06
-	candle_mesh.height = 0.22
-	candle.mesh = candle_mesh
-	candle.position = Vector3(1.3, 0.8, -2.5)
-	candle.material_override = _mat(Color(0.95, 0.9, 0.7), true)
-	add_child(candle)
-	var candle_light := OmniLight3D.new()
-	candle_light.light_color = Color(1.0, 0.72, 0.4)
-	candle_light.light_energy = 1.1
-	candle_light.omni_range = 4.0
-	candle_light.position = Vector3(1.3, 1.1, -2.3)
-	add_child(candle_light)
+	# Vela: castiçal gltf sobre a mesa (luz warm pela lanterna acima).
+
+
+func _furniture(path: String, pos: Vector3, scale_factor: float, rotation_y: float = 0.0) -> void:
+	var model: Node3D = (load(path) as PackedScene).instantiate()
+	model.name = path.get_file().get_basename()
+	model.position = pos
+	model.scale = Vector3(scale_factor, scale_factor, scale_factor)
+	model.rotation.y = rotation_y
+	add_child(model)
 
 
 func _build_figures() -> void:

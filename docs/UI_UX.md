@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** UI/UX
-> **Versão:** 1.3
-> **Última atualização:** 15/11/2026
+> **Versão:** 1.4
+> **Última atualização:** 16/11/2026
 > **Status:** Requisitos confirmados + layouts indefinidos
 > **Referências:** GDD.md, LEVEL_DESIGN.md, ACCESSIBILITY.md, ART_BIBLE.md, DECISIONS.md (D1–D13)
 
@@ -60,7 +60,8 @@ Este documento define os requisitos de interface de Adventure Kitty. Os layouts 
 | Game over | **Tela de Fim de Jogo** (spec 10/11/2026): overlay escuro animado, texto "Fim de Jogo" centralizado em Cinzel, áudio de game over; dissolve ao renascer — substitui o antigo texto "Neko caiu..." |
 | Baú | Sem janela convencional: interação E → animação da tampa → animação de obtenção do item sobre Neko → item no inventário (fluxo inspirado em Zelda) |
 | Árvore de habilidades | **Acessível somente em pontos de descanso (R1/G25); não faz parte do inventário.** Interface: menu superior com três guias (ref. Sekiro — imagem enviada pelo criador); estados bloqueada/disponível/adquirida; spec em SKILL_TREE_DESIGN.md (D20) |
-| Créditos | Créditos e licenças |
+| Banco de descanso | **Menu do banco** (G36): sentar → Descansar (G25: vida + auto-save) / Árvore de habilidades (visualizador D20) / Sair; pergaminho do diálogo; pausa o jogo |
+| Dica de tutorial | Aviso não obrigatório no canto superior (pergaminho; fecha com E) — ex.: dica do banco pós-tutorial (G36) |
 
 # 4. HUD
 
@@ -70,7 +71,9 @@ Elementos principais:
 
 - Vida de Neko representada em **corações com metades** (O5) — sprites do criador (`ui_heart_full/half/empty.png`), canto superior esquerdo (spec: SPRITE_INTEGRATION_SPEC.md).
 - **Minimapa** no canto inferior esquerdo (`ui_map_locked.png`, pergaminho-base),
-  alternável com M/dpad↑ (D6) — conteúdo descoberto conforme G28.
+  alternável com M/dpad↑ (D6) — conteúdo descoberto conforme G28. **A primeira
+  interação com o banco de descanso desbloqueia a vista 2D de topo** (G36):
+  pontos dos marcos + ponto laranja = Neko sobre o pergaminho.
 - **Hotbars de equipamento** no canto superior direito: principal (96×96, espada) e secundária (80×80, arco), moldura e ícone independentes (spec: SPRITE_INTEGRATION_SPEC.md).
 - Barra de postura de Neko.
 - Indicador de Crunchies com ícone oficial **definitivo: o peixe** (`ui_crunchies_icon.png` — D14/A3), junto à quantidade no **canto inferior direito** da HUD, consistente em todas as telas que exibem Crunchies; economia inalterada (G23). (O36 resolvido — o criador entregou o ícone.)

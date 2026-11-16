@@ -11,6 +11,10 @@ const SPAWN_POSITION := Vector3(0.0, 0.5, 8.0)
 ## direto para o mundo — sem monstros e sem espada até o baú da mata.
 const HOUSE_EXIT_SPAWN := Vector3(0.0, 0.5, 30.0)
 const CHEST_FOREST_POSITION := Vector3(55.0, 0.02, -35.0)
+## Banco de descanso (G36 — criador, 16/11/2026): perto do baú, surge junto
+## com a dica pós-tutorial. Assento = centro do banco + altura do assento.
+const BENCH_POSITION := Vector3(57.0, 0.02, -33.0)
+const BENCH_SEAT_OFFSET := Vector3(0.0, 0.35, 0.0)
 ## Meio-extensão jogável (chão 220×220, muros em ±110): limite do clamp de
 ## carga para saves fora da área construída não teleportarem (AK-035).
 const PLAYABLE_HALF_EXTENT: float = 108.0
@@ -27,6 +31,9 @@ var _mouse_captured: bool = true
 ## Fase de abertura ativa: sem inimigos, espada bloqueada até o baú da mata
 ## com banner + tutorial (G11). Consumida ao pegar a espada.
 var _intro_phase: bool = false
+var _rest_hint_active: bool = false
+var _bench_map_unlocked: bool = false
+var rest_menu: RestMenu
 
 
 func _ready() -> void:
@@ -34,6 +41,14 @@ func _ready() -> void:
 	_event_sfx.name = "EventSfx"
 	add_child(_event_sfx)
 	hud.setup(player)
+	_setup_region_theme()
+	rest_menu = RestMenu.new()
+	rest_menu.name = "RestMenu"
+	add_child(rest_menu)
+	rest_menu.rested.connect(_on_rest)
+	rest_menu.closed.connect(func() -> void:
+		if player != null and player.sitting:
+			player.stand())
 	_intro_phase = SaveManager.pending_intro_phase
 	SaveManager.pending_intro_phase = false
 	if _intro_phase:
@@ -79,9 +94,31 @@ func _ready() -> void:
 		chest.opened.connect(_on_sword_chest_opened)
 	else:
 		chest.position = Vector3(2.0, 0.0, 4.0)
+		# Fora da abertura o banco já é mobília fixa do mundo (G36); na
+		# abertura ele surge junto com a dica pós-tutorial.
+		var bench: BenchRest = (load("res://scenes/prototype3d/bench_rest.tscn") as PackedScene).instantiate()
+		bench.name = "BenchRest"
+		bench.position = BENCH_POSITION
+		add_child(bench)
+		bench.interacted.connect(_on_bench_interacted)
 	add_child(chest)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	print("[arena3d] Protótipo 3D carregado. Neko em ", player.global_position)
+
+
+## Tema da região de Kirigakure (asset do criador, 16/11/2026): em loop
+## durante toda a permanência no mundo; a troca de cena encerra.
+func _setup_region_theme() -> void:
+	var stream: AudioStreamMP3 = load("res://assets/audio/music/kirigakure_theme.mp3")
+	if stream == null:
+		push_warning("arena3d: tema de Kirigakure ausente")
+		return
+	stream.loop = true
+	var music := AudioStreamPlayer.new()
+	music.name = "RegionTheme"
+	music.stream = stream
+	add_child(music)
+	music.play()
 
 
 ## Abertura do baú da espada (fase de abertura): concede a espada, mostra o
@@ -96,7 +133,55 @@ func _on_sword_chest_opened(reward_name: String) -> void:
 		var tutorial := TutorialCarousel.new()
 		tutorial.name = "TutorialCarousel"
 		add_child(tutorial)
+		tutorial.finished.connect(_after_combat_tutorial)
 		tutorial.start())
+
+
+## Após o carrossel de combate (G36 — criador, 16/11/2026): 1,5 s depois
+## surge a dica do banco (não obrigatória — fecha com E) e o banco de
+## descanso aparece perto do baú.
+func _after_combat_tutorial() -> void:
+	await get_tree().create_timer(1.5).timeout
+	if not is_inside_tree():
+		return
+	var hint := RestHint.new()
+	hint.name = "RestHint"
+	add_child(hint)
+	hint.finished.connect(func() -> void: _rest_hint_active = false)
+	hint.show_hint()
+	_rest_hint_active = true
+	var bench: BenchRest = (load("res://scenes/prototype3d/bench_rest.tscn") as PackedScene).instantiate()
+	bench.name = "BenchRest"
+	bench.position = BENCH_POSITION
+	add_child(bench)
+	bench.interacted.connect(_on_bench_interacted)
+
+
+## Interação com o banco: Neko senta (animação rápida), a PRIMEIRA
+## interação desbloqueia o mapa no minimapa e o RestMenu abre.
+func _on_bench_interacted(seated_player: Player3D) -> void:
+	if _rest_hint_active:
+		return
+	seated_player.sit(BENCH_POSITION + BENCH_SEAT_OFFSET)
+	if not _bench_map_unlocked:
+		_bench_map_unlocked = true
+		hud.unlock_minimap(seated_player)
+		hud.show_message("Mapa de Kirigakure desbloqueado")
+	rest_menu.open()
+
+
+## Descansar (G25): vida restaurada (cargas da cura: nada a restaurar
+## enquanto a Pílula Curativa não existe no jogo) e auto-save no slot
+## atual da sessão.
+func _on_rest() -> void:
+	if player != null:
+		player.health.heal(player.health.max_health)
+		player.stand()
+	if SaveManager.current_slot >= 0:
+		SaveManager.save_slot(SaveManager.current_slot, collect_save_data())
+		hud.show_message("Descansou. Progresso salvo.")
+	else:
+		hud.show_message("Descansou.")
 
 
 func _unhandled_input(event: InputEvent) -> void:
