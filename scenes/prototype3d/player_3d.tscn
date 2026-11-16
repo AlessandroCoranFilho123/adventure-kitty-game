@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene load_steps=33 format=3]
 
 [ext_resource type="Script" path="res://scripts/prototype3d/player_3d.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/core/hitbox_3d.gd" id="2"]
@@ -13,6 +13,7 @@
 [ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/parry.wav" id="11"]
 [ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/perfect_parry.wav" id="12"]
 [ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/posture_break.wav" id="13"]
+[ext_resource type="PackedScene" path="res://assets/environment/props/common_sword.glb" id="20"]
 [ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/dodge.wav" id="14"]
 [ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/enemy_hit.wav" id="15"]
 
@@ -157,16 +158,22 @@ mesh = SubResource("11")
 position = Vector3(0, -0.34, 0)
 
 [node name="SwordBlade" type="MeshInstance3D" parent="Visual/Root/ArmR/WeaponPivot"]
+visible = false
 position = Vector3(0, 0.04, -0.46)
 mesh = SubResource("13")
 
 [node name="SwordGuard" type="MeshInstance3D" parent="Visual/Root/ArmR/WeaponPivot"]
+visible = false
 position = Vector3(0, 0.04, -0.07)
 mesh = SubResource("14")
 
 [node name="SwordGrip" type="MeshInstance3D" parent="Visual/Root/ArmR/WeaponPivot"]
+visible = false
 position = Vector3(0, 0.04, 0.04)
 mesh = SubResource("15")
+
+[node name="SwordModel" parent="Visual/Root/ArmR/WeaponPivot" instance=ExtResource("20")]
+position = Vector3(0, 0.04, 0.04)
 
 [node name="Swoosh" type="MeshInstance3D" parent="Visual/Root/ArmR/WeaponPivot"]
 position = Vector3(0, 0.04, -0.5)

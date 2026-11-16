@@ -8,6 +8,12 @@
 
 ## 2026-11-16
 
+### Piloto de modelagem por script — Espada Comum em Blender (PR19 confirmado)
+
+- **Blender 5.3 instalado pelo criador**; novo fluxo de props: scripts Python versionados (`tools/blender/`) executados headless (`blender --background --python`) exportam glb direto para `assets/environment/props/`.
+- **Piloto: Espada Comum** (`common_sword.glb` — punho/guarda/lâmina/ponta com materiais metálicos; ~0,95 m): substitui os meshes procedurais no WeaponPivot do player (`SwordBlade/Guard/Grip` ocultas; swoosh e animação preservados) — verificado em screenshot.
+- **PR19 → CONFIRMED/IMPLEMENTADO** (DECISIONS): modelagem por script cobre props/hard-surface; orgânico/personagens seguem modelagem própria (Q20).
+
 ### Viajar (fast travel), persistência v3 e fades de região (G36 — respostas do criador)
 
 - **"Viajar" implementado no menu do banco (PD-32 resolvida):** painel no estilo Sekiro — reinos à esquerda, pontos desbloqueados à direita (ex.: Kirigakure → "Floresta de Kirigakure"); **só pontos desbloqueados aparecem** (o desbloqueio pelo E é o que libera o teletransporte) e **o ponto atual aparece bloqueado**; viajar levanta Neko direto no destino. Registro de pontos: REST_POINTS (`rest_menu.gd`) — novos bancos entram conforme criados.
