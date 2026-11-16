@@ -208,6 +208,14 @@ func _run() -> void:
 			"%d toques" % taps)
 	await _shot("dialogo_fim")
 
+	# 4b. Controle dentro da casa (criador, 15/11/2026): o jogador assume
+	# Neko; a saída pela porta leva a Kirigakure. Teleporta para o vão da
+	# porta — o gatilho da casa faz a transição.
+	var house_player := get_tree().current_scene.get_node_or_null("Player") as Player3D
+	_check("controle começa dentro da casa", house_player != null)
+	if house_player != null:
+		house_player.global_position = Vector3(-3.5, 0.5, -3.4)
+
 	# 5. Arena assume.
 	var is_arena := func() -> bool:
 		return get_tree().current_scene != null \

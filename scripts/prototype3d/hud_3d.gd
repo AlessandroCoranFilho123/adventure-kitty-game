@@ -23,6 +23,8 @@ var _crunchies_label: Label
 var minimap: Control
 var _event_sfx: EventSfx
 var _game_over_active: bool = false
+var _banner_label: Label
+var _banner_tween: Tween
 
 
 func _ready() -> void:
@@ -36,6 +38,43 @@ func _ready() -> void:
 	_build_hotbars()
 	_build_crunchies_counter()
 	_build_minimap()
+	_build_item_banner()
+
+
+## Banner de item encontrado (criador, 15/11/2026): nome do item em destaque
+## (ex.: "Espada Comum Encontrada") no topo da tela, com fade.
+func _build_item_banner() -> void:
+	_banner_label = UiTheme.make_title("", 26)
+	_banner_label.name = "ItemBanner"
+	_banner_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_banner_label.anchor_left = 0.5
+	_banner_label.anchor_right = 0.5
+	_banner_label.anchor_top = 0.0
+	_banner_label.offset_left = -220.0
+	_banner_label.offset_right = 220.0
+	_banner_label.offset_top = 54.0
+	_banner_label.offset_bottom = 92.0
+	_banner_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_banner_label.add_theme_color_override("font_color", Color(0.95, 0.88, 0.6))
+	_banner_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+	_banner_label.add_theme_constant_override("shadow_offset_y", 2)
+	_banner_label.modulate.a = 0.0
+	_banner_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_banner_label)
+
+
+## Exibe "«item» Encontrada" com fade in/out; chama `callback` ao terminar
+## (usado para abrir o tutorial após o banner da espada).
+func show_item_banner(text: String, callback: Callable = Callable()) -> void:
+	if _banner_tween != null and _banner_tween.is_valid():
+		_banner_tween.kill()
+	_banner_label.text = text
+	_banner_tween = create_tween()
+	_banner_tween.tween_property(_banner_label, "modulate:a", 1.0, 0.4)
+	_banner_tween.tween_interval(1.6)
+	_banner_tween.tween_property(_banner_label, "modulate:a", 0.0, 0.4)
+	if callback.is_valid():
+		_banner_tween.tween_callback(callback)
 
 
 func setup(player: Player3D) -> void:

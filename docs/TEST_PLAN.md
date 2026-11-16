@@ -31,7 +31,7 @@ documento).** Execução a partir do diretório do projeto; Godot 4.7.2:
 3. **Smoke 3D:** `godot --headless --path . --script res://tests/smoke_proto3d.gd` — fundação 3D (11 verificações): movimento relativo à câmera, câmera, lock-on, detecção espacial, regra G3, esquiva (G19), cadeia IA e suíte L3 (AK-002..004/008/009/120, D1/D3/D4).
 4. **Cutscene 3D:** `godot --headless --path . --script res://tests/smoke_cutscene3d.gd` — os 8 atos sem erros de runtime.
 5. **Fluxo:** `godot --headless --path . res://tests/smoke_flow3d.tscn` — menu, saves v2, casa/diálogo, morte de inimigo, inventário, O5.
-6. **Aceitação do Novo Jogo:** `godot --headless --path . res://tests/smoke_newgame_flow.tscn` — menu → slots → cutscene → casa → arena → Continuar restaura.
+6. **Aceitação do Novo Jogo:** `godot --headless --path . res://tests/smoke_newgame_flow.tscn` — menu → slots → cutscene → casa (diálogo oficial) → controle na casa → porta → fase de abertura de Kirigakure (sem monstros/espada) → baú da Espada Comum → banner + tutorial carrossel → Continuar restaura.
 7. **Menu headless:** `godot --headless --path . --quit-after 300` — verificar AUSÊNCIA de `SCRIPT ERROR` no log.
 8. **Validação ao vivo:** `godot --path . res://tests/live_validation.tscn` — janela real, input injetado, **59 verificações** (contagem atual de 15/11/2026) + screenshots em `build/captures/live/`.
 9. **Playtest manual:** sensação de combate, leitura visual e áudio — não substituível por automação.

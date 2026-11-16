@@ -6,9 +6,15 @@ extends StaticBody3D
 ## a animação de obtenção (ícone do item subindo sobre Neko).
 ## Sem janela/interface de baú — fluxo inspirado em Zelda.
 
-signal opened
+signal opened(reward_name: String)
 
-const REWARD_ID := "chest_reward"
+## Recompensa configurável por cena (criador, 15/11/2026): o baú da mata de
+## Kirigakure guarda a Espada Comum; os defaults preservam o comportamento
+## anterior ("chest_reward") usado pelas suítes.
+@export var reward_id: String = "chest_reward"
+@export var reward_name: String = "Recompensa do Baú"
+@export var reward_desc: String = "Item obtido de um baú antigo."
+@export var reward_color: Color = Color(0.8, 0.65, 0.2)
 
 ## Tampa do modelo GLB (treasure_chest.glb): o nó ChestLid tem origem no
 ## eixo da dobradiça (traseira do baú), então a rotação em X abre a tampa
@@ -55,10 +61,10 @@ func _open() -> void:
 	tween.tween_property(lid, "rotation:x", -1.9, 0.7) \
 			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	if _nearby_player != null and is_instance_valid(_nearby_player):
-		_nearby_player.inventory.add_item(REWARD_ID, "Recompensa do Baú",
-				"Item obtido de um baú antigo.", 1, Color(0.8, 0.65, 0.2))
+		_nearby_player.inventory.add_item(reward_id, reward_name,
+				reward_desc, 1, reward_color)
 		_spawn_item_get(_nearby_player)
-	opened.emit()
+	opened.emit(reward_name)
 
 
 ## Animação de obtenção: o ícone do item sobe e some sobre Neko — a

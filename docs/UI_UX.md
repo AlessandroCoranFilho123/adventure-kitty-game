@@ -2,7 +2,7 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** UI/UX
-> **Versão:** 1.2
+> **Versão:** 1.3
 > **Última atualização:** 15/11/2026
 > **Status:** Requisitos confirmados + layouts indefinidos
 > **Referências:** GDD.md, LEVEL_DESIGN.md, ACCESSIBILITY.md, ART_BIBLE.md, DECISIONS.md (D1–D13)
@@ -46,7 +46,7 @@ Este documento define os requisitos de interface de Adventure Kitty. Os layouts 
 |---|---|
 | Splash | Identidade do jogo / estúdio |
 | Menu principal | Novo jogo, continuar, configurações |
-| Tutorial de abertura | Carrossel de pop-ups com as mecânicas básicas; pulável; substitui dicas fixas de comandos na tela (implementado no protótipo 2D; a recriar na fundação 3D com os controles novos) |
+| Tutorial de combate | Carrossel de pop-ups com o retrato do Sabu ao lado (G35 — abre ao pegar a Espada Comum na mata); pulável (ESC); pausa o jogo; textos provisórios (DIA-04) — recriado na fundação 3D em 15/11/2026 (`tutorial_carousel.gd`) |
 | Seleção de save | Slots de salvamento — **três slots sempre empilhados verticalmente** (D8), aproveitando a largura disponível, com rolagem vertical se necessária; navegação por teclado/controle segue a disposição vertical; slot corrompido exibido como **"Corrompido"**, sem carregamento, com sobrescrita somente mediante confirmação (D11) |
 | HUD | Informação em jogo |
 | Equipamentos | Gerenciamento de equipamentos |
@@ -75,6 +75,7 @@ Elementos principais:
 - Barra de postura de Neko.
 - Indicador de Crunchies com ícone oficial **definitivo: o peixe** (`ui_crunchies_icon.png` — D14/A3), junto à quantidade no **canto inferior direito** da HUD, consistente em todas as telas que exibem Crunchies; economia inalterada (G23). (O36 resolvido — o criador entregou o ícone.)
 - Barra de postura de inimigos/chefes durante confrontos (formato a definir).
+- **Banner de item encontrado** (G35): nome do item em destaque no topo (Cinzel) com fade — ex.: "Espada Comum Encontrada".
 - Informações contextuais de combate (ex.: feedback de parry perfeito).
 - Dicas de interação (interagir, comprar, conversar).
 
