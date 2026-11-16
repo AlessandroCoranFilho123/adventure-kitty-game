@@ -36,6 +36,9 @@ var _bench_map_unlocked: bool = false
 ## IDs de pontos de descanso desbloqueados (persistidos — world.rest_points,
 ## v3/G36); a rede de fast travel do RestMenu só lista estes.
 var _unlocked_rest_points: Array[String] = []
+## Transforms originais dos inimigos da arena, guardados na abertura para o
+## pós-tutorial recriá-los (G36: sem monstros até a espada/tutorial).
+var _enemy_spawns: Array = []
 var rest_menu: RestMenu
 var region_music: RegionMusic
 
@@ -57,8 +60,14 @@ func _ready() -> void:
 	SaveManager.pending_intro_phase = false
 	if _intro_phase:
 		# Fase de abertura: sem monstros perto (não há espada ainda) e Neko
-		# surge na saída da casa de Sabu, sem espada equipada.
+		# surge na saída da casa de Sabu, sem espada equipada. As posições
+		# originais dos inimigos são guardadas para o pós-tutorial (G36).
 		for enemy in get_tree().get_nodes_in_group("enemies"):
+			if enemy is Node3D:
+				_enemy_spawns.append({
+					"position": (enemy as Node3D).global_position,
+					"rotation_y": (enemy as Node3D).rotation.y,
+				})
 			enemy.queue_free()
 		player.global_position = HOUSE_EXIT_SPAWN
 		player.has_sword = false
@@ -138,10 +147,12 @@ func _on_sword_chest_opened(reward_name: String) -> void:
 		tutorial.start())
 
 
-## Após o carrossel de combate (G36 — criador, 16/11/2026): 1,5 s depois
-## surge a dica do banco (não obrigatória — fecha com E) e o banco de
-## descanso aparece perto do baú.
+## Após o carrossel de combate (G36 — criador, 16/11/2026): os inimigos
+## retornam às suas posições originais (a espada já foi obtida), 1,5 s
+## depois surge a dica do banco (não obrigatória — fecha com E) e o banco
+## de descanso aparece perto do baú.
 func _after_combat_tutorial() -> void:
+	_spawn_combat_enemies()
 	await get_tree().create_timer(1.5).timeout
 	if not is_inside_tree():
 		return
@@ -156,6 +167,19 @@ func _after_combat_tutorial() -> void:
 	bench.position = BENCH_POSITION
 	add_child(bench)
 	bench.interacted.connect(_on_bench_interacted)
+
+
+## Recria os inimigos nas transforms originais da arena (fase pós-tutorial).
+func _spawn_combat_enemies() -> void:
+	var scene: PackedScene = load("res://scenes/prototype3d/enemy_3d.tscn")
+	for spawn: Dictionary in _enemy_spawns:
+		var enemy: Enemy3D = scene.instantiate()
+		enemy.position = spawn["position"]
+		enemy.rotation.y = spawn["rotation_y"]
+		add_child(enemy)
+		enemy.set_player(player)
+		enemy.combat_message.connect(hud.show_message)
+		enemy.enemy_died.connect(_on_enemy_died)
 
 
 ## Interação com o banco: Neko senta (animação rápida), a PRIMEIRA

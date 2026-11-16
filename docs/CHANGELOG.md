@@ -14,6 +14,8 @@
 - **Persistência v3 do save (SAVE_VERSION 3):** `player.has_sword`, `world.map_unlocked` e `world.rest_points` persistidos — espada, desbloqueio do mapa e pontos de descanso sobrevivem a load (fecha a lacuna G30 apontada); migração v2→v3 com defaults (espada equipada, nada desbloqueado). SAVE_SCHEMA.md atualizado.
 - **Fades de música:** novo `RegionMusic` (`scripts/core/`) — fade-in suave ao começar e fade-out antes de qualquer troca de cena (mundo ↔ casa ↔ menu sem cortes secos; resposta ao feedback do criador sobre reinício de faixa).
 - **Testes:** smoke_newgame_flow cobre painel de viagem (ponto atual bloqueado), ESC volta ao banco e a persistência v3 (espada/mapa/pontos no save re-lido) — ACEITAÇÃO OK; bateria headless verde (unit 3/3, smoke 11/11, fluxo, cutscene 8 atos, menu 0 SCRIPT ERROR).
+- **Vila de Kirigakure:** 3 casas montadas com os assemblies pré-prontos do kit (casa de Sabu atrás do spawn, casa de trabalhador e loja ladeando a trilha — placeholders legíveis, com colisores); LEVEL_DESIGN/KINGDOMS detalhes permanecem OPEN.
+- **Inimigos retornam pós-tutorial:** na fase de abertura as transforms originais dos inimigos são guardadas e eles são removidos; ao terminar o carrossel de combate são recriados nas mesmas posições (o mundo volta a ter monstros — G36).
 
 ### Banco de descanso, casa mobiliada e tema da região (G36/N31 — criador)
 
