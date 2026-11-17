@@ -2,12 +2,31 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Roteiro da cutscene de abertura
-> **Versão:** 1.2 — contradições resolvidas pelo criador em 06/11/2026
+> **Versão:** 1.3 — narração OFICIAL v2 definida pelo criador em 17/11/2026 (N32); cenas aguardam redesenho do zero
 > **Última atualização:** 15/11/2026
-> **Status:** DOCUMENTAÇÃO NARRATIVA E CINEMATOGRÁFICA — implementada como cinemática 3D (8 atos, `opening_cutscene_3d`); roteiro v1.1 com revisões do criador pendentes de acerto fino
+> **Status:** DOCUMENTAÇÃO NARRATIVA E CINEMATOGRÁFICA — **a narração oficial agora é a v2 do criador (5 blocos, `data/dialogue/opening_narration.tres` — N32)**; as descrições de cena abaixo (v1.1/v1.2) ficaram HISTÓRICAS e TODAS as cenas serão redesenhadas do zero contra a narração oficial (decisão do criador, 17/11/2026)
 > **Referências:** NARRATIVE.md, CHARACTERS.md, KINGDOMS.md, PRODUCT_DEFINITION.md, GDD.md, ART_BIBLE.md, AUDIO_BIBLE.md, decisions/DECISIONS.md
 
 **Nota de canon:** o criador forneceu nesta solicitação informações novas e definitivas que ainda não constavam dos documentos: o mundo **Zephyros**, o mundo natal de Neko (**Sorypez**), o antagonista **Ryco** (aparência parcial), a **aparência de Sabu** e a **mitologia dos sábios** (sucessão por gerações) com os **nomes dos dez anciões**. Esses fatos são canon e estão registrados em `decisions/DECISIONS.md` (N9–N14). Tudo o que foi além deles está marcado como **SUGESTÃO NARRATIVA — AGUARDANDO APROVAÇÃO** (Parte IV). As três contradições apontadas na v1.0 foram **resolvidas pelo criador** (Parte V).
+
+---
+
+# 0. ATUALIZAÇÃO 17/11/2026 — Narração oficial v2 (N32)
+
+**Fonte canônica:** `data/dialogue/opening_narration.tres` (5 blocos, texto do criador) — registrado em DECISIONS N32. Texto integral:
+
+1. *"Há muito, muito tempo atrás... quando as terras de Zephyros ainda eram marcadas por conflitos e a paz parecia um sonho distante, dez figuras foram escolhidas para carregar uma responsabilidade que ultrapassava os limites de seus próprios reinos."*
+2. *"No mundo de Zephyros, dez anciões ocupavam as posições de sábios. Fizeram uma promessa — tornar o mundo um lugar pacífico — e usaram os poderes recebidos do destino para cumpri-la."*
+3. *"O destino escolhe quem ocupará a posição de sábio, lendo em cada um a natureza, o coração e um potencial à altura do mundo. Os dez primeiros criaram os sachês místicos: cada um forjou o seu para guardar o próprio poder. E todo sábio que partia deixava sua posição e seu poder a um sucessor."*
+4. *"Quando reunidos, os dez sachês podem realizar um desejo. Por isso a paz de Zephyros nunca foi completa. Vieram as guerras em busca desse poder e, quando elas estouravam, os sábios precisavam se erguer e lutar contra o mal, pagando com a própria saúde."*
+5. *"O mundo foi dominado pelo terror, e, um após o outro, nove dos dez sábios foram derrotados. E em meio ao caos, surgiu um nome que nenhuma lenda ousava contar. Ryco. Um ser maligno que deseja a extinção total da humanidade!"*
+
+**Deltas de canon registrados (decisões do criador, 17/11/2026):**
+
+- **Causa da queda dos nove:** derrotados em batalha — **processo de vários anos, durante a guerra** (não uma batalha única). Atualiza a formulação da v1.1 ("pelo peso dos próprios poderes"); o tema do custo dos poderes permanece ("pagando com a própria saúde").
+- **Objetivo de Ryco REVELADO na abertura** ("extinção total da humanidade" — leitura por Q15: povos sencientes): o mistério deliberado da v1.1 foi **abandonado** pelo criador ("saber que ele é mal desde o começo não muda em nada"). Ver PARTE VI item 6.
+- **Nove morreram; Sabu permanece o último ancião** (compatível com O12 — o texto oficial diz "nove dos dez").
+- **Redesenho total das cenas:** a implementação atual (8 atos; atos 6–8 sem narração, temporariamente mudos) será **refeita do zero** com o novo roteiro e acabamento 3D superior (pipeline PR19/Blender); os nomes dos nove anciões (Kaj…Joup) permanecem canon (geração anterior) mas **não são mais ditos na narração** — a futura cena não deve depender da sincronia nome-por-batida da v1.1.
 
 ---
 
@@ -129,8 +148,7 @@ Convenções: narração em *itálico integral* nos blocos "Narração"; todos o
 **3. Imagem inicial:** clareira-templo ao entardecer, com dez pedestres de pedra em círculo; o time-lapse da erosão se resolve em imagens "reais" (do afresco para a matéria).
 **4. Desenvolvimento visual:** dez gatos anciões idosos de mantos distintos ocupam os pedestres, em vida (apresentados como grupo, sem individualização). Entre a narração dos nomes, **entre cada nome, um flash distante de batalha e um sino grave — e um ancião se desfaz em brasas cinzas que o vento leva**, com o manto pousando vazio sobre o pedestal. Não vemos nenhuma morte de perto; vemos o tempo e a guerra consumindo a fileira. Termina com Sabu sozinho no círculo: close nas patas negras segurando o cajado, que treme um grau a mais do que deveria; a cinta verde com frascos estala ao se mover; plano médio: um gato negro de manto roxo, envelhecido além do que os anos explicam, de pé diante de nove pedestres vazios.
 **5. Direção de câmera:** plano geral orbital lento do círculo (uma volta completa enquanto os nomes são ditos — cada fade apaga um pedestal); termina em closes encadeados (patas → cinta → rosto) e um plano final largo: um ponto de manto roxo entre dez pedestres, nove vazios.
-**6. Narração:**
-*"O tempo, porém, cobra até dos guardiões. Esta foi a última geração: dez anciões, escolhidos como todos os anteriores. Kaj. Bipo. Coby. Auri. Equi. Fabu. Geti. Hiku. Joup. Um a um, apagaram-se — não por falta de coragem, mas pelo peso dos próprios poderes. Restou um. Sabu. O último dos anciões."*
+**6. Narração:** ~~"O tempo, porém, cobra até dos guardiões... Restou um. Sabu. O último dos anciões."~~ **SUPERSEDED POR N32** — a narração oficial (v2, 17/11/2026) não cita os nomes; a queda dos nove agora é "derrotados em batalha, um após o outro, ao longo de anos de guerra". Cena a redesenhar do zero (ver §0).
 **7. Diálogos:** nenhum.
 **8. Expressões e linguagem corporal:** Sabu não chora; ele **sustenta** — coluna reta demais, respiração contida, o tremor só nas patas. Peso, não melancolia.
 **9. Iluminação e atmosfera:** entardecer longo e frio; luz lateral rebaixa; os fades dos anciões em contraluz, nunca explícitos.
@@ -201,24 +219,25 @@ Convenções: narração em *itálico integral* nos blocos "Narração"; todos o
 # PARTE III — Narração contínua
 
 > Versão apenas do texto, para revisão literária. Blocos na ordem exata de exibição.
+> **SUPERSEDED POR N32 (17/11/2026):** a narração oficial é a **v2 em 5 blocos** (§0 acima / `data/dialogue/opening_narration.tres`). A narração v1.1 abaixo é HISTÓRICA:
 
-Há muito, muito tempo atrás...
+~~Há muito, muito tempo atrás...~~
 
-Existia um mundo chamado Zephyros. Dez nações teciam suas vidas sobre ele — cada uma com seu ritmo, seu sabor, sua maneira de celebrar. E juntas mantinham uma promessa antiga: que a paz seria de todos.
+~~Existia um mundo chamado Zephyros. Dez nações teciam suas vidas sobre ele — cada uma com seu ritmo, seu sabor, sua maneira de celebrar. E juntas mantinham uma promessa antiga: que a paz seria de todos.~~
 
-Mas a paz não se vigia sozinha. Desde os primórdios, dez posições de sábios guardam o mundo — e o destino escolhe quem as ocupará, lendo em cada um a natureza, o coração e um potencial à altura do mundo. Os dez primeiros criaram os sachês místicos: cada um forjou o seu para guardar o próprio poder. E todo sábio que partia deixava sua posição — e seu poder — a um sucessor.
+~~Mas a paz não se vigia sozinha. Desde os primórdios, dez posições de sábios guardam o mundo — e o destino escolhe quem as ocupará, lendo em cada um a natureza, o coração e um potencial à altura do mundo. Os dez primeiros criaram os sachês místicos: cada um forjou o seu para guardar o próprio poder. E todo sábio que partia deixava sua posição — e seu poder — a um sucessor.~~
 
-Dizem que, reunidos, os dez sachês realizam um desejo. Talvez por isso a paz de Zephyros nunca tenha sido completa. Vieram as guerras. E, quando elas estouravam, os sábios se erguiam — pagando cada milagre com um pouco de si mesmos.
+~~Dizem que, reunidos, os dez sachês realizam um desejo. Talvez por isso a paz de Zephyros nunca tenha sido completa. Vieram as guerras. E, quando elas estouravam, os sábios se erguiam — pagando cada milagre com um pouco de si mesmos.~~
 
-O tempo, porém, cobra até dos guardiões. Esta foi a última geração: dez anciões, escolhidos como todos os anteriores. Kaj. Bipo. Coby. Auri. Equi. Fabu. Geti. Hiku. Joup. Um a um, apagaram-se — não por falta de coragem, mas pelo peso dos próprios poderes. Restou um. Sabu. O último dos anciões.
+~~O tempo, porém, cobra até dos guardiões. Esta foi a última geração: dez anciões, escolhidos como todos os anteriores. Kaj. Bipo. Coby. Auri. Equi. Fabu. Geti. Hiku. Joup. Um a um, apagaram-se — não por falta de coragem, mas pelo peso dos próprios poderes. Restou um. Sabu. O último dos anciões.~~
 
-E o mundo ainda guardava um nome que nenhuma lenda ousava contar. Chamavam-no Ryco. Ninguém sabia o que ele buscava. Sabia-se apenas que, para o que ele queria, os dez sachês não seriam muitos.
+~~E o mundo ainda guardava um nome que nenhuma lenda ousava contar. Chamavam-no Ryco. Ninguém sabia o que ele buscava. Sabia-se apenas que, para o que ele queria, os dez sachês não seriam muitos.~~
 
-Sabu conhecia as histórias — e conhecia o preço. Um velho sozinho contra uma tempestade dessas: nem todos os anos que lhe restam bastariam. Foi então que, muito além do céu de Zephyros, ele sentiu outra história acontecendo. Um fio tênue entre mundos. E, do outro lado, um coração comum — com algo raro adormecido nele. Não era um herói. Ainda não. Mas era exatamente o que o mundo precisava: alguém com tudo por despertar.
+~~Sabu conhecia as histórias — e conhecia o preço. Um velho sozinho contra uma tempestade dessas: nem todos os anos que lhe restam bastariam. Foi então que, muito além do céu de Zephyros, ele sentiu outra história acontecendo. Um fio tênue entre mundos. E, do outro lado, um coração comum — com algo raro adormecido nele. Não era um herói. Ainda não. Mas era exatamente o que o mundo precisava: alguém com tudo por despertar.~~
 
-As lendas de Zephyros param aqui. Mas numa noite qualquer, num mundo distante disso tudo, uma estrela cruzou o céu de Sorypez — e ninguém soube dizer de onde ela veio.
+~~As lendas de Zephyros param aqui. Mas numa noite qualquer, num mundo distante disso tudo, uma estrela cruzou o céu de Sorypez — e ninguém soube dizer de onde ela veio.~~
 
----
+~~---~~
 
 # PARTE IV — Sugestões narrativas
 
@@ -262,5 +281,5 @@ Avaliação honesta desta primeira versão — problemas reais, sem autopromoç�
 3. **A metáfora da estrela.** *(Avaliação da v1.0; resolvida na v1.1.)* A estrela preserva o segredo do transporte com elegância, mas a frase que a acompanhava introduzia a leitura "o destino escolheu Neko" — tensa com N2. Com a remoção dessa frase (decisão do criador), o risco foi eliminado: a estrela agora é apenas o evento misterioso do encerramento, sem afirmação de predestinação.
 4. **Sabu silencioso do início ao fim.** Forte como imagem ("o peso sem queixa"), mas arrisca distância emocional. Uma única linha falada na CENA 7 (ex.: diante da visão, algo mínimo) humanizaria — e eu deliberadamente **não** incluí, porque qualquer fala dele nesta cena pode escorregar para explicar demais. Fica registrado como opção em aberto.
 5. **Ryco sem voz e sem rosto funciona, mas é convenção batida.** A especificidade salva a cena (as próteses, o passo torto, o desabamento casual), porém se a execução visual não for precisa, o resultado genérico é um "vulto sombrio" que o jogador já viu cem vezes. O close-que-nunca-acontece é aposta alta: se a modelagem não sustentar, vale antecipar um frame de olhos como único rosto.
-6. **A frase "os dez sachês não seriam muitos"** é propositalmente vaga sobre o objetivo de Ryco — protege o mistério, mas pode soar como evasiva barata se o jogador reler depois de saber da meta (destruição da humanidade). A releitura pretendida é "para destruir tudo, dez desejos ainda seriam pouco" — se essa releitura não acontecer naturalmente, a frase precisa ser reescrita.
+6. **~~A frase "os dez sachês não seriam muitos"~~ RESOLVIDO (N32, 17/11/2026):** o criador decidiu **abandonar o mistério** — a narração oficial v2 declara o objetivo de Ryco ("extinção total da humanidade", leitura Q15: povos sencientes) já na abertura. Justificativa: "saber que ele é mal desde o começo não muda em nada". A frase vaga deixou de existir.
 7. **Ponto forte a preservar:** a narração, sozinha (Parte III), conta uma história completa em ~280 palavras sem explicar mecanismo algum — o que era o requisito mais difícil. O custo dessa economia é a CENA 7 depender muito da atuação visual de Sabu (a visão, o recuo da pata, o punho fechado); em placeholder isso será difícil de avaliar antes de modelos reais.
