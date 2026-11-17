@@ -8,6 +8,9 @@ extends Node3D
 
 const ARENA_SCENE := "res://scenes/prototype3d/arena_3d.tscn"
 const PLAYER_SCENE := "res://scenes/prototype3d/player_3d.tscn"
+## Casca modelada no Blender (G36 — porta e janela REAIS; substitui as
+## paredes procedurais que davam bug na região da porta).
+const HOUSE_SHELL := "res://assets/environment/props/sabu_house_shell.obj"
 ## Mobília gltf do criador (16/11/2026 — assets/environment/furniture/).
 const FURNITURE_TABLE := "res://assets/environment/furniture/Table_Large.gltf"
 const FURNITURE_BED := "res://assets/environment/furniture/Bed_Twin1.gltf"
@@ -23,7 +26,7 @@ const FURNITURE_CANDLESTICK := "res://assets/environment/furniture/CandleStick.g
 const FURNITURE_VASE := "res://assets/environment/furniture/Vase_2.gltf"
 const HOUSE_FLOOR_TEXTURE := "res://assets/environment/kirigakure/sabu_house_floor.jpg"
 const REGION_THEME := "res://assets/audio/music/kirigakure_theme.mp3"
-## Porta de saída (parede dos fundos, ao lado da estante) e vão sem colisão.
+## Porta de saída (vão REAL da casca, ao lado da estante) — colisor com gap.
 const DOOR_POSITION := Vector3(-3.5, 1.05, -3.95)
 const DOOR_GAP_MIN_X := -3.9
 const DOOR_GAP_MAX_X := -3.1
@@ -135,16 +138,10 @@ func _build_colliders() -> void:
 	_static_box(Vector3(2.4, 0.8, 1.1), Vector3(0.6, 0.42, -2.4))
 	_static_box(Vector3(1.36, 1.0, 0.36), Vector3(3.9, 0.5, -3.3))
 	# Vão da porta: colunas laterais estreitas para o jogador não sair
-	# pelas bordas da abertura.
+	# pelas bordas da abertura (a casca do Blender tem o vão real — o
+	# rótulo "Sair" orienta o jogador).
 	_static_box(Vector3(0.1, 3.0, 0.2), Vector3(DOOR_GAP_MIN_X, 1.5, -4.0))
 	_static_box(Vector3(0.1, 3.0, 0.2), Vector3(DOOR_GAP_MAX_X, 1.5, -4.0))
-	# Batente/portal visual + rótulo.
-	var door_frame := _box(self, Vector3(1.0, 2.3, 0.14), Vector3(DOOR_POSITION.x, 1.15, -3.96),
-			Color(0.2, 0.14, 0.1), "DoorFrame")
-	door_frame.name = "DoorFrame"
-	var door_leaf := _box(self, Vector3(0.82, 2.1, 0.08), Vector3(DOOR_POSITION.x, 1.1, -4.02),
-			Color(0.16, 0.11, 0.08), "DoorLeaf")
-	door_leaf.name = "DoorLeaf"
 	var label := Label3D.new()
 	label.text = "Sair"
 	label.font_size = 26
@@ -226,23 +223,24 @@ func _build_interior() -> void:
 	floor.mesh = floor_mesh
 	floor.position = Vector3(0, -0.15, 0)
 	add_child(floor)
-	_box(self, Vector3(10, 3.0, 0.2), Vector3(0, 1.5, -4.0), Color(0.5, 0.4, 0.28), "WallBack")
-	_box(self, Vector3(0.2, 3.0, 8), Vector3(-5.0, 1.5, 0), Color(0.46, 0.36, 0.25), "WallL")
-	_box(self, Vector3(0.2, 3.0, 8), Vector3(5.0, 1.5, 0), Color(0.46, 0.36, 0.25), "WallR")
-	_box(self, Vector3(10, 3.0, 0.2), Vector3(0, 1.5, 4.0), Color(0.46, 0.36, 0.25), "WallFront")
-	# Janela com luz da manhã.
-	var window := MeshInstance3D.new()
-	var window_mesh := BoxMesh.new()
-	window_mesh.size = Vector3(1.6, 1.2, 0.06)
-	window.mesh = window_mesh
-	window.position = Vector3(-2.6, 1.7, -3.92)
-	window.material_override = _mat(Color(1.0, 0.9, 0.7), true)
-	add_child(window)
+	# Casca do Blender (G36): paredes com VÃO REAL da porta e da janela —
+	# corrige o bug da região da porta (antes: parede visual sólida com o
+	# jogador atravessando + moldura sobreposta com faces em conflito).
+	# OBJ importa como Mesh (não PackedScene) → MeshInstance3D.
+	var shell_mesh: Mesh = load(HOUSE_SHELL)
+	if shell_mesh != null:
+		var shell := MeshInstance3D.new()
+		shell.name = "HouseShell"
+		shell.mesh = shell_mesh
+		add_child(shell)
+	else:
+		push_warning("house: casca ausente (%s)" % HOUSE_SHELL)
+	# Janela (movida para x −1.9 para não cruzar o vão da porta) — luz da manhã.
 	var shaft := OmniLight3D.new()
 	shaft.light_color = Color(1.0, 0.85, 0.6)
 	shaft.light_energy = 1.4
 	shaft.omni_range = 5.0
-	shaft.position = Vector3(-2.6, 1.7, -3.0)
+	shaft.position = Vector3(-1.9, 1.7, -3.0)
 	add_child(shaft)
 	# Mobília gltf do criador (16/11/2026): mesa grande com castiçal,
 	# frascos de poção e livros; estante com livros e pergaminhos; cama;
