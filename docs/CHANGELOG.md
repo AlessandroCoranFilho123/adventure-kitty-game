@@ -6,6 +6,16 @@
 
 ---
 
+## 2026-11-17
+
+### Narração oficial v2 da cutscene (N32 — criador) + revisão literária
+
+- **DIA-02 encerrado:** o criador reescreveu `opening_narration.tres` (5 blocos); revisão do agente aprovada com correções aplicadas: "maligno" (acento), "as posições de sábios", concisão nos blocos 2 e 4 (sem mudar sentido), e queda dos nove reformulada ("um após o outro, nove dos dez sábios foram derrotados" — mescla das duas formulações do criador).
+- **Deltas de canon (N32):** queda dos nove = derrota em batalha ao longo de anos de guerra (atualiza "peso dos próprios poderes" da v1.1); objetivo de Ryco revelado na abertura (mistério abandonado); nomes dos anciões permanecem canon mas não são mais narrados.
+- **Cutscene:** será refeita do zero contra a nova narração (cenas da v1.1 marcadas HISTÓRICAS em OPENING_CUTSCENE.md v1.3 §0; atos 6–8 mudos temporariamente). Cutscene 8 atos revalidada após as edições.
+- **Pipeline de assets (Fases 0–1 do PROMPT visual):** criados `docs/asset_production/DIAGNOSTICO_VISUAL.md` (iluminação/materiais pesam mais que modelagem) e `docs/asset_production/ASSET_BACKLOG.md` (inventário A/B/C com canon citado) — aguardando aprovação do criador para a Fase 2 (guia de estilo).
+- Correção técnica: cabeçalho `load_steps` do .tres sincronizado (stale da era de 7 blocos — `b3a06e9`).
+
 ## 2026-11-16
 
 ### Kirigakure completa: 7 baús, parkour, santuário do boss e minibosses (G38)
