@@ -202,9 +202,9 @@ func _box(parent: Node3D, size: Vector3, pos: Vector3, color: Color, hint: Strin
 func _build_interior() -> void:
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.03, 0.025, 0.03)
+	env.background_color = Color(0.50, 0.46, 0.40)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.3, 0.24, 0.2)
+	env.ambient_light_color = Color(0.48, 0.40, 0.33)
 	var world_env := WorldEnvironment.new()
 	world_env.environment = env
 	add_child(world_env)
@@ -238,8 +238,8 @@ func _build_interior() -> void:
 	# Janela (movida para x −1.9 para não cruzar o vão da porta) — luz da manhã.
 	var shaft := OmniLight3D.new()
 	shaft.light_color = Color(1.0, 0.85, 0.6)
-	shaft.light_energy = 1.4
-	shaft.omni_range = 5.0
+	shaft.light_energy = 2.0
+	shaft.omni_range = 6.0
 	shaft.position = Vector3(-1.9, 1.7, -3.0)
 	add_child(shaft)
 	# Mobília gltf do criador (16/11/2026): mesa grande com castiçal,
@@ -259,8 +259,8 @@ func _build_interior() -> void:
 	_furniture(FURNITURE_LANTERN, Vector3(0.6, 1.62, -2.4), 0.4)
 	var lantern_light := OmniLight3D.new()
 	lantern_light.light_color = Color(1.0, 0.78, 0.45)
-	lantern_light.light_energy = 1.0
-	lantern_light.omni_range = 4.0
+	lantern_light.light_energy = 1.7
+	lantern_light.omni_range = 5.5
 	lantern_light.position = Vector3(0.6, 1.7, -2.4)
 	add_child(lantern_light)
 	_box(self, Vector3(0.4, 2.2, 1.6), Vector3(-3.6, 1.1, -3.0), wood_dark, "Shelf")

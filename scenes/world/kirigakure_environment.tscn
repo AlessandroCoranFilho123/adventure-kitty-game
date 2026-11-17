@@ -33,8 +33,9 @@
 [ext_resource type="PackedScene" path="res://assets/environment/props/hollow_veteran_oak_stump.glb" id="res32"]
 
 [sub_resource type="StandardMaterial3D" id="grassmat"]
+albedo_color = Color(0.80, 0.87, 0.72, 1)
 albedo_texture = ExtResource("res30")
-uv1_scale = Vector3(16, 16, 1)
+uv1_scale = Vector3(10, 10, 1)
 
 [sub_resource type="BoxMesh" id="floormesh"]
 material = SubResource("grassmat")
@@ -44,7 +45,7 @@ size = Vector3(220, 1, 220)
 size = Vector3(220, 1, 220)
 
 [sub_resource type="StandardMaterial3D" id="pathmat"]
-albedo_color = Color(0.45, 0.36, 0.26, 1)
+albedo_color = Color(0.48, 0.40, 0.30, 1)
 
 [sub_resource type="BoxMesh" id="pathmesh"]
 material = SubResource("pathmat")
@@ -62,7 +63,7 @@ size = Vector3(222, 8, 1)
 
 
 [sub_resource type="StandardMaterial3D" id="mountainmat"]
-albedo_color = Color(0.36, 0.4, 0.34, 1)
+albedo_color = Color(0.55, 0.62, 0.66, 1)
 
 [sub_resource type="StandardMaterial3D" id="watermat"]
 transparency = 1
