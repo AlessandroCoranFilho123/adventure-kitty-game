@@ -48,8 +48,8 @@
 | B-04 | Nove sábios futuros | nenhuma | sem representação | N23 (um por reino, conceito coletivo); identidades OPEN | tudo — NÃO inventar |
 | B-05 | Ambientes dos reinos 2–10 | nenhuma | — | M6 (nomes/países CONFIRMED); ambientação OPEN | caracterização cultural (KINGDOMS §5) |
 | B-06 | Machado | nenhum | — | GDD §7.2 (**PROPOSED** — futuro) | mecânica primeiro; visual depois |
-| B-07 | **Sachê místico** | nenhum 3D (menção em UI/lore) | sem representação | ITEMS §3.4; N14 (cada sábio forjou o seu) | forma/tamanho/material — perguntar |
-| B-08 | Portal (transporte de Sabu) | nenhum | sem representação | N20 (portais canon; matariam Sabu) | forma/cores/efeitos — perguntar |
+| B-07 | **Sachê místico** | nenhum 3D (menção em UI/lore) | sem representação | ITEMS §3.4; N14 (cada sábio forjou o seu) | **DEFINIDO (N33): formato tipo "pacote de Whiskas"** — ao sair de B, modelar conforme |
+| B-08 | Portal (transporte de Sabu) | nenhum | sem representação | N20 (portais canon; matariam Sabu) | **DEFINIDO (N33): oval, azul escuro, bordas levemente mais claras** — ao sair de B, modelar conforme |
 | B-09 | Pílula Curativa (prop 3D, se um dia necessário) | nenhum | — | Q5/G18 (cura por item com cargas) | **ícone é classe C (reservado)**; prop futuro |
 
 ## 2.3. Classe C — proibido tocar (autoria do criador / proveniência desconhecida / reservado)
@@ -76,31 +76,31 @@
 
 # 3. Detalhamento dos A — características CONFIRMADAS (com citação) + o que NÃO está definido
 
-**A-01 Neko** — CONFIRMADO: gato antropomórfico **laranja**, ~**1,80 m** (escala humana) — G14/N9/CHARACTERS §2.1 ("A identidade visual de Neko deve ser reconhecível mesmo em representações pequenas" — CHARACTERS §2.2); combate com espada, facing contínuo 3D (GDD §3.1/§22.2). NÃO definido — perguntar: proporção corporal (naturalista vs. estilizada "chibi"), vestimenta/acessórios (canon silencia), como a espada é carregada (mão × costas), orelhas/cauda (tamanho/forma), cores secundárias (barriga/ focinho).
+**A-01 Neko** — CONFIRMADO: gato antropomórfico **laranja**, ~**1,80 m** (escala humana) — G14/N9/CHARACTERS §2.1; combate com espada, facing contínuo 3D (GDD §3.1/§22.2); **estilo cel shading Wind Waker (G39) — sem chibi**. **DEFINIDO (N33, 17/11):** sem vestimenta; **bainha na cintura lado esquerdo** (destro, ataca com a direita); **focinho preto**; **barriga laranja pouco mais claro**. Concept art do criador a caminho (não bloqueia). Restante OPEN: orelhas/cauda (tamanho/forma) — proporção geral segue a referência WW.
 
-**A-02 Sabu** — CONFIRMADO: **gato preto**; **manto de mago roxo** cobrindo o corpo; **cinta verde com espaços próprios para poções**; **cajado antigo também usado como bengala** (N11/CHARACTERS §3.1); idoso, postura que sustenta peso (OPENING_CUTSCENE CENA 5 — "coluna reta demais... tremor só nas patas"). NÃO definido — perguntar: rosto/idade visual, altura relativa a Neko, o manto tem capuz? símbolos?
+**A-02 Sabu** — CONFIRMADO: **gato preto**; **manto de mago roxo** com **cinta verde** e **cajado-bengala** (N11/CHARACTERS §3.1). **DEFINIDO (N33, 17/11):** cansado e velho; **~1,75 m (mais baixo que Neko)**; **capuz**; detalhes em **cor de destaque ao lado do roxo** (a cinta verde é o acento natural); **símbolos = linhas retas/curvas abstratas espalhadas**. Restante OPEN: rosto fino (concept art do criador eventualmente define).
 
 **A-03 Ryco** — CONFIRMADO: gato antropomórfico **azul**; **próteses robóticas de alta tecnologia no braço direito e pé esquerdo, desenvolvidas por ele mesmo** (N10/CHARACTERS §4.1); frio/arrogante (personalidade — CHARACTERS §4.1). NÃO definido — perguntar: aparência das próteses (metal exposto? brilho? articulações visíveis), porte vs. Neko, vestimenta.
 
 **A-04 Espada Comum** — CONFIRMADO: espada inicial, dano 10 (O5/ITEMS §3.2), encontrada em baú na mata (G35). Modelo atual por script (punho/guarda/lâmina/ponta, ~0,95 m). NÃO definido — perguntar: se o design atual agrada ou se deseja outro contorno (reta × levemente curva), cor da empunhadura.
 
-**A-05 Arco** — CONFIRMADO: ferramenta de ataque à distância, uso ilimitado, recarga alta (G20; ITEMS §4). NÃO definido — perguntar: tamanho (curto × longo), estilo (simples × recurvo), se aparece nas costas de Neko quando não usada.
+**A-05 Arco** — CONFIRMADO: ferramenta de ataque à distância, uso ilimitado, recarga alta (G20; ITEMS §4). **DEFINIDO (N33, 17/11):** carregado **nas costas**; **longo, ~1,5 m**. Restante OPEN: estilo da empunhadura (simples × recurvo).
 
-**A-06 Torii** — CONFIRMADO: elemento do tema Japão de Kirigakure (M5). NÃO definido — perguntar: cor (vermelho vermelhão clássico × pedra/wood cinza), quantidade/locais (portal da vila + menu), proporção (torii grande de portal × pequeno de santuário).
+**A-06 Torii** — CONFIRMADO: elemento do tema Japão de Kirigakure (M5). **DEFINIDO (N33, 17/11): cor VERMELHA**. Quantidade/locação **OPEN** (mapa não pronto — decisão de level design); proporção segue a referência WW.
 
 **A-07 Lanternas de pedra** — CONFIRMADO: tema Japão (M5); citadas pelo criador como exemplo de asset final. NÃO definido — perguntar: altura (tipo jardim ~1 m × tipo templo ~2 m), quantidade/locais, luz emissiva à noite?
 
-**A-08 Casas de Kirigakure** — CONFIRMADO: vila com casas (G36); tema Japão (M5); **pedido do criador (16/11): remodelar todas do zero usando apenas imagens de textura**. NÃO definido — perguntar: quantas casas e quais tipos (casa de Sabu já tem casca própria), estilo de telhado, se as texturas serão fornecidas pelo criador ou selecionadas de fonte CC0.
+**A-08 Casas de Kirigakure** — CONFIRMADO: vila com casas (G36); tema Japão (M5); **pedido do criador (16/11): remodelar todas do zero usando apenas imagens de textura**. **DEFINIDO (N33, 17/11):** **10 casas**; **texturas selecionadas pelo agente de fonte CC0** (registradas em ASSET_REGISTRY/THIRD_PARTY); **corrigir colisores** ("várias têm hitbox errada — colisão longe de onde a estrutura termina"). Restante OPEN: estilos de telhado/tipos por casa.
 
 **A-09 Santuário** — CONFIRMADO: estrutura ao norte com 3 portas/2 câmaras + altar (G38). NÃO definido — perguntar: se o nível atual de detalhe satisfaz para a entrega do protótipo ou se deseja refinamento (bevel, ornamentos).
 
 **A-10 Montanhas** — CONFIRMADO: montanhas escondem a barreira do mundo (G35). NÃO definido — perguntar: silhueta (pontiaguda × arredondada), cor/neblina.
 
-**A-11 Cajado-bengala** — CONFIRMADO: cajado antigo, dupla função bengala (N11). NÃO definido — perguntar: topo (gema? garra? simples), altura, material/cores.
+**A-11 Cajado-bengala** — CONFIRMADO: cajado antigo, dupla função bengala (N11). **DEFINIDO (N33, 17/11):** madeira simples, **ponta curvada em espiral**. Altura de bengala ~1,0–1,1 m (proporção com Sabu 1,75 m).
 
-**A-12 Cinta com frascos** — CONFIRMADO: cinta verde com espaços para poções (N11). NÃO definido — perguntar: quantos frascos visíveis, tamanho, se os frascos têm cores por tipo de poção.
+**A-12 Cinta com frascos** — CONFIRMADO: cinta verde com espaços para poções (N11). **DEFINIDO (N33, 17/11):** **1 frasco, verde**.
 
-**A-13 Baú** — CONFIRMADO: interação estilo Zelda (E, tampa animada, item direto ao inventário — spec 10/11/2026), 7 baús no reino 1 (G38). Visual atual = glb do criador (PD-30 — **não tocar**). NÃO definido — perguntar: se o visual atual permanece ou se deseja versão própria por script (aí a PD-30 do baú pode ser resolvida por substituição).
+**A-13 Baú** — CONFIRMADO: interação estilo Zelda (E, tampa animada, item direto ao inventário — spec 10/11/2026), 7 baús no reino 1 (G38). Visual atual = glb do criador (PD-30 — **não tocar**). **DEFINIDO (N33, 17/11): manter o visual atual** ("está muito bom").
 
 **A-14 Banco** — CONFIRMADO: banco de madeira (G36 — "a ideia de ídolo do escultor será um banco de madeira"). CC0 atual satisfaz. NADA a perguntar (nota: refinamento só se o criador pedir).
 
