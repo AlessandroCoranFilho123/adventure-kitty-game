@@ -337,7 +337,7 @@ func _run() -> void:
 		"meta": {"character": "Neko", "location": "Domínio de Kirigakure — arena de teste",
 			"progress": "teste de continuação", "playtime_seconds": 42.0},
 		"player": {"pos": [3.0, 0.4, -5.0], "health": 8.0, "max_health": 12.0,
-			"xp": 1000.0, "kibble": 1000.0},
+			"xp": 1000.0, "crunchies": 1000.0},
 	})
 	# Simula fechar e reabrir o jogo: o menu é reconstruído e agora enxerga
 	# o save do slot 1 (Continuar habilitado).
@@ -460,5 +460,3 @@ func _find_button(root: Node, text: String) -> Button:
 	return null
 
 
-func _run_placeholder() -> void:
-	pass

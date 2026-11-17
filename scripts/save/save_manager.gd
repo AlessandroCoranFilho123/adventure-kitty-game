@@ -4,7 +4,7 @@ extends Node
 ## Slots em user://saves/slot_N.json, validação e versionamento.
 ## Autoload registrado em project.godot (primeiro autoload — ADR-009).
 
-const SAVE_VERSION: int = 3
+const SAVE_VERSION: int = 4
 const SLOT_COUNT: int = 3
 const DEFAULT_SAVE_DIR: String = "user://saves"
 
@@ -217,8 +217,8 @@ func slot_info(slot: int) -> Dictionary:
 	var meta: Dictionary = data.get("meta", {})
 	if typeof(meta) != TYPE_DICTIONARY:
 		return {"exists": true, "corrupted": true}
-	var seconds := float(meta.get("playtime_seconds", 0.0))
-	var minutes := int(seconds) / 60
+	var seconds := maxf(float(meta.get("playtime_seconds", 0.0)), 0.0)
+	var minutes := floori(seconds / 60.0)
 	var hours := minutes / 60
 	return {
 		"exists": true,
