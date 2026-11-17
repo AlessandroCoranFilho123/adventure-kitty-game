@@ -7,8 +7,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/kirigakure_environment.tscn" id="100"]
 
 [sub_resource type="ProceduralSkyMaterial" id="skymat"]
-sky_top_color = Color(0.32, 0.52, 0.74, 1)
-sky_horizon_color = Color(0.68, 0.74, 0.8, 1)
+sky_top_color = Color(0.30, 0.55, 0.80, 1)
+sky_horizon_color = Color(0.74, 0.80, 0.84, 1)
 ground_bottom_color = Color(0.22, 0.28, 0.26, 1)
 ground_horizon_color = Color(0.62, 0.68, 0.7, 1)
 
@@ -18,14 +18,14 @@ sky_material = SubResource("skymat")
 [sub_resource type="Environment" id="1"]
 background_mode = 2
 ambient_light_source = 3
-ambient_light_color = Color(0.52, 0.5, 0.48, 1)
+ambient_light_color = Color(0.56, 0.54, 0.52, 1)
 ambient_light_energy = 1.0
 sky = SubResource("skysub")
 tonemap_mode = 0
 fog_enabled = true
-fog_light_color = Color(0.68, 0.74, 0.78, 1)
-fog_density = 0.002
-fog_sky_affect = 0.2
+fog_light_color = Color(0.72, 0.78, 0.83, 1)
+fog_density = 0.0045
+fog_sky_affect = 0.3
 
 [sub_resource type="StandardMaterial3D" id="3"]
 albedo_color = Color(0.3, 0.38, 0.28, 1)
@@ -102,9 +102,9 @@ script = ExtResource("1")
 environment = SubResource("1")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-rotation = Vector3(-0.85, -0.5, 0)
-light_color = Color(1, 0.93, 0.82, 1)
-light_energy = 1.2
+rotation = Vector3(-0.95, -0.35, 0)
+light_color = Color(1, 0.92, 0.78, 1)
+light_energy = 1.05
 shadow_enabled = true
 
 [node name="Torii" type="StaticBody3D" parent="."]
