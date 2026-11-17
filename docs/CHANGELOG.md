@@ -8,6 +8,16 @@
 
 ## 2026-11-16
 
+### Kirigakure completa: 7 baús, parkour, santuário do boss e minibosses (G38)
+
+- **7 baús no reino** (G38): Espada Comum (mata — G35), 5 Crunchies (parkour de pedras flutuantes ao sul sobre água — cair respawna no início; PROVISÓRIO até nadar G32/PD-34), 10 Crunchies (atrás de uma casa), 15 Crunchies (3 monstros surgem no spawn após o 1º descanso; baú trancado que desespawna 3 s após aberto), 1 Chave (3 inimigos), 1 Chave Especial (miniboss) e 50 Crunchies (miniboss a oeste). Sistema de baús estendido: `reward_crunchies` (moeda direta — Q7), `locked`/`unlock()` e `banner_text` (chest.gd).
+- **Santuário do boss ao norte** modelado por script Blender (`tools/blender/build_sabu_sanctuary.py` → OBJ+MTL manual; o addon glTF do 5.3 continua quebrado) com colisores Godot-side (terraço, rampa, muros com vãos, altar). Orquestração (`scripts/world/sanctuary.gd`): entrar fecha a entrada → 3 inimigos → baú da Chave → porta 2 → miniboss → baú da Chave Especial → porta do boss; morrer reseta tudo (arena chama `reset()`).
+- **Minibosses (Q18)**: `set_miniboss()` no inimigo (vida 90, escala 1,35, dano ×1,5 — PROVISÓRIO PR10, centralizado em combat_defaults; ataques próprios PROPOSTOS — PD-33).
+- **Correções estruturais encontradas pela suíte:** (1) handlers conectados com `.bind()` ao signal `opened(reward_name)` recebiam 2 argumentos e falhavam silenciosamente (santuário, baús do mundo e baú pós-descanso) — assinaturas corrigidas; (2) **tween de sentar/levantar brigava pela posição** — o tween de sentar congelava com a pausa do menu do banco e o de levantar pousava Neko de volta no banco, sobrescrevendo teleportes (respawn incluído): tweens de assento agora são membros matados na troca de estado, o de sentar é imune à pausa (TWEEN_PAUSE_PROCESS) e `cancel_seat_tween()` existe para teleportes programáticos.
+- **Save v4 fica do commit anterior (G37); sem migração** — saves todos novos (decisão do criador).
+- **Documentação:** DECISIONS G38; PD-33/34/35 abertas; GAME_BALANCE §4 (miniboss + recompensas); TEST_PLAN suíte 6; ASSET_REGISTRY (santuário).
+- **Validação:** bateria headless verde — import, unitários 3/3, smoke_proto3d, smoke_flow3d, **smoke_newgame_flow ACEITAÇÃO OK (18 checks, incl. santuário completo 2 fases e corrida G37)**, cutscene 8 atos, menu sem SCRIPT ERROR.
+
 ### Piloto de modelagem por script — Espada Comum em Blender (PR19 confirmado)
 
 - **Blender 5.3 instalado pelo criador**; novo fluxo de props: scripts Python versionados (`tools/blender/`) executados headless (`blender --background --python`) exportam glb direto para `assets/environment/props/`.

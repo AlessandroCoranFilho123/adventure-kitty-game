@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3]
+[gd_scene load_steps=62 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Pine_4.gltf" id="res10"]
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Pine_2.gltf" id="res11"]
@@ -20,6 +20,11 @@
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Flower_4_Group.gltf" id="res27"]
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Flower_3_Group.gltf" id="res28"]
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Fern_1.gltf" id="res29"]
+[ext_resource type="PackedScene" path="res://scenes/prototype3d/chest.tscn" id="res43"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/RockPath_Round_Small_1.gltf" id="res44"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/RockPath_Round_Small_2.gltf" id="res45"]
+[ext_resource type="PackedScene" path="res://assets/environment/nature/RockPath_Round_Small_3.gltf" id="res46"]
+[ext_resource type="Mesh" path="res://assets/environment/props/sabu_sanctuary.obj" id="res47"]
 [ext_resource type="PackedScene" path="res://assets/environment/buildings/pixel_fantasy_modular_home_kit/assemblies/worker-facade-example.glb" id="res40"]
 [ext_resource type="PackedScene" path="res://assets/environment/buildings/pixel_fantasy_modular_home_kit/assemblies/module-worker-facade-example.glb" id="res41"]
 [ext_resource type="PackedScene" path="res://assets/environment/buildings/pixel_fantasy_modular_home_kit/assemblies/shop-facade-example.glb" id="res42"]
@@ -58,6 +63,62 @@ size = Vector3(222, 8, 1)
 
 [sub_resource type="StandardMaterial3D" id="mountainmat"]
 albedo_color = Color(0.36, 0.4, 0.34, 1)
+
+[sub_resource type="StandardMaterial3D" id="watermat"]
+transparency = 1
+albedo_color = Color(0.18, 0.42, 0.62, 0.78)
+roughness = 0.15
+
+[sub_resource type="BoxMesh" id="watermesh"]
+material = SubResource("watermat")
+size = Vector3(30, 0.5, 46)
+
+[sub_resource type="CylinderShape3D" id="platformshape"]
+radius = 1.7
+height = 0.5
+
+[sub_resource type="BoxShape3D" id="terracecol"]
+size = Vector3(20.0, 0.7, 24.0)
+
+[sub_resource type="BoxShape3D" id="rampcol"]
+size = Vector3(2.2, 0.3, 3.1)
+
+[sub_resource type="BoxShape3D" id="wallback"]
+size = Vector3(20.0, 4.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallsidew"]
+size = Vector3(0.4, 4.9, 24.0)
+
+[sub_resource type="BoxShape3D" id="wallsidese"]
+size = Vector3(0.4, 4.9, 24.0)
+
+[sub_resource type="BoxShape3D" id="wallfrontL"]
+size = Vector3(8.0, 4.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallfrontR"]
+size = Vector3(8.0, 4.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallfronttop"]
+size = Vector3(4.0, 1.7, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallin1L"]
+size = Vector3(8.9, 4.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallin1R"]
+size = Vector3(8.9, 4.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallin1top"]
+size = Vector3(2.2, 2.1, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallin2L"]
+size = Vector3(8.9, 4.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallin2R"]
+size = Vector3(8.9, 4.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallin2top"]
+size = Vector3(2.2, 2.1, 0.4)
+
 
 [sub_resource type="BoxShape3D" id="house_shape_a"]
 size = Vector3(10.87, 8, 15)
@@ -967,3 +1028,139 @@ rotation.y = 3.10
 [node name="Shape" type="CollisionShape3D" parent="Forest/ForestTree60/TrunkBody"]
 position = Vector3(0, 2.5, 0)
 shape = SubResource("trunkshape")
+
+[node name="Water" type="MeshInstance3D" parent="."]
+position = Vector3(-10, -1.4, 72)
+mesh = SubResource("watermesh")
+
+[node name="Parkour" type="Node3D" parent="."]
+
+[node name="ParkStart" type="Node3D" parent="Parkour"]
+position = Vector3(0, 0.35, 50.5)
+[node name="Model" parent="Parkour/ParkStart" instance=ExtResource("res44")]
+scale = Vector3(7, 4, 7)
+[node name="Collider" type="StaticBody3D" parent="Parkour/ParkStart"]
+[node name="Shape" type="CollisionShape3D" parent="Parkour/ParkStart/Collider"]
+shape = SubResource("platformshape")
+
+[node name="ParkRock1" type="Node3D" parent="Parkour"]
+position = Vector3(-1.5, 0.8, 55.5)
+[node name="Model" parent="Parkour/ParkRock1" instance=ExtResource("res45")]
+scale = Vector3(7, 4, 7)
+[node name="Collider" type="StaticBody3D" parent="Parkour/ParkRock1"]
+[node name="Shape" type="CollisionShape3D" parent="Parkour/ParkRock1/Collider"]
+shape = SubResource("platformshape")
+
+[node name="ParkRock2" type="Node3D" parent="Parkour"]
+position = Vector3(1, 1.3, 60.5)
+[node name="Model" parent="Parkour/ParkRock2" instance=ExtResource("res44")]
+scale = Vector3(7, 4, 7)
+[node name="Collider" type="StaticBody3D" parent="Parkour/ParkRock2"]
+[node name="Shape" type="CollisionShape3D" parent="Parkour/ParkRock2/Collider"]
+shape = SubResource("platformshape")
+
+[node name="ParkRock3" type="Node3D" parent="Parkour"]
+position = Vector3(-1, 0.9, 65.5)
+[node name="Model" parent="Parkour/ParkRock3" instance=ExtResource("res46")]
+scale = Vector3(7, 4, 7)
+[node name="Collider" type="StaticBody3D" parent="Parkour/ParkRock3"]
+[node name="Shape" type="CollisionShape3D" parent="Parkour/ParkRock3/Collider"]
+shape = SubResource("platformshape")
+
+[node name="ParkRock4" type="Node3D" parent="Parkour"]
+position = Vector3(0.5, 1.5, 70.5)
+[node name="Model" parent="Parkour/ParkRock4" instance=ExtResource("res45")]
+scale = Vector3(7, 4, 7)
+[node name="Collider" type="StaticBody3D" parent="Parkour/ParkRock4"]
+[node name="Shape" type="CollisionShape3D" parent="Parkour/ParkRock4/Collider"]
+shape = SubResource("platformshape")
+
+[node name="ParkEnd" type="Node3D" parent="Parkour"]
+position = Vector3(-1, 1.1, 75.5)
+[node name="Model" parent="Parkour/ParkEnd" instance=ExtResource("res44")]
+scale = Vector3(7, 4, 7)
+[node name="Collider" type="StaticBody3D" parent="Parkour/ParkEnd"]
+[node name="Shape" type="CollisionShape3D" parent="Parkour/ParkEnd/Collider"]
+shape = SubResource("platformshape")
+
+[node name="ChestParkour" parent="Parkour/ParkEnd" instance=ExtResource("res43")]
+position = Vector3(0.7, 0.4, -0.3)
+rotation.y = -1.6
+reward_crunchies = 5
+banner_text = "5 Crunchies Encontrados"
+
+[node name="ChestHouse" parent="." instance=ExtResource("res43")]
+position = Vector3(-3, 0.02, 50.5)
+rotation.y = 3.1
+reward_crunchies = 10
+banner_text = "10 Crunchies Encontrados"
+
+[node name="ChestWest" parent="." instance=ExtResource("res43")]
+position = Vector3(-75, 0.02, -25)
+rotation.y = 1.2
+reward_crunchies = 50
+locked = true
+locked_prompt = "Trancado — algo poderoso guarda este baú"
+banner_text = "50 Crunchies Encontrados"
+
+[node name="SanctuaryMesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("res47")
+
+[node name="SanctuaryColliders" type="Node3D" parent="."]
+[node name="TerraceCollider" type="StaticBody3D" parent="SanctuaryColliders"]
+position = Vector3(0, 0.25, -98)
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryColliders/TerraceCollider"]
+shape = SubResource("terracecol")
+[node name="RampCollider" type="StaticBody3D" parent="SanctuaryColliders"]
+position = Vector3(0, 0.26, -85.1)
+rotation = Vector3(0.197, 0, 0)
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryColliders/RampCollider"]
+shape = SubResource("rampcol")
+[node name="WallBack" type="StaticBody3D" parent="SanctuaryColliders"]
+position = Vector3(0, 3.05, -109.8)
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryColliders/WallBack"]
+shape = SubResource("wallback")
+[node name="WallSideW" type="StaticBody3D" parent="SanctuaryColliders"]
+position = Vector3(-9.8, 3.05, -98)
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryColliders/WallSideW"]
+shape = SubResource("wallsidew")
+[node name="WallSideE" type="StaticBody3D" parent="SanctuaryColliders"]
+position = Vector3(9.8, 3.05, -98)
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryColliders/WallSideE"]
+shape = SubResource("wallsidese")
+[node name="WallFrontL" type="StaticBody3D" parent="SanctuaryColliders"]
+position = Vector3(-6, 3.05, -86.2)
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryColliders/WallFrontL"]
+shape = SubResource("wallfrontL")
+[node name="WallFrontR" type="StaticBody3D" parent="SanctuaryColliders"]
+position = Vector3(6, 3.05, -86.2)
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryColliders/WallFrontR"]
+shape = SubResource("wallfrontR")
+[node name="WallFrontTop" type="StaticBody3D" parent="SanctuaryColliders"]
+position = Vector3(0, 4.65, -86.2)
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryColliders/WallFrontTop"]
+shape = SubResource("wallfronttop")
+[node name="WallIn1L" type="StaticBody3D" parent="SanctuaryColliders"]
+position = Vector3(-5.55, 3.05, -96)
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryColliders/WallIn1L"]
+shape = SubResource("wallin1L")
+[node name="WallIn1R" type="StaticBody3D" parent="SanctuaryColliders"]
+position = Vector3(5.55, 3.05, -96)
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryColliders/WallIn1R"]
+shape = SubResource("wallin1R")
+[node name="WallIn1Top" type="StaticBody3D" parent="SanctuaryColliders"]
+position = Vector3(0, 4.45, -96)
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryColliders/WallIn1Top"]
+shape = SubResource("wallin1top")
+[node name="WallIn2L" type="StaticBody3D" parent="SanctuaryColliders"]
+position = Vector3(-5.55, 3.05, -104)
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryColliders/WallIn2L"]
+shape = SubResource("wallin2L")
+[node name="WallIn2R" type="StaticBody3D" parent="SanctuaryColliders"]
+position = Vector3(5.55, 3.05, -104)
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryColliders/WallIn2R"]
+shape = SubResource("wallin2R")
+[node name="WallIn2Top" type="StaticBody3D" parent="SanctuaryColliders"]
+position = Vector3(0, 4.45, -104)
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryColliders/WallIn2Top"]
+shape = SubResource("wallin2top")

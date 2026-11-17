@@ -15,6 +15,17 @@ signal opened(reward_name: String)
 @export var reward_name: String = "Recompensa do Baú"
 @export var reward_desc: String = "Item obtido de um baú antigo."
 @export var reward_color: Color = Color(0.8, 0.65, 0.2)
+## Recompensa em Crunchies (G38 — criador, 16/11/2026): se > 0, o baú
+## concede Crunchies DIRETOS (Q7 — fontes sem XP dão moeda direta) em vez
+## de um item de inventário.
+@export var reward_crunchies: int = 0
+## Baú trancado (G38): não abre com E até `unlock()` — usado pelos baús
+## liberados ao derrotar inimigos/minibosses.
+@export var locked: bool = false
+@export var locked_prompt: String = "Trancado"
+## Texto do banner de obtenção (G38); vazio = "%s Encontrada" do padrão.
+@export var banner_text: String = ""
+## Texto do banner de obtenção (G38); vazio = "%s Encontrada" do padrão.
 
 ## Tampa do modelo GLB (treasure_chest.glb): o nó ChestLid tem origem no
 ## eixo da dobradiça (traseira do baú), então a rotação em X abre a tampa
@@ -36,6 +47,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player3D and not _opened:
 		_nearby_player = body
+		prompt.text = locked_prompt if locked else "E"
 		prompt.visible = true
 
 
@@ -45,8 +57,16 @@ func _on_body_exited(body: Node3D) -> void:
 		prompt.visible = false
 
 
+## Destranca o baú (G38: liberado ao derrotar os guardiões).
+func unlock() -> void:
+	locked = false
+	if _nearby_player != null:
+		prompt.text = "E"
+		prompt.visible = true
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if _opened or _nearby_player == null:
+	if _opened or locked or _nearby_player == null:
 		return
 	if event.is_action_pressed("interact"):
 		_open()
@@ -61,8 +81,12 @@ func _open() -> void:
 	tween.tween_property(lid, "rotation:x", -1.9, 0.7) \
 			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	if _nearby_player != null and is_instance_valid(_nearby_player):
-		_nearby_player.inventory.add_item(reward_id, reward_name,
-				reward_desc, 1, reward_color)
+		if reward_crunchies > 0:
+			# G38: recompensa em Crunchies diretos (Q7 — fonte sem XP).
+			_nearby_player.add_crunchies(reward_crunchies)
+		else:
+			_nearby_player.inventory.add_item(reward_id, reward_name,
+					reward_desc, 1, reward_color)
 		_spawn_item_get(_nearby_player)
 	opened.emit(reward_name)
 
@@ -71,7 +95,10 @@ func _open() -> void:
 ## recompensa entra direto no inventário, sem janela de baú.
 func _spawn_item_get(player: Node3D) -> void:
 	var icon := Sprite3D.new()
-	icon.texture = load(UiTheme.TEX_ITEM_SWORD)
+	var icon_texture := UiTheme.TEX_ITEM_SWORD
+	if reward_crunchies > 0:
+		icon_texture = UiTheme.TEX_CRUNCHIES
+	icon.texture = load(icon_texture)
 	icon.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	icon.pixel_size = 0.01
 	icon.no_depth_test = true
