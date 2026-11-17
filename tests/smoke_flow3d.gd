@@ -140,7 +140,7 @@ func _run() -> void:
 	player.add_crunchies(1000.0)
 	player.inventory.add_item("item_test", "Item de Teste", "Descrição.", 2)
 	player.load_save_data({
-		"health": 4.0, "max_health": 12.0, "xp": 750.0, "kibble": 500.0,
+		"health": 4.0, "max_health": 12.0, "xp": 750.0, "crunchies": 500.0,
 		"inventory": {"outro": {"count": 1}}, "pos": [1.0, 0.5, 2.0],
 	})
 	_check(failures, "carga aplicou Crunchies via sinal", player.crunchies_total == 500.0)
@@ -149,11 +149,11 @@ func _run() -> void:
 	_check(failures, "carga aplicou vida restaurada", player.health.current_health == 4.0)
 	var snapshot := player.to_save_data()
 	_check(failures, "snapshot inclui Crunchies e inventário",
-			float(snapshot.get("kibble", 0.0)) == 500.0
+			float(snapshot.get("crunchies", 0.0)) == 500.0
 			and not (snapshot.get("inventory", {}) as Dictionary).is_empty())
 	# Validação na fronteira (AK-034): valores absurdos são contidos.
 	player.load_save_data({"max_health": 1.0e9, "health": -5.0,
-			"pos": [NAN, 0.5, 2.0], "kibble": -100.0})
+			"pos": [NAN, 0.5, 2.0], "crunchies": -100.0})
 	_check(failures, "max_health limitado ao teto (AK-034)",
 			player.health.max_health == CombatDefaults.PLAYER_MAX_HEALTH_MAX)
 	_check(failures, "Crunchies negativo rejeitado", player.crunchies_total == 0.0)

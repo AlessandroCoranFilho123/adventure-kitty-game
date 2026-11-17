@@ -53,6 +53,13 @@ func gain_sword() -> void:
 
 ## Sentado no banco de descanso (G36, criador 16/11/2026): movimento e
 ## ações bloqueados; o RestMenu controla sentar/levantar.
+## Corrida (G37 — criador, 16/11/2026): segurar Shift >= limiar (após o
+## dash do toque) ou analógico esquerdo totalmente inclinado.
+var running: bool = false
+var _run_hold_time: float = 0.0
+
+## Sentado no banco de descanso (G36, criador 16/11/2026): movimento e
+## ações bloqueados; o RestMenu controla sentar/levantar.
 var sitting: bool = false
 var _sit_base_y: float = 0.0
 
@@ -153,6 +160,13 @@ func _physics_process(delta: float) -> void:
 
 	var input_vec := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
+	# Corrida (G37): Shift segurado >= limiar OU analógico cheio.
+	if Input.is_action_pressed("dodge"):
+		_run_hold_time += delta
+	else:
+		_run_hold_time = 0.0
+	running = (Input.is_action_pressed("dodge") and _run_hold_time >= CombatDefaults.RUN_HOLD_THRESHOLD) 			or input_vec.length() >= CombatDefaults.RUN_STICK_THRESHOLD
+
 	# Buffers de entrada (mesmo padrão do protótipo 2D). Sem espada
 	# equipada, o ataque não é bufferizado nem executado.
 	if has_sword and Input.is_action_just_pressed("attack"):
@@ -232,7 +246,8 @@ func _camera_relative_direction(input_vec: Vector2) -> Vector3:
 
 
 func _accelerate(direction: Vector3, delta: float) -> void:
-	var desired := direction * CombatDefaults.PLAYER_SPEED_3D
+	var speed := CombatDefaults.PLAYER_SPEED_3D * (CombatDefaults.RUN_SPEED_MULTIPLIER if running else 1.0)
+	var desired := direction * speed
 	var planar := Vector3(velocity.x, 0.0, velocity.z)
 	planar = planar.move_toward(desired, CombatDefaults.PLAYER_ACCEL_3D * delta)
 	velocity.x = planar.x
@@ -553,7 +568,7 @@ func to_save_data() -> Dictionary:
 		"health": health.current_health,
 		"max_health": health.max_health,
 		"xp": xp_total,
-		"kibble": crunchies_total,  # chave histórica de serialização (nome exibido: Crunchies)
+		"crunchies": floorf(crunchies_total),  # v4: moeda em inteiros (fim da chave legada "kibble" — G38)
 		"has_sword": has_sword,     # v3 (G36): posse da espada persistida
 		"inventory": inventory.to_save_data(),
 	}
@@ -569,7 +584,7 @@ func load_save_data(data: Dictionary) -> void:
 	var current := _finite_or(data.get("health"), max_health)
 	health.apply_state(clampf(current, 1.0, max_health), max_health)
 	xp_total = maxf(_finite_or(data.get("xp"), 0.0), 0.0)
-	crunchies_total = maxf(_finite_or(data.get("kibble"), 0.0), 0.0)
+	crunchies_total = floorf(maxf(_finite_or(data.get("crunchies"), 0.0), 0.0))
 	crunchies_changed.emit(crunchies_total)
 	# v3 (G36): posse da espada persistida; saves antigos sem o campo
 	# tinham a espada equipada (default true).

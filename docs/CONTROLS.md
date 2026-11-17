@@ -24,7 +24,8 @@ Ações do Input Map da Godot (implementadas no `project.godot`): `move_up/down/
 | Atacar | Botão esquerdo | RT | CONFIRMED |
 | Ataque carregado | **Segurar o botão de ataque ~0,7 s** (Q10 — mesmo botão; gesto confirmado) | **Segurar RT** (idem) | CONFIRMED — implementação futura |
 | Bloquear / Parry | Botão direito (segurar; soltar e reapertar para nova janela — D3/Q1) | LT | CONFIRMED |
-| Esquiva/dash | Shift (G19) | B (contextual: esquiva no gameplay / cancelar em menus) | CONFIRMED |
+| Esquiva/dash | Shift (toque — G19) | B (contextual: esquiva no gameplay / cancelar em menus) | CONFIRMED |
+| **Correr** | **Segurar Shift ≥ 0,25 s enquanto anda** (G37 — após o dash do toque) | **Analógico esquerdo totalmente inclinado** (≥ 0,95) | CONFIRMED (G37 — multiplicador de velocidade 1,45 PROVISÓRIO) |
 | Pular | Espaço | A | CONFIRMED (pulo ainda não implementado no protótipo) |
 | Lock-on (ativar/desativar) | Q | R3 | CONFIRMED — **botão do meio do mouse NÃO confirmado (Q11)** |
 | Trocar de alvo | Roda do mouse: **baixo = próximo, cima = anterior**, um alvo por notch, debounce ~150 ms (Q11/D5) | LB anterior / RB próximo | CONFIRMED |
