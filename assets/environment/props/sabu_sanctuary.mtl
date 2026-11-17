@@ -1,0 +1,7 @@
+# Adventure Kitty — santuário do boss (G36/G38)
+newmtl SanctStone
+Kd 0.450 0.440 0.420
+newmtl SanctStoneDark
+Kd 0.380 0.370 0.350
+newmtl SanctGold
+Kd 0.720 0.580 0.260

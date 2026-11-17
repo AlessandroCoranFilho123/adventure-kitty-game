@@ -289,6 +289,140 @@ func _run() -> void:
 				if failures.is_empty():
 					print("OK: banco de descanso (dica, sentar, menu, árvore, minimapa, sair)")
 
+	# 7c. Correr (G37): segurar Shift >= 0,25 s ativa o estado de corrida.
+	if arena_player != null:
+		arena_player.cancel_seat_tween()
+		arena_player.global_position = Vector3(0.0, 0.6, 10.0)
+		var run_started := false
+		var run_stopped := false
+		var run_hold := 0.0
+		Input.action_press("move_up")
+		Input.action_press("dodge")
+		while run_hold < 1.0 and not run_started:
+			await tree.process_frame
+			run_hold += get_process_delta_time()
+			run_started = arena_player.running
+		_check(failures, "corrida não ativou com Shift segurado (G37)", run_started)
+		Input.action_release("dodge")
+		Input.action_release("move_up")
+		var run_release := 0
+		while run_release < 60 and arena_player.running:
+			await tree.process_frame
+			run_release += 1
+		run_stopped = not arena_player.running
+		_check(failures, "corrida não desativou ao soltar Shift (G37)", run_stopped)
+		if failures.is_empty():
+			print("OK: correr (G37) ativa com Shift segurado e para ao soltar")
+
+	# 7d. Santuário (G38): entrada fecha, 3 inimigos, chave, porta 2,
+	# miniboss, chave especial, porta do boss.
+	var sanctuary_node := arena.get_node_or_null("Sanctuary") as Sanctuary
+	_check(failures, "santuário ausente na arena", sanctuary_node != null)
+	if sanctuary_node != null and arena_player != null:
+		# Cura cheia: os inimigos do santuário podem matar o jogador ferido
+		# dos testes anteriores (a morte reseta o santuário — G38).
+		arena_player.health.heal(999.0)
+		arena_player.cancel_seat_tween()
+		arena_player.global_position = Vector3(0.0, 0.8, -87.5)
+		var phase_wait := 0
+		while phase_wait < 60 and sanctuary_node.state != Sanctuary.State.PHASE1:
+			await tree.process_frame
+			phase_wait += 1
+		_check(failures, "santuário não fechou a entrada (fase 1)",
+				sanctuary_node.state == Sanctuary.State.PHASE1)
+		_check(failures, "santuário deveria ter 3 inimigos", _alive_in(sanctuary_node) == 3)
+		var guards_killed := 0
+		var kill_guard := 0
+		while guards_killed < 3 and kill_guard < 30:
+			for enemy_node in _spawned_enemies(sanctuary_node):
+				(enemy_node as Enemy3D).health.take_damage(999.0)
+				guards_killed += 1
+			kill_guard += 1
+			await tree.process_frame
+		var chest_wait := 0
+		var key_chest: Chest = null
+		while chest_wait < 60 and key_chest == null:
+			await tree.process_frame
+			for spawned_node in sanctuary_node._spawned:
+				if spawned_node is Chest:
+					key_chest = spawned_node
+			chest_wait += 1
+		_check(failures, "baú da chave não surgiu (fase 1 limpa)", key_chest != null)
+		if key_chest != null:
+			arena_player.cancel_seat_tween()
+			arena_player.global_position = key_chest.global_position + Vector3(0.0, 0.4, 1.4)
+			var key_wait := 0
+			while key_wait < 12:
+				await tree.process_frame
+				key_wait += 1
+			var key_press := InputEventAction.new()
+			key_press.action = "interact"
+			key_press.pressed = true
+			Input.parse_input_event(key_press)
+			await tree.process_frame
+			await tree.process_frame
+			_check(failures, "chave não entrou no inventário",
+					arena_player.inventory.get_item_count("key_kirigakure") == 1)
+		var door2_wait := 0
+		while door2_wait < 30 and sanctuary_node.state != Sanctuary.State.PHASE2:
+			arena_player.cancel_seat_tween()
+			arena_player.global_position = Vector3(0.0, 0.8, -96.0)
+			var door_press := InputEventAction.new()
+			door_press.action = "interact"
+			door_press.pressed = true
+			Input.parse_input_event(door_press)
+			await tree.process_frame
+			door2_wait += 1
+		_check(failures, "porta 2 não abriu com a chave (fase 2)",
+				sanctuary_node.state == Sanctuary.State.PHASE2)
+		arena_player.health.heal(999.0)
+		_check(failures, "miniboss não surgiu na sala 2",
+				_alive_in(sanctuary_node) == 1)
+		var miniboss_killed := false
+		var miniboss_guard := 0
+		while not miniboss_killed and miniboss_guard < 30:
+			for enemy_node in _spawned_enemies(sanctuary_node):
+				(enemy_node as Enemy3D).health.take_damage(999.0)
+				miniboss_killed = true
+			miniboss_guard += 1
+			await tree.process_frame
+		var chest2_wait := 0
+		var special_chest: Chest = null
+		while chest2_wait < 60 and special_chest == null:
+			await tree.process_frame
+			for spawned_node in sanctuary_node._spawned:
+				if spawned_node is Chest:
+					special_chest = spawned_node
+			chest2_wait += 1
+		_check(failures, "baú da chave especial não surgiu", special_chest != null)
+		if special_chest != null:
+			arena_player.cancel_seat_tween()
+			arena_player.global_position = special_chest.global_position + Vector3(0.0, 0.4, 1.4)
+			var special_wait := 0
+			while special_wait < 12:
+				await tree.process_frame
+				special_wait += 1
+			var special_press := InputEventAction.new()
+			special_press.action = "interact"
+			special_press.pressed = true
+			Input.parse_input_event(special_press)
+			await tree.process_frame
+			await tree.process_frame
+			_check(failures, "chave especial não entrou no inventário",
+					arena_player.inventory.get_item_count("key_kirigakure_special") == 1)
+		var boss_wait := 0
+		while boss_wait < 120 and sanctuary_node.state != Sanctuary.State.DONE:
+			var boss_press := InputEventAction.new()
+			boss_press.action = "interact"
+			boss_press.pressed = true
+			Input.parse_input_event(boss_press)
+			await tree.process_frame
+			boss_wait += 1
+		_check(failures, "porta do boss não abriu com a chave especial (G38)",
+				sanctuary_node.state == Sanctuary.State.DONE)
+		if failures.is_empty():
+			print("OK: santuário completo (2 fases, chaves, porta do boss)")
+
 	# 8. Reiniciar para o menu: fluxo continua funcionando.
 	get_tree().paused = false
 	tree.change_scene_to_file("res://scenes/ui3d/main_menu.tscn")
@@ -425,6 +559,22 @@ func _run() -> void:
 		for failure in failures:
 			printerr("  FALHOU: %s" % failure)
 		get_tree().quit(1)
+
+
+func _alive_in(sanctuary_node: Sanctuary) -> int:
+	var alive := 0
+	for spawned_node in sanctuary_node._spawned:
+		if spawned_node is Enemy3D and is_instance_valid(spawned_node) 				and not (spawned_node as Enemy3D).health.is_dead:
+			alive += 1
+	return alive
+
+
+func _spawned_enemies(sanctuary_node: Sanctuary) -> Array:
+	var found: Array = []
+	for spawned_node in sanctuary_node._spawned:
+		if spawned_node is Enemy3D and is_instance_valid(spawned_node) 				and not (spawned_node as Enemy3D).health.is_dead:
+			found.append(spawned_node)
+	return found
 
 
 func _find_crunchies_label(root: Node) -> Label:

@@ -15,6 +15,19 @@ const CHEST_FOREST_POSITION := Vector3(55.0, 0.02, -35.0)
 ## com a dica pós-tutorial. Assento = centro do banco + altura do assento.
 const BENCH_POSITION := Vector3(57.0, 0.02, -33.0)
 const BENCH_SEAT_OFFSET := Vector3(0.0, 0.35, 0.0)
+## Parkour ao sul (G38): pedras flutuando sobre a água; queda = respawn no
+## início do percurso (provisório — comportamento da água segue OPEN).
+const PARKOUR_START := Vector3(0.0, 1.9, 50.5)
+## Miniboss oeste (G38 — 1 dos 2 minibosses de Kirigakure, Q18): guarda o
+## baú de 50 Crunchies.
+const WEST_MINIBOSS_POSITION := Vector3(-75.0, 0.4, -20.0)
+## Monstros do descanso (G25 — inimigos comuns reaparecem no descanso):
+## 3 monstros surgem no spawn após o PRIMEIRO descanso, guardando um baú
+## com 15 Crunchies que desespawna 3 s após aberto.
+const REST_GUARD_SPAWNS: Array[Vector3] = [
+	Vector3(-3.0, 0.4, 27.0), Vector3(0.0, 0.4, 29.0), Vector3(3.0, 0.4, 26.0),
+]
+const REST_CHEST_POSITION := Vector3(4.0, 0.02, 27.0)
 ## Meio-extensão jogável (chão 220×220, muros em ±110): limite do clamp de
 ## carga para saves fora da área construída não teleportarem (AK-035).
 const PLAYABLE_HALF_EXTENT: float = 108.0
@@ -33,6 +46,10 @@ var _mouse_captured: bool = true
 var _intro_phase: bool = false
 var _rest_hint_active: bool = false
 var _bench_map_unlocked: bool = false
+var _rest_monsters_spawned: bool = false
+var _rest_guards_left: int = 0
+var _chest_rest: Chest
+var sanctuary: Sanctuary
 ## IDs de pontos de descanso desbloqueados (persistidos — world.rest_points,
 ## v3/G36); a rede de fast travel do RestMenu só lista estes.
 var _unlocked_rest_points: Array[String] = []
@@ -56,6 +73,18 @@ func _ready() -> void:
 	rest_menu.closed.connect(func() -> void:
 		if player != null and player.sitting:
 			player.stand())
+	sanctuary = Sanctuary.new()
+	sanctuary.name = "Sanctuary"
+	add_child(sanctuary)
+	sanctuary.setup(player, hud)
+	player.player_died.connect(func() -> void: sanctuary.reset())
+	# Baús estáticos do mundo (G38): banner de Crunchies e o desbloqueio
+	# do baú oeste quando o miniboss cai.
+	for chest_path in ["Environment/ChestParkour", "Environment/ChestHouse",
+			"Environment/ChestWest"]:
+		var world_chest := get_node_or_null(NodePath(chest_path)) as Chest
+		if world_chest != null:
+			world_chest.opened.connect(_on_world_chest_opened.bind(world_chest))
 	_intro_phase = SaveManager.pending_intro_phase
 	SaveManager.pending_intro_phase = false
 	if _intro_phase:
@@ -153,6 +182,8 @@ func _on_sword_chest_opened(reward_name: String) -> void:
 ## de descanso aparece perto do baú.
 func _after_combat_tutorial() -> void:
 	_spawn_combat_enemies()
+	sanctuary.armed = true
+	_spawn_west_miniboss()
 	await get_tree().create_timer(1.5).timeout
 	if not is_inside_tree():
 		return
@@ -201,6 +232,73 @@ func _on_bench_interacted(seated_player: Player3D) -> void:
 
 ## Viagem rápida (G36 — ref. Sekiro): levanta Neko direto no ponto de
 ## destino; o RestMenu só oferece pontos desbloqueados e bloqueia o atual.
+func _spawn_rest_guards() -> void:
+	var scene: PackedScene = load("res://scenes/prototype3d/enemy_3d.tscn")
+	for pos: Vector3 in REST_GUARD_SPAWNS:
+		var enemy: Enemy3D = scene.instantiate()
+		enemy.position = pos
+		add_child(enemy)
+		enemy.set_player(player)
+		enemy.combat_message.connect(hud.show_message)
+		enemy.enemy_died.connect(_on_rest_guard_died.bind(enemy))
+		_rest_guards_left += 1
+	var chest: Chest = (load("res://scenes/prototype3d/chest.tscn") as PackedScene).instantiate()
+	chest.name = "ChestRest"
+	chest.position = REST_CHEST_POSITION
+	chest.reward_crunchies = 15
+	chest.reward_name = "Crunchies"
+	chest.banner_text = "15 Crunchies Encontrados"
+	chest.locked = true
+	chest.locked_prompt = "Trancado — os monstros guardam este baú"
+	add_child(chest)
+	chest.opened.connect(_on_rest_chest_opened.bind(chest))
+	_chest_rest = chest
+	hud.show_message("Monstros surgiram no acampamento!")
+
+
+func _on_rest_guard_died(enemy: Node) -> void:
+	_rest_guards_left = maxi(_rest_guards_left - 1, 0)
+	if _rest_guards_left == 0 and _chest_rest != null and is_instance_valid(_chest_rest):
+		_chest_rest.unlock()
+		hud.show_message("O baú foi destrancado!")
+
+
+func _on_rest_chest_opened(_reward_name: String, chest: Chest) -> void:
+	# G38: aberto, o baú desespawna após 3 segundos; se não abrir, continua.
+	await get_tree().create_timer(3.0).timeout
+	if chest != null and is_instance_valid(chest):
+		chest.queue_free()
+	if _chest_rest == chest:
+		_chest_rest = null
+
+
+## Miniboss oeste (G38 — 1 dos 2 minibosses de Kirigakure, Q18): guarda o
+## baú de 50 Crunchies (trancado até a derrota dele).
+func _spawn_west_miniboss() -> void:
+	var miniboss: Enemy3D = (load("res://scenes/prototype3d/enemy_3d.tscn") as PackedScene).instantiate()
+	miniboss.name = "WestMiniboss"
+	miniboss.position = WEST_MINIBOSS_POSITION
+	add_child(miniboss)
+	miniboss.set_miniboss()
+	miniboss.set_player(player)
+	miniboss.combat_message.connect(hud.show_message)
+	miniboss.enemy_died.connect(_on_west_miniboss_died.bind(miniboss))
+
+
+func _on_world_chest_opened(_reward_name: String, chest: Chest) -> void:
+	if chest.reward_crunchies > 0:
+		hud.show_item_banner("%d Crunchies Encontrados" % chest.reward_crunchies)
+	else:
+		hud.show_item_banner("%s Encontrada" % chest.reward_name)
+
+
+func _on_west_miniboss_died(miniboss: Node) -> void:
+	var west_chest := get_node_or_null("Environment/ChestWest") as Chest
+	if west_chest != null and is_instance_valid(west_chest):
+		west_chest.unlock()
+		hud.show_message("Um baú foi destrancado a oeste!")
+
+
 func _on_travel_requested(point: Dictionary) -> void:
 	if player == null:
 		return
@@ -221,6 +319,11 @@ func _on_rest() -> void:
 		hud.show_message("Descansou. Progresso salvo.")
 	else:
 		hud.show_message("Descansou.")
+	# G38: o PRIMEIRO descanso traz 3 monstros ao spawn — derrotando libera
+	# o baú com 15 Crunchies (que desespawna 3 s após aberto).
+	if not _rest_monsters_spawned:
+		_rest_monsters_spawned = true
+		_spawn_rest_guards()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -261,6 +364,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(_delta: float) -> void:
+	# Parkour ao sul (G38): cair na água devolve o jogador ao início do
+	# percurso (provisório — o comportamento da água/natação segue OPEN).
+	if player != null and player.global_position.y < -0.6 			and player.global_position.z > 45.0 			and player.global_position.z < 96.0:
+		player.global_position = PARKOUR_START
+		player.velocity = Vector3.ZERO
+		hud.show_message("Você caiu na água")
 	var want_captured: bool = _mouse_captured and not pause_menu.visible \
 			and not inventory_ui.visible and not summary_ui.visible
 	var expected := Input.MOUSE_MODE_CAPTURED if want_captured else Input.MOUSE_MODE_VISIBLE
