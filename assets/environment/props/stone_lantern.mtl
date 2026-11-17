@@ -1,0 +1,27 @@
+# Adventure Kitty — export fallback OBJ (lib_ak)
+newmtl StoneDark
+Kd 0.800 0.800 0.800
+newmtl StoneDark
+Kd 0.800 0.800 0.800
+newmtl StoneDark
+Kd 0.800 0.800 0.800
+newmtl StoneBase
+Kd 0.800 0.800 0.800
+newmtl StoneBase
+Kd 0.800 0.800 0.800
+newmtl WindowGlow
+Kd 0.800 0.800 0.800
+newmtl WindowGlow
+Kd 0.800 0.800 0.800
+newmtl WindowGlow
+Kd 0.800 0.800 0.800
+newmtl WindowGlow
+Kd 0.800 0.800 0.800
+newmtl StoneRoof
+Kd 0.800 0.800 0.800
+newmtl StoneRoof
+Kd 0.800 0.800 0.800
+newmtl StoneBase
+Kd 0.800 0.800 0.800
+newmtl StoneDark
+Kd 0.800 0.800 0.800
