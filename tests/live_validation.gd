@@ -270,7 +270,7 @@ func _run() -> void:
 		_check("contador da HUD mostra o Crunchies atual",
 				_crunchies_label_text() == str(int(player.crunchies_total)),
 				"HUD: %s" % _crunchies_label_text())
-		await _shot("kibble")
+		await _shot("crunchies")
 
 	# 9. Lock-on (Q).
 	Input.action_press("lock_on")

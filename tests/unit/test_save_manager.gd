@@ -44,7 +44,7 @@ static func _test_roundtrip_fields(failures: Array[String]) -> void:
 		"meta": {"character": "Neko", "location": "Teste",
 			"progress": "1 inimigo derrotado", "playtime_seconds": 12.0},
 		"player": {"pos": [1.0, 0.5, 2.0], "health": 8.0, "max_health": 12.0,
-			"xp": 1500.0, "kibble": 1000.0, "inventory": {"item_x": {"count": 2}}},
+			"xp": 1500.0, "crunchies": 1000.0, "inventory": {"item_x": {"count": 2}}},
 		"world": {"enemies_defeated": 1},
 	}
 	_check(failures, "save_slot succeeded", m.save_slot(0, payload))
@@ -53,7 +53,7 @@ static func _test_roundtrip_fields(failures: Array[String]) -> void:
 	if not loaded.is_empty():
 		var player_data: Dictionary = loaded.get("player", {})
 		_check(failures, "crunchies persisted under the historical save key (AK-031/D14)",
-				float(player_data.get("kibble", -1.0)) == 1000.0)
+				float(player_data.get("crunchies", -1.0)) == 1000.0)
 		var inventory_data: Dictionary = player_data.get("inventory", {})
 		var item: Dictionary = inventory_data.get("item_x", {})
 		_check(failures, "inventory persisted (AK-031)", int(item.get("count", 0)) == 2)
@@ -117,7 +117,7 @@ static func _test_nan_sanitized(failures: Array[String]) -> void:
 	var payload := {
 		"meta": {"playtime_seconds": NAN},
 		"player": {"pos": [NAN, 0.5, INF], "health": NAN, "max_health": 12.0,
-			"xp": 10.0, "kibble": 5.0},
+			"xp": 10.0, "crunchies": 5.0},
 	}
 	_check(failures, "save with NaN/inf succeeded", m.save_slot(0, payload))
 	var loaded: Dictionary = m.load_slot(0)
