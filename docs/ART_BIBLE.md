@@ -15,10 +15,11 @@ Este documento define a direção de arte de Adventure Kitty. As decisões de di
 
 # 2. Direção visual geral
 
-**Status: CONFIRMED — migração 3D (ADR-012, 05/11/2026) e estilo/pipeline (G31, 07/11/2026); OPEN — especificações detalhadas (O26 parcial)**
+**Status: CONFIRMED — migração 3D (ADR-012, 05/11/2026), estilo/pipeline (G31, 07/11/2026) e **técnica de estilo (G39, 17/11/2026)**; OPEN — parâmetros finos do guia (Fase 2 do pipeline de assets)**
 
 - Jogo **3D** com câmera em terceira pessoa atrás de Neko.
 - ~~O estilo 3D definitivo não foi decidido~~ **CONFIRMED (G31, 07/11/2026): estilizado, geometria simples e legível, escala humana, assets gratuitos adaptados com padronização; sem realismo excessivo.**
+- **CONFIRMED (G39, 17/11/2026): a técnica de estilo oficial é CEL SHADING inspirado em The Legend of Zelda: The Wind Waker** — toon shading em bandas + outline (contorno de tinta), cores saturadas e quentes, silhuetas legíveis; **proporções estilizadas sem chibi** (escala humana — G14). Referência de leitura de combate e exploração a partir da câmera third-person. Implementação via shader toon próprio no renderizador Compatibility (sem migração — Q19). O26 (estilo) ENCERRADO.
 - Referência de experiência de câmera e combate: **Sekiro: Shadows Die Twice** — terceira pessoa com lock-on, preservando identidade própria.
 - ~~Referência conceitual de densidade: Eastward~~ **V3 DEPRECATED (G31)** — Eastward era referência do 2D; identidade visual 3D própria.
 - Referência de estrutura e linguagem de aventura: The Legend of Zelda: A Link to the Past.
@@ -37,7 +38,7 @@ Este documento define a direção de arte de Adventure Kitty. As decisões de di
 
 **Status: OPEN — parâmetros técnicos (3D)**
 
-- Especificações detalhadas de modelos/materiais (estilo e pipeline confirmados em G31 — O26 parcial).
+- Parâmetros finos do guia de estilo (paleta em hex, orçamento de triângulos, outline) — PROPOSTO no `docs/asset_production/STYLE_GUIDE.md` (Fase 2 do pipeline), aguardando aprovação do criador.
 - Proporções e escala dos personagens 3D.
 - Rig e conjunto de animações por personagem.
 - Paletas e materiais definitivos.

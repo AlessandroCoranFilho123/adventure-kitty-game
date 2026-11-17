@@ -16,6 +16,13 @@
 - **Pipeline de assets (Fases 0–1 do PROMPT visual):** criados `docs/asset_production/DIAGNOSTICO_VISUAL.md` (iluminação/materiais pesam mais que modelagem) e `docs/asset_production/ASSET_BACKLOG.md` (inventário A/B/C com canon citado) — aguardando aprovação do criador para a Fase 2 (guia de estilo).
 - Correção técnica: cabeçalho `load_steps` do .tres sincronizado (stale da era de 7 blocos — `b3a06e9`).
 
+### Estilo visual OFICIAL + respostas do backlog (G39/N33 — criador)
+
+- **G39: cel shading inspirado em The Legend of Zelda: The Wind Waker = técnica de estilo OFICIAL** (encerra O26): toon shading em bandas + outline, cores saturadas, **sem chibi** (escala humana G14 preservada); shader toon próprio no Compatibility (sem migração — Q19). ART_BIBLE/SKILL.md atualizados.
+- **N33 — detalhes visuais canon:** Neko (sem roupa; bainha na cintura lado esquerdo — destro; focinho preto; barriga laranja claro), Sabu (cansado/velho, ~1,75 m, capuz, acento ao lado do roxo, símbolos abstratos), arco nas costas ~1,5 m, cajado de madeira com ponta em espiral, cinta com 1 frasco verde, sachê tipo "pacote de Whiskas", portal oval azul escuro, 10 casas em Kirigakure (corrigir colisores errados; texturas CC0 a selecionar pelo agente), torii vermelho (locação OPEN), baú mantém o visual atual.
+- **Regra permanente registrada (SKILL.md workflow):** toda instrução do criador gera atualização documental na MESMA rodada.
+- **Lote de Environment APROVADO** (diagnóstico §2 — casa/menu/Kirigakure) para rodar antes das Fases 2–4; Fase 2 (STYLE_GUIDE + piloto lanterna) autorizada a propor.
+
 ## 2026-11-16
 
 ### Kirigakure completa: 7 baús, parkour, santuário do boss e minibosses (G38)
