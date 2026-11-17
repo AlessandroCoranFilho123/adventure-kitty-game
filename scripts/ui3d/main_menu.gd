@@ -1,14 +1,28 @@
-extends Node3D
+extends Control
 
-## Tela inicial do Adventure Kitty: fundo 3D com o universo do jogo
-## (torii, lanternas e Neko ao entardecer) sobreposto pela interface do
-## menu. Botões todos funcionais; navegação por mouse e teclado.
+## Tela inicial do Adventure Kitty (G40 — criador, 17/11/2026): a imagem
+## OFICIAL do jogo (main_screen.png) cobre a tela com vinheta/blur nas
+## bordas "respirando" (shader), e a interface é minimalista — botões
+## SOMENTE TEXTO na lateral direita, hover com glow suave partindo do
+## meio + som de hover (ui_hover.mp3). Tema do menu entra com fade-in.
 
 const SAVE_SLOTS_SCENE := "res://scenes/ui3d/save_slots.tscn"
 const SETTINGS_SCENE := "res://scenes/ui3d/settings_menu.tscn"
 const CUTSCENE_SCENE := "res://scenes/cinematics3d/opening_cutscene_3d.tscn"
 const ARENA_SCENE := "res://scenes/prototype3d/arena_3d.tscn"
 const MENU_THEME := "res://assets/audio/music/main_menu_theme.mp3"
+const BACKGROUND_IMAGE := "res://assets/ui/main_screen.png"
+const BACKGROUND_SHADER := "res://assets/shaders/menu_background.gdshader"
+const HOVER_SFX := "res://assets/audio/sfx/ui/ui_hover.mp3"
+
+## Volume alvo do tema do menu (G40: "mais baixa") — PROVISÓRIO, ajuste fino.
+const THEME_TARGET_DB: float = -8.0
+## G40: fade-in de 1,5–2 s começando zerado.
+const THEME_FADE_SECONDS: float = 1.8
+
+const TEXT_COLOR := Color(0.96, 0.94, 0.90)
+const TEXT_HOVER_COLOR := Color(1.0, 0.84, 0.30)
+const GLOW_COLOR := Color(1.0, 0.80, 0.35)
 
 var _ui: CanvasLayer
 ## AK-100: guarda contra abertura dupla da tela de slots.
@@ -19,19 +33,34 @@ var _ui_root: Control
 var _settings_open: bool = false
 var _continue_button: Button
 var _settings_button: Button
+var _hover_sfx: AudioStreamPlayer
+## Guarda para o som de hover não disparar no grab_focus inicial.
+var _sounds_armed: bool = false
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = false
-	_build_backdrop()
 	_build_ui()
 	_setup_menu_theme()
 
 
-## Tema do menu (asset do criador, 15/11/2026): toca em loop enquanto o
-## menu está aberto. A troca de cena para o mundo (novo jogo/continuar)
-## libera este nó e encerra o áudio — sem stop manual; ao sair do jogo idem.
+## Imagem oficial cobrindo a tela com o shader de vinheta/blur respirando.
+func _build_background() -> void:
+	var background := TextureRect.new()
+	background.name = "BackgroundImage"
+	background.texture = load(BACKGROUND_IMAGE)
+	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	background.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var shader_mat := ShaderMaterial.new()
+	shader_mat.shader = load(BACKGROUND_SHADER)
+	background.material = shader_mat
+	_ui.add_child(background)
+
+
+## Tema do menu (asset do criador): começa ZERADO e sobe até o volume alvo
+## em ~1,8 s (G40); toca em loop até a troca de cena encerrar o nó.
 func _setup_menu_theme() -> void:
 	var stream: AudioStreamMP3 = load(MENU_THEME)
 	if stream == null:
@@ -41,146 +70,27 @@ func _setup_menu_theme() -> void:
 	var player := AudioStreamPlayer.new()
 	player.name = "MenuTheme"
 	player.stream = stream
+	player.volume_db = -60.0
 	add_child(player)
 	player.play()
-
-
-func _build_backdrop() -> void:
-	var env := Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.09, 0.11, 0.19)
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.50, 0.44, 0.44)
-	var world_env := WorldEnvironment.new()
-	world_env.environment = env
-	add_child(world_env)
-	var sun := DirectionalLight3D.new()
-	sun.rotation = Vector3(-0.62, 0.65, 0)
-	sun.light_color = Color(1.0, 0.68, 0.45)
-	sun.light_energy = 1.35
-	add_child(sun)
-	# Palco: composição em terços — torii e lanternas ao fundo à esquerda,
-	# Neko em 3/4 à direita, caminho ligando os planos.
-	var ground := MeshInstance3D.new()
-	var ground_mesh := BoxMesh.new()
-	ground_mesh.size = Vector3(26, 1, 26)
-	ground.mesh = ground_mesh
-	ground.material_override = _mat(Color(0.16, 0.13, 0.11))
-	ground.position = Vector3(0, -0.5, 0)
-	add_child(ground)
-	var path_mesh_inst := MeshInstance3D.new()
-	var path_mesh := BoxMesh.new()
-	path_mesh.size = Vector3(1.8, 0.05, 14)
-	path_mesh_inst.mesh = path_mesh
-	path_mesh_inst.material_override = _mat(Color(0.43, 0.33, 0.23))
-	path_mesh_inst.position = Vector3(1.2, 0.02, -2)
-	add_child(path_mesh_inst)
-	var torii := Node3D.new()
-	torii.position = Vector3(-1.8, 0, -5.5)
-	add_child(torii)
-	for side in [-1.0, 1.0]:
-		var pillar := MeshInstance3D.new()
-		var pillar_mesh := CylinderMesh.new()
-		pillar_mesh.top_radius = 0.14
-		pillar_mesh.bottom_radius = 0.18
-		pillar_mesh.height = 3.0
-		pillar.mesh = pillar_mesh
-		pillar.position = Vector3(side * 1.2, 1.5, 0)
-		pillar.material_override = _mat(Color(0.5, 0.11, 0.09))
-		torii.add_child(pillar)
-	var kasagi := MeshInstance3D.new()
-	var kasagi_mesh := BoxMesh.new()
-	kasagi_mesh.size = Vector3(3.3, 0.26, 0.34)
-	kasagi.mesh = kasagi_mesh
-	kasagi.position = Vector3(0, 3.1, 0)
-	kasagi.material_override = _mat(Color(0.5, 0.11, 0.09))
-	torii.add_child(kasagi)
-	var nuki := MeshInstance3D.new()
-	var nuki_mesh := BoxMesh.new()
-	nuki_mesh.size = Vector3(2.6, 0.18, 0.26)
-	nuki.mesh = nuki_mesh
-	nuki.position = Vector3(0, 2.4, 0)
-	nuki.material_override = _mat(Color(0.5, 0.11, 0.09))
-	torii.add_child(nuki)
-	# Lanternas em postes (não flutuantes), ladeando o caminho.
-	for x in [-0.6, 5.6]:
-		var post := Node3D.new()
-		post.position = Vector3(x, 0, -1.4)
-		add_child(post)
-		var pole := MeshInstance3D.new()
-		var pole_mesh := CylinderMesh.new()
-		pole_mesh.top_radius = 0.05
-		pole_mesh.bottom_radius = 0.07
-		pole_mesh.height = 1.5
-		pole.mesh = pole_mesh
-		pole.position = Vector3(0, 0.75, 0)
-		pole.material_override = _mat(Color(0.2, 0.16, 0.14))
-		post.add_child(pole)
-		var lamp := MeshInstance3D.new()
-		var lamp_mesh := BoxMesh.new()
-		lamp_mesh.size = Vector3(0.22, 0.26, 0.22)
-		lamp.mesh = lamp_mesh
-		lamp.position = Vector3(0, 1.6, 0)
-		lamp.material_override = _mat(Color(1.0, 0.78, 0.4), true)
-		post.add_child(lamp)
-		var glow := OmniLight3D.new()
-		glow.light_color = Color(1.0, 0.7, 0.35)
-		glow.light_energy = 0.9
-		glow.omni_range = 3.2
-		glow.position = lamp.position + Vector3(0, 0.05, 0.2)
-		post.add_child(glow)
-	# Neko em 3/4, parado no caminho olhando o torii.
-	var neko := Node3D.new()
-	neko.position = Vector3(2.55, 0, 1.05)
-	neko.rotation.y = -2.2
-	add_child(neko)
-	var body := MeshInstance3D.new()
-	var body_mesh := CapsuleMesh.new()
-	body_mesh.radius = 0.24
-	body_mesh.height = 0.82
-	body.mesh = body_mesh
-	body.position = Vector3(0, 0.58, 0)
-	body.material_override = _mat(Color(0.85, 0.52, 0.16))
-	neko.add_child(body)
-	for side in [-1.0, 1.0]:
-		var ear := MeshInstance3D.new()
-		var ear_mesh := CylinderMesh.new()
-		ear_mesh.top_radius = 0.0
-		ear_mesh.bottom_radius = 0.06
-		ear_mesh.height = 0.16
-		ear.mesh = ear_mesh
-		ear.position = Vector3(side * 0.1, 1.1, 0.02)
-		ear.rotation.z = -side * 0.28
-		ear.material_override = _mat(Color(0.85, 0.52, 0.16))
-		neko.add_child(ear)
-	var bob := neko.create_tween().set_loops()
-	bob.tween_property(body, "position:y", 0.61, 1.6).set_trans(Tween.TRANS_SINE)
-	bob.tween_property(body, "position:y", 0.58, 1.6).set_trans(Tween.TRANS_SINE)
-	var camera := Camera3D.new()
-	camera.position = Vector3(-0.6, 1.5, 4.1)
-	camera.fov = 50.0
-	add_child(camera)
-	camera.look_at(Vector3(1.7, 0.85, -3.0))
-
-
-func _mat(color: Color, unshaded: bool = false) -> StandardMaterial3D:
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = color
-	if unshaded:
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	return mat
+	var fade := player.create_tween()
+	fade.tween_property(player, "volume_db", THEME_TARGET_DB, THEME_FADE_SECONDS)
 
 
 func _build_ui() -> void:
 	_ui = CanvasLayer.new()
 	add_child(_ui)
+	# Imagem oficial COBERTA pela UI: dentro do CanvasLayer os anchors
+	# resolvem no viewport (o root Control da cena tem tamanho zero).
+	_build_background()
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.theme = UiTheme.get_theme()
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_ui.add_child(root)
 	_ui_root = root
 
-	# Título no topo-esquerda, alinhado à composição dos botões.
+	# Título no topo-esquerda; a imagem respira ao centro.
 	var title := UiTheme.make_title("ADVENTURE KITTY", 40)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	title.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -201,17 +111,25 @@ func _build_ui() -> void:
 	subtitle.offset_bottom = 118
 	root.add_child(subtitle)
 
-	# Coluna de botões à esquerda, abaixo do título — o cenário respira à direita.
+	# G40: opções SOMENTE TEXTO na lateral direita, verticalmente centradas.
 	var buttons := VBoxContainer.new()
-	buttons.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	buttons.anchor_top = 1.0
-	buttons.anchor_bottom = 1.0
-	buttons.offset_left = 56
-	buttons.offset_right = 300
-	buttons.offset_top = -262  # AK-102: 5 botoes (230 px) nao cabem em 208
-	buttons.offset_bottom = -28
-	buttons.add_theme_constant_override("separation", 10)
+	buttons.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	buttons.anchor_left = 1.0
+	buttons.anchor_right = 1.0
+	buttons.anchor_top = 0.5
+	buttons.anchor_bottom = 0.5
+	buttons.offset_left = -392
+	buttons.offset_right = -88
+	buttons.offset_top = -158
+	buttons.offset_bottom = 158
+	buttons.add_theme_constant_override("separation", 14)
 	root.add_child(buttons)
+
+	_hover_sfx = AudioStreamPlayer.new()
+	_hover_sfx.name = "HoverSfx"
+	_hover_sfx.stream = load(HOVER_SFX)
+	_hover_sfx.volume_db = -6.0
+	add_child(_hover_sfx)
 
 	_add_button(buttons, "Novo Jogo", _on_new_game)
 	_continue_button = _add_button(buttons, "Continuar", _on_continue)
@@ -234,14 +152,97 @@ func _build_ui() -> void:
 	root.add_child(version)
 
 	buttons.get_child(0).grab_focus()
+	# Arma o som de hover após o assentamento inicial (o grab_focus acima
+	# não deve disparar áudio ao abrir o menu).
+	get_tree().create_timer(0.4).timeout.connect(func() -> void:
+		_sounds_armed = true)
 
 
+## Botão minimalista (G40): sem background, texto alinhado à direita,
+## glow radial partindo do meio no hover/foco + som de hover.
 func _add_button(parent: Container, text: String, handler: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
+	button.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	button.focus_mode = Control.FOCUS_ALL
+	button.add_theme_font_size_override("font_size", 26)
+	var empty := StyleBoxEmpty.new()
+	for state: String in ["normal", "hover", "pressed", "hover_pressed",
+			"focus", "disabled"]:
+		button.add_theme_stylebox_override(state, empty)
+	button.add_theme_color_override("font_color", TEXT_COLOR)
+	button.add_theme_color_override("font_hover_color", TEXT_HOVER_COLOR)
+	button.add_theme_color_override("font_pressed_color", TEXT_HOVER_COLOR)
+	button.add_theme_color_override("font_focus_color", TEXT_HOVER_COLOR)
+	button.add_theme_color_override("font_hover_pressed_color", TEXT_HOVER_COLOR)
+	button.add_theme_color_override("font_disabled_color",
+			Color(TEXT_COLOR.r, TEXT_COLOR.g, TEXT_COLOR.b, 0.4))
 	button.pressed.connect(handler)
+
+	# Glow radial atrás do texto (mostra no hover/foco com fade curto).
+	var glow := TextureRect.new()
+	glow.name = "Glow"
+	glow.texture = _make_glow_texture()
+	glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	glow.stretch_mode = TextureRect.STRETCH_SCALE
+	glow.set_anchors_preset(Control.PRESET_FULL_RECT)
+	glow.offset_left = -70
+	glow.offset_right = 24
+	glow.offset_top = -14
+	glow.offset_bottom = 14
+	glow.modulate = Color(GLOW_COLOR.r, GLOW_COLOR.g, GLOW_COLOR.b, 0.0)
+	glow.show_behind_parent = true
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	button.add_child(glow)
+
+	button.mouse_entered.connect(_on_option_hovered.bind(button))
+	button.focus_entered.connect(_on_option_hovered.bind(button))
 	parent.add_child(button)
 	return button
+
+
+func _make_glow_texture() -> GradientTexture2D:
+	var gradient := Gradient.new()
+	gradient.colors = PackedColorArray([
+		Color(1, 1, 1, 0.55), Color(1, 1, 1, 0.12), Color(1, 1, 1, 0.0),
+	])
+	gradient.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	var tex := GradientTexture2D.new()
+	tex.gradient = gradient
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(0.5, 0.0)
+	tex.width = 256
+	tex.height = 96
+	return tex
+
+
+## Feedback mínimo da opção sob o cursor/foco: glow partindo do meio
+## (fade curto) + som de hover — sem mover o texto nem trocar layout.
+func _on_option_hovered(button: Button) -> void:
+	if _slots_open or _settings_open:
+		return
+	if _sounds_armed:
+		_hover_sfx.play()
+	var glow := button.get_node_or_null("Glow") as TextureRect
+	if glow == null:
+		return
+	var tween := glow.create_tween()
+	tween.tween_property(glow, "modulate:a", 0.5, 0.14)
+	button.mouse_exited.connect(_on_option_unhovered.bind(button), CONNECT_ONE_SHOT)
+	button.focus_exited.connect(_on_option_unhovered.bind(button), CONNECT_ONE_SHOT)
+
+
+func _on_option_unhovered(button: Button) -> void:
+	# Só apaga se o botão perdeu hover E foco de verdade (mouse out pode
+	# acontecer com foco ainda ativo — a opção fica acesa nesse caso).
+	if button.has_focus() or button.is_hovered():
+		return
+	var glow := button.get_node_or_null("Glow") as TextureRect
+	if glow == null:
+		return
+	var tween := glow.create_tween()
+	tween.tween_property(glow, "modulate:a", 0.0, 0.22)
 
 
 func _on_new_game() -> void:

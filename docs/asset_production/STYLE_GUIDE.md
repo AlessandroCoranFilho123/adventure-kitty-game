@@ -2,7 +2,7 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** guia de estilo visual 3D — linguagem, paleta, materiais, orçamentos, convenções
-> **Versão:** 1.0 PROPOSED — 17/11/2026 — **aguarda aprovação do criador**
+> **Versão:** 1.1 CONFIRMED — 17/11/2026 — **APROVADO pelo criador** (respostas às perguntas §10: paleta ✓, outline 0,008–0,012 m ✓ "por enquanto perfeito", orçamentos ✓ "considere suficiente/adequado — o jogo não deve ser pesado; otimização futura com pensamento desde o começo", Blockbench adotado ✓, caminho `assets/environment/props/` confirmado ✓)
 > **Base canon:** G39 (cel shading Wind Waker — oficial), G31, G14 (Neko ≈1,80 m), M5 (Japão), ART_BIBLE §2/§6, CHARACTERS (N33)
 > **Piloto:** lanterna de pedra (`tools/blender/assets/stone_lantern.py`) — prova do guia
 > **Companheiros:** DIAGNOSTICO_VISUAL.md, ASSET_BACKLOG.md, BLENDER_PIPELINE.md
@@ -104,5 +104,5 @@ Câmera third-person mantém os assets a ~2–15 m — densidade média, silhuet
 1. Paleta §3 — os hexes propostos agradam como base? (ajuste fino é esperado)
 2. Outline: largura padrão 0,008–0,012 m para props — aprova? Personagens usam outline mais fino?
 3. Orçamentos §5 — teto de personagem 8k tris suficiente/adequado?
-4. Texturas pixel via Blockbench: adotar como exceção registrada (fora do protótipo)?
-5. Caminho `assets/models/` do PROMPT × estrutura existente `assets/environment/props/` — mantive a estrutura existente (consistência com ASSET_REGISTRY); confirma?
+4. ~~Texturas pixel via Blockbench: adotar como exceção registrada?~~ **RESOLVIDO (17/11):** Blockbench INSTALADO pelo criador e liberado ("pode usar quando quiser") — fluxo em `docs/BLOCKBENCH_PIPELINE.md`.
+5. ~~Caminho `assets/models/` do PROMPT × estrutura existente?~~ **RESOLVIDO (17/11):** estrutura existente `assets/environment/props/` CONFIRMADA ("foi erro do prompt mesmo").
