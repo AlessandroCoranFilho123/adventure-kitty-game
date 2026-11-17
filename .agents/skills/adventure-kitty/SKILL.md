@@ -17,7 +17,7 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 ## 2. Convenções Godot do projeto
 
 - Godot 4.7.2 Stable, GDScript tipado. Não usar beta. Não migrar versão sem avaliação.
-- Renderizador Compatibility (ADR-003, PROPOSED — reavaliar para 3D com ADR-012/O26). UI em `CanvasLayer` com stretch `canvas_items`; a cena 3D renderiza em resolução de janela.
+- Renderizador **Compatibility (CONFIRMED — ADR-003/Q19)**; não migrar sem decisão do criador. UI em `CanvasLayer` com stretch `canvas_items`; a cena 3D renderiza em resolução de janela. **Estilo visual 3D OFICIAL: cel shading inspirado em The Legend of Zelda: The Wind Waker (G39)** — toon shading em bandas + outline.
 - Autoloads com moderação (ADR-009): só SaveManager hoje. Comunicação local por sinais; referências diretas apenas locais e previsíveis.
 - Nomes de actions do Input Map (G29 + D5/D6 — teclado, mouse e gamepad confirmados): `move_up/down/left/right` (WASD/setas/analógico), `attack` (LMB/RT), `block` (RMB/LT — bloqueio/parry), `dodge` (Shift/B), `lock_on` (Q/botão do meio/R3), `switch_target` (roda — direção O34), `target_next`/`target_prev` (RB/LB), `interact` (E/X), `open_inventory` (R/Y), `open_summary` (Tab/View), `open_map` (M/dpad↑ — minimapa alternável), `pause` (Esc/Start), `jump` (Espaço/A — pulo ainda não implementado). O `ui_cancel` (Esc/B) fica para cancelar menus.
 - IDs estáveis para dados: `item_dry_leaf`, `weapon_iron_sword`, `enemy_...`, `kingdom_01_map`.
@@ -71,7 +71,7 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 - **LibreSprite**: produção/edição de sprites 2D. Regras de integração em `docs/SPRITE_INTEGRATION_SPEC.md`: escala uniforme (0,5/0,25), filtro NEAREST, molduras e ícones como elementos independentes, número/texto sempre renderizado pela Godot (nunca na imagem).
 - **Bfxr** (bfxr.net): SFX simples por síntese (pulo, coleta, feedbacks curtos). Exportar WAV, inspecionar (duração/mono), nomear em snake_case e colocar em `assets/audio/sfx/<categoria>/`.
 - **Pixabay** e **FreeGameAssets**: bibliotecas de consulta/obtenção de áudio. **Registrar origem e condições de cada arquivo efetivamente usado** (D15: licença comercial não é requisito, mas proveniência é obrigatória).
-- **Modelagem 3D**: decisão PENDENTE (PR19 no DECISIONS/ROADMAP — candidatos: Blender, Blockbench, CSG/GridMap, Pixelorama). Não assumir ferramenta escolhida.
+- **Modelagem 3D**: **Blender CONFIRMED (PR19/Q23)** — scripts Python versionados em `tools/blender/` executados COM janela (o criador acompanha); pipeline documentado em `docs/BLENDER_PIPELINE.md`. Blockbench (GPL-3.0) recomendado como complemento de texturização pixel (adoção a registrar).
 - **Yarn Spinner**: avaliação PENDENTE (não adotar, não instalar, não criar sistema paralelo até a decisão registrada). Sistema atual: `DialogueSequence`/`DialogueLine` (`.tres` em `data/dialogue/`) + `DialogueBox`. Requisitos visuais do diálogo (referência OoT Remake): nome do falante em bloco próprio no canto superior esquerdo, painel principal semitransparente com texto branco centralizado, Nunito Sans — não finalizar a composição sem o criador aprovar contra a referência.
 
 ### 6.2. Áudio
@@ -98,6 +98,9 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 ## 9. Workflow
 
 1. Antes de implementar: ler AGENTS.md → PROJECT_RULES.md → docs relevantes → código existente relacionado.
+   **REGRA PERMANENTE (criador, 17/11/2026): toda instrução/direção do criador gera atualização
+   documental NA MESMA rodada (DECISIONS/CHARACTERS/ITEMS/ART_BIBLE/etc. conforme o assunto) —
+   nunca deixar docs desatualizados "para um lote futuro".**
 2. Implementar de forma incremental e focada; validar com as três camadas de TEST_PLAN.md.
 3. Atualizar documentação afetada + registro de decisões; CHANGELOG.md para mudanças relevantes.
 4. Commits coerentes (feat/fix/refactor/perf/test/docs/art/audio/build); nunca push sem autorização.
