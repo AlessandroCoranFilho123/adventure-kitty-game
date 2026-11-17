@@ -13,7 +13,7 @@ text = "Há muito, muito tempo atrás... quando as terras de Zephyros ainda eram
 script = ExtResource("2")
 speaker = ""
 portrait = &""
-text = "Dez anciões que ocupavam a posição de sábios no mundo de Zephyros fizeram uma promessa: a de tornar o mundo um lugar pacífico, e usaram os poderes que foram dados a eles pelo destino para garantir que essa promessa fosse cumprida."
+text = "No mundo de Zephyros, dez anciões ocupavam as posições de sábios. Fizeram uma promessa — tornar o mundo um lugar pacífico — e usaram os poderes recebidos do destino para cumpri-la."
 
 [sub_resource type="Resource" id="3"]
 script = ExtResource("2")
@@ -25,13 +25,13 @@ text = "O destino escolhe quem ocupará a posição de sábio, lendo em cada um 
 script = ExtResource("2")
 speaker = ""
 portrait = &""
-text = "Quando reunidos, os dez sachês podem realizar um desejo. Por isso a paz de Zephyros nunca foi completa. Vieram as guerras em busca da obtenção desse poder e, quando elas estouravam, os sábios precisavam se erguer e lutar contra o mal, pagando com a própria saúde."
+text = "Quando reunidos, os dez sachês podem realizar um desejo. Por isso a paz de Zephyros nunca foi completa. Vieram as guerras em busca desse poder e, quando elas estouravam, os sábios precisavam se erguer e lutar contra o mal, pagando com a própria saúde."
 
 [sub_resource type="Resource" id="5"]
 script = ExtResource("2")
 speaker = ""
 portrait = &""
-text = "O mundo foi dominado pelo terror, e todos os sábios foram derrotados. E em meio ao caos, surgiu um nome que nenhuma lenda ousava contar. Ryco. Um ser malígno que deseja a extinção total da humanidade!"
+text = "O mundo foi dominado pelo terror, e, um após o outro, nove dos dez sábios foram derrotados. E em meio ao caos, surgiu um nome que nenhuma lenda ousava contar. Ryco. Um ser maligno que deseja a extinção total da humanidade!"
 
 [resource]
 script = ExtResource("1")
