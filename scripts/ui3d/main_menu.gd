@@ -48,16 +48,16 @@ func _setup_menu_theme() -> void:
 func _build_backdrop() -> void:
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.07, 0.055, 0.1)
+	env.background_color = Color(0.09, 0.11, 0.19)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.42, 0.34, 0.36)
+	env.ambient_light_color = Color(0.50, 0.44, 0.44)
 	var world_env := WorldEnvironment.new()
 	world_env.environment = env
 	add_child(world_env)
 	var sun := DirectionalLight3D.new()
 	sun.rotation = Vector3(-0.62, 0.65, 0)
-	sun.light_color = Color(1.0, 0.6, 0.38)
-	sun.light_energy = 1.0
+	sun.light_color = Color(1.0, 0.68, 0.45)
+	sun.light_energy = 1.35
 	add_child(sun)
 	# Palco: composição em terços — torii e lanternas ao fundo à esquerda,
 	# Neko em 3/4 à direita, caminho ligando os planos.
@@ -65,14 +65,14 @@ func _build_backdrop() -> void:
 	var ground_mesh := BoxMesh.new()
 	ground_mesh.size = Vector3(26, 1, 26)
 	ground.mesh = ground_mesh
-	ground.material_override = _mat(Color(0.14, 0.11, 0.1))
+	ground.material_override = _mat(Color(0.16, 0.13, 0.11))
 	ground.position = Vector3(0, -0.5, 0)
 	add_child(ground)
 	var path_mesh_inst := MeshInstance3D.new()
 	var path_mesh := BoxMesh.new()
 	path_mesh.size = Vector3(1.8, 0.05, 14)
 	path_mesh_inst.mesh = path_mesh
-	path_mesh_inst.material_override = _mat(Color(0.36, 0.27, 0.19))
+	path_mesh_inst.material_override = _mat(Color(0.43, 0.33, 0.23))
 	path_mesh_inst.position = Vector3(1.2, 0.02, -2)
 	add_child(path_mesh_inst)
 	var torii := Node3D.new()
@@ -103,7 +103,7 @@ func _build_backdrop() -> void:
 	nuki.material_override = _mat(Color(0.5, 0.11, 0.09))
 	torii.add_child(nuki)
 	# Lanternas em postes (não flutuantes), ladeando o caminho.
-	for x in [-0.6, 3.0]:
+	for x in [-0.6, 5.6]:
 		var post := Node3D.new()
 		post.position = Vector3(x, 0, -1.4)
 		add_child(post)
@@ -131,8 +131,8 @@ func _build_backdrop() -> void:
 		post.add_child(glow)
 	# Neko em 3/4, parado no caminho olhando o torii.
 	var neko := Node3D.new()
-	neko.position = Vector3(1.3, 0, 0.9)
-	neko.rotation.y = -2.5
+	neko.position = Vector3(2.55, 0, 1.05)
+	neko.rotation.y = -2.2
 	add_child(neko)
 	var body := MeshInstance3D.new()
 	var body_mesh := CapsuleMesh.new()
@@ -160,7 +160,7 @@ func _build_backdrop() -> void:
 	camera.position = Vector3(-0.6, 1.5, 4.1)
 	camera.fov = 50.0
 	add_child(camera)
-	camera.look_at(Vector3(1.1, 0.85, -3.0))
+	camera.look_at(Vector3(1.7, 0.85, -3.0))
 
 
 func _mat(color: Color, unshaded: bool = false) -> StandardMaterial3D:
