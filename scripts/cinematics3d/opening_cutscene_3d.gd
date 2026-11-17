@@ -177,6 +177,10 @@ func _hold(seconds: float) -> void:
 
 
 func _show_narration(idx: int) -> void:
+	# G38/robustez: a narração pode ter menos blocos que os atos do
+	# timeline (o criador edita o .tres ao vivo) — ato sem bloco = silêncio.
+	if idx >= _narration.lines.size():
+		return
 	var line := _narration.lines[idx]
 	var words: int = line.text.split(" ", false).size()
 	var dur := clampf(words * 0.45, 3.0, 16.0)
