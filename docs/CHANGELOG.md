@@ -16,6 +16,14 @@
 - **Pipeline de assets (Fases 0–1 do PROMPT visual):** criados `docs/asset_production/DIAGNOSTICO_VISUAL.md` (iluminação/materiais pesam mais que modelagem) e `docs/asset_production/ASSET_BACKLOG.md` (inventário A/B/C com canon citado) — aguardando aprovação do criador para a Fase 2 (guia de estilo).
 - Correção técnica: cabeçalho `load_steps` do .tres sincronizado (stale da era de 7 blocos — `b3a06e9`).
 
+### Menu oficial minimalista (G40) + Blockbench adotado + STYLE_GUIDE aprovado (criador, 17/11/2026)
+
+- **Fundo do menu = imagem oficial do criador** (`assets/ui/main_screen.png`) com **vinheta + blur nas bordas respirando** (sobe e desce no tempo — `assets/shaders/menu_background.gdshader`, 8-tap radial). O backdrop 3D procedural do menu foi REMOVIDO.
+- **Interface minimalista (G40):** botões **somente texto na lateral direita** (sem background de madeira), hover com **glow radial partindo do meio** (fade 0,14 s) + **som de hover** (`ui_hover.mp3` — Options.mp3 do criador), foco inicial aceso (mesmo feedback). Áudio do tema: **alvo −8 dB + fade-in 1,8 s começando zerado**.
+- **Blockbench CONFIRMADO** (instalado pelo criador em `C:\Users\Alessandro\AppData\Local\Programs\Blockbench`; GPL-3.0 verificada) — fluxo documentado em **`docs/BLOCKBENCH_PIPELINE.md`** (Blender forma → Blockbench pinta → Godot ilumina); ART_BIBLE §7/SKILL.md atualizados.
+- **STYLE_GUIDE v1.1 CONFIRMED** (todas as 5 perguntas §10 respondidas: paleta ✓ outline ✓ orçamentos ✓ Blockbench ✓ caminho ✓) — **Fases 3–4 liberadas**.
+- Validação: import ✓, menu headless 0 SCRIPT ERROR ✓, smoke_newgame_flow ACEITAÇÃO OK ✓, smoke_flow3d SMOKE OK ✓, live com captura do menu novo ✓.
+
 ### Pipeline de assets Fase 2: STYLE_GUIDE + piloto lanterna de pedra (PROPOSED — aguarda aprovação)
 
 - **`docs/asset_production/STYLE_GUIDE.md`** (Fase 2 do PROMPT visual): linguagem cel shading Wind Waker (G39), paleta hex por categoria, regra de materiais (1–3 por asset, flat), orçamentos de triângulos (prop pequeno ≤600 etc.), convenções (nomes, frente −Z, pivô na base), regras de silhueta/legibilidade de combate — **PROPOSED, aguardando aprovação escrita do criador**.

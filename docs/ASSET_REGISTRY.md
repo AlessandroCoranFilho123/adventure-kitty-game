@@ -92,6 +92,8 @@ declaram origem. Não redistribuir (site/galeria) até esclarecer (Q22/D15).
 | `assets/environment/props/treasure_chest.glb` | modelo 3D | criador (a confirmar — PD-30; material do pack declara "Pixel Chest — baked Blendkit experiment (Royalty Free)") | a confirmar | visual do baú interativo (`chest.tscn` — tampa animada via nó `ChestLid` do GLB) | 15/11/2026 |
 | `assets/environment/props/fallen_woodland_oak_log.glb` | modelo 3D | criador (a confirmar — PD-30; material "FGA119_DECAYED_OAK_NEAREST") | a confirmar | decoração de Kirigakure — 2 instâncias em `kirigakure_environment.tscn` (sem colisão por enquanto) | 15/11/2026 |
 | `assets/environment/props/hollow_veteran_oak_stump.glb` | modelo 3D | criador (a confirmar — PD-30; material "FGA117_AGED_OAK_NEAREST") | a confirmar | decoração de Kirigakure — 2 instâncias em `kirigakure_environment.tscn` (sem colisão por enquanto) | 15/11/2026 |
+| `assets/ui/main_screen.png` (1672×941) | imagem de fundo | **criador — "imagem oficial da tela de fundo do jogo" (MainScreen.png; proveniência a confirmar — PD-30)** | a confirmar | fundo do menu principal com shader de vinheta/blur respirando (G40) | 17/11/2026 |
+| `assets/audio/sfx/ui/ui_hover.mp3` | sfx de interface | **criador (Options.mp3; proveniência a confirmar — PD-30)** | a confirmar | som de hover das opções do menu (G40) | 17/11/2026 |
 
 ## 2.1. Áudio — placeholders do protótipo
 
