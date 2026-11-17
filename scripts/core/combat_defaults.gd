@@ -51,6 +51,14 @@ const DODGE_IFRAME_GRACE: int = 2
 const RUN_HOLD_THRESHOLD: float = 0.25
 const RUN_SPEED_MULTIPLIER: float = 1.45
 const RUN_STICK_THRESHOLD: float = 0.95
+
+## Miniboss (G38 — criador, 16/11/2026): inimigo elite dos 2 minibosses de
+## Kirigakure (oeste guarda 50 Crunchies; santuário guarda a Chave
+## Especial). Valores PROVISÓRIOS (PR10) — spec de ataques próprios:
+## PROPOSTA pendente (PD-33).
+const MINIBOSS_HEALTH: float = 90.0
+const MINIBOSS_SCALE: float = 1.35
+const MINIBOSS_DAMAGE_MULTIPLIER: float = 1.5
 const INPUT_BUFFER_WINDOW: float = 0.15
 
 ## Estados de dano / postura quebrada — reforçados após playtest 04/11/2026

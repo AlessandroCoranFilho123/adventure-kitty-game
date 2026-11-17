@@ -55,6 +55,17 @@ func _ready() -> void:
 	visual.setup(self)
 
 
+## Configuração de MINIBOSS (Q18/G38 — criador 16/11/2026): mais vida,
+## maior e com golpes mais fortes. Valores PROVISÓRIOS (PR10) até o
+## re-playtest do gate — a spec de ataques próprios (2-3 por Q18) é
+## proposta do agente para aprovação do criador.
+func set_miniboss() -> void:
+	health.max_health = CombatDefaults.MINIBOSS_HEALTH
+	health.current_health = health.max_health
+	scale = Vector3.ONE * CombatDefaults.MINIBOSS_SCALE
+	_attack.damage = CombatDefaults.ENEMY_ATTACK_DAMAGE 			* CombatDefaults.MINIBOSS_DAMAGE_MULTIPLIER
+
+
 func set_player(player: Node3D) -> void:
 	_player = player
 

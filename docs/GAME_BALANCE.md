@@ -110,6 +110,16 @@ Os valores abaixo existem apenas para tornar o protótipo jogável e testável. 
 
 **Revisão 14/11/2026 (Parte E — casos 6 e 11 do COMBAT_GATE reprovados no playtest, R2/D22):** (1) a janela de parry sobrevive à soltura do botão — um toque defende os 0,30 s completos (antes, soltar encerrava a defesa e o golpe seguinte era dano total; medido em `tests/measure_defense_sweep.gd`); (2) custos defensivos padrão rebaixados: parry imperfeito 6→3, bloqueio 6→4 (canon O5/Q3 de 6/6 registrado em §7 com nota de divergência). Valores PROVISÓRIOS até o re-playtest do gate (gate segue PASS CONDICIONAL).
 
+**Revisão 16/11/2026 (G38 — Kirigakure com 7 baús e minibosses):**
+
+| Parâmetro | Valor atual | Observação |
+|---|---|---|
+| Vida do miniboss | 90 | 3× o inimigo comum (30). Constante `MINIBOSS_HEALTH` (combat_defaults) |
+| Escala visual do miniboss | 1,35× | `MINIBOSS_SCALE` |
+| Dano do ataque do miniboss | dano inimigo ×1,5 (6 meios-corações) | `MINIBOSS_DAMAGE_MULTIPLIER` sobre `ENEMY_ATTACK_DAMAGE` (4). Ataques próprios: **PROPOSTA pendente (PD-33)** — hoje é um inimigo comum reforçado |
+| Recompensas dos baús (G38) | 5 / 10 / 15 / 50 Crunchies; Espada Comum; 1 Chave; 1 Chave Especial | Dados de cena (.tscn), fonte: `kirigakure_environment.tscn`. Crunchies entram DIRETO na moeda (Q7) |
+| Corrida (G37) | multiplicador 1,45×; limiar de segurar 0,25 s | Registrado em §9/CONTROLS — repetido aqui por completude da revisão |
+
 Esses valores devem ser ajustados por playtest. O objetivo do protótipo é validar a sensação do combate, não o balanceamento final.
 
 # 5. Diretrizes de balanceamento

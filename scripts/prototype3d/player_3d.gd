@@ -62,6 +62,10 @@ var _run_hold_time: float = 0.0
 ## ações bloqueados; o RestMenu controla sentar/levantar.
 var sitting: bool = false
 var _sit_base_y: float = 0.0
+## Tween ativo de sentar/levantar — matado ao trocar de estado ou ao
+## reposicionar Neko (teleporte/respawn), evitando que ele "puxe" o
+## jogador de volta ao banco depois de movido.
+var _seat_tween: Tween
 
 
 ## Animação rápida de sentar no banco (G36): Neko se assenta no assento e
@@ -74,8 +78,13 @@ func sit(seat_position: Vector3) -> void:
 	velocity = Vector3.ZERO
 	if lock_on.has_target():
 		lock_on.toggle()
-	var tween := create_tween()
-	tween.tween_property(self, "global_position", seat_position, 0.25) \
+	if _seat_tween != null and _seat_tween.is_valid():
+		_seat_tween.kill()
+	_seat_tween = create_tween()
+	# PROCESS: o RestMenu pausa a árvore — sem isso o tween congela no
+	# meio do caminho e o levantar briga com ele pela posição.
+	_seat_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_seat_tween.tween_property(self, "global_position", seat_position, 0.25) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	visual.set_seated(true)
 
@@ -86,8 +95,10 @@ func stand() -> void:
 		return
 	var ground := Vector3(global_position.x, _sit_base_y, global_position.z)
 	sitting = false
-	var tween := create_tween()
-	tween.tween_property(self, "global_position", ground, 0.25) \
+	if _seat_tween != null and _seat_tween.is_valid():
+		_seat_tween.kill()
+	_seat_tween = create_tween()
+	_seat_tween.tween_property(self, "global_position", ground, 0.25) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	visual.set_seated(false)
 
@@ -95,9 +106,19 @@ func stand() -> void:
 ## Levanta direto em uma posição (viagem rápida — G36): sem tween, o
 ## jogador aparece de pé no destino.
 func stand_at(stand_position: Vector3) -> void:
+	if _seat_tween != null and _seat_tween.is_valid():
+		_seat_tween.kill()
 	sitting = false
 	visual.set_seated(false)
 	global_position = stand_position
+
+
+## Cancela tween de assento pendente — chamado antes de teleportes
+## programáticos (suíte de teste) para a posição não ser sobrescrita.
+func cancel_seat_tween() -> void:
+	if _seat_tween != null and _seat_tween.is_valid():
+		_seat_tween.kill()
+	_seat_tween = null
 
 var _state_time: float = 0.0
 var _parry_window_elapsed: float = 0.0
@@ -515,6 +536,9 @@ func _on_died() -> void:
 
 ## Retorno após morte: restaura vida/postura e reposiciona no ponto inicial.
 func respawn(pos: Vector3) -> void:
+	if _seat_tween != null and _seat_tween.is_valid():
+		_seat_tween.kill()
+	_seat_tween = null
 	health.reset()
 	posture.reset(0.0)
 	visual.reset()
