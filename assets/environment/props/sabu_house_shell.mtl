@@ -1,0 +1,11 @@
+# Adventure Kitty — casca da casa de Sabu (G36)
+newmtl WallBack
+Kd 0.500 0.400 0.280
+newmtl WallSide
+Kd 0.460 0.360 0.250
+newmtl WallFront
+Kd 0.460 0.360 0.250
+newmtl DoorFrame
+Kd 0.240 0.170 0.120
+newmtl Threshold
+Kd 0.350 0.280 0.200
