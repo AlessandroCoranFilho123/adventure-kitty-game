@@ -423,6 +423,22 @@ func _run() -> void:
 		if failures.is_empty():
 			print("OK: santuário completo (2 fases, chaves, porta do boss)")
 
+	# 7e. Configurações abre e FECHA liberando o overlay (regressão do
+	# bug do overlay morto sobre o menu — 18/11/2026).
+	var settings_button2 := _find_button(tree.current_scene, "Configurações")
+	if settings_button2 != null:
+		settings_button2.pressed.emit()
+		await tree.process_frame
+		var overlays := tree.current_scene.find_children("settings_menu", "Control", true, false)
+		var overlay: Control = overlays[0] if overlays.size() > 0 else null
+		_check(failures, "overlay de configurações não abriu", overlay != null)
+		if overlay != null:
+			overlay.closed.emit()
+			await tree.process_frame
+			await tree.process_frame
+			_check(failures, "overlay de configurações não foi liberado ao fechar",
+					not is_instance_valid(overlay))
+
 	# 8. Reiniciar para o menu: fluxo continua funcionando.
 	get_tree().paused = false
 	tree.change_scene_to_file("res://scenes/ui3d/main_menu.tscn")
