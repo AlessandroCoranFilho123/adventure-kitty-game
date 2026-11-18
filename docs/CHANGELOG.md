@@ -16,6 +16,13 @@
 - **Pipeline de assets (Fases 0–1 do PROMPT visual):** criados `docs/asset_production/DIAGNOSTICO_VISUAL.md` (iluminação/materiais pesam mais que modelagem) e `docs/asset_production/ASSET_BACKLOG.md` (inventário A/B/C com canon citado) — aguardando aprovação do criador para a Fase 2 (guia de estilo).
 - Correção técnica: cabeçalho `load_steps` do .tres sincronizado (stale da era de 7 blocos — `b3a06e9`).
 
+### FASE 4 — Torii vermelho + cajado e cinta de Sabu (pipeline, 18/11/2026)
+
+- **Torii vermelho** (`tools/blender/assets/torii.py`): myōjin simplificado (pilares com leve inclinação, nuki, gakuzuka, shimaki + kasagi com pontas erguidas, bases de pedra); valida 3,76 m × 3,30 m / 824 tris ≤3000; prova toon em `build/captures/pilot/03_torii_toon.png`. Locação (quantidade/onde) permanece OPEN (N33 — mapa não pronto).
+- **Cajado-bengala de Sabu** (A-11: madeira simples, ponta em espiral — dois anéis sobrepostos ao topo, 1,06 m) e **Cinta com 1 frasco verde** (A-12: faixa achatada pendurada + dobra + frasco), em `tools/blender/assets/sabu_staff_sash.py`. Ambos **sem bevel** (sub-pixel em prop pequeno — o outline do toon define as arestas; registrado no script). Prova: `build/captures/pilot/04_sabu_kit_toon.png`.
+- **Refino da lib:** `render_review` aceita vistas com **alvo explícito** (3-tuplas nome/câmera/alvo) — props pequenos/privados de enquadramento corrigidos.
+- Ambos os assets: pivô na base, frente −Z, paleta do guia, validador PASS; fotos em `build/blender_review/`.
+
 ### FASE 4 — Espada Comum reconstruída pelo guia de estilo (cel shading WW)
 
 - `tools/blender/assets/common_sword.py`: reconstrução da Espada Comum pelo STYLE_GUIDE (paleta Metal: lâmina #B9C0C6, guarda #5F6870, cabo dourado #D9A53F; lâmina encorpada WW; bevel; pivô na empunhadura; frente −Z — convenção do WeaponPivot preservada). Validador: 1,00 m / 936 tris (≤1500) / paleta / escala — PASS.
