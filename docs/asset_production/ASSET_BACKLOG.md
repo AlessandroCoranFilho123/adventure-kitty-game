@@ -61,7 +61,7 @@
 | C-03 | `treasure_chest.glb`, `fallen_woodland_oak_log.glb`, `hollow_veteran_oak_stump.glb` | proveniência a confirmar — PD-30 |
 | C-04 | Ícone da **Pílula Curativa** e sprites de postura (`ui_posture_*`) | reservados ao criador (PD-04/Q5) — **nunca gerar** |
 | C-05 | `sabu_portrait.png` (retrato dos tutoriais) | placeholder da era 2D; substituição é do criador — PD-31 |
-| C-06 | Medieval Village MegaKit (176 módulos) | proveniência não comprovada — PD-14: **congelar novas integrações** até esclarecer (o que está em cena permanece) |
+| C-06 | ~~Medieval Village MegaKit~~ | **REMOVIDO (18/11) — PD-14 encerrada pela remoção**; se re-integrar um dia: re-download + licença ANTES |
 | C-07 | Áudio (SFX sintéticos + eventos do criador) | fora do escopo visual deste pipeline (PD-13) |
 
 ## 2.4. Classe CC0 — integrados e mantidos (sem trabalho previsto)

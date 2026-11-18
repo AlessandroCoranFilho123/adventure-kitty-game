@@ -697,7 +697,7 @@ Não espalhar verificações de teclas físicas por toda a lógica do jogo.
 **Migração 2D→3D (ADR-012):** os requisitos de pixel art (nearest-neighbor, escalonamento inteiro, grid de pixels) eram específicos do protótipo 2D e foram aposentados junto com ele. A direção visual 3D está confirmada (G31 — estilizado, escala humana, assets gratuitos adaptados); as especificações detalhadas permanecem OPEN (O26 parcial) e definirão requisitos de renderização finos.
 
 Princípios atuais:
-- Renderizador Compatibility (ADR-003) suporta 3D; reavaliar com a direção visual e validação em hardware (O24).
+- Renderizador **Compatibility (ADR-003 — CONFIRMED por Q19)** suporta 3D; validação em hardware intermediário permanece (O24).
 - Câmera third-person com colisão nativa via `SpringArm3D`.
 - Iluminação e sombras configuradas na arena de protótipo (DirectionalLight3D + Environment).
 - Validar desempenho: draw calls, sombras e densidade de geometria conforme o estilo for definido.

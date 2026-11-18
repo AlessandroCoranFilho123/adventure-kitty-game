@@ -34,7 +34,7 @@ G28). Exibido como **minimapa** no canto inferior esquerdo da HUD em
 128×128 (escala uniforme 4:1, NEAREST), alternável com M/dpad↑
 (`open_map`). Os marcadores de áreas descobertas serão desenhados sobre
 o pergaminho quando o sistema de mapa existir.
-`Kibble.png` (48×48) — **não utilizado** (substituído por
+`Kibble.png` (48×48) — **REMOVIDO (17/11/2026 — lixo não utilizado)** (substituído por
 `ui_crunchies_icon.png`); mantido como histórico do criador.
 
 ## 3. Regras de integração aplicadas

@@ -37,7 +37,7 @@ Fluxo em uma linha: **script Python versionado** (`tools/blender/`) → **Blende
 
 # 4. Writer OBJ+MTL manual (padrão do projeto)
 
-Os scripts do projeto (`export_common_sword.py`, `build_sabu_house.py`, `build_sabu_sanctuary.py`) compartilham o mesmo padrão:
+Os scripts do projeto (`assets/common_sword.py`, `build_sabu_house.py`, `build_sabu_sanctuary.py`) compartilham o mesmo padrão:
 
 - **Materiais:** `bpy.data.materials.new(nome)` + `use_nodes` + Base Color/Roughness — e o MESMO material é escrito no MTL (`newmtl` + `Kd R G B`).
 - **Geometria por caixas** (props hard-surface): lista `BOXES = [(nome, (sx, sy, sz), (cx, cy, cz), material)]` → 8 vértices + 6 quads por caixa, escritos com winding **CW visto de fora** (convenção de front-face do Godot 4 — winding invertido = paredes invisíveis por dentro).
@@ -60,7 +60,7 @@ Os scripts do projeto (`export_common_sword.py`, `build_sabu_house.py`, `build_s
 
 | Script | Produz | Integração |
 |---|---|---|
-| `tools/blender/export_common_sword.py` | `common_sword.glb` (addon glTF funcionava no piloto) | WeaponPivot do player (meshes procedurais ocultas) |
+| `tools/blender/assets/common_sword.py` | `common_sword.obj` (Fase 4 — guia de estilo; substitui o piloto glb) | WeaponPivot do player |
 | `tools/blender/build_sabu_house.py` | `sabu_house_shell.obj` | Casca da casa de Sabu (`house.gd`, colisores com vão da porta) |
 | `tools/blender/build_sabu_sanctuary.py` | `sabu_sanctuary.obj` + 2 fotos EEVEE | Santuário G38 (`kirigakure_environment.tscn` + `sanctuary.gd`) |
 
