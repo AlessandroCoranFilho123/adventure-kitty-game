@@ -16,6 +16,14 @@
 - **Pipeline de assets (Fases 0–1 do PROMPT visual):** criados `docs/asset_production/DIAGNOSTICO_VISUAL.md` (iluminação/materiais pesam mais que modelagem) e `docs/asset_production/ASSET_BACKLOG.md` (inventário A/B/C com canon citado) — aguardando aprovação do criador para a Fase 2 (guia de estilo).
 - Correção técnica: cabeçalho `load_steps` do .tres sincronizado (stale da era de 7 blocos — `b3a06e9`).
 
+### Refinamentos do menu + telas minimalistas + varredura de assets órfãos (G40 — criador, 18/11/2026)
+
+- **Título:** duas linhas — "Adventure" branco / "Kitty" laranja (recuo próprio), **sem contorno preto**, menor (30 px) e **com sublinhado**; subtítulo e "protótipo técnico · Godot 4.7.2" removidos; **nenhuma opção nasce pintada como selecionada** (sem foco inicial; foco de teclado fica neutro).
+- **Telas de slots/configurações:** painel **cinza arredondado no centro** (sem dim de tela cheia — os cantos mostram a tela inicial), cartões e botões minimalistas no mesmo idioma do menu.
+- **BUG corrigido:** o overlay de Configurações não era liberado ao fechar (ficava morto sobre o menu restaurado — mesmo padrão do AK-100 dos slots); `queue_free` no fechamento + **check de regressão** na suíte de aceitação.
+- **VARREDURA DE ASSETS ÓRFÃOS (limpeza pesada):** ~2.240 arquivos removidos (**~305 MB**): kit Medieval Village inteiro (PD-14 encerrada pela remoção), módulos/presets não usados dos packs (nature 68→23, furniture 156→13 em uso, pixel fantasy só os 3 assemblies), sprites de UI não usados (RoundMenuButton/SquareMenuButton/Map/Setting menu), pesos de fonte duplicados/não usados (restam Cinzel-Bold + Nunito variable + licenças OFL/README), pasta `assets/ui/fonts` obsoleta. Whitelist por referências reais com fechamento de URIs dos .gltf; **validação completa verde** (import, unitários 3/3, smoke_proto3d, smoke_newgame_flow ACEITAÇÃO OK, cutscene).
+- **Incidente documentado:** a primeira varredura (blacklist por strings, com bug de separador `/`×`\` na comparação) deletou assets EM USO — restaurados pelo Git (`git checkout --` seletivo) antes de qualquer commit; a versão final é whitelist por categoria com verificação de críticos antes/depois.
+
 ### Menu oficial minimalista (G40) + Blockbench adotado + STYLE_GUIDE aprovado (criador, 17/11/2026)
 
 - **Fundo do menu = imagem oficial do criador** (`assets/ui/main_screen.png`) com **vinheta + blur nas bordas respirando** (sobe e desce no tempo — `assets/shaders/menu_background.gdshader`, 8-tap radial). O backdrop 3D procedural do menu foi REMOVIDO.

@@ -30,7 +30,7 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 
 | Arquivo | Descrição | Uso |
 |---|---|---|
-| `assets/sprites/Kibble.png` (48×48 — nome REAL no disco) | Ícone pixel-art de petisco (moeda) — **arquivo histórico NÃO utilizado**, substituído por `ui_crunchies_icon.png` (D14/A3); mantido não-utilizado | Nenhum (histórico) |
+~~Kibble.png~~ (removido 17/11 — lixo não utilizado) · ~~RoundMenuButton.png~~ · ~~SquareMenuButton.png~~ · ~~Map.png~~ · ~~Setting menu.png~~ (**removidos 18/11/2026 — varredura de órfãos; não utilizados; a questão de proveniência PD-12 destes encerra-se pela remoção**)
 | `assets/sprites/MenuButton.png` (1510×206) | Barra de madeira larga | Nine-patch dos botões de menu (tema Button) |
 | `assets/sprites/Container1.png` (281×292) | Painel de madeira arredondado | Nine-patch de painéis (pausa, inventário, resumo, diálogo, descrição) |
 | `assets/sprites/SquareMenuButton.png` (152×160) | Slot quadrado de madeira | Slots do inventário |
@@ -157,13 +157,13 @@ Modelos glTF/GLB integrados à árvore ativa; licenças/readmes originais preser
 
 | Pacote | Caminho | Autor (comprovado pelos arquivos de licença) | Licença | Conteúdo integrado | Pendência |
 |---|---|---|---|---|---|
-| Stylized Nature MegaKit (Standard) | `assets/environment/nature/` | **Quaternius** (`quaternius_stylized_nature_megakit_standard_license.txt`: "Models by @Quaternius", CC0; versão FREE com 68/116 modelos) | CC0 1.0 | 68 glTF (árvores, pedras, plantas — escala métrica) | — |
+| Stylized Nature MegaKit (Standard) | `assets/environment/nature/` | **Quaternius** (CC0 comprovado) | CC0 1.0 | **23 glTF em uso** (as 68 originais rebaixam pelo re-download em quaternius.com — varredura de órfãos 18/11 removeu os não usados) | — |
 | Universal Animation Library 2 + manequins | `assets/characters/animation_library/` | Modelos por **@Quaternius** (texto dentro de `kenney_universal_animation_library_license.txt`, CC0), distribuídos no conjunto de arquivos Kenney (`kenney_*.url`; readme do manequim confirma **rig compartilhado** — retargeting viável) | CC0 1.0 | `Mannequin_F.glb`, `UAL2_Standard.glb`, `UAL2_Standard_RM.glb` (root motion) | Retargeting UAL2→Neko |
 | Nature Kit (2.1) | (licença no pack) | **Kenney** (`kenney_model_kit_license.txt` — o arquivo nomeado "model_kit" contém a licença do Nature Kit 2.1) | CC0 1.0 | referência de model kits (kenney.nl) | — |
 | Nobiax (Yughues) — arcos/arquitetura | (licença no pack) | **Nobiax** (`nobiax_readme_cc0.txt`) — cobre arcos/rochas/peças afins | CC0 1.0 | referência | — |
-| Medieval Village MegaKit — 176 módulos | `assets/environment/buildings/glTF/` | **ORIGEM NÃO COMPROVADA** — nenhum arquivo de licença/readme do pack foi preservado; Nobiax cobre apenas arcos/arquitetura | **A confirmar — PD-14** | 176 módulos (kit modular, sem casas prontas) | **Confirmar origem/licença antes de qualquer redistribuição** |
-| Pixel Fantasy Modular Home Kit | `assets/environment/buildings/pixel_fantasy_modular_home_kit/` | **Autor original a confirmar (PD-30)** — o pacote inclui LICENSE.txt (CC0) e README próprios | **CC0 1.0 (comprovado pelo LICENSE.txt do pack)** | 13 módulos + 5 fachadas + 8 presets de piso + 4 assemblies + helpers (41 glTF) | Montagem das casas do mundo (não iniciada) |
-| Fantasy Props MegaKit (Standard, versão FREE) | `assets/environment/furniture/` | **@Quaternius** — `quaternius_fantasy_props_megakit_standard_license.txt` ("Models by @Quaternius"; versão FREE com parte dos modelos) | CC0 1.0 | 156 gltf de mobília (mesas, camas, estantes, poções, pergaminhos, lanternas, bancas, anvil, cauldron...) — casa de Sabu + uso futuro nos reinos; re-download em quaternius.com | — |
+| ~~Medieval Village MegaKit — 176 módulos~~ | ~~`assets/environment/buildings/glTF/`~~ | origem nunca comprovada | — | **REMOVIDO 18/11/2026 (varredura de órfãos — nenhum módulo em uso); a PD-14 encerra-se pela remoção.** Se um dia o pack fizer falta: re-download + verificação de licença ANTES de integrar | — |
+| Pixel Fantasy Modular Home Kit | `assets/environment/buildings/pixel_fantasy_modular_home_kit/` | autor a confirmar (PD-30) — LICENSE.txt (CC0) e README preservados | **CC0 1.0 (comprovado pelo LICENSE.txt do pack)** | **3 assemblies em uso** (fachadas das casas atuais); os demais módulos/presets foram removidos pela varredura de órfãos (18/11) e voltam por re-download | Montagem das 10 casas (A-08/N33) |
+| Fantasy Props MegaKit (Standard, versão FREE) | `assets/environment/furniture/` | **@Quaternius** (CC0 comprovado) | CC0 1.0 | **13 glTF em uso** (mobília da casa de Sabu + banco); os demais da versão FREE removidos pela varredura de órfãos (18/11) — re-download em quaternius.com quando os reinos precisarem | — |
 
 # 3. Estrutura de registro para assets futuros
 

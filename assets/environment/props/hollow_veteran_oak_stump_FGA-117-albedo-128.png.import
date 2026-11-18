@@ -7,9 +7,6 @@ path="res://.godot/imported/hollow_veteran_oak_stump_FGA-117-albedo-128.png-9b65
 metadata={
 "vram_texture": false
 }
-generator_parameters={
-"md5": "2535cb5ee5200e5fe5ee5f9b1854c300"
-}
 
 [deps]
 
@@ -26,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

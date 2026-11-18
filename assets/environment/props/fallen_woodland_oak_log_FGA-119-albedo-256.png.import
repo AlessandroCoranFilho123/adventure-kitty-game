@@ -7,9 +7,6 @@ path="res://.godot/imported/fallen_woodland_oak_log_FGA-119-albedo-256.png-4ca64
 metadata={
 "vram_texture": false
 }
-generator_parameters={
-"md5": "36342eaf594fa694c13697ab44571fad"
-}
 
 [deps]
 
@@ -26,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
