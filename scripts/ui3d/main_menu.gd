@@ -1,10 +1,11 @@
 extends Control
 
-## Tela inicial do Adventure Kitty (G40 — criador, 17/11/2026): a imagem
-## OFICIAL do jogo (main_screen.png) cobre a tela com vinheta/blur nas
-## bordas "respirando" (shader), e a interface é minimalista — botões
-## SOMENTE TEXTO na lateral direita, hover com glow suave partindo do
-## meio + som de hover (ui_hover.mp3). Tema do menu entra com fade-in.
+## Tela inicial do Adventure Kitty (G40 — especificação do criador em
+## assets/temp/index.html, 18/11/2026): imagem oficial cobrindo a tela com
+## vinheta/blur respirando; título "Adventure / Kitty" sobre placa cinza
+## translúcida à esquerda; opções SOMENTE TEXTO à direita, centralizadas,
+## MENORES, com hover = cor amarela + som (sem glow); tema entra com
+## fade-in e toca em loop por inteiro.
 
 const SAVE_SLOTS_SCENE := "res://scenes/ui3d/save_slots.tscn"
 const SETTINGS_SCENE := "res://scenes/ui3d/settings_menu.tscn"
@@ -20,9 +21,10 @@ const THEME_TARGET_DB: float = -8.0
 ## G40: fade-in de 1,5–2 s começando zerado.
 const THEME_FADE_SECONDS: float = 1.8
 
-const TEXT_COLOR := Color(0.96, 0.94, 0.90)
-const TEXT_HOVER_COLOR := Color(1.0, 0.84, 0.30)
-const GLOW_COLOR := Color(1.0, 0.80, 0.35)
+## Cores do index.html do criador (spec visual).
+const MENU_WHITE := Color("fffaf0")
+const MENU_HOVER := Color("ffd166")
+const TITLE_ORANGE := Color("ff941f")
 
 var _ui: CanvasLayer
 ## AK-100: guarda contra abertura dupla da tela de slots.
@@ -31,11 +33,11 @@ var _slots_open: bool = false
 var _ui_root: Control
 ## AK-204: guarda da tela de configurações (overlay).
 var _settings_open: bool = false
+var _settings_ui: Control
 var _continue_button: Button
 var _settings_button: Button
-var _settings_ui: Control
 var _hover_sfx: AudioStreamPlayer
-## Guarda para o som de hover não disparar no grab_focus inicial.
+## Guarda para o som de hover não disparar no assentamento inicial.
 var _sounds_armed: bool = false
 
 
@@ -60,8 +62,8 @@ func _build_background() -> void:
 	_ui.add_child(background)
 
 
-## Tema do menu (asset do criador): começa ZERADO e sobe até o volume alvo
-## em ~1,8 s (G40); toca em loop até a troca de cena encerrar o nó.
+## Tema do menu (novo tema do criador, 18/11/2026): começa ZERADO e sobe
+## até o volume alvo em ~1,8 s (G40); loop toca a faixa POR INTEIRO.
 func _setup_menu_theme() -> void:
 	var stream: AudioStreamMP3 = load(MENU_THEME)
 	if stream == null:
@@ -91,60 +93,62 @@ func _build_ui() -> void:
 	_ui.add_child(root)
 	_ui_root = root
 
-	# Título em duas linhas (G40 — criador, 18/11/2026): "Adventure"
-	# branco e "Kitty" laranja, segunda linha com recuo diferente, SEM
-	# contorno preto, menor e com margem maior.
+	# Título "Adventure / Kitty" sobre PLACA CINZA TRANSLÚCIDA à esquerda
+	# (spec index.html: left 12.5vw, top 47%, raio 10, fundo 45%).
+	var brand := PanelContainer.new()
+	var brand_style := StyleBoxFlat.new()
+	brand_style.bg_color = Color(0.5, 0.5, 0.5, 0.45)
+	brand_style.set_corner_radius_all(5)
+	brand_style.content_margin_left = 9.0
+	brand_style.content_margin_right = 9.0
+	brand_style.content_margin_top = 6.0
+	brand_style.content_margin_bottom = 6.0
+	brand.add_theme_stylebox_override("panel", brand_style)
+	brand.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	brand.anchor_top = 0.47
+	brand.anchor_bottom = 0.47
+	brand.offset_left = 80
+	brand.offset_right = 196
+	brand.offset_top = -38
+	brand.offset_bottom = 38
+	brand.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(brand)
+	var brand_box := VBoxContainer.new()
+	brand_box.add_theme_constant_override("separation", 0)
+	brand.add_child(brand_box)
 	var title_font := UiTheme.get_title_font()
 	var line1 := Label.new()
 	line1.text = "Adventure"
-	line1.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	if title_font != null:
 		line1.add_theme_font_override("font", title_font)
-	line1.add_theme_font_size_override("font_size", 30)
-	line1.add_theme_color_override("font_color", TEXT_COLOR)
+	line1.add_theme_font_size_override("font_size", 26)
+	line1.add_theme_color_override("font_color", Color.WHITE)
 	line1.add_theme_constant_override("outline_size", 0)
-	line1.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	line1.offset_left = 88
-	line1.offset_right = 520
-	line1.offset_top = 52
-	line1.offset_bottom = 104
-	root.add_child(line1)
+	brand_box.add_child(line1)
 	var line2 := Label.new()
 	line2.text = "Kitty"
-	line2.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	if title_font != null:
 		line2.add_theme_font_override("font", title_font)
-	line2.add_theme_font_size_override("font_size", 30)
-	line2.add_theme_color_override("font_color", Color(0.91, 0.54, 0.17))
+	line2.add_theme_font_size_override("font_size", 28)
+	line2.add_theme_color_override("font_color", TITLE_ORANGE)
 	line2.add_theme_constant_override("outline_size", 0)
-	line2.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	line2.offset_left = 132
-	line2.offset_right = 520
-	line2.offset_top = 100
-	line2.offset_bottom = 148
-	root.add_child(line2)
-	# Sublinhado do título (G40 — criador, 18/11/2026).
-	var underline := ColorRect.new()
-	underline.color = Color(0.96, 0.94, 0.90, 0.55)
-	underline.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	underline.offset_left = 92
-	underline.offset_right = 300
-	underline.offset_top = 156
-	underline.offset_bottom = 160
-	root.add_child(underline)
+	# margin-left 18 px do HTML ≈ 9 design px de recuo próprio.
+	line2.offset_left = 9.0
+	brand_box.add_child(line2)
 
-	# G40: opções SOMENTE TEXTO na lateral direita, verticalmente centradas.
+	# G40 (18/11, spec index.html): opções menores, CENTRALIZADAS
+	# verticalmente à direita, fundo transparente.
 	var buttons := VBoxContainer.new()
 	buttons.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
 	buttons.anchor_left = 1.0
 	buttons.anchor_right = 1.0
 	buttons.anchor_top = 0.5
 	buttons.anchor_bottom = 0.5
-	buttons.offset_left = -392
-	buttons.offset_right = -88
-	buttons.offset_top = -158
-	buttons.offset_bottom = 158
-	buttons.add_theme_constant_override("separation", 14)
+	buttons.offset_left = -224
+	buttons.offset_right = -58
+	buttons.offset_top = -54
+	buttons.offset_bottom = 54
+	buttons.add_theme_constant_override("separation", 2)
 	root.add_child(buttons)
 
 	_hover_sfx = AudioStreamPlayer.new()
@@ -160,100 +164,49 @@ func _build_ui() -> void:
 	_settings_button = _add_button(buttons, "Configurações", _on_settings)
 	_add_button(buttons, "Sair", _on_quit)
 
-	# G40 (criador, 18/11/2026): NENHUMA opção nasce com aparência de
-	# selecionada — sem grab_focus inicial; o foco só existe quando o
-	# jogador navega por teclado/gamepad (Tab/setas focam o primeiro).
-	# Arma o som de hover após o assentamento inicial.
+	# Sem grab_focus inicial: NENHUMA opção nasce com aparência de
+	# selecionada; o foco (teclado/gamepad) pinta amarelo como o hover
+	# (spec :focus-visible do index.html).
 	get_tree().create_timer(0.4).timeout.connect(func() -> void:
 		_sounds_armed = true)
 
 
-## Botão minimalista (G40): sem background, texto alinhado à direita,
-## glow radial partindo do meio no hover/foco + som de hover.
+## Botão da spec index.html: fundo transparente, texto CENTRALIZADO,
+## sombra leve, hover = amarelo (#ffd166) + som. Sem glow, sem fundo.
 func _add_button(parent: Container, text: String, handler: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
-	button.alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.focus_mode = Control.FOCUS_ALL
-	button.add_theme_font_size_override("font_size", 26)
+	button.add_theme_font_size_override("font_size", 9)
 	var empty := StyleBoxEmpty.new()
 	for state: String in ["normal", "hover", "pressed", "hover_pressed",
 			"focus", "disabled"]:
 		button.add_theme_stylebox_override(state, empty)
-	button.add_theme_color_override("font_color", TEXT_COLOR)
-	button.add_theme_color_override("font_hover_color", TEXT_HOVER_COLOR)
-	button.add_theme_color_override("font_pressed_color", TEXT_HOVER_COLOR)
-	# Foco (teclado/gamepad) NÃO pinta a opção (G40: "Novo Jogo" não nasce
-	# selecionado) — o feedback visual de seleção é do mouse.
-	button.add_theme_color_override("font_focus_color", TEXT_COLOR)
-	button.add_theme_color_override("font_hover_pressed_color", TEXT_HOVER_COLOR)
+	button.add_theme_color_override("font_color", MENU_WHITE)
+	button.add_theme_color_override("font_hover_color", MENU_HOVER)
+	button.add_theme_color_override("font_pressed_color", MENU_HOVER)
+	button.add_theme_color_override("font_focus_color", MENU_HOVER)
+	button.add_theme_color_override("font_hover_pressed_color", MENU_HOVER)
 	button.add_theme_color_override("font_disabled_color",
-			Color(TEXT_COLOR.r, TEXT_COLOR.g, TEXT_COLOR.b, 0.4))
+			Color(MENU_WHITE.r, MENU_WHITE.g, MENU_WHITE.b, 0.4))
+	# Sombra leve sob o texto (legibilidade sobre o cenário claro).
+	button.add_theme_color_override("font_shadow_color",
+			Color(0.12, 0.10, 0.18, 0.38))
+	button.add_theme_constant_override("shadow_offset_x", 0)
+	button.add_theme_constant_override("shadow_offset_y", 1)
 	button.pressed.connect(handler)
-
-	# Glow radial atrás do texto (mostra no hover/foco com fade curto).
-	var glow := TextureRect.new()
-	glow.name = "Glow"
-	glow.texture = _make_glow_texture()
-	glow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	glow.stretch_mode = TextureRect.STRETCH_SCALE
-	glow.set_anchors_preset(Control.PRESET_FULL_RECT)
-	glow.offset_left = -70
-	glow.offset_right = 24
-	glow.offset_top = -14
-	glow.offset_bottom = 14
-	glow.modulate = Color(GLOW_COLOR.r, GLOW_COLOR.g, GLOW_COLOR.b, 0.0)
-	glow.show_behind_parent = true
-	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	button.add_child(glow)
-
 	button.mouse_entered.connect(_on_option_hovered.bind(button))
 	parent.add_child(button)
 	return button
 
 
-func _make_glow_texture() -> GradientTexture2D:
-	var gradient := Gradient.new()
-	gradient.colors = PackedColorArray([
-		Color(1, 1, 1, 0.55), Color(1, 1, 1, 0.12), Color(1, 1, 1, 0.0),
-	])
-	gradient.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
-	var tex := GradientTexture2D.new()
-	tex.gradient = gradient
-	tex.fill = GradientTexture2D.FILL_RADIAL
-	tex.fill_from = Vector2(0.5, 0.5)
-	tex.fill_to = Vector2(0.5, 0.0)
-	tex.width = 256
-	tex.height = 96
-	return tex
-
-
-## Feedback mínimo da opção sob o cursor/foco: glow partindo do meio
-## (fade curto) + som de hover — sem mover o texto nem trocar layout.
+## Feedback de hover: troca da fonte para amarelo + som — SEM glow.
 func _on_option_hovered(button: Button) -> void:
 	if _slots_open or _settings_open:
 		return
 	if _sounds_armed:
 		_hover_sfx.play()
-	var glow := button.get_node_or_null("Glow") as TextureRect
-	if glow == null:
-		return
-	var tween := glow.create_tween()
-	tween.tween_property(glow, "modulate:a", 0.5, 0.14)
-	button.mouse_exited.connect(_on_option_unhovered.bind(button), CONNECT_ONE_SHOT)
-	button.focus_exited.connect(_on_option_unhovered.bind(button), CONNECT_ONE_SHOT)
-
-
-func _on_option_unhovered(button: Button) -> void:
-	# Só apaga se o botão perdeu hover E foco de verdade (mouse out pode
-	# acontecer com foco ainda ativo — a opção fica acesa nesse caso).
-	if button.has_focus() or button.is_hovered():
-		return
-	var glow := button.get_node_or_null("Glow") as TextureRect
-	if glow == null:
-		return
-	var tween := glow.create_tween()
-	tween.tween_property(glow, "modulate:a", 0.0, 0.22)
 
 
 func _on_new_game() -> void:
