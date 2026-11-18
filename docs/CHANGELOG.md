@@ -16,6 +16,15 @@
 - **Pipeline de assets (Fases 0–1 do PROMPT visual):** criados `docs/asset_production/DIAGNOSTICO_VISUAL.md` (iluminação/materiais pesam mais que modelagem) e `docs/asset_production/ASSET_BACKLOG.md` (inventário A/B/C com canon citado) — aguardando aprovação do criador para a Fase 2 (guia de estilo).
 - Correção técnica: cabeçalho `load_steps` do .tres sincronizado (stale da era de 7 blocos — `b3a06e9`).
 
+### FASE 4 — 10 casas de Kirigakure reconstruídas com texturas (A-08/N33)
+
+- **3 variantes machiya paramétricas** (`tools/blender/assets/kirigakure_houses.py`: worker 3,6 m / shop 4,2 m / grande 4,6 m — piso, paredes com porta/janelas, oitões, telhado de 2 taludes + cumeeira) — **validador PASS** (~84 tris por casa; pivô na base; frente −Z).
+- **Texturas do kit Pixel Fantasy (CC0)**: 4 crops tileáveis (`house_wall_wood/plaster/roof_tiles/beam_wood.png`) aplicados via **map_Kd no MTL** — o writer OBJ da lib ganhou **UVs (vt) com escala ~1 tile/1,5 m**.
+- **Correções estruturais na lib (bug classes inteiras):** (1) `join_all` não deletava as peças-fonte — **todos os OBJs anteriores tinham geometria DUPLICADA** (partes + cópia unida); re-exportados: espada, torii, cajado, cinta; (2) o writer não escrevia `mtllib` — os materiais não resolviam; (3) **índice de UV fora dos limites** (f-line somava +1 sobre índice já 1-based — `valid=false` no import) — corrigido; (4) vistas com alvo explícito.
+- **Integração: 10 casas na vila** (4 worker + 3 shop + 3 grande; posições PROVISÓRIAS) — assemblies antigos removidos; **colisores JUSTOS ao corpo** (3,6×2,35×2,8 etc. na altura das paredes — antes: caixas em y 4.07 flutuando).
+- **Correção de altura:** telhado 32°→26° (total 3,4–3,7 m); faixa do validador recalibrada (3,1–3,8).
+- Validação: import ✓, smoke_newgame_flow ACEITAÇÃO OK ✓, smoke_proto3d ✓, menu headless 0 SCRIPT ERROR ✓, captura da vila `build/captures/pilot/05_vila_casas.png`.
+
 ### FASE 4 — Torii vermelho + cajado e cinta de Sabu (pipeline, 18/11/2026)
 
 - **Torii vermelho** (`tools/blender/assets/torii.py`): myōjin simplificado (pilares com leve inclinação, nuki, gakuzuka, shimaki + kasagi com pontas erguidas, bases de pedra); valida 3,76 m × 3,30 m / 824 tris ≤3000; prova toon em `build/captures/pilot/03_torii_toon.png`. Locação (quantidade/onde) permanece OPEN (N33 — mapa não pronto).

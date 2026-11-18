@@ -58,14 +58,19 @@ def _hex_to_rgb(hex_color: str) -> tuple[float, float, float]:
     return tuple(int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
 
 
-def mat(name: str, hex_color: str, roughness: float = 0.9) -> bpy.types.Material:
-    """Material flat do guia de estilo (base_color + roughness alta)."""
+def mat(name: str, hex_color: str, roughness: float = 0.9,
+        texture: str | None = None) -> bpy.types.Material:
+    """Material flat do guia (base_color + roughness alta).  =
+    arquivo de imagem (mesmo diretório do OBJ exportado) — o writer OBJ
+    escreve map_Kd para ele (casas com texturas — N33)."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     r, g, b = _hex_to_rgb(hex_color)
     bsdf.inputs["Base Color"].default_value = (r, g, b, 1.0)
     bsdf.inputs["Roughness"].default_value = roughness
+    if texture:
+        m["_ak_texture"] = texture
     return m
 
 
@@ -160,6 +165,10 @@ def join_all(objects: Iterable[bpy.types.Object], name: str) -> bpy.types.Object
     for m in mats:
         mesh.materials.append(m)
     bpy.context.scene.collection.objects.link(obj)
+    # Remove as peças-fonte (sem isto o OBJ sai com a geometria DUPLICADA:
+    # as partes originais + a cópia unida).
+    for o in objects:
+        bpy.data.objects.remove(o, do_unlink=True)
     return obj
 
 
@@ -214,33 +223,70 @@ def export_glb(out_base: str) -> str:
 
 
 def _export_obj(out_base: str) -> None:
-    """Writer OBJ manual — eixos Blender (x,y,z) → Godot (x,z,-y)."""
+    """Writer OBJ manual — eixos Blender (x,y,z) → Godot (x,z,-y).
+    Escreve UVs (vt) por face (escala: 1 repetição de textura ≈ 1,5 m) e
+    map_Kd para materiais com "_ak_texture" (texturas ao lado do OBJ)."""
+    import bmesh
     meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
     with open(out_base + ".obj", "w", encoding="utf-8") as fo, \
             open(out_base + ".mtl", "w", encoding="utf-8") as fm:
+        base_name = os.path.basename(out_base)
         fo.write("# Adventure Kitty — export fallback OBJ (lib_ak)\n")
+        fo.write("mtllib %s.mtl\n" % base_name)
         fm.write("# Adventure Kitty — export fallback OBJ (lib_ak)\n")
         vertex = 0
+        vt = 0
         for obj in meshes:
-            mat_name = obj.data.materials[0].name if obj.data.materials else "None"
+            src_mat = obj.data.materials[0] if obj.data.materials else None
+            mat_name = src_mat.name if src_mat else "None"
             fm.write("newmtl %s\n" % mat_name)
-            if obj.data.materials:
-                col = obj.data.materials[0].diffuse_color
+            if src_mat:
+                col = src_mat.diffuse_color
                 fm.write("Kd %.3f %.3f %.3f\n" % (col[0], col[1], col[2]))
+                tex = src_mat.get("_ak_texture")
+                if tex:
+                    fm.write("map_Kd %s\n" % tex)
             fo.write("o %s\nusemtl %s\n" % (obj.name, mat_name))
-            import bmesh
             bm = bmesh.new()
             bm.from_mesh(obj.data)
             bm.faces.ensure_lookup_table()
+            uv_layer = bm.loops.layers.uv.active
+            vts: list[tuple[float, float]] = []
+            face_uv_ids: list[list[int]] = []
+            for face in bm.faces:
+                loops = face.loops
+                pts = [l.vert.co for l in loops]
+                xs = [v.x for v in pts]
+                ys = [v.y for v in pts]
+                zs = [v.z for v in pts]
+                dims = sorted((max(xs) - min(xs), max(ys) - min(ys),
+                               max(zs) - min(zs)), reverse=True)
+                scale = max(dims[0], 0.25) / 1.5
+                ids = []
+                for l in loops:
+                    if uv_layer is not None:
+                        u, v = l[uv_layer].uv
+                    else:
+                        u, v = 0.0, 0.0
+                    pair = (round(u * scale, 4), round(v * scale, 4))
+                    if pair not in vts:
+                        vts.append(pair)
+                    ids.append(vts.index(pair) + 1)
+                face_uv_ids.append(ids)
+            for u, v in vts:
+                vt += 1
+                fo.write("vt %.4f %.4f\n" % (u, v))
             for v in bm.verts:
                 vertex += 1
                 w = obj.matrix_world @ v.co
                 fo.write("v %.4f %.4f %.4f\n" % (w.x, w.z, -w.y))
-            for f in bm.faces:
-                ids = "".join(" %d" % (vertex - len(bm.verts) + fv.index + 1)
-                              for fv in f.verts)
+            for face, uv_ids in zip(bm.faces, face_uv_ids):
+                ids = "".join(" %d/%d" % (vertex - len(bm.verts) + fv.index + 1,
+                                          vt - len(vts) + ui)
+                              for fv, ui in zip(face.verts, uv_ids))
                 fo.write("f%s\n" % ids)
             bm.free()
+
 
 
 # ------------------------------------------------------- revisão visual ----
@@ -257,13 +303,17 @@ def render_review(out_dir: str, subject: bpy.types.Object,
                   center: tuple[float, float, float], height: float,
                   silhouette: bool = True, scale_ref: bool = True,
                   views: list | None = None,
-                  scale_ref_pos: tuple[float, float, float] | None = None) -> None:
+                  scale_ref_pos: tuple[float, float, float] | None = None,
+                  photos: bool = True) -> None:
     """Fotos de revisão: 4 ângulos + close + silhueta + contexto de escala.
 
     out_dir/build/blender_review/<asset>/; centro/altura do asset em metros.
     `views` (opcional) = [(nome, câmera, alvo)] — para objetos NÃO verticais
     (armas deitadas ao longo do +Y); o padrão serve para props verticais.
     """
+    if not photos:
+        print('FOTOS: puladas (photos=False)')
+        return
     os.makedirs(out_dir, exist_ok=True)
     scene = bpy.context.scene
     scene.render.resolution_x = 960
