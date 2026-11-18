@@ -63,6 +63,7 @@ Este documento define as regras de itens de Adventure Kitty. O catálogo de iten
 - Dez artefatos sagrados no total, distribuídos conforme N25 (1 com Sabu, 6 em reinos, 2 com chefes subordinados, 1 com Ryco — Skalheim abriga dois).
 - Itens de progressão narrativa central, não itens de inventário convencionais.
 - Não podem ser vendidos, perdidos ao morrer ou descartados.
+- **Formato visual (N33 — 18/11/2026):** tipo um **"pacote de Whiskas"** (sacola/pacote retangular macio) — blockout pendente (B-07 do backlog de assets).
 
 ## 3.5. Mapas
 

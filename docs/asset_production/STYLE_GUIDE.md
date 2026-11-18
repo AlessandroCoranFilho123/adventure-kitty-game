@@ -56,7 +56,7 @@ Regras: um asset usa **1–3** dessas cores; nunca cor fora da paleta sem regist
 - **Shader toon (Godot):** `assets/shaders/toon.gdshader` (ramp em bandas sobre `ALBEDO` do material) + `assets/shaders/outline.gdshader` como **next pass** (inverted hull, `cull_front`, largura 0,008–0,012 m para props). O glb carrega as cores da paleta; o shader não inventa cor.
 - **Emissivos** (janela da lanterna, portal): `WindowGlow`-style material escuro/quente; luz real só onde a cena precisa (diagnóstico).
 
-# 5. Orçamentos de triângulos (PROPOSED — validar em Compatibility)
+# 5. Orçamentos de triângulos (CONFIRMED — aprovados pelo criador; otimização pensada desde o começo)
 
 | Classe | Teto | Exemplos |
 |---|---|---|

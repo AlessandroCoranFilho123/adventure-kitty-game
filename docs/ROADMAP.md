@@ -197,30 +197,13 @@ Transformar o protótipo de combate em uma base de gameplay mais completa.
 - [ ] Criar sistema de feedback.
 - [ ] Definir estratégia de dados de inimigos.
 
-### Ferramentas de criação de assets 3D (bloqueio para conteúdo — PR19)
-Estado atual: os placeholders 3D são geometria primitiva gerada por código
-(`_build_ambience` etc.) — fluxo de modelagem inexistente e insuficiente
-para os 10 reinos (D9 define cenários em `.tscn`; G31 define o pipeline de
-padronização).
-- [ ] Avaliar e decidir a ferramenta de modelagem 3D do projeto, em nível
-      utilizável — candidatos (avaliação, não decisão): Blender;
-      Blockbench (modelagem low-poly + texturas pixel art, cobriria 2D e
-      3D); ferramentas nativas do Godot (CSG/GridMap para blockout);
-      Pixelorama (2D, feito em Godot).
-- [ ] Critérios de avaliação: licença gratuita (orçamento R$ 0,00);
-      exportação para Godot 4.7.2 (glTF 2.0); curva de aprendizado;
-      compatibilidade com a padronização G31; possibilidade de cobrir
-      também a produção/substituição dos sprites 2D no mesmo software
-      (migração do fluxo LibreSprite).
-- [ ] Protótipo de fluxo ponta a ponta: modelar um asset de teste
-      (ex.: substituir uma rocha/caixa placeholder da arena) e integrar
-      via glTF/`.tscn`.
-- [ ] Documentar o fluxo escolhido (ferramenta → exportação → importação
-      → padronização G31) em TECHNICAL_DESIGN/ASSET_REGISTRY e registrar
-      a decisão em DECISIONS.md.
-- [ ] Avaliar a substituição dos sprites 2D existentes no mesmo software,
-      mantendo os sprites atuais como fallback (nenhuma substituição sem
-      comparação visual lado a lado).
+### Ferramentas de criação de assets 3D (~~bloqueio para conteúdo — PR19~~ RESOLVIDO)
+~~Estado atual: fluxo de modelagem inexistente~~ **RESOLVIDO (Q23/PR19 — Blender CONFIRMADO, 16/11/2026):** modelagem por script Blender 5.3 (`tools/blender/` — lib comum + assets reprodutíveis), export OBJ/glTF para `assets/environment/props/`, fotos de revisão e validador automático; **pipeline documentado em `docs/BLENDER_PIPELINE.md` + `docs/BLOCKBENCH_PIPELINE.md`** (Blockbench CONFIRMADO como complemento de texturização); estilo oficial cel shading Wind Waker (G39; STYLE_GUIDE aprovado). **Assets já produzidos pelo pipeline:** Espada Comum, lanterna de pedra, torii, cajado/cinta de Sabu, 10 casas de Kirigakure (Fase 4 concluída).
+- [x] Ferramenta decidida (Blender) e fluxo documentado.
+- [x] Protótipo ponta a ponta (Espada Comum — PR19; lanterna — Fase 2).
+- [x] Documentação do fluxo (BLENDER_PIPELINE.md + ASSET_REGISTRY).
+- [ ] Texturização pixel via Blockbench nos assets que a exigirem
+      (ferramenta instalada; fluxo documentado; primeiro uso pendente).
 
 ## Critérios de conclusão
 
@@ -236,7 +219,7 @@ padronização).
 
 Construir uma pequena experiência que represente a qualidade pretendida para o jogo completo.
 
-**Ordem de produção (criador, 12/11/2026 — D.4):** a **primeira área a produzir é Kirigakure** (tutorial; Pílula Curativa via Sabu — Q5; casa de Sabu; arena temática já reformulada). **Bloqueios válidos para iniciar a Vertical Slice:** ~~PD-09~~ resolvido (A6); ~~playtest dos 3 casos do gate~~ executado (R2 — 1 aprovado, 2 reprovados → ajustes na Parte E; gate condicional até novo teste); **PR19 (ferramenta de modelagem 3D) ainda BLOQUEIA** — não resolver por conta própria.
+**Ordem de produção (criador, 12/11/2026 — D.4):** a **primeira área a produzir é Kirigakure** (tutorial; Pílula Curativa via Sabu — Q5; casa de Sabu; arena temática já reformulada). **Bloqueios válidos para iniciar a Vertical Slice:** ~~PD-09~~ resolvido (A6); ~~playtest dos 3 casos do gate~~ executado (R2 — 1 aprovado, 2 reprovados → ajustes na Parte E; gate condicional até novo teste); ~~PR19~~ **RESOLVIDO (Blender CONFIRMADO — pipeline ativo, Fase 4 concluída)**; ~~ferramenta de texturização~~ Blockbench CONFIRMADO (18/11/2026).
 
 ## Conteúdo
 
