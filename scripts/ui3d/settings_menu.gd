@@ -12,9 +12,19 @@ signal closed
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	theme = UiTheme.get_theme()
-	UiTheme.make_dim(self)
+	# G40 (criador, 18/11/2026): sem dim de tela cheia — painel cinza
+	# arredondado central; a tela inicial aparece nos cantos.
+	mouse_filter = Control.MOUSE_FILTER_STOP
 
 	var panel := PanelContainer.new()
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.30, 0.31, 0.34)
+	panel_style.set_corner_radius_all(14)
+	panel_style.content_margin_left = 24.0
+	panel_style.content_margin_right = 24.0
+	panel_style.content_margin_top = 18.0
+	panel_style.content_margin_bottom = 18.0
+	panel.add_theme_stylebox_override("panel", panel_style)
 	panel.set_anchors_preset(Control.PRESET_CENTER)
 	panel.anchor_left = 0.5
 	panel.anchor_right = 0.5
@@ -71,6 +81,15 @@ func _ready() -> void:
 	var back := Button.new()
 	back.text = "Voltar"
 	back.pressed.connect(_close)
+	# G40: botão minimalista (mesmo idioma do menu).
+	var empty := StyleBoxEmpty.new()
+	for state: String in ["normal", "hover", "pressed", "hover_pressed",
+			"focus", "disabled"]:
+		back.add_theme_stylebox_override(state, empty)
+	back.add_theme_color_override("font_color", Color(0.96, 0.94, 0.90))
+	back.add_theme_color_override("font_hover_color", Color(1.0, 0.84, 0.30))
+	back.add_theme_color_override("font_focus_color", Color(0.96, 0.94, 0.90))
+	back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	vbox.add_child(back)
 	# AK-023: foco inicial no primeiro controle (setas ajustam o slider,
 	# Tab/controle avançam até Voltar).
