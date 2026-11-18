@@ -117,7 +117,7 @@ mantidos como backup). Formato MP3; durações 2,88/3,08/3,29 s.
 
 | Evento | Arquivo | Momento |
 |---|---|---|
-| Tema do menu principal | `assets/audio/music/main_menu_theme.mp3` | Em loop no menu principal (`main_menu.gd`); encerra ao entrar no mundo (novo jogo OU continuar) ou ao sair do jogo — a troca de cena libera o nó de áudio, sem stop manual |
+| Tema do menu principal | `assets/audio/music/main_menu_theme.mp3` | **NOVO tema do criador (18/11/2026 — "Tela inicial.mp3", 2:24; substitui o anterior, removido)** — loop toca a faixa INTEIRA; entra zerado com fade-in de 1,8 s até −8 dB (G40); encerra ao entrar no mundo (novo jogo OU continuar) ou ao sair do jogo — a troca de cena libera o nó de áudio, sem stop manual |
 
 Origem: fornecido pelo criador — proveniência original a confirmar (PD-30). Reprodução no bus Master até a implementação dos buses (AK-080).
 
