@@ -94,6 +94,7 @@ declaram origem. Não redistribuir (site/galeria) até esclarecer (Q22/D15).
 | `assets/environment/props/hollow_veteran_oak_stump.glb` | modelo 3D | criador (a confirmar — PD-30; material "FGA117_AGED_OAK_NEAREST") | a confirmar | decoração de Kirigakure — 2 instâncias em `kirigakure_environment.tscn` (sem colisão por enquanto) | 15/11/2026 |
 | `assets/ui/main_screen.png` (1672×941) | imagem de fundo | **criador — "imagem oficial da tela de fundo do jogo" (MainScreen.png; proveniência a confirmar — PD-30)** | a confirmar | fundo do menu principal com shader de vinheta/blur respirando (G40) | 17/11/2026 |
 | `assets/audio/sfx/ui/ui_hover.mp3` | sfx de interface | **criador (Options.mp3; proveniência a confirmar — PD-30)** | a confirmar | som de hover das opções do menu (G40) | 17/11/2026 |
+| `assets/environment/props/torii.obj` + `.mtl` | modelo 3D | **gerado por script do projeto** (`tools/blender/assets/torii.py` + `lib_ak.py` — Fase 4; valida 3,76 m × 3,30 m / 824 tris ≤3000 / paleta vermelho sagrado; fotos em `build/blender_review/torii/`; prova toon: `tests/pilot_toon_torii.tscn` → `build/captures/pilot/03_torii_toon.png`) | do projeto | Torii vermelho de Kirigakure (M5/N33); pivô na base, frente −Z; substituirá o procedural da cena quando o level design definir as locações (quantidade OPEN — N33) | 18/11/2026 |
 
 ## 2.1. Áudio — placeholders do protótipo
 
