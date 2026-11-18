@@ -194,16 +194,23 @@ def export_glb(out_base: str) -> str:
     for o in bpy.context.scene.objects:
         if o.type == "MESH":
             o.select_set(True)
-    try:
-        bpy.ops.export_scene.gltf(filepath=out_base + ".glb",
-                                  export_format="GLB", use_selection=True,
-                                  export_apply=True)
-        print("EXPORT GLB:", out_base + ".glb")
-        return out_base + ".glb"
-    except Exception as exc:  # noqa: BLE001 — addon 5.3 instável, fallback
-        print("glTF falhou (%s) — fallback OBJ" % exc)
-        _export_obj(out_base)
-        return out_base + ".obj"
+    attempts = [
+        dict(export_format="GLB", use_selection=True, export_apply=True),
+        dict(export_format="GLB", use_selection=True, export_apply=False),
+        dict(export_format="GLB", export_apply=True),
+    ]
+    last_exc = None
+    for kwargs in attempts:
+        try:
+            bpy.ops.export_scene.gltf(filepath=out_base + ".glb", **kwargs)
+            print("EXPORT GLB:", out_base + ".glb", "(%s)" % kwargs)
+            return out_base + ".glb"
+        except Exception as exc:  # noqa: BLE001 — addon 5.3 instável
+            last_exc = exc
+            print("glTF tentativa falhou:", exc)
+    print("glTF falhou (%s) — fallback OBJ" % last_exc)
+    _export_obj(out_base)
+    return out_base + ".obj"
 
 
 def _export_obj(out_base: str) -> None:
@@ -248,10 +255,14 @@ def _aim(name: str, location: tuple[float, float, float], target: Vector) -> Non
 
 def render_review(out_dir: str, subject: bpy.types.Object,
                   center: tuple[float, float, float], height: float,
-                  silhouette: bool = True, scale_ref: bool = True) -> None:
+                  silhouette: bool = True, scale_ref: bool = True,
+                  views: list | None = None,
+                  scale_ref_pos: tuple[float, float, float] | None = None) -> None:
     """Fotos de revisão: 4 ângulos + close + silhueta + contexto de escala.
 
     out_dir/build/blender_review/<asset>/; centro/altura do asset em metros.
+    `views` (opcional) = [(nome, câmera, alvo)] — para objetos NÃO verticais
+    (armas deitadas ao longo do +Y); o padrão serve para props verticais.
     """
     os.makedirs(out_dir, exist_ok=True)
     scene = bpy.context.scene
@@ -261,17 +272,19 @@ def render_review(out_dir: str, subject: bpy.types.Object,
 
     # Contexto de escala: manequim de 1,80 m (Neko — G14) ao lado.
     if scale_ref:
+        rx, ry = (scale_ref_pos or (cx + 1.3, cy + 0.4))[:2]
         ref_mat = mat("ScaleRef", "#C8C0B4")
-        add_cyl("RefBody", 0.22, 1.45, 12, (cx + 1.3, cy + 0.4, 0.725), ref_mat)
-        add_sphere("RefHead", 0.14, 10, (cx + 1.3, cy + 0.4, 1.58), ref_mat)
+        add_cyl("RefBody", 0.22, 1.45, 12, (rx, ry, 0.725), ref_mat)
+        add_sphere("RefHead", 0.14, 10, (rx, ry, 1.58), ref_mat)
 
-    views = [
-        ("01_fronto", (cx, cy - 3.1, cz + height * 0.55)),
-        ("02_diagonal", (cx + 2.4, cy - 2.0, cz + height * 0.6)),
-        ("03_lado", (cx + 3.0, cy, cz + height * 0.5)),
-        ("04_tras", (cx, cy + 2.6, cz + height * 0.55)),
-        ("05_close", (cx + 0.9, cy - 1.0, cz + height * 0.72)),
-    ]
+    if views is None:
+        views = [
+            ("01_fronto", (cx, cy - 3.1, cz + height * 0.55)),
+            ("02_diagonal", (cx + 2.4, cy - 2.0, cz + height * 0.6)),
+            ("03_lado", (cx + 3.0, cy, cz + height * 0.5)),
+            ("04_tras", (cx, cy + 2.6, cz + height * 0.55)),
+            ("05_close", (cx + 0.9, cy - 1.0, cz + height * 0.72)),
+        ]
     for shot, loc in views:
         _aim("Cam" + shot, loc, Vector((cx, cy, cz + height * 0.45)))
         scene.camera = active()
@@ -298,8 +311,8 @@ def render_review(out_dir: str, subject: bpy.types.Object,
                               if o.material_slots else None))
                 for slot in o.material_slots:
                     slot.material = ink
-        _aim("CamSil", (cx, cy - 2.6, cz + height * 0.55),
-             Vector((cx, cy, cz + height * 0.45)))
+        sil_loc = views[0][1]
+        _aim("CamSil", sil_loc, Vector((cx, cy, cz + height * 0.45)))
         scene.camera = active()
         scene.render.filepath = os.path.join(out_dir, "06_silhueta.png")
         bpy.ops.render.render(write_still=True)
