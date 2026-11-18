@@ -33,6 +33,7 @@ var _ui_root: Control
 var _settings_open: bool = false
 var _continue_button: Button
 var _settings_button: Button
+var _settings_ui: Control
 var _hover_sfx: AudioStreamPlayer
 ## Guarda para o som de hover não disparar no grab_focus inicial.
 var _sounds_armed: bool = false
@@ -90,26 +91,47 @@ func _build_ui() -> void:
 	_ui.add_child(root)
 	_ui_root = root
 
-	# Título no topo-esquerda; a imagem respira ao centro.
-	var title := UiTheme.make_title("ADVENTURE KITTY", 40)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	title.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	title.offset_left = 56
-	title.offset_right = 560
-	title.offset_top = 40
-	title.offset_bottom = 96
-	root.add_child(title)
-	var subtitle := Label.new()
-	subtitle.text = "uma aventura em Zephyros"
-	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	subtitle.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
-	subtitle.add_theme_font_size_override("font_size", 14)
-	subtitle.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	subtitle.offset_left = 58
-	subtitle.offset_right = 400
-	subtitle.offset_top = 96
-	subtitle.offset_bottom = 118
-	root.add_child(subtitle)
+	# Título em duas linhas (G40 — criador, 18/11/2026): "Adventure"
+	# branco e "Kitty" laranja, segunda linha com recuo diferente, SEM
+	# contorno preto, menor e com margem maior.
+	var title_font := UiTheme.get_title_font()
+	var line1 := Label.new()
+	line1.text = "Adventure"
+	line1.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	if title_font != null:
+		line1.add_theme_font_override("font", title_font)
+	line1.add_theme_font_size_override("font_size", 30)
+	line1.add_theme_color_override("font_color", TEXT_COLOR)
+	line1.add_theme_constant_override("outline_size", 0)
+	line1.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	line1.offset_left = 88
+	line1.offset_right = 520
+	line1.offset_top = 52
+	line1.offset_bottom = 104
+	root.add_child(line1)
+	var line2 := Label.new()
+	line2.text = "Kitty"
+	line2.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	if title_font != null:
+		line2.add_theme_font_override("font", title_font)
+	line2.add_theme_font_size_override("font_size", 30)
+	line2.add_theme_color_override("font_color", Color(0.91, 0.54, 0.17))
+	line2.add_theme_constant_override("outline_size", 0)
+	line2.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	line2.offset_left = 132
+	line2.offset_right = 520
+	line2.offset_top = 100
+	line2.offset_bottom = 148
+	root.add_child(line2)
+	# Sublinhado do título (G40 — criador, 18/11/2026).
+	var underline := ColorRect.new()
+	underline.color = Color(0.96, 0.94, 0.90, 0.55)
+	underline.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	underline.offset_left = 92
+	underline.offset_right = 300
+	underline.offset_top = 156
+	underline.offset_bottom = 160
+	root.add_child(underline)
 
 	# G40: opções SOMENTE TEXTO na lateral direita, verticalmente centradas.
 	var buttons := VBoxContainer.new()
@@ -138,22 +160,10 @@ func _build_ui() -> void:
 	_settings_button = _add_button(buttons, "Configurações", _on_settings)
 	_add_button(buttons, "Sair", _on_quit)
 
-	var version := Label.new()
-	version.text = "protótipo técnico · Godot 4.7.2"
-	version.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
-	version.add_theme_font_size_override("font_size", 10)
-	version.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	version.anchor_top = 1.0
-	version.anchor_bottom = 1.0
-	version.offset_left = 10
-	version.offset_top = -24
-	version.offset_right = 260
-	version.offset_bottom = -8
-	root.add_child(version)
-
-	buttons.get_child(0).grab_focus()
-	# Arma o som de hover após o assentamento inicial (o grab_focus acima
-	# não deve disparar áudio ao abrir o menu).
+	# G40 (criador, 18/11/2026): NENHUMA opção nasce com aparência de
+	# selecionada — sem grab_focus inicial; o foco só existe quando o
+	# jogador navega por teclado/gamepad (Tab/setas focam o primeiro).
+	# Arma o som de hover após o assentamento inicial.
 	get_tree().create_timer(0.4).timeout.connect(func() -> void:
 		_sounds_armed = true)
 
@@ -173,7 +183,9 @@ func _add_button(parent: Container, text: String, handler: Callable) -> Button:
 	button.add_theme_color_override("font_color", TEXT_COLOR)
 	button.add_theme_color_override("font_hover_color", TEXT_HOVER_COLOR)
 	button.add_theme_color_override("font_pressed_color", TEXT_HOVER_COLOR)
-	button.add_theme_color_override("font_focus_color", TEXT_HOVER_COLOR)
+	# Foco (teclado/gamepad) NÃO pinta a opção (G40: "Novo Jogo" não nasce
+	# selecionado) — o feedback visual de seleção é do mouse.
+	button.add_theme_color_override("font_focus_color", TEXT_COLOR)
 	button.add_theme_color_override("font_hover_pressed_color", TEXT_HOVER_COLOR)
 	button.add_theme_color_override("font_disabled_color",
 			Color(TEXT_COLOR.r, TEXT_COLOR.g, TEXT_COLOR.b, 0.4))
@@ -196,7 +208,6 @@ func _add_button(parent: Container, text: String, handler: Callable) -> Button:
 	button.add_child(glow)
 
 	button.mouse_entered.connect(_on_option_hovered.bind(button))
-	button.focus_entered.connect(_on_option_hovered.bind(button))
 	parent.add_child(button)
 	return button
 
@@ -265,14 +276,20 @@ func _on_settings() -> void:
 	if _slots_open or _settings_open:
 		return
 	_settings_open = true
-	var settings: Control = (load(SETTINGS_SCENE) as PackedScene).instantiate()
-	_ui.add_child(settings)
+	_settings_ui = (load(SETTINGS_SCENE) as PackedScene).instantiate()
+	_ui.add_child(_settings_ui)
 	_ui_root.visible = false
-	settings.closed.connect(_on_settings_closed)
+	_settings_ui.closed.connect(_on_settings_closed)
 
 
 func _on_settings_closed() -> void:
 	_settings_open = false
+	# BUG (correção 18/11/2026): como nas telas de slots (AK-100), o
+	# overlay precisa ser LIBERADO aqui — sem isto a tela morta ficava
+	# sobre o menu restaurado.
+	if _settings_ui != null and is_instance_valid(_settings_ui):
+		_settings_ui.queue_free()
+	_settings_ui = null
 	_ui_root.visible = true
 	if _settings_button != null:
 		_settings_button.grab_focus()

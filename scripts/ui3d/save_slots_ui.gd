@@ -27,32 +27,46 @@ func _ready() -> void:
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.theme = UiTheme.get_theme()
+	# G40 (criador, 18/11/2026): telas de menu minimalistas — SEM dim de
+	# tela cheia; painel cinza arredondado no centro e a tela inicial
+	# aparece nos cantos. O root engole mouse/teclado (STOP) para nada
+	# vazar aos botões do menu atrás.
+	root.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(root)
-	UiTheme.make_dim(root)
 
-	var title := UiTheme.make_title("Jogos Salvos", 28)
-	title.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	title.anchor_left = 0.5
-	title.anchor_right = 0.5
-	title.offset_left = -220
-	title.offset_right = 220
-	title.offset_top = 14
-	title.offset_bottom = 54
-	root.add_child(title)
+	# Painel central: cinza quadrado com bordas levemente arredondadas.
+	var screen_panel := PanelContainer.new()
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.30, 0.31, 0.34)
+	panel_style.set_corner_radius_all(14)
+	panel_style.content_margin_left = 24.0
+	panel_style.content_margin_right = 24.0
+	panel_style.content_margin_top = 18.0
+	panel_style.content_margin_bottom = 18.0
+	screen_panel.add_theme_stylebox_override("panel", panel_style)
+	screen_panel.set_anchors_preset(Control.PRESET_CENTER)
+	screen_panel.anchor_left = 0.5
+	screen_panel.anchor_right = 0.5
+	screen_panel.anchor_top = 0.5
+	screen_panel.anchor_bottom = 0.5
+	screen_panel.offset_left = -200
+	screen_panel.offset_right = 200
+	screen_panel.offset_top = -135
+	screen_panel.offset_bottom = 135
+	root.add_child(screen_panel)
+	var panel_box := VBoxContainer.new()
+	panel_box.add_theme_constant_override("separation", 12)
+	screen_panel.add_child(panel_box)
+
+	var title := UiTheme.make_title("Jogos Salvos", 26)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	panel_box.add_child(title)
 
 	# AK-101/D8: pilha vertical com rolagem — os painéis nunca cortam.
 	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_CENTER)
-	scroll.anchor_left = 0.5
-	scroll.anchor_right = 0.5
-	scroll.anchor_top = 0.5
-	scroll.anchor_bottom = 0.5
-	scroll.offset_left = -250
-	scroll.offset_right = 250
-	scroll.offset_top = -120
-	scroll.offset_bottom = 120
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	root.add_child(scroll)
+	panel_box.add_child(scroll)
 	_box = VBoxContainer.new()
 	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_box.add_theme_constant_override("separation", 8)
@@ -62,23 +76,35 @@ func _ready() -> void:
 
 	_back_button = Button.new()
 	_back_button.text = "Voltar"
-	_back_button.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	_back_button.anchor_left = 0.5
-	_back_button.anchor_right = 0.5
-	_back_button.anchor_top = 1.0
-	_back_button.anchor_bottom = 1.0
-	_back_button.offset_left = -70
-	_back_button.offset_right = 70
-	_back_button.offset_top = -64
-	_back_button.offset_bottom = -24
+	_back_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_back_button.pressed.connect(func() -> void: canceled.emit())
-	root.add_child(_back_button)
+	_flatten_button(_back_button)
+	panel_box.add_child(_back_button)
 
 	_confirm = _make_confirm(root)
 
 	# Foco inicial após _back_button existir: no modo Gerenciar sem saves
 	# nenhum slot é utilizável e o foco cai no "Voltar" (correção 15/11/2026).
 	_focus_first_usable()
+
+
+## G40: botões minimalistas (sem background, hover dourado) nas telas de
+## menu — mesmo idioma visual dos botões do menu principal.
+func _flatten_button(button: Button) -> void:
+	if button == null:
+		return
+	var empty := StyleBoxEmpty.new()
+	for state: String in ["normal", "hover", "pressed", "hover_pressed",
+			"focus", "disabled"]:
+		button.add_theme_stylebox_override(state, empty)
+	button.add_theme_color_override("font_color", Color(0.96, 0.94, 0.90))
+	button.add_theme_color_override("font_hover_color", Color(1.0, 0.84, 0.30))
+	button.add_theme_color_override("font_pressed_color", Color(1.0, 0.84, 0.30))
+	button.add_theme_color_override("font_focus_color", Color(0.96, 0.94, 0.90))
+	button.add_theme_color_override("font_hover_pressed_color",
+			Color(1.0, 0.84, 0.30))
+	button.add_theme_color_override("font_disabled_color",
+			Color(0.96, 0.94, 0.90, 0.35))
 
 
 ## AK-023: o foco inicial vai ao primeiro slot utilizável (não a "Voltar",
@@ -116,14 +142,21 @@ func _rebuild_slots() -> void:
 		var panel := _make_slot_panel(slot)
 		_box.add_child(panel)
 		_panels.append(panel)
+		for node in panel.find_children("*", "Button", true, false):
+			_flatten_button(node as Button)
 	_focus_first_usable()
 
 
 func _make_slot_panel(slot: int) -> PanelContainer:
 	var info := SaveManager.slot_info(slot)
 	var panel := PanelContainer.new()
-	# AK-101: painel compacto (margens de madeira reduzidas para a pilha).
-	var slot_style := UiTheme._panel_wood()
+	# AK-101 + G40: cartão cinza minimalista (madeira fora das telas de
+	# menu — padrão do painel central).
+	var slot_style := StyleBoxFlat.new()
+	slot_style.bg_color = Color(0.24, 0.25, 0.28)
+	slot_style.set_corner_radius_all(10)
+	slot_style.content_margin_left = 10.0
+	slot_style.content_margin_right = 10.0
 	slot_style.content_margin_top = 6.0
 	slot_style.content_margin_bottom = 6.0
 	panel.add_theme_stylebox_override("panel", slot_style)
