@@ -277,16 +277,19 @@ def render_review(out_dir: str, subject: bpy.types.Object,
         add_cyl("RefBody", 0.22, 1.45, 12, (rx, ry, 0.725), ref_mat)
         add_sphere("RefHead", 0.14, 10, (rx, ry, 1.58), ref_mat)
 
+    default_target = (cx, cy, cz + height * 0.45)
     if views is None:
         views = [
-            ("01_fronto", (cx, cy - 3.1, cz + height * 0.55)),
-            ("02_diagonal", (cx + 2.4, cy - 2.0, cz + height * 0.6)),
-            ("03_lado", (cx + 3.0, cy, cz + height * 0.5)),
-            ("04_tras", (cx, cy + 2.6, cz + height * 0.55)),
-            ("05_close", (cx + 0.9, cy - 1.0, cz + height * 0.72)),
+            ("01_fronto", (cx, cy - 3.1, cz + height * 0.55), default_target),
+            ("02_diagonal", (cx + 2.4, cy - 2.0, cz + height * 0.6),
+             default_target),
+            ("03_lado", (cx + 3.0, cy, cz + height * 0.5), default_target),
+            ("04_tras", (cx, cy + 2.6, cz + height * 0.55), default_target),
+            ("05_close", (cx + 0.9, cy - 1.0, cz + height * 0.72),
+             default_target),
         ]
-    for shot, loc in views:
-        _aim("Cam" + shot, loc, Vector((cx, cy, cz + height * 0.45)))
+    for shot, loc, tgt in views:
+        _aim("Cam" + shot, loc, Vector(tgt))
         scene.camera = active()
         scene.render.filepath = os.path.join(out_dir, shot + ".png")
         bpy.ops.render.render(write_still=True)
@@ -311,8 +314,7 @@ def render_review(out_dir: str, subject: bpy.types.Object,
                               if o.material_slots else None))
                 for slot in o.material_slots:
                     slot.material = ink
-        sil_loc = views[0][1]
-        _aim("CamSil", sil_loc, Vector((cx, cy, cz + height * 0.45)))
+        _aim("CamSil", views[0][1], Vector(views[0][2]))
         scene.camera = active()
         scene.render.filepath = os.path.join(out_dir, "06_silhueta.png")
         bpy.ops.render.render(write_still=True)
