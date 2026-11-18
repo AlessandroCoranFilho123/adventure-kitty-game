@@ -1,0 +1,15 @@
+# Adventure Kitty — export fallback OBJ (lib_ak)
+newmtl SashGreen
+Kd 0.800 0.800 0.800
+newmtl SashGreenDark
+Kd 0.800 0.800 0.800
+newmtl PotionGreen
+Kd 0.800 0.800 0.800
+newmtl PotionGreen
+Kd 0.800 0.800 0.800
+newmtl Cork
+Kd 0.800 0.800 0.800
+newmtl SashGreenDark
+Kd 0.800 0.800 0.800
+newmtl SashGreen
+Kd 0.800 0.800 0.800
