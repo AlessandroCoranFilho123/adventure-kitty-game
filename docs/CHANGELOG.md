@@ -16,6 +16,14 @@
 - **Pipeline de assets (Fases 0–1 do PROMPT visual):** criados `docs/asset_production/DIAGNOSTICO_VISUAL.md` (iluminação/materiais pesam mais que modelagem) e `docs/asset_production/ASSET_BACKLOG.md` (inventário A/B/C com canon citado) — aguardando aprovação do criador para a Fase 2 (guia de estilo).
 - Correção técnica: cabeçalho `load_steps` do .tres sincronizado (stale da era de 7 blocos — `b3a06e9`).
 
+### FASE 4 — Espada Comum reconstruída pelo guia de estilo (cel shading WW)
+
+- `tools/blender/assets/common_sword.py`: reconstrução da Espada Comum pelo STYLE_GUIDE (paleta Metal: lâmina #B9C0C6, guarda #5F6870, cabo dourado #D9A53F; lâmina encorpada WW; bevel; pivô na empunhadura; frente −Z — convenção do WeaponPivot preservada). Validador: 1,00 m / 936 tris (≤1500) / paleta / escala — PASS.
+- Loop de crítica com fotos próprias de arma (perfil/lado oposto/diagonal/topo/close da guarda): `render_review` da lib ganhou `views` e `scale_ref_pos` paramétricos (objetos não verticais).
+- Export: OBJ (fallback — o addon glTF do 5.3 falhou nas 3 combinações de flags; lib tenta glb→obj automaticamente). `common_sword.obj` substitui o glb no WeaponPivot (`player_3d.tscn`: PackedScene → Mesh); glb antigo removido; script antigo (`export_common_sword.py`) removido pelo novo.
+- Prova toon+outline no Compatibility: `tests/pilot_toon_sword.tscn` → `build/captures/pilot/02_espada_toon.png`.
+- Validação: import ✓, smoke_newgame_flow ACEITAÇÃO OK ✓, smoke_proto3d ✓ (a espada nova carrega no fluxo real).
+
 ### Refinamentos do menu + telas minimalistas + varredura de assets órfãos (G40 — criador, 18/11/2026)
 
 - **Título:** duas linhas — "Adventure" branco / "Kitty" laranja (recuo próprio), **sem contorno preto**, menor (30 px) e **com sublinhado**; subtítulo e "protótipo técnico · Godot 4.7.2" removidos; **nenhuma opção nasce pintada como selecionada** (sem foco inicial; foco de teclado fica neutro).
