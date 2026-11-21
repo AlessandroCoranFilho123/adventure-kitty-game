@@ -31,6 +31,16 @@ const MUSIC_SILENT_DB: float = -80.0
 ## Default de Tela Cheia = LIGADO (spec settings.html: toggle checked).
 const DEFAULT_FULLSCREEN: bool = true
 
+## Ações remapeáveis (G46 — criador, 21/11/2026: "todos os atalhos devem
+## poder ser alterados"). Override por classe de dispositivo: "key" =
+## teclado/mouse; "joy" = gamepad. Persistido no settings.cfg.
+const REMAPPABLE_ACTIONS: Array[StringName] = [
+	&"move_up", &"move_down", &"move_left", &"move_right",
+	&"attack", &"block", &"dodge", &"jump", &"interact",
+	&"lock_on", &"target_next", &"target_prev", &"use_cure",
+	&"open_inventory", &"open_summary", &"pause",
+]
+
 static var _sensitivity: float = DEFAULT_SENSITIVITY
 static var _invert_y: bool = false
 static var _fullscreen: bool = DEFAULT_FULLSCREEN
@@ -39,6 +49,12 @@ static var _master_volume: float = 1.0
 static var _music_volume: float = 1.0
 static var _sfx_volume: float = 1.0
 static var _loaded: bool = false
+## Overrides de binding por ação: {StringName: {"key": Dictionary, "joy": Dictionary}}
+## (Dictionary vazio/ausente = usa os defaults do project.godot).
+static var _bindings: Dictionary = {}
+## Eventos padrão capturados do project.godot ANTES dos overrides —
+## base do "Configuração Padrão" das ligações.
+static var _default_events: Dictionary = {}
 
 
 static func load_settings() -> void:
@@ -55,6 +71,10 @@ static func load_settings() -> void:
 	_master_volume = clampf(float(config.get_value("audio", "master", 1.0)), 0.0, 1.0)
 	_music_volume = clampf(float(config.get_value("audio", "music", 1.0)), 0.0, 1.0)
 	_sfx_volume = clampf(float(config.get_value("audio", "sfx", 1.0)), 0.0, 1.0)
+	var raw: Dictionary = config.get_value("bindings", "overrides", {})
+	for action: StringName in raw:
+		if action in REMAPPABLE_ACTIONS:
+			_bindings[action] = raw[action]
 
 
 static func save_settings() -> void:
@@ -66,6 +86,7 @@ static func save_settings() -> void:
 	config.set_value("audio", "master", _master_volume)
 	config.set_value("audio", "music", _music_volume)
 	config.set_value("audio", "sfx", _sfx_volume)
+	config.set_value("bindings", "overrides", _bindings)
 	config.save(SETTINGS_PATH)
 
 
@@ -77,15 +98,306 @@ static func reset_to_defaults() -> void:
 	_master_volume = 1.0
 	_music_volume = 1.0
 	_sfx_volume = 1.0
+	_bindings = {}
 	save_settings()
 	apply_all()
 
 
-## Cria os buses Music/SFX (idempotente) e aplica volumes + vídeo.
+## Cria os buses Music/SFX (idempotente), aplica volumes/vídeo e as
+## ligações personalizadas do InputMap.
 static func apply_all() -> void:
 	ensure_audio_buses()
 	_apply_volumes()
 	_apply_video()
+	apply_bindings()
+
+
+# --------------------------------------------------- ligações (G46, PD-21)
+## Captura os eventos padrão do InputMap ANTES de aplicar overrides.
+## Idempotente — chamar antes de qualquer override ser aplicado.
+static func _snapshot_default_events() -> void:
+	if not _default_events.is_empty():
+		return
+	for action: StringName in REMAPPABLE_ACTIONS:
+		if InputMap.has_action(action):
+			_default_events[action] = InputMap.action_get_events(action).duplicate()
+
+
+## (Re)aplica os overrides salvos ao InputMap em tempo real. Substitui SOMENTE
+## os eventos da classe remapeada (teclado/mouse ou gamepad) — os demais
+## (ex.: setas extras, gamepad) permanecem.
+static func apply_bindings() -> void:
+	_snapshot_default_events()
+	for action: StringName in _bindings:
+		if not InputMap.has_action(action):
+			continue
+		var overrides: Dictionary = _bindings[action]
+		for device_class: String in ["key", "joy"]:
+			var data: Dictionary = overrides.get(device_class, {})
+			if data.is_empty():
+				continue
+			var event := event_from_data(data)
+			if event == null:
+				continue
+			_remove_events_of_class(action, device_class)
+			InputMap.action_add_event(action, event)
+
+
+static func _remove_events_of_class(action: StringName, device_class: String) -> void:
+	for event: InputEvent in InputMap.action_get_events(action):
+		var is_key_class: bool = event is InputEventKey \
+				or event is InputEventMouseButton
+		var is_joy_class: bool = event is InputEventJoypadButton \
+				or event is InputEventJoypadMotion
+		if (device_class == "key" and is_key_class) \
+				or (device_class == "joy" and is_joy_class):
+			InputMap.action_erase_event(action, event)
+
+
+## Define a ligação de uma ação para a classe de dispositivo e aplica na
+## hora (mensagens de dica no jogo atualizam em tempo real).
+static func set_binding_override(action: StringName, event: InputEvent,
+		controller: bool) -> void:
+	var device_class := "joy" if controller else "key"
+	if not action in REMAPPABLE_ACTIONS:
+		return
+	var overrides: Dictionary = _bindings.get(action, {})
+	overrides[device_class] = data_from_event(event)
+	_bindings[action] = overrides
+	save_settings()
+	apply_bindings()
+
+
+## Restaura os eventos PADRÃO de uma classe de dispositivo para a ação.
+static func _restore_class_defaults(action: StringName, device_class: String) -> void:
+	if not InputMap.has_action(action):
+		return
+	_remove_events_of_class(action, device_class)
+	var remaining: Dictionary = _bindings.get(action, {})
+	var data: Dictionary = remaining.get(device_class, {})
+	if not data.is_empty():
+		var event := event_from_data(data)
+		if event != null:
+			InputMap.action_add_event(action, event)
+			return
+	for event: InputEvent in _default_events.get(action, []):
+		var is_key_class: bool = event is InputEventKey \
+				or event is InputEventMouseButton
+		var is_joy_class: bool = event is InputEventJoypadButton \
+				or event is InputEventJoypadMotion
+		if (device_class == "key" and is_key_class) \
+				or (device_class == "joy" and is_joy_class):
+			InputMap.action_add_event(action, event)
+
+
+## Limpa o override de uma ação — restaura os eventos padrão da classe
+## (do project.godot) no InputMap; overrides da OUTRA classe permanecem.
+static func clear_binding_override(action: StringName, controller: bool) -> void:
+	var device_class := "joy" if controller else "key"
+	if not _bindings.has(action):
+		return
+	var overrides: Dictionary = _bindings[action]
+	overrides.erase(device_class)
+	if overrides.is_empty():
+		_bindings.erase(action)
+	save_settings()
+	_restore_class_defaults(action, device_class)
+
+
+## "Configuração Padrão" das ligações de UM dispositivo: limpa todos os
+## overrides da classe e restaura os defaults do project.godot.
+static func reset_bindings_for_device(controller: bool) -> void:
+	var device_class := "joy" if controller else "key"
+	var changed := false
+	for action: StringName in _bindings.keys():
+		var overrides: Dictionary = _bindings[action]
+		if overrides.has(device_class):
+			overrides.erase(device_class)
+			changed = true
+			if overrides.is_empty():
+				_bindings.erase(action)
+	if changed:
+		save_settings()
+	for action: StringName in REMAPPABLE_ACTIONS:
+		_restore_class_defaults(action, device_class)
+
+
+## Restaura TODAS as ligações ao padrão do project.godot.
+static func reset_bindings() -> void:
+	_bindings = {}
+	save_settings()
+	for action: StringName in REMAPPABLE_ACTIONS:
+		if not InputMap.has_action(action):
+			continue
+		InputMap.action_erase_events(action)
+		for event: InputEvent in _default_events.get(action, []):
+			InputMap.action_add_event(action, event.duplicate())
+
+
+## True quando a ação tem override de usuário (chip de destaque na UI).
+static func has_binding_override(action: StringName, controller: bool) -> bool:
+	var device_class := "joy" if controller else "key"
+	return not _bindings.get(action, {}).get(device_class, {}).is_empty()
+
+
+static func data_from_event(event: InputEvent) -> Dictionary:
+	if event is InputEventKey:
+		var key := event as InputEventKey
+		return {"type": "key", "physical": key.physical_keycode,
+				"keycode": key.keycode}
+	if event is InputEventMouseButton:
+		return {"type": "mouse", "button": (event as InputEventMouseButton).button_index}
+	if event is InputEventJoypadButton:
+		return {"type": "joy_button", "index": (event as InputEventJoypadButton).button_index}
+	if event is InputEventJoypadMotion:
+		var motion := event as InputEventJoypadMotion
+		return {"type": "joy_axis", "axis": motion.axis, "value": motion.axis_value}
+	return {}
+
+
+static func event_from_data(data: Dictionary) -> InputEvent:
+	match data.get("type", ""):
+		"key":
+			var key := InputEventKey.new()
+			key.physical_keycode = data.get("physical", KEY_NONE) as Key
+			key.keycode = data.get("keycode", KEY_NONE) as Key
+			return key
+		"mouse":
+			var mouse := InputEventMouseButton.new()
+			mouse.button_index = data.get("button", 0) as MouseButton
+			return mouse
+		"joy_button":
+			var joy := InputEventJoypadButton.new()
+			joy.button_index = data.get("index", 0) as JoyButton
+			return joy
+		"joy_axis":
+			var motion := InputEventJoypadMotion.new()
+			motion.axis = data.get("axis", 0) as JoyAxis
+			motion.axis_value = data.get("value", 1.0)
+			return motion
+	return null
+
+
+## Texto de exibição da ligação de TECLADO/mouse de uma ação (tecla tem
+## prioridade). Usado pelas dicas do jogo — "F para interagir" vira
+## "J para interagir" em tempo real quando remapeado (G46).
+static func binding_text(action: StringName) -> String:
+	if not InputMap.has_action(action):
+		return "—"
+	var mouse := ""
+	for event: InputEvent in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			return key_text(event as InputEventKey)
+		if mouse.is_empty() and event is InputEventMouseButton:
+			mouse = mouse_short((event as InputEventMouseButton).button_index)
+	return mouse if not mouse.is_empty() else "—"
+
+
+## Texto de exibição da ligação de GAMEPAD de uma ação.
+static func gamepad_binding_text(action: StringName) -> String:
+	if not InputMap.has_action(action):
+		return "—"
+	for event: InputEvent in InputMap.action_get_events(action):
+		if event is InputEventJoypadButton:
+			return joy_button_short((event as InputEventJoypadButton).button_index)
+		if event is InputEventJoypadMotion:
+			return joy_axis_short((event as InputEventJoypadMotion).axis)
+	return "—"
+
+
+static func key_text(key: InputEventKey) -> String:
+	var code := key.keycode if key.keycode != KEY_NONE else key.physical_keycode
+	match code:
+		KEY_UP:
+			return "↑"
+		KEY_DOWN:
+			return "↓"
+		KEY_LEFT:
+			return "←"
+		KEY_RIGHT:
+			return "→"
+		KEY_SPACE:
+			return "Espaço"
+		KEY_ESCAPE:
+			return "Esc"
+		KEY_TAB:
+			return "Tab"
+		KEY_SHIFT:
+			return "Shift"
+		KEY_CTRL:
+			return "Ctrl"
+		KEY_ENTER:
+			return "Enter"
+		_:
+			return OS.get_keycode_string(code)
+
+
+static func mouse_short(button_index: int) -> String:
+	match button_index:
+		MOUSE_BUTTON_LEFT:
+			return "Mouse Esq."
+		MOUSE_BUTTON_RIGHT:
+			return "Mouse Dir."
+		MOUSE_BUTTON_MIDDLE:
+			return "Mouse Meio"
+		MOUSE_BUTTON_WHEEL_UP:
+			return "Roda ↑"
+		MOUSE_BUTTON_WHEEL_DOWN:
+			return "Roda ↓"
+		_:
+			return "Mouse %d" % button_index
+
+
+static func joy_button_short(button_index: int) -> String:
+	match button_index:
+		JOY_BUTTON_A:
+			return "A"
+		JOY_BUTTON_B:
+			return "B"
+		JOY_BUTTON_X:
+			return "X"
+		JOY_BUTTON_Y:
+			return "Y"
+		JOY_BUTTON_BACK:
+			return "Back"
+		JOY_BUTTON_START:
+			return "Start"
+		JOY_BUTTON_LEFT_SHOULDER:
+			return "LB"
+		JOY_BUTTON_RIGHT_SHOULDER:
+			return "RB"
+		JOY_BUTTON_LEFT_STICK:
+			return "L3"
+		JOY_BUTTON_RIGHT_STICK:
+			return "R3"
+		JOY_BUTTON_DPAD_UP:
+			return "Direcional ↑"
+		JOY_BUTTON_DPAD_DOWN:
+			return "Direcional ↓"
+		JOY_BUTTON_DPAD_LEFT:
+			return "Direcional ←"
+		JOY_BUTTON_DPAD_RIGHT:
+			return "Direcional →"
+		_:
+			return "Botão %d" % button_index
+
+
+static func joy_axis_short(axis: JoyAxis) -> String:
+	match axis:
+		JOY_AXIS_LEFT_X:
+			return "Analógico Esq. ←/→"
+		JOY_AXIS_LEFT_Y:
+			return "Analógico Esq. ↑/↓"
+		JOY_AXIS_RIGHT_X:
+			return "Analógico Dir. ←/→"
+		JOY_AXIS_RIGHT_Y:
+			return "Analógico Dir. ↑/↓"
+		JOY_AXIS_TRIGGER_LEFT:
+			return "LT"
+		JOY_AXIS_TRIGGER_RIGHT:
+			return "RT"
+		_:
+			return "Eixo %d" % axis
 
 
 ## Buses de áudio do jogo: Music (com passe-baixa para o abafamento da

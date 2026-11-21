@@ -88,6 +88,8 @@ func _ready() -> void:
 	_intro_phase = SaveManager.pending_intro_phase
 	SaveManager.pending_intro_phase = false
 	if _intro_phase:
+		# G46 item 1: objetivo logo ao sair da casa de Sabu (some em 2 s).
+		hud.show_objective("Encontre uma espada")
 		# Fase de abertura: sem monstros perto (não há espada ainda) e Neko
 		# surge na saída da casa de Sabu, sem espada equipada. As posições
 		# originais dos inimigos são guardadas para o pós-tutorial (G36).
@@ -354,15 +356,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		get_viewport().set_input_as_handled()
 		return
-	# D6/G29: M/dpad↑ alterna o minimapa (fora de telas abertas).
-	if event.is_action_pressed("open_map") and not pause_menu.visible 			and not inventory_ui.visible and not summary_ui.visible:
-		hud.toggle_minimap()
-		get_viewport().set_input_as_handled()
-		return
 	if event.is_action_pressed("open_inventory"):
 		if not pause_menu.visible and not summary_ui.visible:
 			_mouse_captured = false
-			inventory_ui.toggle(player.inventory)
+			# G46 item 4: o jogador é passado para o mapa da aba do inventário.
+			inventory_ui.toggle(player)
 		get_viewport().set_input_as_handled()
 		return
 	# D6/AK-022: abrir a pausa usa a ação dedicada (Esc/Start) — o

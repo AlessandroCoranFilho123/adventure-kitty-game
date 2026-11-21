@@ -54,7 +54,9 @@ func _build_ui() -> void:
 	box.add_child(label)
 
 	var hint := Label.new()
-	hint.text = "E fecha este aviso"
+	# G46: o texto acompanha a ligação ATUAL (remapear em Configurações
+	# muda a dica em tempo real).
+	hint.text = "%s fecha este aviso" % GameSettings.binding_text(&"interact")
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.add_theme_color_override("font_color", Color(0.33, 0.2, 0.125, 1))
 	hint.add_theme_font_size_override("font_size", 10)

@@ -1,21 +1,54 @@
 class_name InventoryUi
 extends CanvasLayer
 
-## Interface de inventário (tecla I). Pausa o jogo enquanto aberta.
-## Grade de slots com estado vazio legível; seleção por teclado e mouse;
-## painel de descrição do item selecionado. Sem botões de uso/equipamento:
-## o gameplay ainda não concede essas ações.
+## Inventário — réplica EXATA do spec inventario.html do criador
+## (21/11/2026, G46 item 4): painel escuro com ABAS Itens / Mapa, grade de
+## 5 colunas com detalhes do item selecionado e o MAPA sempre visível na
+## aba Mapa (o toggle por M foi REMOVIDO — open_map deixou de existir).
+## Sem assets de madeira (StyleBoxFlat; escala = HTML px ÷ 2, base 640×360).
+## O inventário PAUSA o jogo enquanto aberto.
 
 signal closed
 
-const GRID_COLUMNS: int = 4
-const GRID_ROWS: int = 3
+const PANEL_BG := Color(0.075, 0.071, 0.063, 0.91)         # rgba(19,18,16,.91)
+const PANEL_HOVER_BG := Color(0.153, 0.137, 0.114, 0.88)   # rgba(39,35,29,.88)
+const SLOT_BG := Color(0.0, 0.0, 0.0, 0.22)
+const AREA_BG := Color(1.0, 1.0, 1.0, 0.025)
+const BORDER := Color(0.863, 0.773, 0.616, 0.25)           # rgba(220,197,157,.25)
+const BORDER_SLOT := Color(0.863, 0.773, 0.616, 0.20)
+const BORDER_HOVER := Color(1.0, 0.706, 0.369, 0.70)
+const WHITE := Color("f5f1e9")
+const MUTED := Color("bdb6a9")
+const ORANGE := Color("ff941f")
+const ORANGE_LIGHT := Color("ffb45e")
+
+## Ícone/tipo por id de item (ícones reais onde existem; os demais ficam
+## com o swatch de cor até o criador produzir os ícones — PD-04 família).
+const ITEM_ICONS: Dictionary = {
+	"weapon_common_sword": {"texture": "res://assets/sprites/item_sword.png", "type": "Arma"},
+	"weapon_bow": {"texture": "res://assets/sprites/item_bow.png", "type": "Arma"},
+}
+
+const GRID_COLUMNS: int = 5
 
 var inventory: Inventory
+var tracked_player: Player3D
 
 var _root: Control
+var _items_page: Control
+var _map_page: Control
+var _tab_buttons: Array[Button] = []
+var _tab_underlines: Array[ColorRect] = []
 var _grid: GridContainer
-var _description: Label
+var _slots: Array[PanelContainer] = []
+var _detail_icon_box: PanelContainer
+var _detail_icon_swatch: ColorRect
+var _detail_icon_texture: TextureRect
+var _detail_name: Label
+var _detail_type: Label
+var _detail_description: Label
+var _detail_quantity: Label
+var _close_hint: Label
 var _selected: int = -1
 var _items: Array[Dictionary] = []
 
@@ -27,7 +60,12 @@ func _ready() -> void:
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_root.theme = UiTheme.get_theme()
 	add_child(_root)
-	UiTheme.make_dim(_root)
+	# Véu do HTML (gradiente .48→.68 sobre o jogo, aproximado).
+	var veil := ColorRect.new()
+	veil.color = Color(0.031, 0.027, 0.024, 0.58)
+	veil.set_anchors_preset(Control.PRESET_FULL_RECT)
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(veil)
 
 	var panel := PanelContainer.new()
 	panel.set_anchors_preset(Control.PRESET_CENTER)
@@ -35,93 +73,425 @@ func _ready() -> void:
 	panel.anchor_right = 0.5
 	panel.anchor_top = 0.5
 	panel.anchor_bottom = 0.5
-	# AK-103: painel <= 340 px de altura para caber no viewport.
-	panel.offset_left = -260
-	panel.offset_right = 260
+	panel.offset_left = -262
+	panel.offset_right = 262
 	panel.offset_top = -165
 	panel.offset_bottom = 165
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = PANEL_BG
+	panel_style.border_color = BORDER
+	panel_style.set_border_width_all(1)
+	panel_style.set_corner_radius_all(4)
+	panel_style.content_margin_left = 15.5
+	panel_style.content_margin_right = 15.5
+	panel_style.content_margin_top = 13.5
+	panel_style.content_margin_bottom = 11.0
+	panel.add_theme_stylebox_override("panel", panel_style)
 	_root.add_child(panel)
+
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 12)
+	vbox.add_theme_constant_override("separation", 11)
 	panel.add_child(vbox)
-	vbox.add_child(UiTheme.make_title("Inventário", 24, true))
+
+	vbox.add_child(_build_header())
+	vbox.add_child(_build_tabs())
+	_items_page = _build_items_page()
+	vbox.add_child(_items_page)
+	_map_page = _build_map_page()
+	vbox.add_child(_map_page)
+	vbox.add_child(_build_footer())
+
+	_set_tab(0)
+
+
+# ------------------------------------------------------------------ header
+func _build_header() -> Control:
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 10)
+	var title_area := VBoxContainer.new()
+	title_area.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_area.add_theme_constant_override("separation", 1)
+	var title := Label.new()
+	title.text = "Inventário"
+	if UiTheme.get_title_font() != null:
+		title.add_theme_font_override("font", UiTheme.get_title_font())
+	title.add_theme_font_size_override("font_size", 14)
+	title.add_theme_color_override("font_color", WHITE)
+	title.add_theme_constant_override("outline_size", 0)
+	title_area.add_child(title)
+	var subtitle := Label.new()
+	subtitle.text = "Seus itens e recursos"
+	subtitle.add_theme_font_override("font", UiTheme.get_body_font())
+	subtitle.add_theme_font_size_override("font_size", 6)
+	subtitle.add_theme_color_override("font_color", MUTED)
+	title_area.add_child(subtitle)
+	header.add_child(title_area)
+	_close_hint = Label.new()
+	_close_hint.add_theme_font_override("font", UiTheme.get_body_font())
+	_close_hint.add_theme_font_size_override("font_size", 6)
+	_close_hint.add_theme_color_override("font_color", MUTED)
+	_close_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(_close_hint)
+	return header
+
+
+# -------------------------------------------------------------------- abas
+func _build_tabs() -> Control:
+	var bar := VBoxContainer.new()
+	bar.add_theme_constant_override("separation", 0)
+	var tabs := HBoxContainer.new()
+	tabs.add_theme_constant_override("separation", 4)
+	bar.add_child(tabs)
+	for entry: Dictionary in [{"label": "Itens", "page": 0}, {"label": "Mapa", "page": 1}]:
+		var tab := Button.new()
+		tab.text = entry["label"]
+		tab.custom_minimum_size = Vector2(58, 0)
+		tab.focus_mode = Control.FOCUS_ALL
+		tab.add_theme_font_override("font", UiTheme.get_button_font())
+		tab.add_theme_font_size_override("font_size", 7)
+		var transparent := StyleBoxFlat.new()
+		transparent.bg_color = Color(0, 0, 0, 0)
+		transparent.content_margin_left = 9.5
+		transparent.content_margin_right = 9.5
+		transparent.content_margin_top = 5.5
+		transparent.content_margin_bottom = 6.5
+		var focus := transparent.duplicate() as StyleBoxFlat
+		tab.add_theme_stylebox_override("normal", transparent)
+		tab.add_theme_stylebox_override("hover", transparent)
+		tab.add_theme_stylebox_override("pressed", transparent)
+		tab.add_theme_stylebox_override("focus", focus)
+		tab.add_theme_color_override("font_color", MUTED)
+		tab.add_theme_color_override("font_hover_color", WHITE)
+		tab.add_theme_color_override("font_pressed_color", ORANGE_LIGHT)
+		tab.add_theme_color_override("font_focus_color", MUTED)
+		tab.add_theme_color_override("font_hover_pressed_color", ORANGE_LIGHT)
+		var underline := ColorRect.new()
+		underline.color = ORANGE
+		underline.custom_minimum_size = Vector2(0, 1.5)
+		underline.visible = false
+		var index: int = entry["page"]
+		tab.pressed.connect(_set_tab.bind(index))
+		tabs.add_child(tab)
+		_tab_buttons.append(tab)
+		_tab_underlines.append(underline)
+		tabs.add_child(underline)
+	var border := ColorRect.new()
+	border.color = BORDER
+	border.custom_minimum_size = Vector2(0, 1)
+	bar.add_child(border)
+	return bar
+
+
+func _set_tab(index: int) -> void:
+	for i: int in _tab_buttons.size():
+		var active: bool = i == index
+		_tab_buttons[i].add_theme_color_override("font_color",
+				ORANGE_LIGHT if active else MUTED)
+		_tab_underlines[i].visible = active
+	_items_page.visible = index == 0
+	_map_page.visible = index == 1
+
+
+# -------------------------------------------------------------- aba Itens
+func _build_items_page() -> Control:
+	var layout := HBoxContainer.new()
+	layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	layout.add_theme_constant_override("separation", 10)
+	layout.custom_minimum_size = Vector2(0, 190)
+
+	# Área de itens.
+	var items_area := PanelContainer.new()
+	items_area.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	items_area.size_flags_stretch_ratio = 1.35
+	items_area.add_theme_stylebox_override("panel", _area_style(9.0))
+	layout.add_child(items_area)
+	var items_box := VBoxContainer.new()
+	items_box.add_theme_constant_override("separation", 8)
+	items_area.add_child(items_box)
+	var heading := HBoxContainer.new()
+	heading.add_theme_constant_override("separation", 0)
+	var heading_title := Label.new()
+	heading_title.text = "Itens"
+	if UiTheme.get_title_font() != null:
+		heading_title.add_theme_font_override("font", UiTheme.get_title_font())
+	heading_title.add_theme_font_size_override("font_size", 8)
+	heading_title.add_theme_color_override("font_color", WHITE)
+	heading_title.add_theme_constant_override("outline_size", 0)
+	heading.add_child(heading_title)
+	var heading_spacer := Control.new()
+	heading_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading.add_child(heading_spacer)
+	var heading_hint := Label.new()
+	heading_hint.text = "Selecione um item"
+	heading_hint.add_theme_font_override("font", UiTheme.get_body_font())
+	heading_hint.add_theme_font_size_override("font_size", 6)
+	heading_hint.add_theme_color_override("font_color", MUTED)
+	heading.add_child(heading_hint)
+	items_box.add_child(heading)
 
 	_grid = GridContainer.new()
 	_grid.columns = GRID_COLUMNS
-	_grid.add_theme_constant_override("h_separation", 8)
-	_grid.add_theme_constant_override("v_separation", 8)
-	_grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	vbox.add_child(_grid)
+	_grid.add_theme_constant_override("h_separation", 5)
+	_grid.add_theme_constant_override("v_separation", 5)
+	_grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	items_box.add_child(_grid)
+	for i: int in GRID_COLUMNS * 3:
+		var slot := _make_item_slot(i)
+		_grid.add_child(slot["panel"])
+		_slots.append(slot["panel"])
 
-	for i in GRID_COLUMNS * GRID_ROWS:
-		var slot := PanelContainer.new()
-		# AK-105: casa menor (Hotbar derivado) — grade mais compacta.
-		slot.custom_minimum_size = Vector2(48, 48)
-		# Spec §3.1/§4.3: a moldura é ui_hotbar_primary, uma instância por
-		# slot, escala uniforme 0,5 (96→48) com filtro nearest; o ícone do
-		# item permanece elemento independente da moldura.
-		slot.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-		var frame := TextureRect.new()
-		frame.texture = load(UiTheme.TEX_HOTBAR_PRIMARY)
-		frame.set_anchors_preset(Control.PRESET_FULL_RECT)
-		frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		frame.stretch_mode = TextureRect.STRETCH_SCALE
-		frame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		slot.add_child(frame)
-		var center := CenterContainer.new()
-		slot.add_child(center)
-		var swatch := ColorRect.new()
-		swatch.custom_minimum_size = Vector2(24, 24)
-		swatch.color = Color(0.12, 0.12, 0.15)
-		swatch.visible = false
-		center.add_child(swatch)
-		var count := Label.new()
-		count.add_theme_font_size_override("font_size", 11)
-		count.add_theme_color_override("font_color", UiTheme.WOOD_TEXT)
-		center.add_child(count)
-		# AK-041: um overlay de selecao POR slot (o unico overlay
-		# compartilhado fazia a selecao nunca aparecer).
-		var overlay := TextureRect.new()
-		overlay.texture = load(UiTheme.TEX_SELECTED)
-		overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-		overlay.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		overlay.stretch_mode = TextureRect.STRETCH_SCALE
-		overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		overlay.visible = false
-		slot.add_child(overlay)
-		slot.set_meta("swatch", swatch)
-		slot.set_meta("count", count)
-		slot.set_meta("selected", overlay)
-		slot.mouse_filter = Control.MOUSE_FILTER_STOP
-		slot.gui_input.connect(_on_slot_input.bind(i))
-		_grid.add_child(slot)
+	# Área de detalhes.
+	var details := PanelContainer.new()
+	details.custom_minimum_size = Vector2(115, 0)
+	details.add_theme_stylebox_override("panel", _area_style(11.0))
+	layout.add_child(details)
+	var details_box := VBoxContainer.new()
+	details_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	details_box.add_theme_constant_override("separation", 4)
+	details.add_child(details_box)
+	_detail_icon_box = PanelContainer.new()
+	_detail_icon_box.custom_minimum_size = Vector2(52, 52)
+	_detail_icon_box.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var icon_style := StyleBoxFlat.new()
+	icon_style.bg_color = SLOT_BG
+	icon_style.border_color = BORDER
+	icon_style.set_border_width_all(1)
+	icon_style.set_corner_radius_all(3)
+	_detail_icon_box.add_theme_stylebox_override("panel", icon_style)
+	_detail_icon_texture = TextureRect.new()
+	_detail_icon_texture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_detail_icon_texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_detail_icon_texture.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_detail_icon_texture.offset_left = 8
+	_detail_icon_texture.offset_right = -8
+	_detail_icon_texture.offset_top = 8
+	_detail_icon_texture.offset_bottom = -8
+	_detail_icon_texture.visible = false
+	_detail_icon_box.add_child(_detail_icon_texture)
+	_detail_icon_swatch = ColorRect.new()
+	_detail_icon_swatch.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_detail_icon_swatch.offset_left = 12
+	_detail_icon_swatch.offset_right = -12
+	_detail_icon_swatch.offset_top = 12
+	_detail_icon_swatch.offset_bottom = -12
+	_detail_icon_swatch.visible = false
+	_detail_icon_box.add_child(_detail_icon_swatch)
+	details_box.add_child(_detail_icon_box)
+	_detail_name = Label.new()
+	_detail_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if UiTheme.get_title_font() != null:
+		_detail_name.add_theme_font_override("font", UiTheme.get_title_font())
+	_detail_name.add_theme_font_size_override("font_size", 9)
+	_detail_name.add_theme_color_override("font_color", WHITE)
+	_detail_name.add_theme_constant_override("outline_size", 0)
+	details_box.add_child(_detail_name)
+	_detail_type = Label.new()
+	_detail_type.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_detail_type.add_theme_font_override("font", UiTheme.get_button_font())
+	_detail_type.add_theme_font_size_override("font_size", 6)
+	_detail_type.add_theme_color_override("font_color", ORANGE_LIGHT)
+	details_box.add_child(_detail_type)
+	_detail_description = Label.new()
+	_detail_description.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_detail_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_detail_description.custom_minimum_size = Vector2(100, 0)
+	_detail_description.add_theme_font_override("font", UiTheme.get_body_font())
+	_detail_description.add_theme_font_size_override("font_size", 6)
+	_detail_description.add_theme_color_override("font_color", MUTED)
+	details_box.add_child(_detail_description)
+	var divider := ColorRect.new()
+	divider.color = BORDER
+	divider.custom_minimum_size = Vector2(0, 1)
+	divider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details_box.add_child(divider)
+	_detail_quantity = Label.new()
+	_detail_quantity.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_detail_quantity.add_theme_font_override("font", UiTheme.get_body_font())
+	_detail_quantity.add_theme_font_size_override("font_size", 6)
+	_detail_quantity.add_theme_color_override("font_color", MUTED)
+	details_box.add_child(_detail_quantity)
+	_set_detail_empty()
+	return layout
 
-	var description_panel := PanelContainer.new()
-	description_panel.custom_minimum_size = Vector2(0, 64)
-	description_panel.add_theme_stylebox_override("panel",
-			UiTheme._wood_texture(UiTheme.TEX_MENU_BUTTON2, 30.0, 20.0, 30.0, 26.0))
-	vbox.add_child(description_panel)
-	var desc_box := VBoxContainer.new()
-	description_panel.add_child(desc_box)
-	_description = Label.new()
-	_description.text = "Nenhum item."
-	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_description.add_theme_font_size_override("font_size", 12)
-	_description.add_theme_color_override("font_color", UiTheme.WOOD_TEXT)
-	desc_box.add_child(_description)
 
-	var hint := Label.new()
-	hint.text = "R / ESC: fechar · setas ou clique: selecionar"
-	hint.add_theme_color_override("font_color", UiTheme.WOOD_TEXT_DIM)
-	hint.add_theme_font_size_override("font_size", 11)
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vbox.add_child(hint)
+func _area_style(margin: float) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = AREA_BG
+	style.border_color = BORDER
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(3)
+	style.content_margin_left = margin
+	style.content_margin_right = margin
+	style.content_margin_top = margin
+	style.content_margin_bottom = margin
+	return style
 
 
-func open(player_inventory: Inventory) -> void:
+func _make_item_slot(index: int) -> Dictionary:
+	var slot := PanelContainer.new()
+	slot.custom_minimum_size = Vector2(52, 52)
+	slot.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slot.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	slot.mouse_filter = Control.MOUSE_FILTER_STOP
+	var style := StyleBoxFlat.new()
+	style.bg_color = SLOT_BG
+	style.border_color = BORDER_SLOT
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(2)
+	slot.add_theme_stylebox_override("panel", style)
+	slot.set_meta("index", index)
+	var texture := TextureRect.new()
+	texture.name = "Icon"
+	texture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	texture.set_anchors_preset(Control.PRESET_FULL_RECT)
+	texture.offset_left = 10
+	texture.offset_right = -10
+	texture.offset_top = 10
+	texture.offset_bottom = -10
+	texture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	texture.visible = false
+	slot.add_child(texture)
+	var swatch := ColorRect.new()
+	swatch.name = "Swatch"
+	swatch.set_anchors_preset(Control.PRESET_FULL_RECT)
+	swatch.offset_left = 14
+	swatch.offset_right = -14
+	swatch.offset_top = 14
+	swatch.offset_bottom = -14
+	swatch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	swatch.visible = false
+	slot.add_child(swatch)
+	var count := Label.new()
+	count.name = "Count"
+	count.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	count.offset_left = -22
+	count.offset_top = -14
+	count.offset_right = -4
+	count.offset_bottom = -2
+	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	count.add_theme_font_override("font", UiTheme.get_button_font())
+	count.add_theme_font_size_override("font_size", 6)
+	count.add_theme_color_override("font_color", WHITE)
+	count.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+	count.add_theme_constant_override("shadow_offset_y", 1)
+	count.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	slot.add_child(count)
+	slot.gui_input.connect(_on_slot_input.bind(index))
+	return {"panel": slot, "style": style}
+
+
+# -------------------------------------------------------------- aba Mapa
+func _build_map_page() -> Control:
+	var map_area := PanelContainer.new()
+	map_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	map_area.add_theme_stylebox_override("panel", _area_style(9.0))
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 7)
+	map_area.add_child(box)
+	var heading := HBoxContainer.new()
+	var heading_title := Label.new()
+	heading_title.text = "Mapa"
+	if UiTheme.get_title_font() != null:
+		heading_title.add_theme_font_override("font", UiTheme.get_title_font())
+	heading_title.add_theme_font_size_override("font_size", 8)
+	heading_title.add_theme_color_override("font_color", WHITE)
+	heading_title.add_theme_constant_override("outline_size", 0)
+	heading.add_child(heading_title)
+	var heading_spacer := Control.new()
+	heading_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading.add_child(heading_spacer)
+	var heading_hint := Label.new()
+	heading_hint.text = "Zephyros"
+	heading_hint.add_theme_font_override("font", UiTheme.get_body_font())
+	heading_hint.add_theme_font_size_override("font_size", 6)
+	heading_hint.add_theme_color_override("font_color", MUTED)
+	heading.add_child(heading_hint)
+	box.add_child(heading)
+
+	# O MAPA real (G46 item 4): pergaminho + vista de topo com os marcos e
+	# o ponto de Neko — sempre disponível nesta aba (o toggle por M saiu).
+	# Quadrado CENTRALIZADO: o overlay mapeia o mundo pelo próprio size, então
+	# pergaminho e vista precisam cobrir EXATAMENTE o mesmo retângulo.
+	var map_holder := Control.new()
+	map_holder.name = "MapHolder"
+	map_holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	map_holder.clip_contents = true
+	box.add_child(map_holder)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	map_holder.add_child(center)
+	var map_square := Control.new()
+	map_square.custom_minimum_size = Vector2(178, 178)
+	center.add_child(map_square)
+	var parchment := TextureRect.new()
+	parchment.texture = load(UiTheme.TEX_MAP_LOCKED)
+	parchment.set_anchors_preset(Control.PRESET_FULL_RECT)
+	parchment.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	parchment.stretch_mode = TextureRect.STRETCH_SCALE
+	parchment.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	parchment.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map_square.add_child(parchment)
+	var overlay := MinimapMapOverlay.new()
+	overlay.name = "InventoryMap"
+	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	overlay.tracked_player = tracked_player
+	map_square.add_child(overlay)
+	return map_area
+
+
+# ----------------------------------------------------------------- rodapé
+func _build_footer() -> Control:
+	var footer := HBoxContainer.new()
+	footer.add_theme_constant_override("separation", 10)
+	var info := Label.new()
+	info.text = "ADVENTURE KITTY"
+	info.add_theme_font_override("font", UiTheme.get_body_font())
+	info.add_theme_font_size_override("font_size", 5.5)
+	info.add_theme_color_override("font_color", Color(0.961, 0.945, 0.914, 0.48))
+	footer.add_child(info)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	footer.add_child(spacer)
+	var close_button := Button.new()
+	close_button.text = "Fechar"
+	close_button.focus_mode = Control.FOCUS_ALL
+	close_button.add_theme_font_override("font", UiTheme.get_button_font())
+	close_button.add_theme_font_size_override("font_size", 7)
+	var transparent := StyleBoxFlat.new()
+	transparent.bg_color = Color(0, 0, 0, 0)
+	transparent.content_margin_left = 1.5
+	transparent.content_margin_right = 1.5
+	transparent.content_margin_top = 4.0
+	transparent.content_margin_bottom = 4.0
+	var focus := transparent.duplicate() as StyleBoxFlat
+	close_button.add_theme_stylebox_override("normal", transparent)
+	close_button.add_theme_stylebox_override("hover", transparent)
+	close_button.add_theme_stylebox_override("pressed", transparent)
+	close_button.add_theme_stylebox_override("focus", focus)
+	close_button.add_theme_color_override("font_color", WHITE)
+	close_button.add_theme_color_override("font_hover_color", ORANGE_LIGHT)
+	close_button.add_theme_color_override("font_pressed_color", ORANGE_LIGHT)
+	close_button.add_theme_color_override("font_focus_color", WHITE)
+	close_button.pressed.connect(close)
+	footer.add_child(close_button)
+	return footer
+
+
+# ------------------------------------------------------------ abrir/fechar
+func open(player_inventory: Inventory, player: Player3D = null) -> void:
 	inventory = player_inventory
 	inventory.changed.connect(_refresh)
+	tracked_player = player
+	# O mapa da aba sempre acompanha Neko.
+	var overlay := _map_page.find_children("*", "InventoryMap", true, false)
+	if not overlay.is_empty() and overlay[0] is MinimapMapOverlay:
+		(overlay[0] as MinimapMapOverlay).tracked_player = player
+	_close_hint.text = "%s · Fechar" % GameSettings.binding_text(&"open_inventory")
 	visible = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -138,11 +508,12 @@ func close() -> void:
 	closed.emit()
 
 
-func toggle(player_inventory: Inventory) -> void:
+## Abre/fecha a partir do JOGADOR (o mapa da aba precisa segui-lo — G46).
+func toggle(player: Player3D) -> void:
 	if visible:
 		close()
 	else:
-		open(player_inventory)
+		open(player.inventory, player)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -166,8 +537,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+# ---------------------------------------------------------------- conteúdo
 func _on_slot_input(event: InputEvent, index: int) -> void:
-	if event is InputEventMouseButton and event.is_pressed() and index < _items.size():
+	if event is InputEventMouseButton and event.is_pressed():
 		_selected = index
 		_refresh()
 
@@ -181,27 +553,73 @@ func _move_selection(delta: int) -> void:
 
 func _refresh() -> void:
 	_items = inventory.get_items() if inventory != null else []
-	var slots := _grid.get_children()
-	for i in slots.size():
-		var slot := slots[i] as PanelContainer
-		var swatch: ColorRect = slot.get_meta("swatch")
-		var count: Label = slot.get_meta("count")
-		if i < _items.size():
-			var item: Dictionary = _items[i]
-			swatch.visible = true
-			swatch.color = item["color"]
-			var n: int = item["count"]
-			count.text = str(n) if n > 1 else ""
+	for slot: PanelContainer in _slots:
+		var index: int = slot.get_meta("index")
+		var style := slot.get_theme_stylebox("panel") as StyleBoxFlat
+		var texture := slot.find_children("*", "Icon", true, false)
+		var tex_rect := texture[0] as TextureRect if not texture.is_empty() else null
+		var swatches := slot.find_children("*", "Swatch", true, false)
+		var swatch := swatches[0] as ColorRect if not swatches.is_empty() else null
+		var counts := slot.find_children("*", "Count", true, false)
+		var count := counts[0] as Label if not counts.is_empty() else null
+		var selected: bool = index == _selected and index < _items.size()
+		style.bg_color = Color(1.0, 0.580, 0.122, 0.10) if selected else SLOT_BG
+		style.border_color = ORANGE if selected else BORDER_SLOT
+		if index < _items.size():
+			var item: Dictionary = _items[index]
+			var icon: Dictionary = ITEM_ICONS.get(item["id"], {})
+			var tex_path: String = icon.get("texture", "")
+			if tex_path.is_empty() or not ResourceLoader.exists(tex_path):
+				if tex_rect != null:
+					tex_rect.visible = false
+				if swatch != null:
+					swatch.visible = true
+					swatch.color = item.get("color", Color(0.6, 0.6, 0.6))
+			else:
+				if swatch != null:
+					swatch.visible = false
+				if tex_rect != null:
+					tex_rect.visible = true
+					tex_rect.texture = load(tex_path)
+			if count != null:
+				var n: int = item["count"]
+				count.text = str(n) if n > 1 else ""
 		else:
-			swatch.visible = false
-			count.text = ""
-		var overlay: TextureRect = slot.get_meta("selected")
-		if overlay != null:
-			overlay.visible = i == _selected
-	if _selected >= 0 and _selected < _items.size():
-		var item: Dictionary = _items[_selected]
-		_description.text = "%s ×%d\n%s" % [item["name"], item["count"], item["description"]]
-	elif _items.is_empty():
-		_description.text = "Nenhum item. Os reinos guardam segredos — explore."
+			if tex_rect != null:
+				tex_rect.visible = false
+			if swatch != null:
+				swatch.visible = false
+			if count != null:
+				count.text = ""
+	_set_detail()
+
+
+func _set_detail_empty() -> void:
+	_detail_icon_texture.visible = false
+	_detail_icon_swatch.visible = false
+	_detail_name.text = "Nenhum item"
+	_detail_type.text = "—"
+	_detail_description.text = "Os reinos guardam segredos — explore."
+	_detail_quantity.text = "Quantidade: 0"
+
+
+func _set_detail() -> void:
+	if _selected < 0 or _selected >= _items.size():
+		_set_detail_empty()
+		return
+	var item: Dictionary = _items[_selected]
+	var icon: Dictionary = ITEM_ICONS.get(item["id"], {})
+	var tex_path: String = icon.get("texture", "")
+	if not tex_path.is_empty() and ResourceLoader.exists(tex_path):
+		_detail_icon_texture.visible = true
+		_detail_icon_texture.texture = load(tex_path)
+		_detail_icon_swatch.visible = false
 	else:
-		_description.text = "—"
+		_detail_icon_texture.visible = false
+		_detail_icon_swatch.visible = true
+		_detail_icon_swatch.color = item.get("color", Color(0.6, 0.6, 0.6))
+	_detail_name.text = item["name"]
+	_detail_type.text = icon.get("type", "Item")
+	_detail_description.text = item["description"] if not str(item["description"]).is_empty() \
+			else "Sem descrição registrada."
+	_detail_quantity.text = "Quantidade: %d" % int(item["count"])

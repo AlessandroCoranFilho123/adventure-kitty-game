@@ -28,16 +28,26 @@ const SELECT_BG := Color("343438")
 const TOGGLE_OFF := Color("55555a")
 const TOGGLE_ON := Color("c78b35")
 
-## Linhas de binding POR DISPOSITIVO (rótulos do settings.html; valores
-## lidos do InputMap — display-only, remapear = PD-21).
+## Ligações REMAPEÁVEIS (G46 — PD-21 resolvida): clicar num chip e
+## pressionar a nova tecla/botão altera o InputMap em tempo real (as dicas
+## do jogo, tipo "F para interagir", acompanham). "fixed" = display-only.
+## open_map foi REMOVIDA (G46 item 4: o mapa vive na aba do inventário).
 const KEYBOARD_ROWS: Array[Dictionary] = [
-	{"label": "Movimentar para frente", "action": &"move_up"},
-	{"label": "Movimentar para trás", "action": &"move_down"},
+	{"label": "Mover para frente", "action": &"move_up"},
+	{"label": "Mover para trás", "action": &"move_down"},
+	{"label": "Mover para a esquerda", "action": &"move_left"},
+	{"label": "Mover para a direita", "action": &"move_right"},
+	{"label": "Atacar", "action": &"attack"},
+	{"label": "Defender", "action": &"block"},
 	{"label": "Esquivar", "action": &"dodge"},
+	{"label": "Correr", "action": &"dodge", "fixed": "Shift (segurado)"},
+	{"label": "Pular", "action": &"jump"},
 	{"label": "Travar alvo", "action": &"lock_on"},
+	{"label": "Tirar alvo próximo", "action": &"target_next"},
+	{"label": "Tirar alvo anterior", "action": &"target_prev"},
 	{"label": "Interagir", "action": &"interact"},
 	{"label": "Inventário", "action": &"open_inventory"},
-	{"label": "Mapa", "action": &"open_map"},
+	{"label": "Usar cura", "action": &"use_cure"},
 	{"label": "Resumo", "action": &"open_summary"},
 	{"label": "Pausar", "action": &"pause"},
 ]
@@ -49,13 +59,17 @@ const GAMEPAD_ROWS: Array[Dictionary] = [
 	{"label": "Pular", "action": &"jump"},
 	{"label": "Interagir", "action": &"interact"},
 	{"label": "Inventário", "action": &"open_inventory"},
-	{"label": "Mapa", "action": &"open_map"},
+	{"label": "Usar cura", "action": &"use_cure"},
 	{"label": "Pausar", "action": &"pause"},
 ]
 
 var _current_page: Page = Page.VIDEO
 var _pages_box: VBoxContainer
 var _nav_buttons: Array[Button] = []
+## Captura de remapeamento: ação aguardando a nova tecla/botão.
+var _capture_action: StringName = &""
+var _capture_controller: bool = false
+var _chips: Array[Dictionary] = []
 
 
 func _ready() -> void:
@@ -248,6 +262,8 @@ func _circle_icon(color: Color, size: int) -> ImageTexture:
 # ----------------------------------------------------------------- páginas
 func _show_page(page: Page) -> void:
 	_current_page = page
+	_cancel_capture()
+	_chips.clear()
 	for child in _pages_box.get_children():
 		child.queue_free()
 	match page:
@@ -644,7 +660,7 @@ func _build_bindings(rows: Array[Dictionary], gamepad: bool) -> void:
 	var back_hover := back_normal.duplicate() as StyleBoxFlat
 	back_hover.bg_color = Color(0, 0, 0, 0)
 	back.add_theme_stylebox_override("hover", back_hover)
-	back.pressed.connect(_show_page.bind(Page.CONTROL))
+	back.pressed.connect(_show_page.bind(Page.CONTROL as int))
 	var back_holder := VBoxContainer.new()
 	back_holder.add_theme_constant_override("separation", 0)
 	back_holder.add_child(back)
@@ -654,20 +670,23 @@ func _build_bindings(rows: Array[Dictionary], gamepad: bool) -> void:
 	_pages_box.add_child(back_holder)
 
 	_pages_box.add_child(_description(
-			"Personalize os comandos do controle." if gamepad
-			else "Personalize os comandos do teclado e mouse."))
+			"Clique numa ligação e pressione a nova tecla ou botão." if gamepad
+			else "Clique numa ligação e pressione a nova tecla ou botão do mouse."))
 
 	for entry: Dictionary in rows:
-		_pages_box.add_child(_binding_row(entry["label"],
-				_gamepad_binding(entry["action"]) if gamepad
-				else _keyboard_binding(entry["action"])))
+		_pages_box.add_child(_binding_row(entry, gamepad))
 
 	_pages_box.add_child(_footer(func() -> void:
-		# Sem remapeamento ainda (PD-21): reler o InputMap repõe os valores.
-		_show_page(Page.GAMEPAD_BINDINGS if gamepad else Page.KEYBOARD_BINDINGS)))
+		_cancel_capture()
+		GameSettings.reset_bindings_for_device(gamepad)
+		_refresh_chips()))
+
+	_refresh_chips()
 
 
-func _binding_row(label: String, value: String) -> Control:
+## Linha de ligação: rótulo à esquerda + CHIP-CLIQUE à direita (G46).
+func _binding_row(entry: Dictionary, gamepad: bool) -> Control:
+	var action: StringName = entry["action"]
 	var row := PanelContainer.new()
 	row.custom_minimum_size = Vector2(0, 26)
 	var style := StyleBoxFlat.new()
@@ -679,7 +698,7 @@ func _binding_row(label: String, value: String) -> Control:
 	hbox.add_theme_constant_override("separation", 12)
 	row.add_child(hbox)
 	var name_label := Label.new()
-	name_label.text = label
+	name_label.text = entry["label"]
 	name_label.add_theme_font_override("font", UiTheme.get_body_font())
 	name_label.add_theme_font_size_override("font_size", 7)
 	name_label.add_theme_color_override("font_color", WHITE)
@@ -688,9 +707,33 @@ func _binding_row(label: String, value: String) -> Control:
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hbox.add_child(spacer)
-	var chip := PanelContainer.new()
+
+	if entry.has("fixed"):
+		# Ligação compartilhada (Correr usa a tecla de Esquivar segurada).
+		var fixed_chip := _chip_button(String(entry["fixed"]), gamepad)
+		fixed_chip.disabled = true
+		hbox.add_child(fixed_chip)
+		return row
+
+	var chip := _chip_button(GameSettings.gamepad_binding_text(action) if gamepad
+			else GameSettings.binding_text(action), gamepad)
+	chip.pressed.connect(_start_capture.bind(action, chip, gamepad))
+	chip.set_meta("action", action)
+	chip.set_meta("controller", gamepad)
+	_chips.append({"chip": chip, "action": action, "controller": gamepad})
+	hbox.add_child(chip)
+	return row
+
+
+## Chip de ligação (estilo .binding-key do HTML, clicável para remapear).
+func _chip_button(text: String, gamepad: bool) -> Button:
+	var chip := Button.new()
+	chip.text = text
 	chip.custom_minimum_size = Vector2(52, 0)
 	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	chip.focus_mode = Control.FOCUS_ALL
+	chip.add_theme_font_override("font", UiTheme.get_button_font())
+	chip.add_theme_font_size_override("font_size", 7)
 	var chip_style := StyleBoxFlat.new()
 	chip_style.bg_color = Color(1, 1, 1, 0.06)
 	chip_style.border_color = BORDER
@@ -700,140 +743,86 @@ func _binding_row(label: String, value: String) -> Control:
 	chip_style.content_margin_right = 6.0
 	chip_style.content_margin_top = 3.0
 	chip_style.content_margin_bottom = 3.0
-	chip.add_theme_stylebox_override("panel", chip_style)
-	var chip_label := Label.new()
-	chip_label.text = value
-	chip_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	chip_label.add_theme_font_override("font", UiTheme.get_button_font())
-	chip_label.add_theme_font_size_override("font_size", 7)
-	chip_label.add_theme_color_override("font_color", YELLOW)
-	chip.add_child(chip_label)
-	hbox.add_child(chip)
-	return row
+	var chip_hover := chip_style.duplicate() as StyleBoxFlat
+	chip_hover.border_color = YELLOW
+	var chip_focus := chip_style.duplicate() as StyleBoxFlat
+	chip.add_theme_stylebox_override("normal", chip_style)
+	chip.add_theme_stylebox_override("hover", chip_hover)
+	chip.add_theme_stylebox_override("pressed", chip_hover)
+	chip.add_theme_stylebox_override("focus", chip_focus)
+	chip.add_theme_color_override("font_color", YELLOW)
+	chip.add_theme_color_override("font_hover_color", YELLOW)
+	chip.add_theme_color_override("font_pressed_color", YELLOW)
+	chip.add_theme_color_override("font_focus_color", YELLOW)
+	chip.add_theme_color_override("font_disabled_color",
+			Color(1.0, 0.820, 0.400, 0.45))
+	return chip
 
 
-## Ligação de TECLADO/mouse para a ação — tecla tem prioridade (o HTML
-## mostra a tecla; ações com mouse+tecla, como lock-on, exibem Q).
-func _keyboard_binding(action: StringName) -> String:
-	if not InputMap.has_action(action):
-		return "—"
-	var mouse := ""
-	for event: InputEvent in InputMap.action_get_events(action):
-		if event is InputEventKey:
-			return _key_text(event as InputEventKey)
-		if mouse.is_empty() and event is InputEventMouseButton:
-			mouse = _mouse_short((event as InputEventMouseButton).button_index)
-	return mouse if not mouse.is_empty() else "—"
+## Inicia a captura: o chip aguarda a nova tecla/botão (G46).
+func _start_capture(action: StringName, chip: Button, gamepad: bool) -> void:
+	_cancel_capture()
+	_capture_action = action
+	_capture_controller = gamepad
+	chip.text = "Pressione um botão…" if gamepad else "Pressione uma tecla…"
 
 
-## Ligação de CONTROLE para a ação (primeiro evento de joystick).
-func _gamepad_binding(action: StringName) -> String:
-	if not InputMap.has_action(action):
-		return "—"
-	for event: InputEvent in InputMap.action_get_events(action):
-		if event is InputEventJoypadButton:
-			return _joy_button_short((event as InputEventJoypadButton).button_index)
-		if event is InputEventJoypadMotion:
-			return _joy_axis_short((event as InputEventJoypadMotion).axis)
-	return "—"
+func _cancel_capture() -> void:
+	if _capture_action == &"":
+		return
+	_capture_action = &""
+	_refresh_chips()
 
 
-func _key_text(key: InputEventKey) -> String:
-	var code := key.keycode if key.keycode != KEY_NONE else key.physical_keycode
-	match code:
-		KEY_UP:
-			return "↑"
-		KEY_DOWN:
-			return "↓"
-		KEY_LEFT:
-			return "←"
-		KEY_RIGHT:
-			return "→"
-		KEY_SPACE:
-			return "Espaço"
-		KEY_ESCAPE:
-			return "Esc"
-		KEY_TAB:
-			return "Tab"
-		KEY_SHIFT:
-			return "Shift"
-		KEY_CTRL:
-			return "Ctrl"
-		KEY_ENTER:
-			return "Enter"
-		_:
-			return OS.get_keycode_string(code)
+## Captura a nova ligação (tecla/mouse na página de teclado; botão/eixo no
+## de controle). Esc CANCELA a captura (não fecha a tela).
+func _input(event: InputEvent) -> void:
+	if _capture_action == &"":
+		return
+	if event is InputEventKey and (event as InputEventKey).pressed 			and not (event as InputEventKey).echo:
+		if (event as InputEventKey).keycode == KEY_ESCAPE 				or (event as InputEventKey).physical_keycode == KEY_ESCAPE:
+			_cancel_capture()
+			get_viewport().set_input_as_handled()
+			return
+		if not _capture_controller:
+			GameSettings.set_binding_override(_capture_action, event, false)
+			_capture_done()
+			get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and (event as InputEventMouseButton).pressed 			and not _capture_controller:
+		GameSettings.set_binding_override(_capture_action, event, false)
+		_capture_done()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventJoypadButton and (event as InputEventJoypadButton).pressed 			and _capture_controller:
+		GameSettings.set_binding_override(_capture_action, event, true)
+		_capture_done()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventJoypadMotion and _capture_controller 			and absf((event as InputEventJoypadMotion).axis_value) >= 0.5:
+		var motion := event as InputEventJoypadMotion
+		var axis_event := InputEventJoypadMotion.new()
+		axis_event.axis = motion.axis
+		axis_event.axis_value = signf(motion.axis_value)
+		GameSettings.set_binding_override(_capture_action, axis_event, true)
+		_capture_done()
+		get_viewport().set_input_as_handled()
 
 
-func _mouse_short(button_index: int) -> String:
-	match button_index:
-		MOUSE_BUTTON_LEFT:
-			return "Mouse Esq."
-		MOUSE_BUTTON_RIGHT:
-			return "Mouse Dir."
-		MOUSE_BUTTON_MIDDLE:
-			return "Mouse Meio"
-		MOUSE_BUTTON_WHEEL_UP:
-			return "Roda ↑"
-		MOUSE_BUTTON_WHEEL_DOWN:
-			return "Roda ↓"
-		_:
-			return "Mouse %d" % button_index
+func _capture_done() -> void:
+	_capture_action = &""
+	_refresh_chips()
 
 
-func _joy_button_short(button_index: int) -> String:
-	match button_index:
-		JOY_BUTTON_A:
-			return "A"
-		JOY_BUTTON_B:
-			return "B"
-		JOY_BUTTON_X:
-			return "X"
-		JOY_BUTTON_Y:
-			return "Y"
-		JOY_BUTTON_BACK:
-			return "Back"
-		JOY_BUTTON_START:
-			return "Start"
-		JOY_BUTTON_LEFT_SHOULDER:
-			return "LB"
-		JOY_BUTTON_RIGHT_SHOULDER:
-			return "RB"
-		JOY_BUTTON_LEFT_STICK:
-			return "L3"
-		JOY_BUTTON_RIGHT_STICK:
-			return "R3"
-		JOY_BUTTON_DPAD_UP:
-			return "Direcional ↑"
-		JOY_BUTTON_DPAD_DOWN:
-			return "Direcional ↓"
-		JOY_BUTTON_DPAD_LEFT:
-			return "Direcional ←"
-		JOY_BUTTON_DPAD_RIGHT:
-			return "Direcional →"
-		_:
-			return "Botão %d" % button_index
+## Atualiza todos os chips com o InputMap ATUAL (dicas em tempo real).
+func _refresh_chips() -> void:
+	for entry: Dictionary in _chips:
+		var chip := entry["chip"] as Button
+		var action: StringName = entry["action"]
+		var controller: bool = entry["controller"]
+		chip.text = GameSettings.gamepad_binding_text(action) if controller 				else GameSettings.binding_text(action)
+		var overridden: bool = GameSettings.has_binding_override(action, controller)
+		var style := chip.get_theme_stylebox("normal") as StyleBoxFlat
+		style.border_color = ORANGE if overridden else BORDER
 
 
-func _joy_axis_short(axis: JoyAxis) -> String:
-	match axis:
-		JOY_AXIS_LEFT_X:
-			return "Analógico Esq. ←/→"
-		JOY_AXIS_LEFT_Y:
-			return "Analógico Esq. ↑/↓"
-		JOY_AXIS_RIGHT_X:
-			return "Analógico Dir. ←/→"
-		JOY_AXIS_RIGHT_Y:
-			return "Analógico Dir. ↑/↓"
-		JOY_AXIS_TRIGGER_LEFT:
-			return "LT"
-		JOY_AXIS_TRIGGER_RIGHT:
-			return "RT"
-		_:
-			return "Eixo %d" % axis
-
-
-## Seta do OptionButton desenhada (triângulo) — sem depender de tema.
 func _arrow_icon(color: Color) -> ImageTexture:
 	var img := Image.create_empty(8, 8, false, Image.FORMAT_RGBA8)
 	for y: int in range(2, 6):

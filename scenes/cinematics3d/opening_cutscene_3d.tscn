@@ -92,20 +92,6 @@ theme_override_font_sizes/font_size = 11
 autowrap_mode = 3
 text = ""
 
-[node name="SkipHint" type="Label" parent="NarratorLayer"]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -260.0
-offset_top = -26.0
-offset_right = -8.0
-offset_bottom = -8.0
-theme_override_colors/font_color = Color(0.5, 0.53, 0.6, 1)
-theme_override_font_sizes/font_size = 10
-text = "E / Enter: acelerar · ESC: pular"
-horizontal_alignment = 2
-
 [node name="TitleCard" type="Control" parent="NarratorLayer"]
 layout_mode = 3
 anchors_preset = 15
