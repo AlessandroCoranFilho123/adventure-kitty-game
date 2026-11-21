@@ -370,12 +370,8 @@ func _run() -> void:
 			await _frames(3)
 		_check("resumo fecha e despausa (AK-020)", not get_tree().paused)
 
-	# 9b. Minimapa (G46 item 4): visível SEM toggle — o mapa completo vive
-	# na aba Mapa do inventário; a ação open_map deixou de existir.
-	var minimap := arena.get_node("HUD/MinimapDisplay") as Control
-	_check("minimapa visível por padrão (sem toggle M)",
-			minimap != null and minimap.visible)
-	await _shot("minimapa")
+	# 9b. Mapa (G47 item 3): SEM minimapa no HUD — o mapa vive SOMENTE na
+	# aba Mapa do inventário (réplica do map.html).
 
 	# 9c. Baú (spec 3.3): interação E abre, anima e concede o item.
 	# 2.7: baú de TESTE dedicado (o baú da mata foi aberto pelo gate e o

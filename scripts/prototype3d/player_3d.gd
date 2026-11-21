@@ -74,7 +74,6 @@ func gain_sword() -> void:
 ## Corrida (G37 — criador, 16/11/2026): segurar Shift >= limiar (após o
 ## dash do toque) ou analógico esquerdo totalmente inclinado.
 var running: bool = false
-var _run_hold_time: float = 0.0
 
 ## Sentado no banco de descanso (G36, criador 16/11/2026): movimento e
 ## ações bloqueados; o RestMenu controla sentar/levantar.
@@ -211,12 +210,10 @@ func _physics_process(delta: float) -> void:
 
 	var input_vec := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
-	# Corrida (G37): Shift segurado >= limiar OU analógico cheio.
-	if Input.is_action_pressed("dodge"):
-		_run_hold_time += delta
-	else:
-		_run_hold_time = 0.0
-	running = (Input.is_action_pressed("dodge") and _run_hold_time >= CombatDefaults.RUN_HOLD_THRESHOLD) 			or input_vec.length() >= CombatDefaults.RUN_STICK_THRESHOLD
+	# Corrida (G46 — criador): Control segurado + movimento (Control sozinho
+	# não faz nada; Shift segue só para a esquiva). Gamepad: analógico cheio.
+	running = (Input.is_action_pressed("run_modifier") and input_vec.length() > 0.0) \
+			or input_vec.length() >= CombatDefaults.RUN_STICK_THRESHOLD
 
 	# Buffers de entrada (mesmo padrão do protótipo 2D). Sem espada
 	# equipada, o ataque não é bufferizado nem executado.

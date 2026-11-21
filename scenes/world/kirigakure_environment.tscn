@@ -1,4 +1,4 @@
-[gd_scene load_steps=62 format=3]
+[gd_scene load_steps=125 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Pine_4.gltf" id="res10"]
 [ext_resource type="PackedScene" path="res://assets/environment/nature/Pine_2.gltf" id="res11"]
@@ -32,6 +32,41 @@
 [ext_resource type="PackedScene" path="res://assets/environment/props/fallen_woodland_oak_log.glb" id="res31"]
 [ext_resource type="PackedScene" path="res://assets/environment/props/hollow_veteran_oak_stump.glb" id="res32"]
 
+[ext_resource type="Mesh" path="res://assets/environment/props/mountain_a.obj" id="res50"]
+[ext_resource type="Mesh" path="res://assets/environment/props/mountain_b.obj" id="res51"]
+[ext_resource type="Mesh" path="res://assets/environment/props/mountain_c.obj" id="res52"]
+[ext_resource type="Shader" path="res://assets/shaders/toon.gdshader" id="res53"]
+[ext_resource type="Shader" path="res://assets/shaders/outline.gdshader" id="res54"]
+
+[sub_resource type="ShaderMaterial" id="mountain_outline"]
+shader = ExtResource("res54")
+shader_parameter/outline_width = 0.09
+shader_parameter/outline_color = Color(0.275, 0.329, 0.282, 1)
+
+[sub_resource type="ShaderMaterial" id="mountain_grass"]
+next_pass = SubResource("mountain_outline")
+shader = ExtResource("res53")
+shader_parameter/albedo_color = Color(0.569, 0.667, 0.431, 1)
+shader_parameter/shade_color = Color(0.62, 0.6, 0.58, 1)
+shader_parameter/band_split = 0.12
+shader_parameter/shadow_mix = 0.55
+
+[sub_resource type="ShaderMaterial" id="mountain_rock"]
+next_pass = SubResource("mountain_outline")
+shader = ExtResource("res53")
+shader_parameter/albedo_color = Color(0.482, 0.549, 0.475, 1)
+shader_parameter/shade_color = Color(0.6, 0.58, 0.55, 1)
+shader_parameter/band_split = 0.12
+shader_parameter/shadow_mix = 0.55
+
+[sub_resource type="ShaderMaterial" id="mountain_snow"]
+next_pass = SubResource("mountain_outline")
+shader = ExtResource("res53")
+shader_parameter/albedo_color = Color(0.941, 0.918, 0.82, 1)
+shader_parameter/shade_color = Color(0.72, 0.74, 0.8, 1)
+shader_parameter/band_split = 0.1
+shader_parameter/shadow_mix = 0.5
+
 [sub_resource type="StandardMaterial3D" id="grassmat"]
 albedo_color = Color(0.80, 0.87, 0.72, 1)
 albedo_texture = ExtResource("res30")
@@ -61,26 +96,6 @@ size = Vector3(1, 8, 222)
 [sub_resource type="BoxShape3D" id="boundsns"]
 size = Vector3(222, 8, 1)
 
-
-[sub_resource type="StandardMaterial3D" id="hillmat1"]
-albedo_color = Color(0.29, 0.404, 0.255, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="hillmat2"]
-albedo_color = Color(0.373, 0.478, 0.329, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="hillmat3"]
-albedo_color = Color(0.482, 0.573, 0.447, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="hillmat4"]
-albedo_color = Color(0.576, 0.659, 0.62, 1)
-roughness = 1.0
-
-[sub_resource type="StandardMaterial3D" id="hillmat5"]
-albedo_color = Color(0.663, 0.737, 0.753, 1)
-roughness = 1.0
 
 [sub_resource type="StandardMaterial3D" id="watermat"]
 transparency = 1
@@ -147,108 +162,229 @@ size = Vector3(3.6, 2.35, 2.8)
 [sub_resource type="BoxShape3D" id="house_shape_c"]
 size = Vector3(4.2, 2.5, 3.0)
 
-[sub_resource type="SphereMesh" id="hillmesh"]
-radius = 1.0
-height = 2.0
-radial_segments = 32
-rings = 16
+[sub_resource type="CylinderShape3D" id="mountshape1"]
+radius = 12.7
+height = 22.8
 
-[sub_resource type="CylinderShape3D" id="hillshape1"]
-radius = 18.7
-height = 11.0
+[sub_resource type="CylinderShape3D" id="mountshape2"]
+radius = 12.7
+height = 29.5
 
-[sub_resource type="CylinderShape3D" id="hillshape2"]
-radius = 17.5
-height = 9.8
+[sub_resource type="CylinderShape3D" id="mountshape3"]
+radius = 12.7
+height = 14.7
 
-[sub_resource type="CylinderShape3D" id="hillshape3"]
-radius = 19.0
-height = 9.7
+[sub_resource type="CylinderShape3D" id="mountshape4"]
+radius = 12.7
+height = 29.5
 
-[sub_resource type="CylinderShape3D" id="hillshape4"]
-radius = 22.8
-height = 10.3
+[sub_resource type="CylinderShape3D" id="mountshape5"]
+radius = 12.7
+height = 22.8
 
-[sub_resource type="CylinderShape3D" id="hillshape5"]
-radius = 21.1
-height = 9.9
+[sub_resource type="CylinderShape3D" id="mountshape6"]
+radius = 12.7
+height = 14.7
 
-[sub_resource type="CylinderShape3D" id="hillshape6"]
-radius = 22.4
-height = 11.2
+[sub_resource type="CylinderShape3D" id="mountshape7"]
+radius = 12.7
+height = 29.5
 
-[sub_resource type="CylinderShape3D" id="hillshape7"]
-radius = 20.6
-height = 8.7
+[sub_resource type="CylinderShape3D" id="mountshape8"]
+radius = 12.7
+height = 22.8
 
-[sub_resource type="CylinderShape3D" id="hillshape8"]
-radius = 18.9
-height = 9.9
+[sub_resource type="CylinderShape3D" id="mountshape9"]
+radius = 12.7
+height = 22.8
 
-[sub_resource type="CylinderShape3D" id="hillshape9"]
-radius = 22.6
-height = 10.2
+[sub_resource type="CylinderShape3D" id="mountshape10"]
+radius = 12.7
+height = 29.5
 
-[sub_resource type="CylinderShape3D" id="hillshape10"]
-radius = 21.2
-height = 9.2
+[sub_resource type="CylinderShape3D" id="mountshape11"]
+radius = 12.7
+height = 14.7
 
-[sub_resource type="CylinderShape3D" id="hillshape11"]
-radius = 19.1
-height = 10.3
+[sub_resource type="CylinderShape3D" id="mountshape12"]
+radius = 12.7
+height = 29.5
 
-[sub_resource type="CylinderShape3D" id="hillshape12"]
-radius = 21.5
-height = 12.0
+[sub_resource type="CylinderShape3D" id="mountshape13"]
+radius = 12.7
+height = 22.8
 
-[sub_resource type="CylinderShape3D" id="hillshape13"]
-radius = 27.6
-height = 18.9
+[sub_resource type="CylinderShape3D" id="mountshape14"]
+radius = 12.7
+height = 14.7
 
-[sub_resource type="CylinderShape3D" id="hillshape14"]
-radius = 32.0
-height = 18.5
+[sub_resource type="CylinderShape3D" id="mountshape15"]
+radius = 12.7
+height = 29.5
 
-[sub_resource type="CylinderShape3D" id="hillshape15"]
-radius = 26.8
-height = 17.7
+[sub_resource type="CylinderShape3D" id="mountshape16"]
+radius = 12.7
+height = 22.8
 
-[sub_resource type="CylinderShape3D" id="hillshape16"]
-radius = 31.8
-height = 18.3
+[sub_resource type="CylinderShape3D" id="mountshape17"]
+radius = 12.7
+height = 22.8
 
-[sub_resource type="CylinderShape3D" id="hillshape17"]
-radius = 28.5
-height = 15.9
+[sub_resource type="CylinderShape3D" id="mountshape18"]
+radius = 12.7
+height = 29.5
 
-[sub_resource type="CylinderShape3D" id="hillshape18"]
-radius = 28.2
-height = 15.3
+[sub_resource type="CylinderShape3D" id="mountshape19"]
+radius = 12.7
+height = 14.7
 
-[sub_resource type="CylinderShape3D" id="hillshape19"]
-radius = 30.2
-height = 12.4
+[sub_resource type="CylinderShape3D" id="mountshape20"]
+radius = 12.7
+height = 29.5
 
-[sub_resource type="CylinderShape3D" id="hillshape20"]
-radius = 25.7
-height = 12.2
+[sub_resource type="CylinderShape3D" id="mountshape21"]
+radius = 12.7
+height = 22.8
 
-[sub_resource type="CylinderShape3D" id="hillshape21"]
-radius = 24.9
-height = 16.4
+[sub_resource type="CylinderShape3D" id="mountshape22"]
+radius = 12.7
+height = 14.7
 
-[sub_resource type="CylinderShape3D" id="hillshape22"]
-radius = 30.5
-height = 18.2
+[sub_resource type="CylinderShape3D" id="mountshape23"]
+radius = 12.7
+height = 29.5
 
-[sub_resource type="CylinderShape3D" id="hillshape23"]
-radius = 30.0
-height = 16.2
+[sub_resource type="CylinderShape3D" id="mountshape24"]
+radius = 12.7
+height = 22.8
 
-[sub_resource type="CylinderShape3D" id="hillshape24"]
-radius = 29.5
-height = 18.9
+[sub_resource type="CylinderShape3D" id="mountshape25"]
+radius = 12.7
+height = 22.8
 
+[sub_resource type="CylinderShape3D" id="mountshape26"]
+radius = 12.7
+height = 29.5
+
+[sub_resource type="CylinderShape3D" id="mountshape27"]
+radius = 14.9
+height = 33.8
+
+[sub_resource type="CylinderShape3D" id="mountshape28"]
+radius = 14.9
+height = 26.0
+
+[sub_resource type="CylinderShape3D" id="mountshape29"]
+radius = 14.9
+height = 16.7
+
+[sub_resource type="CylinderShape3D" id="mountshape30"]
+radius = 14.9
+height = 33.8
+
+[sub_resource type="CylinderShape3D" id="mountshape31"]
+radius = 14.9
+height = 26.0
+
+[sub_resource type="CylinderShape3D" id="mountshape32"]
+radius = 14.9
+height = 26.0
+
+[sub_resource type="CylinderShape3D" id="mountshape33"]
+radius = 14.9
+height = 33.8
+
+[sub_resource type="CylinderShape3D" id="mountshape34"]
+radius = 14.9
+height = 16.7
+
+[sub_resource type="CylinderShape3D" id="mountshape35"]
+radius = 14.9
+height = 33.8
+
+[sub_resource type="CylinderShape3D" id="mountshape36"]
+radius = 14.9
+height = 26.0
+
+[sub_resource type="CylinderShape3D" id="mountshape37"]
+radius = 14.9
+height = 16.7
+
+[sub_resource type="CylinderShape3D" id="mountshape38"]
+radius = 14.9
+height = 33.8
+
+[sub_resource type="CylinderShape3D" id="mountshape39"]
+radius = 14.9
+height = 26.0
+
+[sub_resource type="CylinderShape3D" id="mountshape40"]
+radius = 14.9
+height = 26.0
+
+[sub_resource type="CylinderShape3D" id="mountshape41"]
+radius = 14.9
+height = 33.8
+
+[sub_resource type="CylinderShape3D" id="mountshape42"]
+radius = 14.9
+height = 16.7
+
+[sub_resource type="CylinderShape3D" id="mountshape43"]
+radius = 14.9
+height = 33.8
+
+[sub_resource type="CylinderShape3D" id="mountshape44"]
+radius = 14.9
+height = 26.0
+
+[sub_resource type="CylinderShape3D" id="mountshape45"]
+radius = 14.9
+height = 16.7
+
+[sub_resource type="CylinderShape3D" id="mountshape46"]
+radius = 14.9
+height = 33.8
+
+[sub_resource type="CylinderShape3D" id="mountshape47"]
+radius = 14.9
+height = 26.0
+
+[sub_resource type="CylinderShape3D" id="mountshape48"]
+radius = 14.9
+height = 26.0
+
+[sub_resource type="CylinderShape3D" id="mountshape49"]
+radius = 14.9
+height = 33.8
+
+[sub_resource type="CylinderShape3D" id="mountshape50"]
+radius = 14.9
+height = 16.7
+
+[sub_resource type="CylinderShape3D" id="mountshape51"]
+radius = 14.9
+height = 33.8
+
+[sub_resource type="CylinderShape3D" id="mountshape52"]
+radius = 14.9
+height = 26.0
+
+[sub_resource type="CylinderShape3D" id="mountshape53"]
+radius = 14.9
+height = 16.7
+
+[sub_resource type="CylinderShape3D" id="mountshape54"]
+radius = 14.9
+height = 33.8
+
+[sub_resource type="CylinderShape3D" id="mountshape55"]
+radius = 14.9
+height = 26.0
+
+[sub_resource type="CylinderShape3D" id="mountshape56"]
+radius = 14.9
+height = 26.0
 
 [node name="KirigakureEnvironment" type="Node3D"]
 
@@ -673,269 +809,776 @@ position = Vector3(17.5, 0.02, -22.5)
 rotation.y = 2.1
 
 [node name="Mountains" type="Node3D" parent="."]
-[node name="Hill1" type="Node3D" parent="Mountains"]
-position = Vector3(118.7, 0, 10.4)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill1"]
-scale = Vector3(20.8, 9.0, 20.8)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat1")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill1"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill1/Body"]
-position = Vector3(0, 4.5, 0)
-shape = SubResource("hillshape1")
+[node name="Mountain1" type="Node3D" parent="Mountains"]
+position = Vector3(125.6, 0, -3.7)
+rotation.y = 5.971
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain1"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain1"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain1/Body"]
+position = Vector3(0, 10.4, 0)
+shape = SubResource("mountshape1")
 
-[node name="Hill2" type="Node3D" parent="Mountains"]
-position = Vector3(102.4, 0, 54.7)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill2"]
-scale = Vector3(19.4, 7.8, 19.4)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat2")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill2"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill2/Body"]
-position = Vector3(0, 3.9, 0)
-shape = SubResource("hillshape2")
+[node name="Mountain2" type="Node3D" parent="Mountains"]
+position = Vector3(121.6, 0, 37.6)
+rotation.y = 3.848
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain2"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain2"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain2/Body"]
+position = Vector3(0, 13.7, 0)
+shape = SubResource("mountshape2")
 
-[node name="Hill3" type="Node3D" parent="Mountains"]
-position = Vector3(70.4, 0, 105.3)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill3"]
-scale = Vector3(21.1, 7.7, 21.1)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat3")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill3"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill3/Body"]
-position = Vector3(0, 3.9, 0)
-shape = SubResource("hillshape3")
+[node name="Mountain3" type="Node3D" parent="Mountains"]
+position = Vector3(109.1, 0, 62.1)
+rotation.y = 5.083
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain3"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res52")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain3"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain3/Body"]
+position = Vector3(0, 6.4, 0)
+shape = SubResource("mountshape3")
 
-[node name="Hill4" type="Node3D" parent="Mountains"]
-position = Vector3(-9.6, 0, 120.0)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill4"]
-scale = Vector3(25.3, 8.3, 25.3)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat1")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill4"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill4/Body"]
-position = Vector3(0, 4.2, 0)
-shape = SubResource("hillshape4")
+[node name="Mountain4" type="Node3D" parent="Mountains"]
+position = Vector3(92.3, 0, 87.0)
+rotation.y = 2.622
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain4"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain4"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain4/Body"]
+position = Vector3(0, 13.7, 0)
+shape = SubResource("mountshape4")
 
-[node name="Hill5" type="Node3D" parent="Mountains"]
-position = Vector3(-55.3, 0, 103.9)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill5"]
-scale = Vector3(23.4, 7.9, 23.4)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat2")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill5"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill5/Body"]
-position = Vector3(0, 3.9, 0)
-shape = SubResource("hillshape5")
+[node name="Mountain5" type="Node3D" parent="Mountains"]
+position = Vector3(76.5, 0, 102.0)
+rotation.y = 0.337
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain5"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain5"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain5/Body"]
+position = Vector3(0, 10.4, 0)
+shape = SubResource("mountshape5")
 
-[node name="Hill6" type="Node3D" parent="Mountains"]
-position = Vector3(-113.3, 0, 53.6)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill6"]
-scale = Vector3(24.9, 9.2, 24.9)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat3")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill6"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill6/Body"]
-position = Vector3(0, 4.6, 0)
-shape = SubResource("hillshape6")
+[node name="Mountain6" type="Node3D" parent="Mountains"]
+position = Vector3(42.1, 0, 118.2)
+rotation.y = 1.963
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain6"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res52")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain6"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain6/Body"]
+position = Vector3(0, 6.4, 0)
+shape = SubResource("mountshape6")
 
-[node name="Hill7" type="Node3D" parent="Mountains"]
-position = Vector3(-119.0, 0, 11.3)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill7"]
-scale = Vector3(22.9, 6.7, 22.9)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat1")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill7"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill7/Body"]
-position = Vector3(0, 3.3, 0)
-shape = SubResource("hillshape7")
+[node name="Mountain7" type="Node3D" parent="Mountains"]
+position = Vector3(8.1, 0, 126.3)
+rotation.y = 3.136
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain7"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain7"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain7/Body"]
+position = Vector3(0, 13.7, 0)
+shape = SubResource("mountshape7")
 
-[node name="Hill8" type="Node3D" parent="Mountains"]
-position = Vector3(-111.9, 0, -68.2)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill8"]
-scale = Vector3(21.0, 7.9, 21.0)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat2")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill8"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill8/Body"]
-position = Vector3(0, 3.9, 0)
-shape = SubResource("hillshape8")
+[node name="Mountain8" type="Node3D" parent="Mountains"]
+position = Vector3(-21.4, 0, 123.2)
+rotation.y = 3.884
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain8"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain8"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain8/Body"]
+position = Vector3(0, 10.4, 0)
+shape = SubResource("mountshape8")
 
-[node name="Hill9" type="Node3D" parent="Mountains"]
-position = Vector3(-64.7, 0, -108.7)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill9"]
-scale = Vector3(25.1, 8.2, 25.1)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat3")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill9"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill9/Body"]
-position = Vector3(0, 4.1, 0)
-shape = SubResource("hillshape9")
+[node name="Mountain9" type="Node3D" parent="Mountains"]
+position = Vector3(-47.3, 0, 118.0)
+rotation.y = 5.774
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain9"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain9"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain9/Body"]
+position = Vector3(0, 10.4, 0)
+shape = SubResource("mountshape9")
 
-[node name="Hill10" type="Node3D" parent="Mountains"]
-position = Vector3(0.5, 0, -119.9)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill10"]
-scale = Vector3(23.5, 7.2, 23.5)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat1")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill10"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill10/Body"]
-position = Vector3(0, 3.6, 0)
-shape = SubResource("hillshape10")
+[node name="Mountain10" type="Node3D" parent="Mountains"]
+position = Vector3(-68.8, 0, 105.4)
+rotation.y = 0.692
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain10"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain10"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain10/Body"]
+position = Vector3(0, 13.7, 0)
+shape = SubResource("mountshape10")
 
-[node name="Hill11" type="Node3D" parent="Mountains"]
-position = Vector3(62.0, 0, -109.1)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill11"]
-scale = Vector3(21.2, 8.3, 21.2)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat2")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill11"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill11/Body"]
-position = Vector3(0, 4.2, 0)
-shape = SubResource("hillshape11")
+[node name="Mountain11" type="Node3D" parent="Mountains"]
+position = Vector3(-93.1, 0, 85.2)
+rotation.y = 5.294
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain11"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res52")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain11"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain11/Body"]
+position = Vector3(0, 6.4, 0)
+shape = SubResource("mountshape11")
 
-[node name="Hill12" type="Node3D" parent="Mountains"]
-position = Vector3(112.4, 0, -54.6)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill12"]
-scale = Vector3(23.9, 10.0, 23.9)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat3")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill12"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill12/Body"]
-position = Vector3(0, 5.0, 0)
-shape = SubResource("hillshape12")
+[node name="Mountain12" type="Node3D" parent="Mountains"]
+position = Vector3(-113.8, 0, 56.1)
+rotation.y = 5.727
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain12"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain12"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain12/Body"]
+position = Vector3(0, 13.7, 0)
+shape = SubResource("mountshape12")
 
-[node name="Hill13" type="Node3D" parent="Mountains"]
-position = Vector3(145.0, 0, 5.6)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill13"]
-scale = Vector3(30.6, 16.9, 30.6)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat3")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill13"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill13/Body"]
-position = Vector3(0, 8.5, 0)
-shape = SubResource("hillshape13")
+[node name="Mountain13" type="Node3D" parent="Mountains"]
+position = Vector3(-122.6, 0, 25.2)
+rotation.y = 2.783
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain13"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain13"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain13/Body"]
+position = Vector3(0, 10.4, 0)
+shape = SubResource("mountshape13")
 
-[node name="Hill14" type="Node3D" parent="Mountains"]
-position = Vector3(113.6, 0, 81.3)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill14"]
-scale = Vector3(35.5, 16.5, 35.5)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat4")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill14"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill14/Body"]
-position = Vector3(0, 8.2, 0)
-shape = SubResource("hillshape14")
+[node name="Mountain14" type="Node3D" parent="Mountains"]
+position = Vector3(-127.0, 0, 7.1)
+rotation.y = 4.184
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain14"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res52")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain14"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain14/Body"]
+position = Vector3(0, 6.4, 0)
+shape = SubResource("mountshape14")
 
-[node name="Hill15" type="Node3D" parent="Mountains"]
-position = Vector3(80.2, 0, 124.9)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill15"]
-scale = Vector3(29.7, 15.7, 29.7)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat5")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill15"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill15/Body"]
-position = Vector3(0, 7.8, 0)
-shape = SubResource("hillshape15")
+[node name="Mountain15" type="Node3D" parent="Mountains"]
+position = Vector3(-122.2, 0, -33.8)
+rotation.y = 0.192
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain15"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain15"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain15/Body"]
+position = Vector3(0, 13.7, 0)
+shape = SubResource("mountshape15")
 
-[node name="Hill16" type="Node3D" parent="Mountains"]
-position = Vector3(5.3, 0, 138.4)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill16"]
-scale = Vector3(35.3, 16.3, 35.3)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat3")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill16"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill16/Body"]
-position = Vector3(0, 8.2, 0)
-shape = SubResource("hillshape16")
+[node name="Mountain16" type="Node3D" parent="Mountains"]
+position = Vector3(-111.6, 0, -58.2)
+rotation.y = 5.212
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain16"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain16"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain16/Body"]
+position = Vector3(0, 10.4, 0)
+shape = SubResource("mountshape16")
 
-[node name="Hill17" type="Node3D" parent="Mountains"]
-position = Vector3(-66.1, 0, 136.6)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill17"]
-scale = Vector3(31.7, 13.9, 31.7)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat4")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill17"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill17/Body"]
-position = Vector3(0, 6.9, 0)
-shape = SubResource("hillshape17")
+[node name="Mountain17" type="Node3D" parent="Mountains"]
+position = Vector3(-96.0, 0, -81.5)
+rotation.y = 0.801
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain17"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain17"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain17/Body"]
+position = Vector3(0, 10.4, 0)
+shape = SubResource("mountshape17")
 
-[node name="Hill18" type="Node3D" parent="Mountains"]
-position = Vector3(-130.5, 0, 74.7)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill18"]
-scale = Vector3(31.4, 13.3, 31.4)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat5")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill18"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill18/Body"]
-position = Vector3(0, 6.7, 0)
-shape = SubResource("hillshape18")
+[node name="Mountain18" type="Node3D" parent="Mountains"]
+position = Vector3(-70.2, 0, -104.6)
+rotation.y = 3.640
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain18"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain18"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain18/Body"]
+position = Vector3(0, 13.7, 0)
+shape = SubResource("mountshape18")
 
-[node name="Hill19" type="Node3D" parent="Mountains"]
-position = Vector3(-139.5, 0, -9.2)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill19"]
-scale = Vector3(33.6, 10.4, 33.6)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat3")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill19"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill19/Body"]
-position = Vector3(0, 5.2, 0)
-shape = SubResource("hillshape19")
+[node name="Mountain19" type="Node3D" parent="Mountains"]
+position = Vector3(-48.3, 0, -115.5)
+rotation.y = 1.588
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain19"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res52")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain19"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain19/Body"]
+position = Vector3(0, 6.4, 0)
+shape = SubResource("mountshape19")
 
-[node name="Hill20" type="Node3D" parent="Mountains"]
-position = Vector3(-134.0, 0, -70.5)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill20"]
-scale = Vector3(28.5, 10.2, 28.5)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat4")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill20"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill20/Body"]
-position = Vector3(0, 5.1, 0)
-shape = SubResource("hillshape20")
+[node name="Mountain20" type="Node3D" parent="Mountains"]
+position = Vector3(-11.8, 0, -125.3)
+rotation.y = 3.478
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain20"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain20"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain20/Body"]
+position = Vector3(0, 13.7, 0)
+shape = SubResource("mountshape20")
 
-[node name="Hill21" type="Node3D" parent="Mountains"]
-position = Vector3(-85.9, 0, -121.5)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill21"]
-scale = Vector3(27.7, 14.4, 27.7)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat5")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill21"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill21/Body"]
-position = Vector3(0, 7.2, 0)
-shape = SubResource("hillshape21")
+[node name="Mountain21" type="Node3D" parent="Mountains"]
+position = Vector3(13.3, 0, -126.0)
+rotation.y = 1.971
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain21"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain21"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain21/Body"]
+position = Vector3(0, 10.4, 0)
+shape = SubResource("mountshape21")
 
-[node name="Hill22" type="Node3D" parent="Mountains"]
-position = Vector3(11.9, 0, -153.5)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill22"]
-scale = Vector3(33.9, 16.2, 33.9)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat3")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill22"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill22/Body"]
-position = Vector3(0, 8.1, 0)
-shape = SubResource("hillshape22")
+[node name="Mountain22" type="Node3D" parent="Mountains"]
+position = Vector3(51.6, 0, -115.2)
+rotation.y = 4.669
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain22"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res52")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain22"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain22/Body"]
+position = Vector3(0, 6.4, 0)
+shape = SubResource("mountshape22")
 
-[node name="Hill23" type="Node3D" parent="Mountains"]
-position = Vector3(71.6, 0, -120.4)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill23"]
-scale = Vector3(33.3, 14.2, 33.3)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat4")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill23"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill23/Body"]
-position = Vector3(0, 7.1, 0)
-shape = SubResource("hillshape23")
+[node name="Mountain23" type="Node3D" parent="Mountains"]
+position = Vector3(75.7, 0, -101.7)
+rotation.y = 5.711
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain23"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain23"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain23/Body"]
+position = Vector3(0, 13.7, 0)
+shape = SubResource("mountshape23")
 
-[node name="Hill24" type="Node3D" parent="Mountains"]
-position = Vector3(133.1, 0, -69.5)
-[node name="Model" type="MeshInstance3D" parent="Mountains/Hill24"]
-scale = Vector3(32.7, 16.9, 32.7)
-mesh = SubResource("hillmesh")
-material_override = SubResource("hillmat5")
-[node name="Body" type="StaticBody3D" parent="Mountains/Hill24"]
-[node name="Shape" type="CollisionShape3D" parent="Mountains/Hill24/Body"]
-position = Vector3(0, 8.5, 0)
-shape = SubResource("hillshape24")
+[node name="Mountain24" type="Node3D" parent="Mountains"]
+position = Vector3(95.5, 0, -83.9)
+rotation.y = 4.505
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain24"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain24"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain24/Body"]
+position = Vector3(0, 10.4, 0)
+shape = SubResource("mountshape24")
+
+[node name="Mountain25" type="Node3D" parent="Mountains"]
+position = Vector3(113.5, 0, -56.7)
+rotation.y = 0.924
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain25"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain25"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain25/Body"]
+position = Vector3(0, 10.4, 0)
+shape = SubResource("mountshape25")
+
+[node name="Mountain26" type="Node3D" parent="Mountains"]
+position = Vector3(122.8, 0, -24.6)
+rotation.y = 1.807
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain26"]
+scale = Vector3(13.40, 13.40, 13.40)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain26"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain26/Body"]
+position = Vector3(0, 13.7, 0)
+shape = SubResource("mountshape26")
+
+[node name="Mountain27" type="Node3D" parent="Mountains"]
+position = Vector3(154.0, 0, -4.4)
+rotation.y = 5.573
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain27"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain27"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain27/Body"]
+position = Vector3(0, 15.9, 0)
+shape = SubResource("mountshape27")
+
+[node name="Mountain28" type="Node3D" parent="Mountains"]
+position = Vector3(149.6, 0, 32.4)
+rotation.y = 0.687
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain28"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain28"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain28/Body"]
+position = Vector3(0, 12.0, 0)
+shape = SubResource("mountshape28")
+
+[node name="Mountain29" type="Node3D" parent="Mountains"]
+position = Vector3(137.4, 0, 68.3)
+rotation.y = 4.877
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain29"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res52")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain29"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain29/Body"]
+position = Vector3(0, 7.4, 0)
+shape = SubResource("mountshape29")
+
+[node name="Mountain30" type="Node3D" parent="Mountains"]
+position = Vector3(122.0, 0, 96.1)
+rotation.y = 4.191
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain30"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain30"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain30/Body"]
+position = Vector3(0, 15.9, 0)
+shape = SubResource("mountshape30")
+
+[node name="Mountain31" type="Node3D" parent="Mountains"]
+position = Vector3(103.4, 0, 114.4)
+rotation.y = 0.010
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain31"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain31"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain31/Body"]
+position = Vector3(0, 12.0, 0)
+shape = SubResource("mountshape31")
+
+[node name="Mountain32" type="Node3D" parent="Mountains"]
+position = Vector3(81.3, 0, 129.7)
+rotation.y = 1.496
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain32"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain32"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain32/Body"]
+position = Vector3(0, 12.0, 0)
+shape = SubResource("mountshape32")
+
+[node name="Mountain33" type="Node3D" parent="Mountains"]
+position = Vector3(43.0, 0, 148.9)
+rotation.y = 4.629
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain33"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain33"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain33/Body"]
+position = Vector3(0, 15.9, 0)
+shape = SubResource("mountshape33")
+
+[node name="Mountain34" type="Node3D" parent="Mountains"]
+position = Vector3(8.6, 0, 155.2)
+rotation.y = 2.455
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain34"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res52")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain34"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain34/Body"]
+position = Vector3(0, 7.4, 0)
+shape = SubResource("mountshape34")
+
+[node name="Mountain35" type="Node3D" parent="Mountains"]
+position = Vector3(-10.8, 0, 153.9)
+rotation.y = 5.177
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain35"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain35"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain35/Body"]
+position = Vector3(0, 15.9, 0)
+shape = SubResource("mountshape35")
+
+[node name="Mountain36" type="Node3D" parent="Mountains"]
+position = Vector3(-41.0, 0, 147.0)
+rotation.y = 2.862
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain36"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain36"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain36/Body"]
+position = Vector3(0, 12.0, 0)
+shape = SubResource("mountshape36")
+
+[node name="Mountain37" type="Node3D" parent="Mountains"]
+position = Vector3(-72.2, 0, 134.9)
+rotation.y = 3.322
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain37"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res52")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain37"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain37/Body"]
+position = Vector3(0, 7.4, 0)
+shape = SubResource("mountshape37")
+
+[node name="Mountain38" type="Node3D" parent="Mountains"]
+position = Vector3(-102.5, 0, 115.3)
+rotation.y = 0.734
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain38"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain38"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain38/Body"]
+position = Vector3(0, 15.9, 0)
+shape = SubResource("mountshape38")
+
+[node name="Mountain39" type="Node3D" parent="Mountains"]
+position = Vector3(-123.2, 0, 92.1)
+rotation.y = 0.933
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain39"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain39"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain39/Body"]
+position = Vector3(0, 12.0, 0)
+shape = SubResource("mountshape39")
+
+[node name="Mountain40" type="Node3D" parent="Mountains"]
+position = Vector3(-139.5, 0, 64.1)
+rotation.y = 2.136
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain40"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain40"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain40/Body"]
+position = Vector3(0, 12.0, 0)
+shape = SubResource("mountshape40")
+
+[node name="Mountain41" type="Node3D" parent="Mountains"]
+position = Vector3(-150.9, 0, 31.7)
+rotation.y = 5.747
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain41"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain41"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain41/Body"]
+position = Vector3(0, 15.9, 0)
+shape = SubResource("mountshape41")
+
+[node name="Mountain42" type="Node3D" parent="Mountains"]
+position = Vector3(-154.2, 0, -5.9)
+rotation.y = 4.149
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain42"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res52")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain42"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain42/Body"]
+position = Vector3(0, 7.4, 0)
+shape = SubResource("mountshape42")
+
+[node name="Mountain43" type="Node3D" parent="Mountains"]
+position = Vector3(-150.0, 0, -28.5)
+rotation.y = 4.235
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain43"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain43"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain43/Body"]
+position = Vector3(0, 15.9, 0)
+shape = SubResource("mountshape43")
+
+[node name="Mountain44" type="Node3D" parent="Mountains"]
+position = Vector3(-143.7, 0, -57.8)
+rotation.y = 2.218
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain44"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain44"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain44/Body"]
+position = Vector3(0, 12.0, 0)
+shape = SubResource("mountshape44")
+
+[node name="Mountain45" type="Node3D" parent="Mountains"]
+position = Vector3(-120.1, 0, -97.8)
+rotation.y = 2.331
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain45"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res52")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain45"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain45/Body"]
+position = Vector3(0, 7.4, 0)
+shape = SubResource("mountshape45")
+
+[node name="Mountain46" type="Node3D" parent="Mountains"]
+position = Vector3(-103.5, 0, -114.0)
+rotation.y = 0.884
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain46"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain46"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain46/Body"]
+position = Vector3(0, 15.9, 0)
+shape = SubResource("mountshape46")
+
+[node name="Mountain47" type="Node3D" parent="Mountains"]
+position = Vector3(-68.9, 0, -137.7)
+rotation.y = 1.631
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain47"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain47"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain47/Body"]
+position = Vector3(0, 12.0, 0)
+shape = SubResource("mountshape47")
+
+[node name="Mountain48" type="Node3D" parent="Mountains"]
+position = Vector3(-42.5, 0, -148.4)
+rotation.y = 0.103
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain48"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain48"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain48/Body"]
+position = Vector3(0, 12.0, 0)
+shape = SubResource("mountshape48")
+
+[node name="Mountain49" type="Node3D" parent="Mountains"]
+position = Vector3(-18.1, 0, -151.9)
+rotation.y = 5.360
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain49"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain49"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain49/Body"]
+position = Vector3(0, 15.9, 0)
+shape = SubResource("mountshape49")
+
+[node name="Mountain50" type="Node3D" parent="Mountains"]
+position = Vector3(12.7, 0, -153.6)
+rotation.y = 2.334
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain50"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res52")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain50"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain50/Body"]
+position = Vector3(0, 7.4, 0)
+shape = SubResource("mountshape50")
+
+[node name="Mountain51" type="Node3D" parent="Mountains"]
+position = Vector3(48.8, 0, -145.0)
+rotation.y = 3.506
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain51"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain51"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain51/Body"]
+position = Vector3(0, 15.9, 0)
+shape = SubResource("mountshape51")
+
+[node name="Mountain52" type="Node3D" parent="Mountains"]
+position = Vector3(77.8, 0, -133.9)
+rotation.y = 1.559
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain52"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain52"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain52/Body"]
+position = Vector3(0, 12.0, 0)
+shape = SubResource("mountshape52")
+
+[node name="Mountain53" type="Node3D" parent="Mountains"]
+position = Vector3(107.4, 0, -111.5)
+rotation.y = 0.649
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain53"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res52")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain53"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain53/Body"]
+position = Vector3(0, 7.4, 0)
+shape = SubResource("mountshape53")
+
+[node name="Mountain54" type="Node3D" parent="Mountains"]
+position = Vector3(125.8, 0, -89.5)
+rotation.y = 3.109
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain54"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res51")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain54"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain54/Body"]
+position = Vector3(0, 15.9, 0)
+shape = SubResource("mountshape54")
+
+[node name="Mountain55" type="Node3D" parent="Mountains"]
+position = Vector3(138.3, 0, -65.4)
+rotation.y = 5.438
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain55"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain55"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain55/Body"]
+position = Vector3(0, 12.0, 0)
+shape = SubResource("mountshape55")
+
+[node name="Mountain56" type="Node3D" parent="Mountains"]
+position = Vector3(149.3, 0, -39.3)
+rotation.y = 2.943
+[node name="Model" type="MeshInstance3D" parent="Mountains/Mountain56"]
+scale = Vector3(15.50, 15.50, 15.50)
+mesh = ExtResource("res50")
+surface_material_override/0 = SubResource("mountain_grass")
+surface_material_override/1 = SubResource("mountain_rock")
+surface_material_override/2 = SubResource("mountain_snow")
+[node name="Body" type="StaticBody3D" parent="Mountains/Mountain56"]
+[node name="Shape" type="CollisionShape3D" parent="Mountains/Mountain56/Body"]
+position = Vector3(0, 12.0, 0)
+shape = SubResource("mountshape56")
 
 
 [node name="Village" type="Node3D" parent="."]

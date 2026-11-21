@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://8nfiml0bsl5m"
+path="res://.godot/imported/mountain_b.obj-36c409c01c7ef3c3692b156fb1ce092e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/mountain_b.obj-36c409c01c7ef3c3692b156fb1ce092e.mesh"]
+
+source_file="res://assets/environment/props/mountain_b.obj"
+dest_files=["res://.godot/imported/mountain_b.obj-36c409c01c7ef3c3692b156fb1ce092e.mesh", "res://.godot/imported/mountain_b.obj-36c409c01c7ef3c3692b156fb1ce092e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

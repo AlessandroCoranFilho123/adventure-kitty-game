@@ -467,10 +467,8 @@ func _make_confirm(parent: Control) -> PanelContainer:
 	panel.anchor_right = 0.5
 	panel.anchor_top = 0.5
 	panel.anchor_bottom = 0.5
-	panel.offset_left = -220
-	panel.offset_right = 220
-	panel.offset_top = -70
-	panel.offset_bottom = 70
+	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	panel.visible = false
 	parent.add_child(panel)
@@ -485,7 +483,7 @@ func _make_confirm(parent: Control) -> PanelContainer:
 	style.content_margin_bottom = 14.0
 	panel.add_theme_stylebox_override("panel", style)
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 10)
+	vbox.add_theme_constant_override("separation", 6)
 	panel.add_child(vbox)
 	_confirm_label = Label.new()
 	_confirm_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -494,10 +492,14 @@ func _make_confirm(parent: Control) -> PanelContainer:
 	_confirm_label.add_theme_font_size_override("font_size", 8)
 	_confirm_label.add_theme_color_override("font_color", WHITE)
 	vbox.add_child(_confirm_label)
+	# G47: botões um pouco mais abaixo, sem espaço em branco sob eles.
+	var button_margin := MarginContainer.new()
+	button_margin.add_theme_constant_override("margin_top", 8)
+	vbox.add_child(button_margin)
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	buttons.add_theme_constant_override("separation", 12)
-	vbox.add_child(buttons)
+	button_margin.add_child(buttons)
 	var yes := _flat_text_button("Confirmar", ORANGE_LIGHT)
 	yes.pressed.connect(func() -> void: _close_confirm(true))
 	buttons.add_child(yes)

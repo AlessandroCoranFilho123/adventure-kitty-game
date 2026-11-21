@@ -8,6 +8,15 @@
 
 ## 2026-11-21
 
+### Rodada 5 (G47) — montanhas cel shading, mapa ilustrado, correções de UI e bug de pipeline OBJ
+
+- **Grama com "parede" (item 1) + montanhas (item 2) — mesma causa:** os colliders cilíndricos das colinas invadiam a área jogável (parede invisível em |x|≈90, dentro do bounds ±110). Montanhas REFEITAS via pipeline Blender (`kirigakure_mountains.py`, 3 variantes trabalhadas com paleta da carta ilustrada: rocha/grama/neve + neve nos picos), **cel shading Wind Waker aplicado de fato no mundo** (toon.gdshader com `albedo_color` + outline 0,09), anel COMPLETO de 56 montanhas (26+30, bases sobrepostas, sem frechas) e colliders FORA do bounds (menor borda interna 112,3 m — verificado por probe).
+- **Mapa (item 3):** minimapa REMOVIDO do HUD; pergaminho `ui_map_locked` aposentado; aba Mapa do inventário = **réplica do `map.html`** com a arte SVG importada (`assets/ui/map_kirigakure.svg`) + selo/bússola/cartucho como controles Godot.
+- **Inventário (itens 4/6/7):** música abafada com o inventário aberto (como na pausa); removidos "ADVENTURE KITTY", "Selecione um item", "Seus itens e recursos" e o rodapé — **"Fechar" no cabeçalho com a função de fechar**.
+- **Ajustes (itens 8/9/10/11):** banner OBJETIVO com texto alinhado verticalmente; confirmação de sobrescrita compacta (painel abraça o conteúdo, botões com respiro); prompt dos baús dinâmico (mostrava "E" fixo — agora a tecla real); **correr = Control + movimento** (ação `run_modifier`, Shift volta a ser só esquiva; chip "Correr" remapeável e sem o estilo de madeira do disabled).
+- **BUG de pipeline REAL (AK-207):** o writer OBJ escrevia `usemtl` apenas do material[0] — **todos os assets multi-material colapsavam para a PRIMEIRA textura** (as casas renderizavam só com HouseBeam). Writer reagrupa as faces por material e o MTL lista todos os slots; casas e montanhas regeneradas (casas recuperaram as 4 texturas). Reforço do gotcha: renomear OBJ no copy exige corrigir o `mtllib`.
+- **Validação:** live **54/54 OK** (1 flake de timing conhecido no dodge do gamepad — passa no re-run), flow ACEITAÇÃO OK (correr re-ancorado a Control+W), smoke ✓, unitários ✓, headless ✓; probes: montanhas com neve/outline, vila com texturas, mapa ilustrado, banner alinhado.
+
 ### Rodada 4 (G46) — objetivo no HUD, remapeamento completo, mapa no inventário, cutscene, pausa/inventário réplica
 
 - **Banner de OBJETIVO (item 1):** ao sair da casa de Sabu, "OBJETIVO: Encontre uma espada" aparece no topo da tela por 2 s e some (padrões dos menus: painel escuro + Cinzel/Nunito); `HUD.show_objective()`.
