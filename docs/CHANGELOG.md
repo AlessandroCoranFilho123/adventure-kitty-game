@@ -8,6 +8,12 @@
 
 ## 2026-11-21
 
+### Rodada 3 (G45) — hover sem movimento + tela de slots conforme newGame.html
+
+- **Configurações — "← Voltar para Controle" não se move mais no hover:** o stylebox de hover (StyleBoxEmpty) não tinha as margens de conteúdo do normal e deslocava o texto; regra aplicada a TODOS os botões customizados (hover/focus/pressed preservam as margens do normal — só a cor muda).
+- **Tela de slots (Novo Jogo/Selecionar Jogo) redesenhada como réplica do `newGame.html`:** card de título "Selecionar Jogo" + subtítulo, 3 slots empilhados com número em caixa, **seleção por destaque** (borda/barra/fundo laranja + status "Selecionado"; estados "Vazio"/"Salvo"/"Corrompido"), ações "‹ Voltar" / "Iniciar Jornada" (primária laranja; "Carregar" em LOAD/MANAGE) e dica "Selecione um espaço para continuar"; sobrescrita de slot ocupado/corrompido mantém confirmação (D11) e **AK-144 resolvido** — a confirmação agora tem bloqueador de tela inteira.
+- **Live 57/57 OK** (checks re-ancorados ao novo fluxo: slot por meta `slot_index` + botão "Iniciar Jornada"); capturas em `build/captures/probe/10..12`; bateria verde (import, unitários, flow ACEITAÇÃO OK, smoke, headless).
+
 ### Rodada 2 (G44) — amarelo exclusivo do hover + Configurações réplica exata do settings.html
 
 - **Tela inicial:** o foco não pinta mais as opções de amarelo (`font_focus_color` volta ao branco) — o bug "opção selecionada sem o mouse por cima" vinha do foco residual de cliques e do `grab_focus` ao fechar overlays; amarelo = somente hover, sumindo ao sair.

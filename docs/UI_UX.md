@@ -47,7 +47,7 @@ Este documento define os requisitos de interface de Adventure Kitty. Os layouts 
 | Splash | Identidade do jogo / estúdio |
 | Menu principal | Novo jogo, continuar, configurações |
 | Tutorial de combate | Carrossel de pop-ups com o retrato do Sabu ao lado (G35 — abre ao pegar a Espada Comum na mata); pulável (ESC); pausa o jogo; textos provisórios (DIA-04) — recriado na fundação 3D em 15/11/2026 (`tutorial_carousel.gd`) |
-| Seleção de save | Slots de salvamento — **três slots sempre empilhados verticalmente** (D8), aproveitando a largura disponível, com rolagem vertical se necessária; navegação por teclado/controle segue a disposição vertical; slot corrompido exibido como **"Corrompido"**, sem carregamento, com sobrescrita somente mediante confirmação (D11) |
+| Seleção de save | **Réplica do `newGame.html` do criador (G45 — 21/11/2026):** card de título "Selecionar Jogo" + subtítulo; **três slots sempre empilhados verticalmente** (D8) com número em caixa e **seleção por destaque** (borda/barra/fundo laranja + status "Selecionado"; não selecionado = "Vazio"/"Salvo"/"Corrompido" — corrompido não carrega, AK-033, sobrescrita mediante confirmação, D11); ações "‹ Voltar" / "Iniciar Jornada" (primária laranja; "Carregar" em LOAD/MANAGE); confirmação com bloqueador de tela inteira (AK-144) |
 | HUD | Informação em jogo |
 | Equipamentos | Gerenciamento de equipamentos |
 | Mapa | Visualização de áreas, exploração, fast travel |
