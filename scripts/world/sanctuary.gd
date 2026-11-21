@@ -255,5 +255,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_player_at_door2 = false
 		_open_door(door2)
 		door2_prompt.visible = false
+		# PD-35 (21/11/2026): a Chave É CONSUMIDA ao abrir a porta 2
+		# (decisão do criador — estilo Zelda).
+		player.inventory.remove_item("key_kirigakure", 1)
 		_spawn_miniboss()
 		get_viewport().set_input_as_handled()
