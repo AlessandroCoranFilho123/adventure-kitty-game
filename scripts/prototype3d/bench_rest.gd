@@ -20,6 +20,9 @@ func _ready() -> void:
 	var model: Node3D = (load(BENCH_SCENE) as PackedScene).instantiate()
 	model.name = "Model"
 	add_child(model)
+	# G48 item 5: o texto do prompt é a ligação ATUAL (o tscn trazia "E"
+	# fixo — remapear em Configurações precisa trocar a dica também).
+	prompt.text = GameSettings.binding_text(&"interact")
 	prompt.visible = false
 	$InteractArea.body_entered.connect(_on_body_entered)
 	$InteractArea.body_exited.connect(_on_body_exited)
