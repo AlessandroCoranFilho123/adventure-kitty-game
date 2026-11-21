@@ -50,6 +50,7 @@ var _event_sfx: EventSfx
 var _game_over_active: bool = false
 var _banner_label: Label
 var _banner_tween: Tween
+var _cure_charges_label: Label
 
 
 func _ready() -> void:
@@ -61,6 +62,7 @@ func _ready() -> void:
 	add_child(_event_sfx)
 	add_child(_hearts_root)
 	_build_posture_bar()
+	_build_cure_display()
 	_build_enemy_posture_bar()
 	_build_hotbars()
 	_build_crunchies_counter()
@@ -112,8 +114,10 @@ func setup(player: Player3D) -> void:
 	player.combat_message.connect(show_message)
 	player.player_died.connect(_on_player_died)
 	player.crunchies_changed.connect(_on_crunchies_changed)
+	player.cure_changed.connect(_on_cure_changed)
 	_on_health_changed(player.health.current_health, player.health.max_health)
 	_on_posture_changed(player.posture.current_posture, player.posture.max_posture)
+	_on_cure_changed(player.cure_charges)
 	_on_crunchies_changed(player.crunchies_total)
 
 
@@ -532,6 +536,48 @@ func _on_health_changed(current: float, maximum: float) -> void:
 
 func _on_crunchies_changed(amount: float) -> void:
 	_crunchies_label.text = str(int(amount))
+
+
+## G41/FASE 3: display da Pílula Curativa (ícone PLACEHOLDER claramente
+## marcado — o asset definitivo é do criador) + cargas restantes.
+func _build_cure_display() -> void:
+	var root := Control.new()
+	root.name = "CureDisplay"
+	root.position = Vector2(8 + 3 * (16 + 2) + 8, 4)
+	root.size = Vector2(74, 20)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(root)
+	var icon := TextureRect.new()
+	icon.name = "PillIcon"
+	icon.texture = load("res://assets/ui/hud/pill_placeholder.png")
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.position = Vector2(0, 0)
+	icon.size = Vector2(18, 18)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(icon)
+	_cure_charges_label = Label.new()
+	_cure_charges_label.name = "CureCharges"
+	_cure_charges_label.text = "x%d" % CombatDefaults.CURE_CHARGES_MAX
+	_cure_charges_label.add_theme_font_override("font",
+			UiTheme.get_body_font())
+	_cure_charges_label.add_theme_font_size_override("font_size", 14)
+	_cure_charges_label.add_theme_color_override("font_color",
+			Color(0.55, 0.75, 0.45))
+	_cure_charges_label.add_theme_color_override("font_outline_color",
+			Color(0, 0, 0, 0.85))
+	_cure_charges_label.add_theme_constant_override("outline_size", 3)
+	_cure_charges_label.position = Vector2(22, 0)
+	_cure_charges_label.size = Vector2(48, 18)
+	_cure_charges_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_cure_charges_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(_cure_charges_label)
+
+
+func _on_cure_changed(charges: int) -> void:
+	if _cure_charges_label != null:
+		_cure_charges_label.text = "x%d" % charges
 
 
 ## G41: preenchimento com interpolação amortecida (0,15 s), texto
