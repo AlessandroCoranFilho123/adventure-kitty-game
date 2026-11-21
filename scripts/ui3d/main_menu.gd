@@ -44,6 +44,9 @@ var _sounds_armed: bool = false
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = false
+	# Boot de configurações: cria os buses Music/SFX e aplica vídeo/áudio
+	# salvos antes de qualquer player rotear.
+	GameSettings.apply_all()
 	_build_ui()
 	_setup_menu_theme()
 
@@ -74,6 +77,7 @@ func _setup_menu_theme() -> void:
 	player.name = "MenuTheme"
 	player.stream = stream
 	player.volume_db = -60.0
+	player.bus = "Music" if AudioServer.get_bus_index("Music") != -1 else "Master"
 	add_child(player)
 	player.play()
 	var fade := player.create_tween()
@@ -136,18 +140,20 @@ func _build_ui() -> void:
 	line2.offset_left = 9.0
 	brand_box.add_child(line2)
 
-	# G40 (18/11, spec index.html): opções menores, CENTRALIZADAS
-	# verticalmente à direita, fundo transparente.
+	# G40 (18/11, spec index.html): opções à direita, fundo transparente,
+	# TEXTO MAIOR (criador, 21/11/2026) e a coluna CENTRADA no meio vertical
+	# exato — "Selecionar Jogo" (opção central de 5) fica em 50% da tela
+	# (criador, 21/11/2026): retângulo de altura zero na âncora central,
+	# com o conteúdo expandindo simetricamente (grow BOTH).
 	var buttons := VBoxContainer.new()
-	buttons.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
 	buttons.anchor_left = 1.0
 	buttons.anchor_right = 1.0
 	buttons.anchor_top = 0.5
 	buttons.anchor_bottom = 0.5
 	buttons.offset_left = -224
 	buttons.offset_right = -58
-	buttons.offset_top = -54
-	buttons.offset_bottom = 54
+	buttons.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	buttons.grow_vertical = Control.GROW_DIRECTION_BOTH
 	buttons.add_theme_constant_override("separation", 2)
 	root.add_child(buttons)
 
@@ -155,6 +161,7 @@ func _build_ui() -> void:
 	_hover_sfx.name = "HoverSfx"
 	_hover_sfx.stream = load(HOVER_SFX)
 	_hover_sfx.volume_db = -6.0
+	_hover_sfx.bus = "SFX" if AudioServer.get_bus_index("SFX") != -1 else "Master"
 	add_child(_hover_sfx)
 
 	_add_button(buttons, "Novo Jogo", _on_new_game)
@@ -178,7 +185,7 @@ func _add_button(parent: Container, text: String, handler: Callable) -> Button:
 	button.text = text
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.focus_mode = Control.FOCUS_ALL
-	button.add_theme_font_size_override("font_size", 9)
+	button.add_theme_font_size_override("font_size", 13)
 	var empty := StyleBoxEmpty.new()
 	for state: String in ["normal", "hover", "pressed", "hover_pressed",
 			"focus", "disabled"]:

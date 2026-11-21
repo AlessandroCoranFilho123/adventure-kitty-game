@@ -10,6 +10,7 @@ func play(stream: AudioStream, volume_db: float = 0.0) -> void:
 	var player := AudioStreamPlayer.new()
 	player.stream = stream
 	player.volume_db = volume_db
+	player.bus = "SFX" if AudioServer.get_bus_index("SFX") != -1 else "Master"
 	add_child(player)
 	player.finished.connect(player.queue_free)
 	player.play()
