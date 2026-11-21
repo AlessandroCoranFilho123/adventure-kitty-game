@@ -21,7 +21,7 @@
 
 ## Resultado formal
 
-- **PASS:** 8/11 (evidência de automação: live 57/57, unitários 3/3, smoke com suíte L3).
+- **STATUS FINAL: PASS 11/11 (21/11/2026) — os 3 casos MANUAL-PIVOT validados pelo criador no re-playtest ('pd10 certo': telegraph ✓, distinguibilidade ✓ — 'distinção de sons ok', feedback ✓). O gate está FECHADO com aprovação integral; os valores da Parte E (parry 3 / bloqueio 4 / janela 0,30 s) deixam de ser provisórios (D22 cumprida)**
 - **MANUAL-PIVOT:** 3/11 (casos 4, 6-percepção, 11) — exigem **playtest manual do criador**.
 - **Gate: PASS CONDICIONAL.** O protótipo de combate está mecanicamente validado
   por automação; a produção em escala de chefes/minibosses (Q18) **só deve
