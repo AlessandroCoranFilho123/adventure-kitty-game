@@ -1,13 +1,15 @@
 class_name PauseMenu
 extends CanvasLayer
 
-## Menu de pausa da arena: suspende a árvore e oferece Retomar, Resumo,
-## Salvar e Sair (G30) e Menu Principal. Processa com a árvore
-## pausada (PROCESS_MODE_ALWAYS).
+## Menu de pausa da arena (spec do criador, 21/11/2026): Retomar,
+## Configurações e Salvar e Sair (G30). Enquanto aberta, a música da
+## região segue tocando ABAFADA (dip + passe-baixa no bus Music via
+## GameSettings). Processa com a árvore pausada (PROCESS_MODE_ALWAYS).
 
 signal resumed
-signal summary_requested
 signal menu_requested
+
+const SETTINGS_SCENE := "res://scenes/ui3d/settings_menu.tscn"
 
 var collect_save_data: Callable = Callable()
 var current_slot: int = -1
@@ -17,6 +19,9 @@ var _message: Label
 var _save_exit_button: Button
 var _resume_button: Button
 var _buttons_ready: bool = false
+## AK-141: Configurações a partir da pausa (overlay, mesmo idioma do menu).
+var _settings_open: bool = false
+var _settings_ui: Control
 
 
 func _ready() -> void:
@@ -36,8 +41,8 @@ func _ready() -> void:
 	panel.anchor_bottom = 0.5
 	panel.offset_left = -140
 	panel.offset_right = 140
-	panel.offset_top = -170
-	panel.offset_bottom = 170
+	panel.offset_top = -120
+	panel.offset_bottom = 120
 	_root.add_child(panel)
 
 	var vbox := VBoxContainer.new()
@@ -46,10 +51,11 @@ func _ready() -> void:
 	vbox.add_child(UiTheme.make_title("Pausa", 26, true))
 
 	_resume_button = _add_button(vbox, "Retomar", _resume)
-	_add_button(vbox, "Resumo", _open_summary)
+	_add_button(vbox, "Configurações", _open_settings)
 	_save_exit_button = _add_button(vbox, "Salvar e Sair", _save_and_exit)
 	_save_exit_button.disabled = current_slot < 0
-	_add_button(vbox, "Menu Principal", _go_menu)
+	# Mensagem apenas para erros de save — sem estado de slot (criador,
+	# 21/11/2026: remover "Slot atual: N").
 	_message = Label.new()
 	_message.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_message.add_theme_color_override("font_color", UiTheme.WOOD_TEXT_DIM)
@@ -69,7 +75,8 @@ func open(slot: int, save_data_callable: Callable) -> void:
 	visible = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_refresh_message()
+	GameSettings.set_music_muffled(true)
+	_message.text = ""
 	if _buttons_ready:
 		_refresh_save_button()
 		# AK-023: navegação por teclado/controle começa no primeiro botão.
@@ -79,18 +86,11 @@ func open(slot: int, save_data_callable: Callable) -> void:
 ## AK-021: com a árvore pausada, este menu (PROCESS_MODE_ALWAYS) é quem
 ## recebe a entrada — Esc/pausa fecham e retomam.
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible:
+	if not visible or _settings_open:
 		return
 	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
 		_resume()
 		get_viewport().set_input_as_handled()
-
-
-func _refresh_message() -> void:
-	if current_slot < 0:
-		_message.text = "Sessão sem slot — salve a partir do menu de slots."
-	else:
-		_message.text = "Slot atual: %d" % (current_slot + 1)
 
 
 func _add_button(parent: Container, text: String, handler: Callable) -> Button:
@@ -105,11 +105,30 @@ func _resume() -> void:
 	visible = false
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	GameSettings.set_music_muffled(false)
 	resumed.emit()
 
 
-func _open_summary() -> void:
-	summary_requested.emit()
+## AK-141: Configurações como overlay dentro da pausa (a árvore segue
+## pausada; a tela processa ALWAYS por herança deste CanvasLayer).
+func _open_settings() -> void:
+	if _settings_open:
+		return
+	_settings_open = true
+	_settings_ui = (load(SETTINGS_SCENE) as PackedScene).instantiate()
+	add_child(_settings_ui)
+	_root.visible = false
+	_settings_ui.closed.connect(_on_settings_closed)
+
+
+func _on_settings_closed() -> void:
+	_settings_open = false
+	if _settings_ui != null and is_instance_valid(_settings_ui):
+		_settings_ui.queue_free()
+	_settings_ui = null
+	_root.visible = true
+	if _buttons_ready:
+		_resume_button.grab_focus()
 
 
 ## Salvamento manual confirmado (G30): a única forma de salvar durante a
@@ -124,12 +143,7 @@ func _save_and_exit() -> void:
 	if SaveManager.load_slot(current_slot).is_empty():
 		_message.text = "Falha na verificação do save."
 		return
-	_message.text = "Jogo salvo no Slot %d." % (current_slot + 1)
+	GameSettings.set_music_muffled(false)
 	visible = false
-	get_tree().paused = false
-	menu_requested.emit()
-
-
-func _go_menu() -> void:
 	get_tree().paused = false
 	menu_requested.emit()
