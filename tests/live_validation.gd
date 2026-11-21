@@ -140,12 +140,14 @@ func _run() -> void:
 	# a cena (a instância do menu sobrevive).
 	(_find_button(menu, "Configurações") as Button).pressed.emit()
 	await _frames(3)
-	var slider: Control = null
-	for node in get_tree().root.find_children("*", "HSlider", true, false):
+	# G43: a aba padrão de Configurações é VÍDEO (OptionButton de resolução);
+	# os sliders ficam nas abas Áudio/Controle.
+	var option: Control = null
+	for node in get_tree().root.find_children("*", "OptionButton", true, false):
 		if node.is_visible_in_tree():
-			slider = node
-	_check("Configurações abre como overlay (AK-204)", slider != null)
-	if slider != null:
+			option = node
+	_check("Configurações abre como overlay (AK-204)", option != null)
+	if option != null:
 		(_find_button(menu, "Voltar") as Button).pressed.emit()
 		await _frames(3)
 		var novo := _find_button(menu, "Novo Jogo")
@@ -547,20 +549,9 @@ func _run() -> void:
 	Input.parse_input_event(_action_event("pause"))
 	await _frames(3)
 
-	# AK-205: Resumo aberto a partir da Pausa — Esc/Start (pause) fecham o
-	# resumo e DEVOLVEM à pausa (o jogo continua pausado).
-	var resumo_btn := _find_button(pause, "Resumo")
-	if resumo_btn != null:
-		resumo_btn.pressed.emit()
-		await _frames(3)
-		var resumo := _find_by_instance(get_tree().root, SummaryUi)
-		_check("Resumo abre sobre a pausa (AK-205)",
-				resumo != null and resumo.visible and get_tree().paused)
-		Input.parse_input_event(_action_event("pause"))
-		await _frames(3)
-		_check("Start/Esc fecha o Resumo e devolve à pausa (AK-205)",
-				resumo != null and not resumo.visible
-				and pause != null and pause.visible and get_tree().paused)
+	# AK-205 (Resumo sobre a pausa) foi SUPERADO pela G43: o botão "Resumo"
+	# saiu da pausa (Retomar/Configurações/Salvar e Sair); o Resumo segue
+	# acessível via Tab no gameplay (testado acima, AK-020).
 
 	var save_exit := _find_button(pause, "Salvar e Sair")
 	_check("Salvar e Sair presente e habilitado", save_exit != null and not save_exit.disabled)
