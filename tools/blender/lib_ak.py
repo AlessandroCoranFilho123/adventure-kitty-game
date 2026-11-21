@@ -100,7 +100,10 @@ def add_box(name: str, size: tuple[float, float, float],
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=location)
     obj = active()
     obj.scale = size
-    bpy.ops.object.transform_apply(scale=True)
+    # location/rotation=False: assar SÓ a escala — o apply do 5.3 também
+    # assa a localização (default True) e _finish() re-seta obj.location,
+    # o que dobrava a posição de cada peça no join_all.
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     return _finish(obj, name, material, location)
 
 
@@ -137,6 +140,10 @@ def join_all(objects: Iterable[bpy.types.Object], name: str) -> bpy.types.Object
     bpy.ops.object.join falha sem contexto de janela 3D no 5.3). Avalia
     modificadores (bevel) via depsgraph."""
     import bmesh
+    # Blender 5.3: matrix_world só reflete scale/rotation_euler após um
+    # update do view_layer — sem isto, objetos com transformação crua
+    # (taludes do telhado) juntam com a matriz vencida.
+    bpy.context.view_layer.update()
     deps = bpy.context.evaluated_depsgraph_get()
     mats: list[bpy.types.Material] = []
     bm = bmesh.new()

@@ -92,19 +92,22 @@ def build_house(name: str, w: float, d: float, wall_h: float, door_w: float,
                                  wall_h + gable_h / 2.0), m_plaster))
 
     # Telhado: 2 taludes de telhas + cumeeira (overhang 0.45 no fundo/frontal
-    # e 0.45 nas laterais).
+    # e 0.45 nas laterais). Correção do criador (21/11/2026): cada talude vai
+    # da CUMEEIRA (y=0) até o beiral (y=±slope_run) e desce PARA FORA — o
+    # sinal antigo (+side) inclinava o beiral para cima (telhado em "V"
+    # invertido) e o centro ficava além do beiral.
     slope_run = d / 2.0 + 0.45
     slope_len = math.sqrt(slope_run ** 2 + gable_h ** 2)
     slope_mid_z = wall_h + gable_h / 2.0
     for side in (-1.0, 1.0):
         bpy.ops.mesh.primitive_cube_add(size=1.0,
                                         location=(0.0,
-                                                  side * (d / 2.0 + 0.225),
+                                                  side * slope_run / 2.0,
                                                   slope_mid_z + 0.05))
         slab = bpy.context.view_layer.objects.active
         slab.name = name + "_Roof%d" % (2 if side < 0 else 1)
         slab.scale = (w + 0.9, slope_len + 0.1, 0.09)
-        slab.rotation_euler = (side * ROOF_ANGLE, 0.0, 0.0)
+        slab.rotation_euler = (-side * ROOF_ANGLE, 0.0, 0.0)
         slab.data.materials.append(m_roof)
         parts.append(slab)
     parts.append(ak.add_box(name + "_Ridge", (w + 0.9, 0.30, 0.14),
