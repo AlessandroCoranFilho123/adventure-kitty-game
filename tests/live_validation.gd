@@ -370,15 +370,11 @@ func _run() -> void:
 			await _frames(3)
 		_check("resumo fecha e despausa (AK-020)", not get_tree().paused)
 
-	# 9b. Minimapa (D6/G29): visível por padrão; M alterna.
+	# 9b. Minimapa (G46 item 4): visível SEM toggle — o mapa completo vive
+	# na aba Mapa do inventário; a ação open_map deixou de existir.
 	var minimap := arena.get_node("HUD/MinimapDisplay") as Control
-	_check("minimapa visível por padrão", minimap != null and minimap.visible)
-	Input.parse_input_event(_action_event("open_map"))
-	await _frames(3)
-	_check("M oculta o minimapa", minimap != null and not minimap.visible)
-	Input.parse_input_event(_action_event("open_map"))
-	await _frames(3)
-	_check("M exibe o minimapa novamente", minimap != null and minimap.visible)
+	_check("minimapa visível por padrão (sem toggle M)",
+			minimap != null and minimap.visible)
 	await _shot("minimapa")
 
 	# 9c. Baú (spec 3.3): interação E abre, anima e concede o item.
@@ -478,7 +474,7 @@ func _run() -> void:
 	Input.parse_input_event(_action_event("open_inventory"))
 	await _frames(3)
 	var inv := _find_by_instance(get_tree().root, InventoryUi)
-	_check("inventário abre com R", inv != null and inv.visible)
+	_check("inventário abre pela ação (E por padrão — G46)", inv != null and inv.visible)
 	_check("jogo pausado com inventário aberto", get_tree().paused)
 	await _shot("inventario")
 	if inv != null and inv.visible:
@@ -571,14 +567,14 @@ func _run() -> void:
 	# saiu da pausa (Retomar/Configurações/Salvar e Sair); o Resumo segue
 	# acessível via Tab no gameplay (testado acima, AK-020).
 
-	var save_exit := _find_button(pause, "Salvar e Sair")
-	_check("Salvar e Sair presente e habilitado", save_exit != null and not save_exit.disabled)
+	var save_exit := _find_button(pause, "Salvar e sair")
+	_check("Salvar e sair presente e habilitado", save_exit != null and not save_exit.disabled)
 	if save_exit != null:
 		save_exit.pressed.emit()
 	var is_menu := func() -> bool:
 		return get_tree().current_scene != null \
 			and get_tree().current_scene.scene_file_path == "res://scenes/ui3d/main_menu.tscn"
-	_check("Salvar e Sair volta ao menu com o jogo salvo", await _wait_until(is_menu, 300))
+	_check("Salvar e sair volta ao menu com o jogo salvo", await _wait_until(is_menu, 300))
 	var saved := SaveManager.slot_info(SaveManager.current_slot)
 	_check("save persistido no slot da sessão", saved.get("exists", false))
 	await _shot("menu_salvo")
