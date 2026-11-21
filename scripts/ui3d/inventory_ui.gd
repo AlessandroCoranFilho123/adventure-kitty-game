@@ -32,7 +32,6 @@ const ITEM_ICONS: Dictionary = {
 const GRID_COLUMNS: int = 5
 
 var inventory: Inventory
-var tracked_player: Player3D
 
 var _root: Control
 var _items_page: Control
@@ -48,7 +47,6 @@ var _detail_name: Label
 var _detail_type: Label
 var _detail_description: Label
 var _detail_quantity: Label
-var _close_hint: Label
 var _selected: int = -1
 var _items: Array[Dictionary] = []
 
@@ -102,8 +100,6 @@ func _ready() -> void:
 	vbox.add_child(_items_page)
 	_map_page = _build_map_page()
 	vbox.add_child(_map_page)
-	vbox.add_child(_build_footer())
-
 	_set_tab(0)
 
 
@@ -122,19 +118,31 @@ func _build_header() -> Control:
 	title.add_theme_color_override("font_color", WHITE)
 	title.add_theme_constant_override("outline_size", 0)
 	title_area.add_child(title)
-	var subtitle := Label.new()
-	subtitle.text = "Seus itens e recursos"
-	subtitle.add_theme_font_override("font", UiTheme.get_body_font())
-	subtitle.add_theme_font_size_override("font_size", 6)
-	subtitle.add_theme_color_override("font_color", MUTED)
-	title_area.add_child(subtitle)
 	header.add_child(title_area)
-	_close_hint = Label.new()
-	_close_hint.add_theme_font_override("font", UiTheme.get_body_font())
-	_close_hint.add_theme_font_size_override("font_size", 6)
-	_close_hint.add_theme_color_override("font_color", MUTED)
-	_close_hint.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	header.add_child(_close_hint)
+	# G47: "Fechar" no cabeçalho com a função de fechar (o rodapé saiu).
+	var close_button := Button.new()
+	close_button.text = "Fechar"
+	close_button.focus_mode = Control.FOCUS_ALL
+	close_button.add_theme_font_override("font", UiTheme.get_button_font())
+	close_button.add_theme_font_size_override("font_size", 6)
+	var hint_style := StyleBoxFlat.new()
+	hint_style.bg_color = Color(0, 0, 0, 0)
+	hint_style.content_margin_left = 2.0
+	hint_style.content_margin_right = 2.0
+	hint_style.content_margin_top = 3.0
+	hint_style.content_margin_bottom = 3.0
+	var hint_focus := hint_style.duplicate() as StyleBoxFlat
+	close_button.add_theme_stylebox_override("normal", hint_style)
+	close_button.add_theme_stylebox_override("hover", hint_style)
+	close_button.add_theme_stylebox_override("pressed", hint_style)
+	close_button.add_theme_stylebox_override("focus", hint_focus)
+	close_button.add_theme_color_override("font_color", MUTED)
+	close_button.add_theme_color_override("font_hover_color", ORANGE_LIGHT)
+	close_button.add_theme_color_override("font_pressed_color", ORANGE_LIGHT)
+	close_button.add_theme_color_override("font_focus_color", MUTED)
+	close_button.pressed.connect(close)
+	close_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(close_button)
 	return header
 
 
@@ -221,15 +229,6 @@ func _build_items_page() -> Control:
 	heading_title.add_theme_color_override("font_color", WHITE)
 	heading_title.add_theme_constant_override("outline_size", 0)
 	heading.add_child(heading_title)
-	var heading_spacer := Control.new()
-	heading_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	heading.add_child(heading_spacer)
-	var heading_hint := Label.new()
-	heading_hint.text = "Selecione um item"
-	heading_hint.add_theme_font_override("font", UiTheme.get_body_font())
-	heading_hint.add_theme_font_size_override("font_size", 6)
-	heading_hint.add_theme_color_override("font_color", MUTED)
-	heading.add_child(heading_hint)
 	items_box.add_child(heading)
 
 	_grid = GridContainer.new()
@@ -386,11 +385,13 @@ func _make_item_slot(index: int) -> Dictionary:
 
 # -------------------------------------------------------------- aba Mapa
 func _build_map_page() -> Control:
+	# G47 item 3: réplica do mapa ilustrado do map.html do criador — o
+	# pergaminho (ui_map_locked) NÃO é mais usado; a arte é o SVG importado.
 	var map_area := PanelContainer.new()
 	map_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	map_area.add_theme_stylebox_override("panel", _area_style(9.0))
+	map_area.add_theme_stylebox_override("panel", _area_style(8.0))
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 7)
+	box.add_theme_constant_override("separation", 6)
 	map_area.add_child(box)
 	var heading := HBoxContainer.new()
 	var heading_title := Label.new()
@@ -405,95 +406,132 @@ func _build_map_page() -> Control:
 	heading_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.add_child(heading_spacer)
 	var heading_hint := Label.new()
-	heading_hint.text = "Zephyros"
-	heading_hint.add_theme_font_override("font", UiTheme.get_body_font())
+	heading_hint.text = "Domínio de Kirigakure"
+	heading_hint.add_theme_font_override("font", UiTheme.get_button_font())
 	heading_hint.add_theme_font_size_override("font_size", 6)
-	heading_hint.add_theme_color_override("font_color", MUTED)
+	heading_hint.add_theme_color_override("font_color", ORANGE_LIGHT)
 	heading.add_child(heading_hint)
 	box.add_child(heading)
 
-	# O MAPA real (G46 item 4): pergaminho + vista de topo com os marcos e
-	# o ponto de Neko — sempre disponível nesta aba (o toggle por M saiu).
-	# Quadrado CENTRALIZADO: o overlay mapeia o mundo pelo próprio size, então
-	# pergaminho e vista precisam cobrir EXATAMENTE o mesmo retângulo.
-	var map_holder := Control.new()
-	map_holder.name = "MapHolder"
-	map_holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	map_holder.clip_contents = true
-	box.add_child(map_holder)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	map_holder.add_child(center)
-	var map_square := Control.new()
-	map_square.custom_minimum_size = Vector2(178, 178)
-	center.add_child(map_square)
-	var parchment := TextureRect.new()
-	parchment.texture = load(UiTheme.TEX_MAP_LOCKED)
-	parchment.set_anchors_preset(Control.PRESET_FULL_RECT)
-	parchment.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	parchment.stretch_mode = TextureRect.STRETCH_SCALE
-	parchment.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	parchment.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	map_square.add_child(parchment)
-	var overlay := MinimapMapOverlay.new()
-	overlay.name = "InventoryMap"
-	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	overlay.tracked_player = tracked_player
-	map_square.add_child(overlay)
+	# .map-illustration: oceano teal + SVG da carta (94% centralizado).
+	var illustration := PanelContainer.new()
+	illustration.name = "MapIllustration"
+	illustration.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var illus_style := StyleBoxFlat.new()
+	illus_style.bg_color = Color("6eb9b5")
+	illus_style.border_color = Color(0.863, 0.773, 0.616, 0.28)
+	illus_style.set_border_width_all(1)
+	illus_style.set_corner_radius_all(2)
+	illus_style.content_margin_left = 8.0
+	illus_style.content_margin_right = 8.0
+	illus_style.content_margin_top = 8.0
+	illus_style.content_margin_bottom = 8.0
+	illustration.add_theme_stylebox_override("panel", illus_style)
+	box.add_child(illustration)
+	var holder := Control.new()
+	holder.name = "MapHolder"
+	holder.clip_contents = true
+	holder.custom_minimum_size = Vector2(0, 150)
+	illustration.add_child(holder)
+	var svg_map := TextureRect.new()
+	svg_map.name = "MapArt"
+	svg_map.texture = load("res://assets/ui/map_kirigakure.svg")
+	svg_map.set_anchors_preset(Control.PRESET_FULL_RECT)
+	svg_map.offset_left = 12
+	svg_map.offset_right = -12
+	svg_map.offset_top = 6
+	svg_map.offset_bottom = -6
+	svg_map.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	svg_map.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	svg_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(svg_map)
+
+	# .map-stamp (rotacionado -2°, canto superior esquerdo).
+	var stamp := _map_chip("ZEPHYROS · CARTA ILUSTRADA")
+	stamp.position = Vector2(8.5, 7.5)
+	stamp.rotation_degrees = -2.0
+	holder.add_child(stamp)
+
+	# .map-compass (canto superior direito): N + agulha.
+	var compass := PanelContainer.new()
+	var compass_style := StyleBoxFlat.new()
+	compass_style.bg_color = Color(0.937, 0.882, 0.722, 0.9)
+	compass_style.border_color = Color(0.286, 0.239, 0.188, 0.5)
+	compass_style.set_border_width_all(1)
+	compass_style.content_margin_left = 5.0
+	compass_style.content_margin_right = 5.0
+	compass_style.content_margin_top = 3.0
+	compass_style.content_margin_bottom = 3.0
+	compass.add_theme_stylebox_override("panel", compass_style)
+	var compass_box := VBoxContainer.new()
+	compass_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	compass_box.add_theme_constant_override("separation", 0)
+	compass.add_child(compass_box)
+	var compass_n := Label.new()
+	compass_n.text = "N"
+	compass_n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if UiTheme.get_title_font() != null:
+		compass_n.add_theme_font_override("font", UiTheme.get_title_font())
+	compass_n.add_theme_font_size_override("font_size", 5)
+	compass_n.add_theme_color_override("font_color", Color("463d30"))
+	compass_box.add_child(compass_n)
+	var needle := Label.new()
+	needle.text = "▲"
+	needle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	needle.add_theme_font_size_override("font_size", 12)
+	needle.add_theme_color_override("font_color", Color("9d4d2c"))
+	compass_box.add_child(needle)
+	compass.anchor_left = 1.0
+	compass.anchor_right = 1.0
+	compass.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	compass.offset_left = -56.5
+	compass.offset_right = -8.5
+	compass.offset_top = 7.5
+	holder.add_child(compass)
+
+	# Cartucho "KIRIGAKURE" (texto do SVG virou painel Godot — ThorVG não
+	# renderiza <text>).
+	var cartridge := _map_chip("KIRIGAKURE")
+	cartridge.anchor_top = 1.0
+	cartridge.anchor_bottom = 1.0
+	cartridge.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	cartridge.position = Vector2(17.0, -30.0)
+	holder.add_child(cartridge)
 	return map_area
 
 
-# ----------------------------------------------------------------- rodapé
-func _build_footer() -> Control:
-	var footer := HBoxContainer.new()
-	footer.add_theme_constant_override("separation", 10)
-	var info := Label.new()
-	info.text = "ADVENTURE KITTY"
-	info.add_theme_font_override("font", UiTheme.get_body_font())
-	info.add_theme_font_size_override("font_size", 5.5)
-	info.add_theme_color_override("font_color", Color(0.961, 0.945, 0.914, 0.48))
-	footer.add_child(info)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	footer.add_child(spacer)
-	var close_button := Button.new()
-	close_button.text = "Fechar"
-	close_button.focus_mode = Control.FOCUS_ALL
-	close_button.add_theme_font_override("font", UiTheme.get_button_font())
-	close_button.add_theme_font_size_override("font_size", 7)
-	var transparent := StyleBoxFlat.new()
-	transparent.bg_color = Color(0, 0, 0, 0)
-	transparent.content_margin_left = 1.5
-	transparent.content_margin_right = 1.5
-	transparent.content_margin_top = 4.0
-	transparent.content_margin_bottom = 4.0
-	var focus := transparent.duplicate() as StyleBoxFlat
-	close_button.add_theme_stylebox_override("normal", transparent)
-	close_button.add_theme_stylebox_override("hover", transparent)
-	close_button.add_theme_stylebox_override("pressed", transparent)
-	close_button.add_theme_stylebox_override("focus", focus)
-	close_button.add_theme_color_override("font_color", WHITE)
-	close_button.add_theme_color_override("font_hover_color", ORANGE_LIGHT)
-	close_button.add_theme_color_override("font_pressed_color", ORANGE_LIGHT)
-	close_button.add_theme_color_override("font_focus_color", WHITE)
-	close_button.pressed.connect(close)
-	footer.add_child(close_button)
-	return footer
+## Chip bege rotulado do mapa (stamp/cartucho — Cinzel, borda marrom).
+func _map_chip(text: String) -> PanelContainer:
+	var chip := PanelContainer.new()
+	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.937, 0.882, 0.722, 0.92)
+	style.border_color = Color(0.286, 0.239, 0.188, 0.55)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(1)
+	style.content_margin_left = 5.5
+	style.content_margin_right = 5.5
+	style.content_margin_top = 3.5
+	style.content_margin_bottom = 3.5
+	chip.add_theme_stylebox_override("panel", style)
+	var label := Label.new()
+	label.text = text
+	if UiTheme.get_title_font() != null:
+		label.add_theme_font_override("font", UiTheme.get_title_font())
+	label.add_theme_font_size_override("font_size", 5)
+	label.add_theme_color_override("font_color", Color("493d2d"))
+	chip.add_child(label)
+	return chip
 
 
 # ------------------------------------------------------------ abrir/fechar
 func open(player_inventory: Inventory, player: Player3D = null) -> void:
 	inventory = player_inventory
 	inventory.changed.connect(_refresh)
-	tracked_player = player
-	# O mapa da aba sempre acompanha Neko.
-	var overlay := _map_page.find_children("*", "InventoryMap", true, false)
-	if not overlay.is_empty() and overlay[0] is MinimapMapOverlay:
-		(overlay[0] as MinimapMapOverlay).tracked_player = player
-	_close_hint.text = "%s · Fechar" % GameSettings.binding_text(&"open_inventory")
 	visible = true
 	get_tree().paused = true
+	# G47 item 4: música abafada com o inventário aberto (como na pausa).
+	GameSettings.set_music_muffled(true)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_selected = -1
 	_refresh()
@@ -505,6 +543,7 @@ func close() -> void:
 		inventory.changed.disconnect(_refresh)
 		inventory = null
 	get_tree().paused = false
+	GameSettings.set_music_muffled(false)
 	closed.emit()
 
 

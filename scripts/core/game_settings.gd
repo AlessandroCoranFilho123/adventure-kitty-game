@@ -36,7 +36,7 @@ const DEFAULT_FULLSCREEN: bool = true
 ## teclado/mouse; "joy" = gamepad. Persistido no settings.cfg.
 const REMAPPABLE_ACTIONS: Array[StringName] = [
 	&"move_up", &"move_down", &"move_left", &"move_right",
-	&"attack", &"block", &"dodge", &"jump", &"interact",
+	&"attack", &"block", &"dodge", &"jump", &"interact", &"run_modifier",
 	&"lock_on", &"target_next", &"target_prev", &"use_cure",
 	&"open_inventory", &"open_summary", &"pause",
 ]

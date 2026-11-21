@@ -44,11 +44,9 @@ const DODGE_IFRAMES: float = 0.18
 const DODGE_COOLDOWN: float = 0.50
 const DODGE_IFRAME_GRACE: int = 2
 
-## Corrida (G37 — criador, 16/11/2026): o TOQUE de Shift continua sendo a
-## esquiva/dash (G19); SEGURAR Shift por >= RUN_HOLD_THRESHOLD enquanto
-## anda vira corrida. No gamepad, o analógico esquerdo totalmente
-## inclinado corre (não consome botão). Valores PROVISÓRIOS (PR10).
-const RUN_HOLD_THRESHOLD: float = 0.25
+## Corrida (G37/G46 — criador): Control segurado + movimento (run_modifier);
+## gamepad = analógico totalmente inclinado. SEM custo (corrida infinita).
+## Multiplicador PROVISÓRIO (PR10).
 const RUN_SPEED_MULTIPLIER: float = 1.45
 const RUN_STICK_THRESHOLD: float = 0.95
 

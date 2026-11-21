@@ -226,7 +226,6 @@ func _on_bench_interacted(seated_player: Player3D) -> void:
 		_unlocked_rest_points.append("kirigakure_forest")
 	if not _bench_map_unlocked:
 		_bench_map_unlocked = true
-		hud.unlock_minimap(seated_player)
 		hud.show_message("Mapa de Kirigakure desbloqueado")
 	rest_menu.set_travel_state(_unlocked_rest_points, "kirigakure_forest")
 	rest_menu.open()
@@ -446,7 +445,6 @@ func _apply_pending_load() -> void:
 		# v3 (G36): desbloqueios de mapa e pontos de descanso persistidos.
 		if bool(world.get("map_unlocked", false)) and not _bench_map_unlocked:
 			_bench_map_unlocked = true
-			hud.unlock_minimap(player)
 		for point_id: Variant in world.get("rest_points", []):
 			if not (str(point_id) in _unlocked_rest_points):
 				_unlocked_rest_points.append(str(point_id))

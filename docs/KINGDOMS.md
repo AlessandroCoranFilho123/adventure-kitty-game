@@ -70,6 +70,7 @@ Cada reino deve eventualmente possuir:
 - Dungeon ou área de desafio, quando aplicável.
 - Chefe principal.
 - Sachês conforme N25/Q13 — **Kirigakure (1º) e Zuleida (4º) sem sachê**; demais reinos com um (Skalheim com dois).
+- **Baús:** Kirigakure (1º reino) está DEFINIDO e FECHADO — **7 baús com conteúdo** (G38: Espada Comum, 5/10/15/50 Crunchies, Chave e Chave Especial; valores em GAME_BALANCE §5). Os demais reinos aguardam definição do criador.
 - Missões secundárias.
 - Segredos.
 - Eventos narrativos.

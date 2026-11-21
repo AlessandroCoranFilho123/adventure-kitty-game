@@ -243,8 +243,8 @@ func _run() -> void:
 			var rest_menu := tree.current_scene.get_node_or_null("RestMenu") as RestMenu
 			_check(failures, "menu de descanso não abriu ao sentar",
 					rest_menu != null and rest_menu.visible)
-			var map_overlay := tree.current_scene.get_node_or_null("HUD/MinimapDisplay/MapOverlay")
-			_check(failures, "minimapa não desbloqueou na primeira interação", map_overlay != null)
+			# G47 item 3: o minimapa do HUD saiu — o mapa vive na aba Mapa
+			# do inventário (sem desbloqueio por banco).
 			if rest_menu != null and rest_menu.visible:
 				var tree_button := _find_button(rest_menu, "Árvore de habilidades")
 				_check(failures, "opção Árvore de habilidades ausente", tree_button != null)
@@ -295,30 +295,30 @@ func _run() -> void:
 				if failures.is_empty():
 					print("OK: banco de descanso (dica, sentar, menu, árvore, minimapa, sair)")
 
-	# 7c. Correr (G37): segurar Shift >= 0,25 s ativa o estado de corrida.
+	# 7c. Correr (G46): Control segurado + movimento ativa a corrida.
 	if arena_player != null:
 		arena_player.cancel_seat_tween()
 		arena_player.global_position = Vector3(0.0, 0.6, 10.0)
 		var run_started := false
 		var run_stopped := false
-		var run_hold := 0.0
 		Input.action_press("move_up")
-		Input.action_press("dodge")
+		Input.action_press("run_modifier")
+		var run_hold := 0.0
 		while run_hold < 1.0 and not run_started:
 			await tree.process_frame
 			run_hold += get_process_delta_time()
 			run_started = arena_player.running
-		_check(failures, "corrida não ativou com Shift segurado (G37)", run_started)
-		Input.action_release("dodge")
+		_check(failures, "corrida não ativou com Control+W (G46)", run_started)
+		Input.action_release("run_modifier")
 		Input.action_release("move_up")
 		var run_release := 0
 		while run_release < 60 and arena_player.running:
 			await tree.process_frame
 			run_release += 1
 		run_stopped = not arena_player.running
-		_check(failures, "corrida não desativou ao soltar Shift (G37)", run_stopped)
+		_check(failures, "corrida não desativou ao soltar Control (G46)", run_stopped)
 		if failures.is_empty():
-			print("OK: correr (G37) ativa com Shift segurado e para ao soltar")
+			print("OK: correr (G46) ativa com Control+W e para ao soltar")
 
 	# 7d. Santuário (G38): entrada fecha, 3 inimigos, chave, porta 2,
 	# miniboss, chave especial, porta do boss.

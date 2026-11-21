@@ -215,7 +215,10 @@ def export_glb(out_base: str) -> str:
 def _export_obj(out_base: str) -> None:
     """Writer OBJ manual — eixos Blender (x,y,z) → Godot (x,z,-y).
     Escreve UVs (vt) por face (escala: 1 repetição de textura ≈ 1,5 m) e
-    map_Kd para materiais com "_ak_texture" (texturas ao lado do OBJ)."""
+    map_Kd para materiais com "_ak_texture" (texturas ao lado do OBJ).
+    G47: multi-material CORRETO — um newmtl por slot (MTL) e `usemtl`
+    reagrupando as faces por material no OBJ (antes: só o material[0] era
+    escrito e objetos unidos colapsavam para a primeira textura)."""
     import bmesh
     meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
     with open(out_base + ".obj", "w", encoding="utf-8") as fo, \
@@ -226,22 +229,26 @@ def _export_obj(out_base: str) -> None:
         fm.write("# Adventure Kitty — export fallback OBJ (lib_ak)\n")
         vertex = 0
         vt = 0
+        written_mats: set[str] = set()
         for obj in meshes:
-            src_mat = obj.data.materials[0] if obj.data.materials else None
-            mat_name = src_mat.name if src_mat else "None"
-            fm.write("newmtl %s\n" % mat_name)
-            if src_mat:
-                col = src_mat.diffuse_color
+            for slot_mat in obj.data.materials:
+                if slot_mat is None or slot_mat.name in written_mats:
+                    continue
+                written_mats.add(slot_mat.name)
+                fm.write("newmtl %s\n" % slot_mat.name)
+                col = slot_mat.diffuse_color
                 fm.write("Kd %.3f %.3f %.3f\n" % (col[0], col[1], col[2]))
-                tex = src_mat.get("_ak_texture")
+                tex = slot_mat.get("_ak_texture")
                 if tex:
                     fm.write("map_Kd %s\n" % tex)
-            fo.write("o %s\nusemtl %s\n" % (obj.name, mat_name))
+        for obj in meshes:
+            fo.write("o %s\n" % obj.name)
             bm = bmesh.new()
             bm.from_mesh(obj.data)
             bm.faces.ensure_lookup_table()
             uv_layer = bm.loops.layers.uv.active
             vts: list[tuple[float, float]] = []
+            face_groups: list[tuple[str, list[str]]] = []
             face_uv_ids: list[list[int]] = []
             for face in bm.faces:
                 loops = face.loops
@@ -270,11 +277,23 @@ def _export_obj(out_base: str) -> None:
                 vertex += 1
                 w = obj.matrix_world @ v.co
                 fo.write("v %.4f %.4f %.4f\n" % (w.x, w.z, -w.y))
-            for face, uv_ids in zip(bm.faces, face_uv_ids):
+            # Faces reagrupadas por material (ordem de primeira aparição).
+            group_order: list[str] = []
+            groups: dict[str, list[str]] = {}
+            for face, ui in zip(bm.faces, face_uv_ids):
+                slot_mat = obj.data.materials[face.material_index] \
+                        if face.material_index < len(obj.data.materials) else None
+                mat_name = slot_mat.name if slot_mat else "None"
+                if mat_name not in groups:
+                    groups[mat_name] = []
+                    group_order.append(mat_name)
                 ids = "".join(" %d/%d" % (vertex - len(bm.verts) + fv.index + 1,
-                                          vt - len(vts) + ui)
-                              for fv, ui in zip(face.verts, uv_ids))
-                fo.write("f%s\n" % ids)
+                                          vt - len(vts) + u_i)
+                              for fv, u_i in zip(face.verts, ui))
+                groups[mat_name].append("f%s\n" % ids)
+            for mat_name in group_order:
+                fo.write("usemtl %s\n" % mat_name)
+                fo.writelines(groups[mat_name])
             bm.free()
 
 
