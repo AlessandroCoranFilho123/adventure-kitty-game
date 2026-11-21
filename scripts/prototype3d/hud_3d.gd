@@ -656,22 +656,18 @@ func show_objective(text: String, duration: float = 2.0) -> void:
 	_objective_panel.grow_vertical = Control.GROW_DIRECTION_END
 	_objective_panel.offset_top = 10.0
 	_objective_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var hbox := HBoxContainer.new()
-	hbox.add_theme_constant_override("separation", 6)
-	_objective_panel.add_child(hbox)
-	var tag := Label.new()
-	tag.text = "OBJETIVO"
-	if UiTheme.get_title_font() != null:
-		tag.add_theme_font_override("font", UiTheme.get_title_font())
-	tag.add_theme_font_size_override("font_size", 8)
-	tag.add_theme_color_override("font_color", Color("ffb45e"))
-	hbox.add_child(tag)
-	var body := Label.new()
-	body.text = text
-	body.add_theme_font_override("font", UiTheme.get_body_font())
-	body.add_theme_font_size_override("font_size", 8)
-	body.add_theme_color_override("font_color", Color("f5f1e9"))
-	hbox.add_child(body)
+	# G48 item 4: RichTextLabel ÚNICO — a mesma linha de baseline alinha
+	# "OBJETIVO" (Cinzel) e o texto (Nunito) perfeitamente; dois Labels em
+	# HBox desalinhavam pelas métricas diferentes das fontes.
+	var rich := RichTextLabel.new()
+	rich.bbcode_enabled = true
+	rich.fit_content = true
+	rich.scroll_active = false
+	rich.autowrap_mode = TextServer.AUTOWRAP_OFF
+	rich.custom_minimum_size = Vector2(0, 14)
+	rich.text = "[font=res://assets/fontes/Cinzel/static/Cinzel-Bold.ttf][color=#ffb45e]OBJETIVO[/color][/font]  [color=#f5f1e9]%s[/color]" % text
+	rich.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_objective_panel.add_child(rich)
 	add_child(_objective_panel)
 	_objective_panel.modulate.a = 0.0
 	_objective_tween = create_tween()

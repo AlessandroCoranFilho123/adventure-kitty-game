@@ -8,6 +8,17 @@
 
 ## 2026-11-21
 
+### Rodada 6 (G48) — softlock da espada, resumo réplica, prompts dinâmicos, montanhas re-posicionadas
+
+- **SOFTLOCK REAL (item 5):** continuar um save anterior à espada não recriava o baú da mata — agora o baú da espada existe SEMPRE que Neko está sem espada (novo jogo OU load), com objetivo e inimigos escondidos; baú de teste genérico só com a espada obtida.
+- **Resumo (Tab) = réplica do `resumo.html` (item 6):** "RESUMO" Cinzel centrado com borda, linhas rótulo→valor (Vida/EXP em laranja-claro), "Voltar" centralizado.
+- **Prompts dinâmicos (itens 5/10):** banco com `binding_text` (o tscn tinha "E" fixo); baú já dinâmico.
+- **OBJETIVO alinhado (item 4):** RichTextLabel único com baseline comum (o alinhamento da G47 tinha se perdido no restore do hud_3d).
+- **Montanhas (item 2):** 60 montanhas (28+32) com jitter reduzido e colliders = raio visual ×1,05 (ombros cobertos); borda interna mínima 111,4 m.
+- **Grama (item 1):** probe de penetração confirma NENHUM collider próprio na vegetação — contatos próximos são legítimos (terraço/paredes/troncos visíveis); a colisão relatada era o build anterior (correção da G47 ainda não enviada).
+- **KINGDOMS §7 (item 3):** modelo de ficha de reino ganhou a linha "Baús" (Kirigakure fechado — G38).
+- **Validação:** live 54/54, flow ACEITAÇÃO OK, smoke ✓, unitários ✓, headless ✓; corrida com teclas REAIS verificada (Ctrl+W → running=true).
+
 ### Rodada 5 (G47) — montanhas cel shading, mapa ilustrado, correções de UI e bug de pipeline OBJ
 
 - **Grama com "parede" (item 1) + montanhas (item 2) — mesma causa:** os colliders cilíndricos das colinas invadiam a área jogável (parede invisível em |x|≈90, dentro do bounds ±110). Montanhas REFEITAS via pipeline Blender (`kirigakure_mountains.py`, 3 variantes trabalhadas com paleta da carta ilustrada: rocha/grama/neve + neve nos picos), **cel shading Wind Waker aplicado de fato no mundo** (toon.gdshader com `albedo_color` + outline 0,09), anel COMPLETO de 56 montanhas (26+30, bases sobrepostas, sem frechas) e colliders FORA do bounds (menor borda interna 112,3 m — verificado por probe).

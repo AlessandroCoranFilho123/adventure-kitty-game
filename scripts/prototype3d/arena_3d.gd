@@ -88,18 +88,10 @@ func _ready() -> void:
 	_intro_phase = SaveManager.pending_intro_phase
 	SaveManager.pending_intro_phase = false
 	if _intro_phase:
-		# G46 item 1: objetivo logo ao sair da casa de Sabu (some em 2 s).
-		hud.show_objective("Encontre uma espada")
 		# Fase de abertura: sem monstros perto (não há espada ainda) e Neko
 		# surge na saída da casa de Sabu, sem espada equipada. As posições
 		# originais dos inimigos são guardadas para o pós-tutorial (G36).
-		for enemy in get_tree().get_nodes_in_group("enemies"):
-			if enemy is Node3D:
-				_enemy_spawns.append({
-					"position": (enemy as Node3D).global_position,
-					"rotation_y": (enemy as Node3D).rotation.y,
-				})
-			enemy.queue_free()
+		_hide_intro_enemies()
 		player.global_position = HOUSE_EXIT_SPAWN
 		player.has_sword = false
 	else:
@@ -128,8 +120,12 @@ func _ready() -> void:
 	if SaveManager.pending_start_audio:
 		SaveManager.pending_start_audio = false
 		_event_sfx.play(load("res://assets/audio/sfx/events/game_start.mp3"))
+	# G48 item 5: o baú da espada tem que EXISTIR sempre que Neko está SEM
+	# espada — inclusive ao CONTINUAR um save anterior à espada (softlock
+	# real: o save do criador ficou sem baú e sem espada). O baú genérico
+	# de teste só existe quando a espada já foi obtida.
 	var chest: Node3D = (load("res://scenes/prototype3d/chest.tscn") as PackedScene).instantiate()
-	if _intro_phase:
+	if not player.has_sword:
 		# Baú da espada: escondido na mata ao redor, longe da trilha.
 		chest.position = CHEST_FOREST_POSITION
 		chest.reward_id = "weapon_common_sword"
@@ -137,10 +133,17 @@ func _ready() -> void:
 		chest.reward_desc = "Uma espada simples encontrada na mata de Kirigakure."
 		chest.reward_color = Color(0.75, 0.72, 0.68)
 		chest.opened.connect(_on_sword_chest_opened)
+		# Objetivo reaparece também no load sem espada (G46 item 1) e os
+		# inimigos seguem escondidos até o pós-tutorial.
+		hud.show_objective("Encontre uma espada")
+		if not _intro_phase:
+			_hide_intro_enemies()
+			_intro_phase = true
 	else:
 		chest.position = Vector3(2.0, 0.0, 4.0)
-		# Fora da abertura o banco já é mobília fixa do mundo (G36); na
-		# abertura ele surge junto com a dica pós-tutorial.
+	# Fora da abertura o banco já é mobília fixa do mundo (G36); na
+	# abertura ele surge junto com a dica pós-tutorial.
+	if not _intro_phase:
 		var bench: BenchRest = (load("res://scenes/prototype3d/bench_rest.tscn") as PackedScene).instantiate()
 		bench.name = "BenchRest"
 		bench.position = BENCH_POSITION
@@ -149,6 +152,18 @@ func _ready() -> void:
 	add_child(chest)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	print("[arena3d] Protótipo 3D carregado. Neko em ", player.global_position)
+
+
+## G48 item 5: fase de abertura — remove os inimigos do mundo (guardando
+## as posições para o pós-tutorial, G36) enquanto Neko não tem espada.
+func _hide_intro_enemies() -> void:
+	for enemy in get_tree().get_nodes_in_group("enemies"):
+		if enemy is Node3D:
+			_enemy_spawns.append({
+				"position": (enemy as Node3D).global_position,
+				"rotation_y": (enemy as Node3D).rotation.y,
+			})
+		enemy.queue_free()
 
 
 ## Tema da região de Kirigakure (asset do criador, 16/11/2026): toca a
