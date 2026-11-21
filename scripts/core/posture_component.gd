@@ -17,6 +17,9 @@ signal posture_broken
 var current_posture: float = 0.0
 var is_broken: bool = false
 var _time_since_damage: float = INF
+## G16: SEGURANDO a defesa recupera postura mesmo dentro do atraso —
+## definido pelo dono do componente a cada frame.
+var recover_early: bool = false
 
 
 func _physics_process(delta: float) -> void:
@@ -29,7 +32,7 @@ func tick(delta: float) -> void:
 	_time_since_damage += delta
 	if is_broken or current_posture <= 0.0:
 		return
-	if _time_since_damage >= recovery_delay:
+	if recover_early or _time_since_damage >= recovery_delay:
 		var before := current_posture
 		current_posture = maxf(current_posture - recovery_rate * delta, 0.0)
 		if current_posture != before:
@@ -47,6 +50,15 @@ func add_damage(amount: float) -> void:
 	if current_posture >= max_posture:
 		is_broken = true
 		posture_broken.emit()
+
+
+## G16: abate reduz em 50% a pressão acumulada (60 máx, 40 → 20).
+func reduce_half() -> void:
+	if is_broken:
+		return
+	current_posture = maxf(current_posture * 0.5, 0.0)
+	_time_since_damage = 0.0
+	posture_changed.emit(current_posture, max_posture)
 
 
 ## Reestabelece a postura após a quebra (ex.: fim do stagger).

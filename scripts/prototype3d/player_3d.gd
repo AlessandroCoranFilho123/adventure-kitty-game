@@ -10,6 +10,8 @@ signal combat_message(message: String)
 signal player_died
 signal xp_gained(amount: float)
 signal crunchies_changed(amount: float)
+signal cure_changed(charges: int)
+signal level_gained(level: int, points: int)
 
 enum State { IDLE, MOVING, ATTACKING, BLOCKING, PARRY_WINDOW, DODGING, HIT, STAGGERED, DEAD }
 
@@ -31,6 +33,22 @@ var state: State = State.IDLE
 ## Experiência acumulada desde o início (N24) — a árvore de habilidades
 ## permanece bloqueada até o arco de As Terras de Ourobor.
 var xp_total: float = 0.0
+## Progressão (FASE 3 3.6 — G22/Q8): nível e pontos (1 por nível).
+var level: int = 1
+var skill_points: int = 0
+## Pílula Curativa (FASE 3 3.2 — G18/Q5): cargas restauradas nos descansos.
+var cure_charges: int = CombatDefaults.CURE_CHARGES_MAX
+var cure_use_left: float = 0.0
+## Ponto de descanso ativo (FASE 3 3.1 — Q6): respawn da morte.
+var last_rest_position: Vector3 = Vector3.ZERO
+var has_last_rest: bool = false
+## FASE 3 3.4: ataque carregado (Q10) e arco (recarga).
+var _attack_hold: float = 0.0
+var _charged_fired: bool = false
+var _bow_reload_left: float = 0.0
+## FASE 3 3.5: queda (G32 — dano só em quedas muito altas).
+var _fall_peak_y: float = 0.0
+var _was_on_floor: bool = true
 
 ## Crunchies acumulado (G23): toda fonte de XP concede Crunchies = XP × 2,
 ## creditado automaticamente; na morte, perde exatamente 5% do carregado.
@@ -176,6 +194,18 @@ func _physics_process(delta: float) -> void:
 		visual.tick(delta, state, _state_time, false, Vector3.ZERO)
 		return
 
+	# FASE 3 3.2 (G18): o USO da Pílula trava ações e mantém Neko
+	# VULNERÁVEL durante a animação (procedural, no visual).
+	if cure_use_left > 0.0:
+		cure_use_left = maxf(cure_use_left - delta, 0.0)
+		velocity.x = 0.0
+		velocity.z = 0.0
+		if not is_on_floor():
+			velocity.y -= CombatDefaults.GRAVITY_3D * delta
+		move_and_slide()
+		visual.tick(delta, State.IDLE, _state_time, false, Vector3.ZERO)
+		return
+
 	if not is_on_floor():
 		velocity.y -= CombatDefaults.GRAVITY_3D * delta
 
@@ -192,6 +222,13 @@ func _physics_process(delta: float) -> void:
 	# equipada, o ataque não é bufferizado nem executado.
 	if has_sword and Input.is_action_just_pressed("attack"):
 		_attack_buffer_left = CombatDefaults.INPUT_BUFFER_WINDOW
+	# FASE 3 3.2 (G18): uso da Pílula (PD-21: ação SEM tecla padrão).
+	if Input.is_action_just_pressed("use_cure"):
+		use_cure()
+	# FASE 3 3.4 (Q10): arco (PD-21: ação SEM tecla padrão); recarga 5 s.
+	if Input.is_action_just_pressed("use_bow") and _bow_reload_left <= 0.0 \
+			and state in ACTIONABLE_STATES:
+		_fire_bow()
 	if Input.is_action_just_pressed("dodge"):
 		_dodge_buffer_left = CombatDefaults.INPUT_BUFFER_WINDOW
 	if Input.is_action_just_pressed("lock_on"):
@@ -216,6 +253,24 @@ func _physics_process(delta: float) -> void:
 		else:
 			_block_buffer_left = CombatDefaults.INPUT_BUFFER_WINDOW
 
+	# FASE 3 3.5 (G32): rastreio da queda para o dano de queda.
+	if is_on_floor() and not _was_on_floor:
+		var fall_height := _fall_peak_y - global_position.y
+		if fall_height > CombatDefaults.FALL_DAMAGE_MIN_HEIGHT:
+			health.take_damage(
+					(fall_height - CombatDefaults.FALL_DAMAGE_MIN_HEIGHT)
+					* CombatDefaults.FALL_DAMAGE_PER_METER)
+	if is_on_floor():
+		_fall_peak_y = global_position.y
+	elif global_position.y > _fall_peak_y:
+		_fall_peak_y = global_position.y
+	_was_on_floor = is_on_floor()
+
+	# FASE 3 3.5 (G32): pulo (Espaço/A — ação já documentada).
+	if Input.is_action_just_pressed("jump") and is_on_floor() \
+			and state in ACTIONABLE_STATES:
+		velocity.y = CombatDefaults.JUMP_SPEED
+
 	match state:
 		State.IDLE, State.MOVING:
 			_process_free(delta, input_vec)
@@ -234,6 +289,20 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	visual.tick(delta, state, _state_time, _is_moving(), _look_point())
+
+	# FASE 3 3.4 (Q10): ataque carregado — SEGURAR o botão por >=0,7 s
+	# dispara a versão carregada (2x dano, 1.5x postura); durante a carga
+	# Neko está vulnerável (sem estado especial). Startup vulnerável (Q10).
+	if has_sword and Input.is_action_pressed("attack") and not sitting \
+			and state not in [State.DEAD, State.DODGING]:
+		_attack_hold += delta
+		if _attack_hold >= CombatDefaults.CHARGE_THRESHOLD and not _charged_fired \
+				and state in ACTIONABLE_STATES:
+			_charged_fired = true
+			_execute_charged_attack()
+	else:
+		_attack_hold = 0.0
+		_charged_fired = false
 
 
 ## Estado para a camada visual (animação apenas apresenta, nunca decide).
@@ -577,6 +646,102 @@ func spend_crunchies(amount: float) -> bool:
 	return true
 
 
+## FASE 3 3.2 (G18): usa a Pílula Curativa — 1 carga, cura ~40% da vida
+## MÁXIMA, trava as ações pela duração do uso (vulnerável), animação
+## procedural no visual.
+func use_cure() -> void:
+	if cure_charges <= 0 or sitting or state in [State.DEAD, State.ATTACKING,
+			State.DODGING, State.STAGGERED]:
+		return
+	cure_charges -= 1
+	health.heal(health.max_health * CombatDefaults.CURE_HEAL_FRACTION)
+	cure_use_left = CombatDefaults.CURE_USE_DURATION
+	cure_changed.emit(cure_charges)
+	var tween := create_tween()
+	tween.tween_property(visual, "rotation:x", 0.18,
+			CombatDefaults.CURE_USE_DURATION * 0.4).set_trans(Tween.TRANS_SINE)
+	tween.tween_property(visual, "rotation:x", 0.0,
+			CombatDefaults.CURE_USE_DURATION * 0.6).set_trans(Tween.TRANS_SINE)
+	combat_message.emit("Pílula Curativa usada (%d restantes)" % cure_charges)
+
+
+## Restaura as cargas da cura (G25 — descanso).
+func restore_cure_charges() -> void:
+	cure_charges = CombatDefaults.CURE_CHARGES_MAX
+	cure_changed.emit(cure_charges)
+
+
+## FASE 3 3.4 (Q10): dispara a flecha — mira no alvo travado (auxílio) ou
+## raio frontal; dano ~50% da espada, recarga de 5 s (PROVISÓRIO).
+func _fire_bow() -> void:
+	_bow_reload_left = CombatDefaults.BOW_RELOAD
+	var target := _locked_target()
+	var hit_point: Vector3
+	var hit_target: Enemy3D = null
+	if target is Enemy3D:
+		hit_target = target
+		hit_point = target.global_position + Vector3(0, 1.2, 0)
+	else:
+		var from := global_position + Vector3(0, 1.2, 0)
+		var dir := -global_transform.basis.z
+		var query := PhysicsRayQueryParameters3D.create(from, from + dir * 14.0)
+		var hit := get_world_3d().direct_space_state.intersect_ray(query)
+		hit_point = hit.get("position", from + dir * 14.0)
+		if hit.has("collider") and hit["collider"] is Enemy3D:
+			hit_target = hit["collider"]
+	var tracer := MeshInstance3D.new()
+	var shaft := CylinderMesh.new()
+	shaft.top_radius = 0.015
+	shaft.bottom_radius = 0.015
+	shaft.height = 0.6
+	tracer.mesh = shaft
+	tracer.modulate = Color(0.8, 0.62, 0.3)
+	get_tree().current_scene.add_child(tracer)
+	var start := global_position + Vector3(0, 1.2, 0)
+	tracer.look_at_from_position(start, hit_point, Vector3.UP)
+	tracer.rotate_object_local(Vector3(1, 0, 0), 1.5707963)
+	tracer.position = start.lerp(hit_point, 0.5)
+	tracer.scale = Vector3(1, start.distance_to(hit_point), 1)
+	var fade := tracer.create_tween()
+	fade.tween_property(tracer, "modulate:a", 0.0, 0.25)
+	fade.tween_callback(tracer.queue_free)
+	if hit_target != null and is_instance_valid(hit_target):
+		var bow_attack := _build_bow_attack()
+		CombatResolver.apply_outcome(hit_target, self, bow_attack,
+				CombatResolver.Outcome.HIT)
+		combat_message.emit("Flecha acertou")
+
+
+func _build_bow_attack() -> AttackData:
+	var a := _build_basic_attack()
+	a.attack_id = &"attack_bow"
+	a.damage = CombatDefaults.ATTACK_DAMAGE * CombatDefaults.BOW_DAMAGE_RATIO
+	a.posture_damage = (CombatDefaults.ATTACK_POSTURE_DAMAGE
+			* CombatDefaults.BOW_POSTURE_RATIO)
+	a.knockback_strength = 60.0
+	return a
+
+
+## FASE 3 3.4 (Q10): ataque carregado — 2x dano, 1.5x postura.
+func _build_charged_attack() -> AttackData:
+	var a := _build_basic_attack()
+	a.attack_id = &"attack_charged"
+	a.damage = CombatDefaults.ATTACK_DAMAGE * CombatDefaults.CHARGED_DAMAGE_MULT
+	a.posture_damage = (CombatDefaults.ATTACK_POSTURE_DAMAGE
+			* CombatDefaults.CHARGED_POSTURE_MULT)
+	return a
+
+
+## FASE 3 3.4 (Q10): executa o ataque carregado.
+func _execute_charged_attack() -> void:
+	if state not in ACTIONABLE_STATES:
+		return
+	_current_attack = _build_charged_attack()
+	hitbox.attack = _current_attack
+	_set_state(State.ATTACKING)
+	combat_message.emit("Ataque carregado!")
+
+
 ## G23: na morte, perde exatamente 5% do Crunchies total carregado.
 func _apply_crunchies_death_penalty() -> void:
 	crunchies_total *= 1.0 - CombatDefaults.CRUNCHIES_LOSS_ON_DEATH
@@ -595,6 +760,13 @@ func to_save_data() -> Dictionary:
 		"crunchies": floorf(crunchies_total),  # v4: moeda em inteiros (fim da chave legada "kibble" — G38)
 		"has_sword": has_sword,     # v3 (G36): posse da espada persistida
 		"inventory": inventory.to_save_data(),
+		# v5 (FASE 3 — 21/11/2026): cura/nível/pontos/último descanso.
+		"cure_charges": cure_charges,
+		"level": level,
+		"skill_points": skill_points,
+		"last_rest": [last_rest_position.x, last_rest_position.y,
+				last_rest_position.z],
+		"has_last_rest": has_last_rest,
 	}
 
 
@@ -613,6 +785,20 @@ func load_save_data(data: Dictionary) -> void:
 	# v3 (G36): posse da espada persistida; saves antigos sem o campo
 	# tinham a espada equipada (default true).
 	has_sword = bool(data.get("has_sword", true))
+	# v5 (FASE 3 — 21/11/2026): cura/nível/pontos/último descanso.
+	cure_charges = clampi(int(data.get("cure_charges",
+			CombatDefaults.CURE_CHARGES_MAX)), 0,
+			CombatDefaults.CURE_CHARGES_MAX)
+	level = maxi(int(data.get("level", 1)), 1)
+	skill_points = maxi(int(data.get("skill_points", 0)), 0)
+	var rest_v: Variant = data.get("last_rest", null)
+	if typeof(rest_v) == TYPE_ARRAY and (rest_v as Array).size() >= 3 \
+			and bool(data.get("has_last_rest", false)):
+		last_rest_position = Vector3(
+				_finite_or(rest_v[0], global_position.x),
+				_finite_or(rest_v[1], global_position.y),
+				_finite_or(rest_v[2], global_position.z))
+		has_last_rest = true
 	var inventory_data: Variant = data.get("inventory", {})
 	if typeof(inventory_data) == TYPE_DICTIONARY:
 		inventory.load_save_data(inventory_data)
