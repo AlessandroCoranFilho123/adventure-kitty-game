@@ -221,7 +221,7 @@ shape = SubResource("trunkshape")
 position = Vector3(0, 2.5, 0)
 [node name="Tree6" type="Node3D" parent="Trees"]
 position = Vector3(15.53, 0, -3.36)
-rotation.y = 1.858
+rotation.y = 2.458
 scale = Vector3(0.92, 0.92, 0.92)
 [node name="Model" parent="Trees/Tree6" instance=ExtResource("res10")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree6"]
@@ -311,7 +311,7 @@ shape = SubResource("trunkshape")
 position = Vector3(0, 2.5, 0)
 [node name="Tree16" type="Node3D" parent="Trees"]
 position = Vector3(-10.78, 0, 3.47)
-rotation.y = 3.021
+rotation.y = 3.121
 scale = Vector3(1.14, 1.14, 1.14)
 [node name="Model" parent="Trees/Tree16" instance=ExtResource("res14")]
 [node name="TrunkBody" type="StaticBody3D" parent="Trees/Tree16"]
@@ -352,7 +352,7 @@ rotation.y = 3.067
 [node name="Model" parent="Smalls/Small1" instance=ExtResource("res17")]
 [node name="Small2" type="Node3D" parent="Smalls"]
 position = Vector3(-9.49, 0, 9.98)
-rotation.y = 2.671
+rotation.y = 3.071
 [node name="Model" parent="Smalls/Small2" instance=ExtResource("res18")]
 [node name="Small3" type="Node3D" parent="Smalls"]
 position = Vector3(2.63, 0, -22.41)
@@ -555,7 +555,7 @@ rotation.y = -1.15
 
 [node name="OakStump" parent="Props" instance=ExtResource("res32")]
 position = Vector3(-13.5, 0.02, -17.5)
-rotation.y = 0.4
+rotation.y = 0.8
 
 [node name="OakStump2" parent="Props" instance=ExtResource("res32")]
 position = Vector3(17.5, 0.02, -22.5)
@@ -716,7 +716,8 @@ shape = SubResource("house_shape_c")
 
 
 [node name="House4" type="Node3D" parent="Village"]
-position = Vector3(24, 0.8, 24)
+position = Vector3(44, 0.8, 8)
+rotation.y = 3.0
 rotation.y = 2.6
 [node name="Model" type="MeshInstance3D" parent="Village/House4"]
 mesh = ExtResource("res41")
@@ -726,8 +727,9 @@ position = Vector3(0, 1.175, 0)
 shape = SubResource("house_shape_b")
 
 [node name="House5" type="Node3D" parent="Village"]
-position = Vector3(-27, 0.8, 27)
-rotation.y = -2.2
+position = Vector3(-38, 0.8, 20)
+rotation.y = -2.6
+rotation.y = -2.6
 [node name="Model" type="MeshInstance3D" parent="Village/House5"]
 mesh = ExtResource("res42")
 [node name="Collider" type="StaticBody3D" parent="Village/House5"]
@@ -736,7 +738,8 @@ position = Vector3(0, 1.25, 0)
 shape = SubResource("house_shape_c")
 
 [node name="House6" type="Node3D" parent="Village"]
-position = Vector3(30, 0.8, 12)
+position = Vector3(58, 0.8, 12)
+rotation.y = 3.1
 rotation.y = 3.0
 [node name="Model" type="MeshInstance3D" parent="Village/House6"]
 mesh = ExtResource("res40")
@@ -746,8 +749,9 @@ position = Vector3(0, 1.25, 0)
 shape = SubResource("house_shape_a")
 
 [node name="House7" type="Node3D" parent="Village"]
-position = Vector3(-30, 0.8, 14)
-rotation.y = -2.8
+position = Vector3(-45, 0.8, 45)
+rotation.y = -1.6
+rotation.y = -1.6
 [node name="Model" type="MeshInstance3D" parent="Village/House7"]
 mesh = ExtResource("res41")
 [node name="Collider" type="StaticBody3D" parent="Village/House7"]
@@ -756,7 +760,8 @@ position = Vector3(0, 1.175, 0)
 shape = SubResource("house_shape_b")
 
 [node name="House8" type="Node3D" parent="Village"]
-position = Vector3(20, 0.8, 48)
+position = Vector3(-62, 0.8, -48)
+rotation.y = 0.8
 rotation.y = 0.4
 [node name="Model" type="MeshInstance3D" parent="Village/House8"]
 mesh = ExtResource("res42")
@@ -766,8 +771,9 @@ position = Vector3(0, 1.25, 0)
 shape = SubResource("house_shape_c")
 
 [node name="House9" type="Node3D" parent="Village"]
-position = Vector3(-22, 0.8, 46)
-rotation.y = -0.6
+position = Vector3(70, 0.8, -55)
+rotation.y = -2.2
+rotation.y = -2.2
 [node name="Model" type="MeshInstance3D" parent="Village/House9"]
 mesh = ExtResource("res41")
 [node name="Collider" type="StaticBody3D" parent="Village/House9"]
@@ -776,7 +782,8 @@ position = Vector3(0, 1.175, 0)
 shape = SubResource("house_shape_b")
 
 [node name="House10" type="Node3D" parent="Village"]
-position = Vector3(36, 0.8, 28)
+position = Vector3(-20, 0.8, -60)
+rotation.y = 2.4
 rotation.y = 1.8
 [node name="Model" type="MeshInstance3D" parent="Village/House10"]
 mesh = ExtResource("res40")
