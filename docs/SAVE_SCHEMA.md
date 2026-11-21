@@ -13,7 +13,7 @@
 
 - **Formato:** JSON (`JSON.stringify` com indentação), um arquivo por slot.
 - **Localização:** `user://saves/slot_N.json` (N = 0..2 — três slots; `SLOT_COUNT = 3`).
-- **Versão do schema:** `SAVE_VERSION = 4` (`"save_version"` no payload — confirmado em `scripts/save/save_manager.gd`). Save de versão
+- **Versão do schema:** `SAVE_VERSION = 5` (`"save_version"` no payload — confirmado em `scripts/save/save_manager.gd`). Save de versão
   **mais nova** que a do jogo é recusado com aviso (`push_warning`) e tratado como não carregável.
 - **Escrita atômica (AK-030/L4):** grava em `slot_N.json.tmp`, valida relendo o `.tmp`
   (JSON parseável + `save_version` presente) e só então promove com rename; o slot anterior
@@ -33,7 +33,7 @@
 
 ```json
 {
-  "save_version": 4,
+  "save_version": 5,
   "saved_at": "<data/hora UTC do sistema>",
   "meta": {
     "character": "Neko",
@@ -48,6 +48,11 @@
     "xp": 0.0,
     "crunchies": 0.0,
     "has_sword": true,
+    "cure_charges": 4,
+    "level": 1,
+    "skill_points": 0,
+    "last_rest": [0.0, 0.8, 41.0],
+    "has_last_rest": false,
     "inventory": { "<item_id>": { "count": 1 } }
   },
   "world": {
