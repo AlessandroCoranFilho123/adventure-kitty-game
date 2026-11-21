@@ -7,8 +7,19 @@
 ## 1. Linhas de diálogo (autoria do criador)
 
 | ID | Onde | Estado | O que se precisa |
-|---|---|---|---|
-| DIA-01 | `data/dialogue/house_intro.tres` (10 falas Sabu/Neko) | **RESOLVIDO (15/11/2026)** | Roteiro DEFINITIVO entregue pelo criador (editado no .tres; canon registrado como N31). Fixes mecânicos aplicados sem tocar no texto criativo: escape de aspas internas (`\"`) e "pacífico" |
+|---
+
+## DECISÕES QUE BLOQUEIAM (consolidação — GLM SESSÃO A, 21/11/2026)
+
+| Bloqueia | Pendências |
+|---|---|
+| **Vertical Slice** | PD-10 (re-playtest do gate — PARCIAL: sons ✓) · PD-11 (equipamento de Zuleida) · PD-15–PD-29 · SKILL_TREE_DESIGN §8 (efeitos numéricos) |
+| **Combate** | PD-22 (valores pós-Parte E) |
+| **Narrativa** | PD-16/17/18/20 (sachês/portais/humanidade) |
+| **Polimento** | PD-02 (spec de diálogo virá) · PD-06 (minimapa) · PD-31 (retrato) · PD-34 (nado + gate do baú) · PD-35 (chave consumida?) · PD-36/37/38 (locação/volume/toon) |
+
+---
+ | `data/dialogue/house_intro.tres` (10 falas Sabu/Neko) | **RESOLVIDO (15/11/2026)** | Roteiro DEFINITIVO entregue pelo criador (editado no .tres; canon registrado como N31). Fixes mecânicos aplicados sem tocar no texto criativo: escape de aspas internas (`\"`) e "pacífico" |
 | DIA-02 | `data/dialogue/opening_narration.tres` (narração da abertura) | ~~**PROVISÓRIO**~~ **RESOLVIDO (17/11/2026 — N32):** versão oficial do criador em 5 blocos, aplicada e validada (cutscene 8 atos OK); refeita a cutscene em si, é pendência separada (OPENING_CUTSCENE.md §0) | —
 | DIA-03 | Baú (recompensa) | **PARCIALMENTE RESOLVIDO (15/11/2026)** | O baú da mata de Kirigakure guarda a **Espada Comum** (`weapon_common_sword` — G35); demais baús do jogo continuam sem conteúdo definido (OPEN) |
 | DIA-04 | Tutoriais (G11 — carrossel pulável) | **RESOLVIDO (15/11/2026)** | Tutorial carrossel implementado na fundação 3D (`tutorial_carousel.gd`); **textos oficiais das páginas 2–6 entregues pelo criador** (página 1 = frase oficial de G35). Referências ao mouse nas falas: gamepad fica implícito no remapeamento/controles (D6) |
@@ -39,6 +50,7 @@
 | PD-36 | Assets (G38/A-08) | **Locação das 10 casas de Kirigakure** — posições/rotações PROVISÓRIAS ao longo da trilha (colisores justos aplicados); o mapa definitivo é do criador | Casas: 4 worker + 3 shop + 3 grande; re-ajustar quando o level design avançar |
 | PD-37 | Áudio (G40) | **Volume alvo do tema do menu (−8 dB) e curva do fade-in (1,8 s)** — valores PROVISÓRIOS escolhidos pelo agente dentro da direção do criador ('mais baixa, começando zerada') | Playtest ajusta |
 | PD-38 | Visual (G39/STYLE_GUIDE) | **Largura/força do outline e do toon por classe de asset** — o shader funciona (provas em build/captures/pilot/); tuning fino por playtest | Definir com o criador na integração (Fase 6) | **A Chave é consumida ao abrir a porta 2 do santuário?** Comportamento atual: a chave PERMANECE no inventário após uso. Definir: consumida (estilo Zelda) vs. mantida (reuso/segunda porta) | Sem impacto no fluxo atual (1 uso) |
+| PD-39 | Áudio (D17 × AUDIO_BIBLE §3) | **Vocais/assinaturas próprias de chefes "quando aprovado" × D17 (sem voz/dublagem; vocalizações não verbais são SFX)** — a aprovação de vocais de chefes ambigua D17? Recomendação técnica (PROPOSED): vocalizações NÃO verbais (rugidos/growls) como SFX, sem fala — coerente com D17 | O criador decide a forma dos vocais de chefes |
 | PD-15 | Combate (C-25) | Q4 afirma "parry perfeito de 20 quebra postura de 40 em 2 acertos"; com os valores atuais do protótipo (recuperação do inimigo 12/s após 0,8 s; ciclo de ataque ≈1,5 s entre impactos), a quebra ocorre no **3º** parry perfeito consecutivo — ver conta em GAME_BALANCE §8. Confirmar o critério do criador (a recuperação entre golpes conta?) | Estimativa registrada; Q4 não alterado (a recuperação entre golpes conta?) |
 | PD-28 | Combate (C-17*) | G13/GDD 6.1: "15 corações ao chegar ao 5º reino" — confirmar a leitura: **ao concluir o 5º** (5 iniciais + reinos 1–5 × 2 = 15) ou **ao chegar nele** (reinos 1–4 × 2 = 8 → 13 corações) | Ambas as leituras plausíveis; aguarda critério do criador |
 | PD-16 | Narrativa | Os sachês que Neko carrega **somem ou não** quando Sabu morre? (o parêntese de N18/NARRATIVE 3.10 "os 7 que ele carrega não teleportam antes do desejo ser recusado" × a linha de transferência Q14/NARRATIVE — a cena da morte de Sabu deve MOSTRAR os sachês de Neko sumindo) | Contradição interna registrada; não resolvida aqui |
@@ -54,7 +66,7 @@
 | PD-26 | Exploração | **Ferramentas de exploração: existem ou não** além do arco (G20: "nenhuma outra ferramenta de exploração aprovada por enquanto"; O23) | Lista permanece em construção; não inventar |
 | PD-27 | Mundo/UI | **Minimapa × mapa comprado** (o minimapa é alternável — D6; a relação com os mapas compráveis G28 — o mapa comprado "gated pela compra"? é a mesma tela?) e o **conteúdo do "hub"** (Q17 confirmou estrutura; o que o hub contém permanece OPEN) | Existência dos dois níveis de mapa registrada; detalhes OPEN |
 | PD-29 | Escopo (D15) | **O que D15 muda além do já descrito**: existência do site (WS-000), validação de hardware (R8), redistribuição de assets de proveniência desconhecida (PD-12/13/14) | D15/D19 definidos; aberturas acima aguardam o criador |
-| PR19 | Ferramenta de modelagem 3D | Escolher e documentar a ferramenta (candidatos: Blender, Blockbench, CSG/GridMap, Pixelorama — ROADMAP Fase 2) | **BLOQUEIA a Vertical Slice**: decisão e fluxo documentados antes de produzir os 10 reinos (D9/G31) |
+| PR19 | Ferramenta de modelagem 3D | ~~Escolher e documentar a ferramenta~~ **RESOLVIDA (Q23 — Blender CONFIRMADO; Blockbench adotado como complemento; pipeline documentado em BLENDER_PIPELINE.md/BLOCKBENCH_PIPELINE.md; Fase 4 concluída)** | ~~BLOQUEAVA a Vertical Slice~~ — desbloqueado |
 
 ## 3. Árvore de habilidades (spec recebida — A5/D20; itens abertos da própria spec)
 

@@ -46,7 +46,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 **Contexto:** o site do projeto apresenta requisitos mínimos muito baixos (Intel HD 4000, RX Vega 5); o jogo é 2D top-down em pixel art. Os métodos de renderização da Godot são Forward+ (Vulkan), Mobile (Vulkan) e Compatibility (OpenGL 3.3/GLES3).
 
-**Decisão proposta:** usar o renderizador **Compatibility** no projeto. É o único que atende GPUs tão antigas via OpenGL 3.3, e para 2D pixel art o ganho do Forward+ é irrelevante.
+**Decisão:** usar o renderizador **Compatibility** no projeto. É o único que atende GPUs tão antigas via OpenGL 3.3, e para 2D pixel art o ganho do Forward+ é irrelevante.
 
 **Consequências:** limita shaders 3D avançados (irrelevantes para este jogo); deve ser validada com a build de protótipo. A restrição de Windows 7 que motivava esta escolha foi removida pelo ADR-011; o Compatibility segue recomendado para cobrir GPUs antigas em máquinas com Windows 10. Reversível em `project.godot` se o criador decidir por Forward+.
 
@@ -68,7 +68,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 **Contexto:** Neko e inimigos compartilham interações de combate (hitbox/hurtbox, postura, parry); duplicar a lógica por entidade geraria divergência de regras (TECHNICAL_DESIGN.md 8.3).
 
-**Decisão proposta:** componentes reutilizáveis (`HealthComponent`, `PostureComponent`, hitbox/hurtbox como Áreas) + um resolvedor central (`CombatResolver`) com as regras compartilhadas: i-frames → evadido; janela perfeita → parry perfeito; janela normal → parry; bloqueando → bloqueio; caso contrário → dano. Entidades aplicam resultados via componentes e sinais.
+**Decisão:** componentes reutilizáveis (`HealthComponent`, `PostureComponent`, hitbox/hurtbox como Áreas) + um resolvedor central (`CombatResolver`) com as regras compartilhadas: i-frames → evadido; janela perfeita → parry perfeito; janela normal → parry; bloqueando → bloqueio; caso contrário → dano. Entidades aplicam resultados via componentes e sinais.
 
 **Consequências:** regra do parry perfeito implementada uma única vez; inimigos novos não reimplementam regras; validação de sensação no protótipo antes de generalizar.
 
@@ -79,7 +79,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 **Contexto:** estados de Neko e inimigos controlam ações válidas (TECHNICAL_DESIGN.md 7).
 
-**Decisão proposta:** FSM com enum explícito dentro do script da entidade para o protótipo (simplicidade > framework genérico). Um framework de estados genérico só entra se a variedade de inimigos justificar (TECHNICAL_DESIGN.md 9).
+**Decisão:** FSM com enum explícito dentro do script da entidade para o protótipo (simplicidade > framework genérico). Um framework de estados genérico só entra se a variedade de inimigos justificar (TECHNICAL_DESIGN.md 9).
 
 **Consequências:** menos abstração no protótipo; migração para estrutura reutilizável avaliada na Fase 2 (ROADMAP.md).
 
@@ -90,7 +90,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 **Contexto:** orçamento zero e regra contra dependências não avaliadas (PROJECT_RULES.md 10).
 
-**Decisão proposta:** harness nativo em GDScript (`tests/run_tests.gd` extendendo `SceneTree`), executado headless. Sem frameworks externos por ora.
+**Decisão:** harness nativo em GDScript (`tests/run_tests.gd` extendendo `SceneTree`), executado headless. Sem frameworks externos por ora.
 
 **Consequências:** cobertura limitada a lógica testável isoladamente; playtest manual permanece obrigatório (TEST_PLAN.md).
 
@@ -112,7 +112,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 **Contexto:** TECHNICAL_DESIGN.md 11 recomenda moderação com autoloads.
 
-**Decisão proposta:** nenhum autoload no protótipo; comunicação local por sinais e referências diretas locais. Autoloads (SaveManager, AudioManager etc.) entram quando os sistemas correspondentes existirem.
+**Decisão:** nenhum autoload no protótipo; comunicação local por sinais e referências diretas locais. Autoloads (SaveManager, AudioManager etc.) entram quando os sistemas correspondentes existirem.
 
 **Consequências:** menos estado global acidental; aceito revisar na Fase 3.
 

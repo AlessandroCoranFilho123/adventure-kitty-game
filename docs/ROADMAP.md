@@ -454,7 +454,7 @@ Estabilizar o produto e impedir expansão desnecessária.
 - Revisão de áudio.
 - Revisão de assets.
 - Revisão de licenças.
-- Revisão de localização.
+- ~~Revisão de localização.~~ **SUPERSEDED POR D16/A4 (sem lançamento público — uso pessoal; traduções fora de escopo, nota 12/11)**
 - Correção de bugs.
 
 ## Critério de conclusão

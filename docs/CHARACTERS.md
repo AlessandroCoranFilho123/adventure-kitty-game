@@ -174,7 +174,7 @@ Propostas concretas para essas dimensões devem ser apresentadas ao criador ante
 - Os **dez primeiros sábios criaram os dez sachês** — cada um, para armazenar o próprio poder (N8/N14).
 - Os nomes dos dez anciões da geração atual: **Sabu, Kaj, Bipo, Coby, Auri, Equi, Fabu, Geti, Hiku, Joup** (N13).
 - Utilizaram seus poderes em ocasiões anteriores para salvar o mundo; o uso intenso contribuiu para seu envelhecimento e para a situação atual.
-- Nove morreram em diferentes batalhas ao longo do tempo, pelo desgaste de seus poderes; **Sabu é o único sobrevivente** — fato público ao jogador desde a cutscene de abertura (decisão do criador, 06/11/2026).
+- Nove morreram em diferentes batalhas ao longo do tempo (**ATUALIZADO POR N32: derrotados em batalha, processo de anos de guerra**); **Sabu é o único sobrevivente** — fato público ao jogador desde a cutscene de abertura (decisão do criador, 06/11/2026).
 - Após a morte de Sabu, o destino escolherá **Neko e os nove personagens importantes** como a nova geração de sábios (N16/N19 — NARRATIVE.md 3.8).
 
 **OPEN:** histórias individuais, personalidades e papel histórico detalhado dos nove anciões mortos. Podem aparecer como figuras históricas e lendárias, com destaque para suas batalhas e seus poderes (poderes ilustrativos como fogo e gelo são permitidos; não inventar um sistema completo de habilidades).
