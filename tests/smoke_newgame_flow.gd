@@ -375,6 +375,9 @@ func _run() -> void:
 			door2_wait += 1
 		_check(failures, "porta 2 não abriu com a chave (fase 2)",
 				sanctuary_node.state == Sanctuary.State.PHASE2)
+		# PD-35 (21/11/2026): a chave é CONSUMIDA ao abrir a porta.
+		_check(failures, "chave não foi consumida na porta 2",
+				arena_player.inventory.get_item_count("key_kirigakure") == 0)
 		arena_player.health.heal(999.0)
 		_check(failures, "miniboss não surgiu na sala 2",
 				_alive_in(sanctuary_node) == 1)
