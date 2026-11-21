@@ -232,32 +232,36 @@ func _run() -> void:
 	# seção de combate/UI (os inimigos só retornam depois do tutorial e o
 	# carrossel pausa o jogo). Cada âncora daqui em diante pressupõe o gate
 	# concluído — posições justificadas: baú na mata (55, 0.02, −35).
-	var chest := arena.get_node_or_null("Chest") as Node3D
-	if chest != null:
-		player.global_position = chest.global_position + Vector3(0.0, 0.4, 1.4)
+	var gate_chest := arena.get_node_or_null("Chest") as Node3D
+	if gate_chest != null:
+		player.global_position = gate_chest.global_position \
+				+ Vector3(0.0, 0.4, 1.4)
 		for wait_frame in 12:
 			await get_tree().physics_frame
-		var chest_press := InputEventAction.new()
-		chest_press.action = "interact"
-		chest_press.pressed = true
-		Input.parse_input_event(chest_press)
+		var gate_chest_press := InputEventAction.new()
+		gate_chest_press.action = "interact"
+		gate_chest_press.pressed = true
+		Input.parse_input_event(gate_chest_press)
 		await get_tree().physics_frame
 		await get_tree().physics_frame
-		var tutorial_wait := get_tree().create_timer(3.0)
-		var tutorial: TutorialCarousel = null
-		while tutorial == null and tutorial_wait.time_left > 0.0:
+		var gate_tutorial_wait := get_tree().create_timer(3.0)
+		var gate_tutorial: TutorialCarousel = null
+		while gate_tutorial == null and gate_tutorial_wait.time_left > 0.0:
 			await get_tree().physics_frame
-			tutorial = get_tree().current_scene.get_node_or_null(
+			gate_tutorial = get_tree().current_scene.get_node_or_null(
 					"TutorialCarousel") as TutorialCarousel
-		if tutorial != null:
+		if gate_tutorial != null:
 			while get_tree().paused:
-				var skip := InputEventAction.new()
-				skip.action = "ui_accept"
-				skip.pressed = true
-				Input.parse_input_event(skip)
+				var gate_skip := InputEventAction.new()
+				gate_skip.action = "ui_accept"
+				gate_skip.pressed = true
+				Input.parse_input_event(gate_skip)
 				await get_tree().physics_frame
 
 	# 6. Movimento (WASD — input real via action press).
+	# 2.7: terreno livre — o gate deixa Neko junto ao baú da mata.
+	player.global_position = Vector3(0, 0.5, 30)
+	await _frames(3)
 	var start := player.global_position
 	Input.action_press("move_up")
 	for i in 25:
@@ -358,18 +362,25 @@ func _run() -> void:
 	await _shot("minimapa")
 
 	# 9c. Baú (spec 3.3): interação E abre, anima e concede o item.
-	var chest := _find_chest(arena)
-	_check("baú presente na arena", chest != null)
-	if chest != null:
-		player.global_position = chest.global_position + Vector3(0, 0.4, 1.2)
-		await _frames(12)
-		var ev_e := InputEventAction.new()
-		ev_e.action = "interact"
-		ev_e.pressed = true
-		Input.parse_input_event(ev_e)
-		await _frames(10)
-		_check("baú abre com E e concede o item",
-				chest._opened and player.inventory.get_item_count("chest_reward") == 1)
+	# 2.7: baú de TESTE dedicado (o baú da mata foi aberto pelo gate e o
+	# resto dos baús do mundo têm recompensas próprias — G38).
+	var test_chest: Chest = (load("res://scenes/prototype3d/chest.tscn")
+			as PackedScene).instantiate()
+	test_chest.reward_id = "chest_reward"
+	test_chest.reward_name = "Recompensa de Teste"
+	test_chest.position = player.global_position + Vector3(0, 0, 2.0)
+	add_child(test_chest)
+	await _frames(5)
+	player.global_position = test_chest.global_position + Vector3(0, 0.4, 1.2)
+	await _frames(12)
+	var ev_e := InputEventAction.new()
+	ev_e.action = "interact"
+	ev_e.pressed = true
+	Input.parse_input_event(ev_e)
+	await _frames(10)
+	_check("baú abre com E e concede o item",
+			test_chest._opened
+			and player.inventory.get_item_count("chest_reward") == 1)
 
 	# 9d. Fim de Jogo (spec 3.2): overlay animado no lugar do texto antigo.
 	player.health.take_damage(player.health.max_health)
