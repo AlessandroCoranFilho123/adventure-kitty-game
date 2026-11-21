@@ -9,16 +9,40 @@ extends CanvasLayer
 ## dinâmico. Postura permanece em barra: nenhum sprite de postura foi
 ## fornecido (dependência registrada na especificação de integração).
 
-const BAR_MAX_WIDTH: float = 206.0
 const MESSAGE_DURATION: float = 0.9
 const HEART_SIZE := Vector2(16, 16)  # sprite 32 px em escala 0,5 (pixel art)
 const HEART_GAP: float = 2.0
 
-@onready var posture_fill: ColorRect = $PostureFill
+## G41 — paleta das barras de postura (spec do criador, 21/11/2026).
+const POSTURE_NEKO_TRACK := Color("1a1513")
+const POSTURE_NEKO_FRAME := Color("c4924a")
+const POSTURE_NEKO_FILL_A := Color("d97724")
+const POSTURE_NEKO_FILL_B := Color("f5a642")
+const POSTURE_NEKO_TEXT := Color("e8c58c")
+const POSTURE_ENEMY_TRACK := Color("151211")
+const POSTURE_ENEMY_FRAME := Color("2e2623")
+const POSTURE_ENEMY_FILL_A := Color("c23b22")
+const POSTURE_ENEMY_FILL_B := Color("e05338")
+const POSTURE_ALERT := Color("ff4a36")
+const POSTURE_BREAK_FLASH := Color("ffd452")
+## Limiar de alerta (spec: >75% da postura) — PROVISÓRIO PR10.
+const POSTURE_ALERT_THRESHOLD := 0.75
+
 @onready var message_label: Label = $MessageLabel
 
 var _message_tween: Tween
 var _hearts_root: Control
+var _posture_frame: Panel
+var _posture_fill: TextureProgressBar
+var _posture_alert: ColorRect
+var _posture_label: Label
+var _break_label: Label
+var _alert_tween: Tween
+var _enemy_bar: Control
+var _enemy_posture: TextureProgressBar
+var _enemy_health: TextureProgressBar
+var _enemy_bound_target: Node3D
+var player: Player3D
 var _crunchies_label: Label
 var minimap: Control
 var _map_overlay: MinimapMapOverlay
@@ -36,6 +60,8 @@ func _ready() -> void:
 	_event_sfx = EventSfx.new()
 	add_child(_event_sfx)
 	add_child(_hearts_root)
+	_build_posture_bar()
+	_build_enemy_posture_bar()
 	_build_hotbars()
 	_build_crunchies_counter()
 	_build_minimap()
@@ -79,8 +105,10 @@ func show_item_banner(text: String, callback: Callable = Callable()) -> void:
 
 
 func setup(player: Player3D) -> void:
+	player = player
 	player.health.health_changed.connect(_on_health_changed)
 	player.posture.posture_changed.connect(_on_posture_changed)
+	player.posture.posture_broken.connect(_on_player_posture_broken)
 	player.combat_message.connect(show_message)
 	player.player_died.connect(_on_player_died)
 	player.crunchies_changed.connect(_on_crunchies_changed)
@@ -133,6 +161,248 @@ func unlock_minimap(player: Player3D) -> void:
 ## D6/G29: M/dpad↑ alterna a exibição do minimapa.
 func toggle_minimap() -> void:
 	minimap.visible = not minimap.visible
+
+
+## G41 — barra de postura de Neko (sob os corações): calha escura com
+## marcas a cada 10 pontos, fill âmbar (gradiente), moldura bronze, texto
+## "POSTURA X / 60"; alerta >75% (matiz + pulsação) e quebra com flash +
+## shake (posture_broken).
+func _build_posture_bar() -> void:
+	_posture_frame = Panel.new()
+	_posture_frame.name = "PostureBar"
+	_posture_frame.position = Vector2(8, 26)
+	_posture_frame.size = Vector2(210, 14)
+	var frame_style := StyleBoxFlat.new()
+	frame_style.bg_color = POSTURE_NEKO_TRACK
+	frame_style.border_color = POSTURE_NEKO_FRAME
+	frame_style.set_border_width_all(2)
+	frame_style.set_corner_radius_all(2)
+	_posture_frame.add_theme_stylebox_override("panel", frame_style)
+	_posture_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_posture_frame)
+
+	var gradient := Gradient.new()
+	gradient.colors = PackedColorArray([POSTURE_NEKO_FILL_A, POSTURE_NEKO_FILL_B])
+	gradient.offsets = PackedFloat32Array([0.0, 1.0])
+	var grad_tex := GradientTexture2D.new()
+	grad_tex.gradient = gradient
+	grad_tex.fill_from = Vector2(0, 0)
+	grad_tex.fill_to = Vector2(1, 0)
+	grad_tex.width = 128
+	grad_tex.height = 8
+
+	_posture_fill = TextureProgressBar.new()
+	_posture_fill.name = "PostureFill"
+	_posture_fill.texture_progress = grad_tex
+	_posture_fill.min_value = 0
+	_posture_fill.max_value = 60
+	_posture_fill.value = 0
+	_posture_fill.position = Vector2(3, 3)
+	_posture_fill.size = Vector2(204, 8)
+	_posture_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_posture_frame.add_child(_posture_fill)
+
+	# Marcas de escala a cada 10 pontos (5 divisórias internas).
+	for i in range(1, 6):
+		var tick := ColorRect.new()
+		tick.color = Color(0, 0, 0, 0.45)
+		tick.position = Vector2(204.0 * (i * 10.0 / 60.0), 0)
+		tick.size = Vector2(1, 8)
+		tick.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_posture_fill.add_child(tick)
+
+	# Overlay do alerta (>75%): matiz vermelha + pulsação senoidal.
+	_posture_alert = ColorRect.new()
+	_posture_alert.color = POSTURE_ALERT
+	_posture_alert.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_posture_alert.modulate.a = 0.0
+	_posture_alert.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_posture_fill.add_child(_posture_alert)
+
+	_posture_label = Label.new()
+	_posture_label.name = "PostureLabel"
+	_posture_label.text = "POSTURA 0 / 60"
+	_posture_label.add_theme_font_override("font", UiTheme.get_body_font())
+	_posture_label.add_theme_font_size_override("font_size", 10)
+	_posture_label.add_theme_color_override("font_color", POSTURE_NEKO_TEXT)
+	_posture_label.add_theme_color_override("font_shadow_color",
+			Color(0, 0, 0, 0.8))
+	_posture_label.add_theme_constant_override("shadow_offset_y", 1)
+	_posture_label.position = Vector2(10, 42)
+	_posture_label.size = Vector2(140, 14)
+	_posture_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_posture_label)
+
+	_break_label = Label.new()
+	_break_label.name = "PostureBreakLabel"
+	_break_label.text = "QUEBRA DE POSTURA!"
+	_break_label.add_theme_font_override("font", UiTheme.get_body_font())
+	_break_label.add_theme_font_size_override("font_size", 11)
+	_break_label.add_theme_color_override("font_color", POSTURE_BREAK_FLASH)
+	_break_label.add_theme_color_override("font_outline_color",
+			Color(0, 0, 0, 0.9))
+	_break_label.add_theme_constant_override("outline_size", 4)
+	_break_label.position = Vector2(10, 58)
+	_break_label.size = Vector2(200, 14)
+	_break_label.modulate.a = 0.0
+	_break_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_break_label)
+
+
+## G41 — barra do inimigo em screen-space: aparece SOMENTE no lock-on,
+## abaixo do nome do alvo (os nomes ainda não existem — catálogo OPEN),
+## sem números; sub-barra de vida (spec §A.2 HealthBar_Sub).
+func _build_enemy_posture_bar() -> void:
+	_enemy_bar = Control.new()
+	_enemy_bar.name = "EnemyPostureBar"
+	_enemy_bar.size = Vector2(150, 16)
+	_enemy_bar.visible = false
+	_enemy_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = POSTURE_ENEMY_TRACK
+	style.border_color = POSTURE_ENEMY_FRAME
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(2)
+	var panel := Panel.new()
+	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
+	panel.add_theme_stylebox_override("panel", style)
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_enemy_bar.add_child(panel)
+
+	var posture_gradient := Gradient.new()
+	posture_gradient.colors = PackedColorArray([
+		POSTURE_ENEMY_FILL_A, POSTURE_ENEMY_FILL_B,
+	])
+	posture_gradient.offsets = PackedFloat32Array([0.0, 1.0])
+	var posture_tex := GradientTexture2D.new()
+	posture_tex.gradient = posture_gradient
+	posture_tex.fill_from = Vector2(0, 0)
+	posture_tex.fill_to = Vector2(1, 0)
+	posture_tex.width = 128
+	posture_tex.height = 6
+
+	_enemy_posture = TextureProgressBar.new()
+	_enemy_posture.name = "EnemyPostureFill"
+	_enemy_posture.texture_progress = posture_tex
+	_enemy_posture.min_value = 0
+	_enemy_posture.max_value = 40
+	_enemy_posture.value = 0
+	_enemy_posture.position = Vector2(3, 3)
+	_enemy_posture.size = Vector2(144, 6)
+	_enemy_posture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_enemy_bar.add_child(_enemy_posture)
+
+	var health_gradient := Gradient.new()
+	health_gradient.colors = PackedColorArray([
+		Color(0.62, 0.62, 0.62), Color(0.85, 0.85, 0.85),
+	])
+	health_gradient.offsets = PackedFloat32Array([0.0, 1.0])
+	var health_tex := GradientTexture2D.new()
+	health_tex.gradient = health_gradient
+	health_tex.fill_from = Vector2(0, 0)
+	health_tex.fill_to = Vector2(1, 0)
+	health_tex.width = 128
+	health_tex.height = 4
+
+	_enemy_health = TextureProgressBar.new()
+	_enemy_health.name = "EnemyHealthFill"
+	_enemy_health.texture_progress = health_tex
+	_enemy_health.min_value = 0
+	_enemy_health.max_value = 30
+	_enemy_health.value = 30
+	_enemy_health.position = Vector2(3, 11)
+	_enemy_health.size = Vector2(144, 3)
+	_enemy_health.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_enemy_bar.add_child(_enemy_health)
+	add_child(_enemy_bar)
+
+
+func _process(_delta: float) -> void:
+	_update_enemy_posture_bar()
+
+
+## Posiciona/atualiza a barra do inimigo travado (G41): unproject do alvo
+## (+2,2 m acima), visível só no lock-on; oculta as barras billboard do
+## alvo travado (a barra de tela as substitui) e restaura ao soltar.
+func _update_enemy_posture_bar() -> void:
+	var target: Node3D = null
+	if player != null and is_instance_valid(player) \
+			and player.lock_on.has_target():
+		target = player.lock_on.target
+	var valid := target != null and is_instance_valid(target) \
+			and target is Enemy3D
+	if not valid:
+		if _enemy_bound_target != null:
+			_set_target_bars_visible(_enemy_bound_target, true)
+			_unbind_target_signals(_enemy_bound_target)
+			_enemy_bound_target = null
+		_enemy_bar.visible = false
+		return
+	if _enemy_bound_target != target:
+		if _enemy_bound_target != null and is_instance_valid(_enemy_bound_target):
+			_set_target_bars_visible(_enemy_bound_target, true)
+			_unbind_target_signals(_enemy_bound_target)
+		_enemy_bound_target = target
+		_set_target_bars_visible(target, false)
+		_bind_target_signals(target)
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		_enemy_bar.visible = false
+		return
+	var screen := cam.unproject_position(
+			target.global_position + Vector3(0, 2.3, 0))
+	var viewport_size := get_viewport().get_visible_rect().size
+	screen.x = clampf(screen.x - 75.0, 4.0, viewport_size.x - 154.0)
+	screen.y = clampf(screen.y, 4.0, viewport_size.y - 40.0)
+	_enemy_bar.position = screen
+	_enemy_bar.visible = true
+
+
+func _set_target_bars_visible(target: Node3D, shown: bool) -> void:
+	var bars := target.get_node_or_null("Bars")
+	if bars != null:
+		bars.visible = shown
+
+
+func _bind_target_signals(target: Node3D) -> void:
+	var posture: PostureComponent = target.get("posture")
+	var health: HealthComponent = target.get("health")
+	if posture != null:
+		posture.posture_changed.connect(_on_enemy_posture_changed)
+		posture.posture_broken.connect(_on_enemy_posture_broken)
+	if health != null:
+		health.health_changed.connect(_on_enemy_health_changed)
+
+
+func _unbind_target_signals(target: Node3D) -> void:
+	var posture: PostureComponent = target.get("posture")
+	var health: HealthComponent = target.get("health")
+	if posture != null and posture.posture_changed.is_connected(
+			_on_enemy_posture_changed):
+		posture.posture_changed.disconnect(_on_enemy_posture_changed)
+	if posture != null and posture.posture_broken.is_connected(
+			_on_enemy_posture_broken):
+		posture.posture_broken.disconnect(_on_enemy_posture_broken)
+	if health != null and health.health_changed.is_connected(
+			_on_enemy_health_changed):
+		health.health_changed.disconnect(_on_enemy_health_changed)
+
+
+func _on_enemy_posture_changed(current: float, maximum: float) -> void:
+	_enemy_posture.max_value = maximum
+	_enemy_posture.value = current
+
+
+func _on_enemy_posture_broken() -> void:
+	var tween := create_tween()
+	tween.tween_property(_enemy_posture, "modulate",
+			Color(1.6, 1.4, 1.0, 1.0), 0.08)
+	tween.tween_property(_enemy_posture, "modulate", Color.WHITE, 0.08)
+
+
+func _on_enemy_health_changed(current: float, maximum: float) -> void:
+	_enemy_health.max_value = maximum
+	_enemy_health.value = current
 
 
 func _build_hotbars() -> void:
@@ -264,11 +534,59 @@ func _on_crunchies_changed(amount: float) -> void:
 	_crunchies_label.text = str(int(amount))
 
 
+## G41: preenchimento com interpolação amortecida (0,15 s), texto
+## "POSTURA X / 60" e alerta >75% (matiz #FF4A36 + pulsação senoidal).
 func _on_posture_changed(current: float, maximum: float) -> void:
 	var ratio := current / maxf(maximum, 0.001)
-	posture_fill.size = Vector2(BAR_MAX_WIDTH * ratio, posture_fill.size.y)
-	# Barra fica vermelha quando a postura está perto da quebra.
-	posture_fill.color = Color(0.9, 0.3, 0.2) if ratio > 0.7 else Color(0.9, 0.75, 0.25)
+	_posture_fill.max_value = maximum
+	var tween := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(_posture_fill, "value", current, 0.15)
+	_posture_label.text = "POSTURA %d / %d" % [int(current), int(maximum)]
+	if ratio >= POSTURE_ALERT_THRESHOLD:
+		tween.parallel().tween_property(_posture_fill, "tint_progress",
+				POSTURE_ALERT, 0.1)
+		_start_alert_pulse()
+	else:
+		tween.parallel().tween_property(_posture_fill, "tint_progress",
+				Color.WHITE, 0.1)
+		_stop_alert_pulse()
+
+
+## Pulsação do alerta (spec: senoidal, ciclo de 0,6 s).
+func _start_alert_pulse() -> void:
+	if _alert_tween != null and _alert_tween.is_valid():
+		return
+	_alert_tween = create_tween().set_loops()
+	_alert_tween.tween_property(_posture_alert, "modulate:a", 0.35, 0.3) \
+			.set_trans(Tween.TRANS_SINE)
+	_alert_tween.tween_property(_posture_alert, "modulate:a", 0.0, 0.3) \
+			.set_trans(Tween.TRANS_SINE)
+
+
+func _stop_alert_pulse() -> void:
+	if _alert_tween != null and _alert_tween.is_valid():
+		_alert_tween.kill()
+	_alert_tween = null
+	_posture_alert.modulate.a = 0.0
+
+
+## G41 — quebra de postura: flash branco-dourado (3 ciclos de 0,05 s),
+## tremedeira horizontal da barra e o rótulo "QUEBRA DE POSTURA!".
+func _on_player_posture_broken() -> void:
+	_stop_alert_pulse()
+	var tween := create_tween()
+	for i in 3:
+		tween.tween_property(_posture_frame, "modulate",
+				Color(1.8, 1.6, 1.1, 1.0), 0.05)
+		tween.tween_property(_posture_frame, "modulate", Color.WHITE, 0.05)
+	var original_pos := _posture_frame.position
+	for i in 4:
+		tween.tween_property(_posture_frame, "position",
+				original_pos + Vector2(randf_range(-3, 3), 0), 0.04)
+		tween.tween_property(_posture_frame, "position", original_pos, 0.04)
+	tween.parallel().tween_property(_break_label, "modulate:a", 1.0, 0.1)
+	tween.tween_interval(0.8)
+	tween.parallel().tween_property(_break_label, "modulate:a", 0.0, 0.3)
 
 
 func show_message(message: String) -> void:

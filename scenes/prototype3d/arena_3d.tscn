@@ -191,18 +191,6 @@ position = Vector3(0, 0.4, -10)
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("4")
 
-[node name="PostureBackground" type="ColorRect" parent="HUD"]
-offset_left = 8.0
-offset_top = 26.0
-offset_right = 218.0
-offset_bottom = 40.0
-color = Color(0, 0, 0, 0.55)
-
-[node name="PostureFill" type="ColorRect" parent="HUD"]
-offset_left = 10.0
-offset_top = 28.0
-offset_right = 216.0
-offset_bottom = 38.0
 color = Color(0.9, 0.75, 0.25, 1)
 
 [node name="MessageLabel" type="Label" parent="HUD"]
