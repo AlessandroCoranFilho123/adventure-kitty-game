@@ -8,6 +8,14 @@
 
 ## 2026-11-21
 
+### Rodada 2 (G44) — amarelo exclusivo do hover + Configurações réplica exata do settings.html
+
+- **Tela inicial:** o foco não pinta mais as opções de amarelo (`font_focus_color` volta ao branco) — o bug "opção selecionada sem o mouse por cima" vinha do foco residual de cliques e do `grab_focus` ao fechar overlays; amarelo = somente hover, sumindo ao sair.
+- **Configurações redesenhadas como RÉPLICA EXATA do settings.html do criador** (substitui a versão intermediária da G43): cards independentes (barra lateral Vídeo/Áudio/Controle + card de título Cinzel centralizado + card de conteúdo com rolagem), select de Resolução com **Automática** + 5 resoluções, **toggle switch** de Tela Cheia (trilha cinza→laranja, botão branco), sliders com acento laranja (grabbers gerados em runtime, sem assets), **"Configuração Padrão" por aba**, cartões Teclado/Mouse e Controle abrindo páginas de ligações por dispositivo com **chips amarelos** (valores reais do InputMap — display-only, PD-21) e "← Voltar para Controle"; **nenhum asset de madeira** — todo controle em StyleBoxFlat próprio (escala: HTML px ÷ 2, base 640×360).
+- **Defaults conforme o HTML:** Tela Cheia LIGADA e Resolução Automática (só para novas configurações; `settings.cfg` existente é preservado).
+- **BUG REAL de binding (descoberto no redesign):** o lock-on no gamepad apontava `button_index 7`, que neste runtime (4.7.2) é **L3** — JoyButton: LSTICK=7/RSTICK=8/LB=9/RS=10, ordem DIFERENTE da documentada. Corrigido para **8 = R3**, conforme D6/CONTROLS §4/settings.html.
+- **Live de aceitação 57/57 OK** (check AK-204 no "← Voltar"); capturas por página em `build/captures/probe/` comparadas contra o HTML; bateria completa verde (import, unitários 3 suítes, smoke, flow ACEITAÇÃO OK, headless sem SCRIPT ERROR).
+
 ### Lote G43 — UI (pausa/configurações/menu), áudio (buses, ciclo de faixa, abafamento), HUD e mundo (colinas, telhados, colisores)
 
 - **Menu de pausa (G43/AK-141):** agora **Retomar / Configurações / Salvar e Sair**; rótulo "Slot atual: N" removido (mensagem só para erro de save); sinal `summary_requested` removido (Resumo segue via Tab); **Configurações abre como overlay dentro da pausa** (mesmo padrão AK-204 do menu); música da região segue tocando **abafada** com a pausa aberta (`GameSettings.set_music_muffled`: dip −4 dB + passe-baixa 900 Hz no bus Music).
