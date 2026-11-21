@@ -119,12 +119,12 @@ mantidos como backup). Formato MP3; durações 2,88/3,08/3,29 s.
 |---|---|---|
 | Tema do menu principal | `assets/audio/music/main_menu_theme.mp3` | **NOVO tema do criador (18/11/2026 — "Tela inicial.mp3", 2:24; substitui o anterior, removido)** — loop toca a faixa INTEIRA; entra zerado com fade-in de 1,8 s até −8 dB (G40); encerra ao entrar no mundo (novo jogo OU continuar) ou ao sair do jogo — a troca de cena libera o nó de áudio, sem stop manual |
 
-Origem: fornecido pelo criador — proveniência original a confirmar (PD-30). Reprodução no bus Master até a implementação dos buses (AK-080).
+Origem: fornecido pelo criador — proveniência original a confirmar (PD-30). Reprodução no bus **Music** (AK-080 resolvido parcialmente em 21/11/2026: buses Music/SFX criados por `GameSettings`; bus Ambience aguarda conteúdo).
 
 **Música por região (16/11/2026):**
 
 | Evento | Arquivo | Momento |
 |---|---|---|
-| Tema de Kirigakure | `assets/audio/music/kirigakure_theme.mp3` | Em loop no mundo de Kirigakure E na casa de Sabu (G36); a troca de cena reinicia a faixa — sem gestor de música global enquanto PR9 veta autoloads além do SaveManager |
+| Tema de Kirigakure | `assets/audio/music/kirigakure_theme.mp3` | No mundo de Kirigakure E na casa de Sabu (G36). **Ciclo (G43 — criador, 21/11/2026):** a faixa toca POR INTEIRO (sem loop contínuo), com cooldown de 30 s em silêncio antes de recomeçar com fade-in; em **−6 dB** (volume menor pedido pelo criador); no bus **Music**. Com o jogo pausado, a música segue tocando **abafada** (dip de volume + passe-baixa no bus Music via `GameSettings.set_music_muffled`). A troca de cena reinicia a faixa — sem gestor de música global enquanto PR9 veta autoloads além do SaveManager |
 
-Origem: fornecido pelo criador — proveniência original a confirmar (PD-30). Reprodução no bus Master até AK-080. **Fades (criador, 16/11/2026):** as faixas de região usam `RegionMusic` — fade-in suave ao começar e fade-out antes de qualquer troca de cena (sem cortes secos).
+Origem: fornecido pelo criador — proveniência original a confirmar (PD-30). Reprodução no bus **Music**. **Fades (criador, 16/11/2026):** as faixas de região usam `RegionMusic` — fade-in suave ao começar e fade-out antes de qualquer troca de cena (sem cortes secos). **Ciclo por faixa inteira (G43, 21/11/2026):** `loop = false`; ao terminar, fade-out natural + cooldown de 30 s + recomeço — o tema não cola em loop contínuo.

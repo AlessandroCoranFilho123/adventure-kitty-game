@@ -6,6 +6,27 @@
 
 ---
 
+## 2026-11-21
+
+### Lote G43 — UI (pausa/configurações/menu), áudio (buses, ciclo de faixa, abafamento), HUD e mundo (colinas, telhados, colisores)
+
+- **Menu de pausa (G43/AK-141):** agora **Retomar / Configurações / Salvar e Sair**; rótulo "Slot atual: N" removido (mensagem só para erro de save); sinal `summary_requested` removido (Resumo segue via Tab); **Configurações abre como overlay dentro da pausa** (mesmo padrão AK-204 do menu); música da região segue tocando **abafada** com a pausa aberta (`GameSettings.set_music_muffled`: dip −4 dB + passe-baixa 900 Hz no bus Music).
+- **Configurações redesign (spec settings.html do criador):** painel com **menu lateral Vídeo / Áudio / Controle**; título branco sem contorno; **Vídeo:** Resolução (4 opções 16:9, PROVISÓRIO) + Tela cheia; **Áudio:** sliders Master/Música/SFX (0–100%); **Controle:** sensibilidade, inversão Y e cartões **Teclado e mouse / Controle** com ligações lidas do InputMap (**display-only** — PD-21); **Restaurar padrão** atualiza os controles in-place; aviso "As opções são salvas automaticamente." removido (persistência implícita em `settings.cfg`).
+- **Áudio estrutural (AK-080 parcial):** buses **Music/SFX** criados por `GameSettings.ensure_audio_buses()`; tema do menu e música de região no bus Music; `SfxPlayer`/`EventSfx`/hover no bus SFX; `apply_all()` no boot do menu aplica vídeo/áudio salvos (resolução/tela cheia).
+- **Música de região (G43):** `RegionMusic` toca a faixa **POR INTEIRO** (`loop=false`), cooldown de **30 s** em silêncio e recomeço com fades; geração-guarda contra recomeço duplicado; tema de Kirigakure em **−6 dB**; o nó roda em PROCESS_MODE_ALWAYS para a música sobreviver à pausa (abafada).
+- **HUD (emenda à G41):** texto "POSTURA X / 60" removido — barra com marcas, alerta >75% e quebra permanecem.
+- **Menu principal:** opções com fonte maior (9→13 design px) e coluna centrada por grow BOTH — "Selecionar Jogo" no **meio vertical exato**.
+- **Mundo de Kirigakure:** 24 montanhas-cone substituídas por **24 colinas** (esferas achatadas em 2 anéis, paleta japonesa musgo→névoa) com **StaticBody + CylinderShape por colina** (não escaláveis); **bug real corrigido:** os colisores das 10 casas tinham `size` DUPLICADO no .tscn (a linha gigante vencia no parser — colisores de 10,87×8×15) e as casas tinham `rotation.y` duplicado; agora os colisores justos da N33 (4,6×2,5×3,2 etc.) valem de fato.
+- **Telhado das casas corrigido:** os taludes subiam para fora (beiral acima da borda interna — "V" invertido, confirmado numericamente); gerador corrigido (sinal da rotação + centro no vão cumeeira→beiral) e 3 variantes regeneradas (validador PASS 3/3: largura/altura/pivô/tris).
+- **Correção de pipeline (Blender 5.3):** `transform_apply(scale=True)` também assa `location` (default) e `_finish()` re-seta `obj.location` → posições DOBRADAS no `join_all`; `add_box` agora assa somente a escala (`location=False, rotation=False`) e `join_all` força `view_layer.update()` antes de ler `matrix_world` (matriz vencida para objetos com transformação crua).
+- **Documentação:** DECISIONS G43 (+ emendas à G41/G36), AUDIO_BIBLE (ciclo de faixa, −6 dB, bus Music, abafamento), UI_UX (pausa, Configurações §9, tabela de telas), TEST_PLAN (live 57/57), TECHNICAL_AUDIT (AK-141 CORRIGIDO, AK-080 CORRIGIDO parcial, AK-205 SUPERADO pela G43).
+- **Live de aceitação re-ancorada à G43: 57/57 OK** — check AK-204 passou a procurar o OptionButton da aba Vídeo (a tela padrão das novas Configurações não tem slider); os 2 checks do fluxo Resumo-sobre-a-pausa (AK-205) foram removidos com o botão; a seção da pausa valida o novo menu (foco AK-023, Esc AK-021, Salvar e Sair).
+
+### Sessão C 2.7 concluída (commits 43d3c7b/d2a7c79)
+
+- **Live re-ancorada ao mundo G38: 59/59 OK** — gate baú→tutorial inserido antes das seções de combate/UI (inimigos só voltam após o tutorial, que pausa o jogo), movimento em terreno livre, baú 9c com baú de teste dedicado; o travamento no skip do carrossel era colisão de variável no escopo do teste, não bug do carrossel.
+- **FASE 3 (3.1–3.6):** cargas de cura, descanso/respawn, postura G16, golpe carregado + arco, pulo, progressão (tabela de XP) — constants provisórias centralizadas em `combat_defaults.gd`; save v5 com migração v4→v5.
+
 ## 2026-11-17
 
 ### Narração oficial v2 da cutscene (N32 — criador) + revisão literária
