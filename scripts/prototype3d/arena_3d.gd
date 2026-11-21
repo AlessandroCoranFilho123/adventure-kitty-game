@@ -110,7 +110,6 @@ func _ready() -> void:
 	pause_menu = PauseMenu.new()
 	add_child(pause_menu)
 	pause_menu.resumed.connect(func() -> void: _mouse_captured = true)
-	pause_menu.summary_requested.connect(_open_summary)
 	pause_menu.menu_requested.connect(func() -> void:
 		region_music.fade_out()
 		await get_tree().create_timer(0.8).timeout
@@ -150,14 +149,15 @@ func _ready() -> void:
 	print("[arena3d] Protótipo 3D carregado. Neko em ", player.global_position)
 
 
-## Tema da região de Kirigakure (asset do criador, 16/11/2026): em loop com
-## fade-in; ao sair do mundo, `region_music.fade_out()` desce o volume antes
-## da troca de cena (G36 — sem corte seco).
+## Tema da região de Kirigakure (asset do criador, 16/11/2026): toca a
+## faixa inteira com fade-in, cooldown de 30 s e recomeço (criador,
+## 21/11/2026), em volume menor (-6 dB). Ao sair do mundo,
+## `region_music.fade_out()` desce o volume antes da troca de cena (G36).
 func _setup_region_theme() -> void:
 	region_music = RegionMusic.new()
 	region_music.name = "RegionTheme"
 	add_child(region_music)
-	region_music.play("res://assets/audio/music/kirigakure_theme.mp3")
+	region_music.play("res://assets/audio/music/kirigakure_theme.mp3", -6.0)
 
 
 ## Abertura do baú da espada (fase de abertura): concede a espada, mostra o
