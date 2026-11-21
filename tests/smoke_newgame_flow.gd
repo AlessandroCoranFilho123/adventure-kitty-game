@@ -54,12 +54,18 @@ func _run() -> void:
 	_check(failures, "tela de slots não apareceu após Novo Jogo", slots_ui != null)
 	if failures.is_empty():
 		print("OK: tela de slots aberta")
-	var slot_button := _find_button(slots_ui, "Iniciar novo jogo neste slot")
-	_check(failures, "botão 'Iniciar novo jogo neste slot' não encontrado", slot_button != null)
+	var slot_button := _find_slot_button(slots_ui, 0)
+	_check(failures, "slot 1 não encontrado na tela de slots (G45)", slot_button != null)
 	SaveManager.start_session(0.0)
 	SaveManager.pending_load = {}
 	if slot_button != null:
 		slot_button.pressed.emit()
+		await tree.process_frame
+	# G45: seleção por destaque — a jornada inicia no botão primário.
+	var start_button := _find_button(slots_ui, "Iniciar Jornada")
+	_check(failures, "botão 'Iniciar Jornada' não encontrado (G45)", start_button != null)
+	if start_button != null:
+		start_button.pressed.emit()
 	# Spec 10/11/2026 (3.1): entrar no jogo (novo save ou save aberto) arma
 	# o áudio de início — consumido pelo primeiro mundo que carregar.
 	_check(failures, "áudio de início armado ao escolher slot",
@@ -462,8 +468,8 @@ func _run() -> void:
 		var slots := _find_save_slots(tree.current_scene)
 		_check(failures, "tela de slots não abriu com Selecionar Jogo", slots != null)
 		if slots != null:
-			var back := _find_button(slots, "Voltar")
-			_check(failures, "botão Voltar não encontrado na tela de slots", back != null)
+			var back := _find_button(slots, "‹ Voltar")
+			_check(failures, "botão Voltar não encontrado na tela de slots (G45)", back != null)
 			if back != null:
 				back.pressed.emit()
 				await tree.process_frame
@@ -623,6 +629,19 @@ func _find_button(root: Node, text: String) -> Button:
 	while not stack.is_empty():
 		var node: Node = stack.pop_back()
 		if node is Button and (node as Button).text == text:
+			return node
+		for child in node.get_children():
+			stack.append(child)
+	return null
+
+
+## G45: os slots são Buttons SEM texto (info em Labels) — achar pelo meta.
+func _find_slot_button(root: Node, slot: int) -> Button:
+	var stack: Array[Node] = [root]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		if node is Button and (node as Button).has_meta("slot_index") \
+				and int((node as Button).get_meta("slot_index")) == slot:
 			return node
 		for child in node.get_children():
 			stack.append(child)
