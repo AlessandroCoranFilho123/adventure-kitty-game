@@ -8,6 +8,16 @@
 
 ## 2026-11-21
 
+### Rodada 4 (G46) — objetivo no HUD, remapeamento completo, mapa no inventário, cutscene, pausa/inventário réplica
+
+- **Banner de OBJETIVO (item 1):** ao sair da casa de Sabu, "OBJETIVO: Encontre uma espada" aparece no topo da tela por 2 s e some (padrões dos menus: painel escuro + Cinzel/Nunito); `HUD.show_objective()`.
+- **Defaults de controles (item 2):** interagir = **F** (era E), inventário = **E** (era R), **usar cura = R**; roda do mouse trava o alvo (Q11 resolvida); WASD/setas, Shift (esquiva), Shift segurado (correr — **já implementado no G37, sem custos, corrida infinita**), Espaço (pulo), Tab (resumo), Esc (pausa) confirmados.
+- **REMAPEAMENTO COMPLETO (item 5 — PD-21 resolvida):** Configurações → Controle → páginas por dispositivo com **chips clicáveis** — clicar e pressionar a nova tecla/botão (mouse conta na página de teclado; gamepad aceita botão/eixo); overrides persistem em `settings.cfg` e aplicam no InputMap em TEMPO REAL (`GameSettings.apply_bindings`); dicas do jogo dinâmicas via `GameSettings.binding_text` ("F para interagir" → "J para interagir" na hora); Esc cancela a captura; "Configuração Padrão" por dispositivo (`reset_bindings_for_device`); conflitos não são tratados.
+- **Mapa (item 4):** ação `open_map` REMOVIDA (M/dpad↑); o minimapa do HUD fica fixo (sem toggle) e o mapa completo vive na **aba Mapa do inventário** (pergaminho + marcos + ponto de Neko, quadrado centralizado para o overlay mapear com precisão).
+- **Cutscene (item 6):** somente a tecla de interagir acelera e ESC pula (clique do mouse/ui_accept não aceleram mais); dica "F para acelerar · ESC para pular" por 2 s (dinâmica) substitui o `SkipHint` fixo do tscn.
+- **Pausa e Inventário = réplica dos specs `pause.html`/`inventario.html`:** pausa "Pausado" com Retomar primária/Configurações/separador/Salvar e sair + "ESC · Voltar ao jogo"; inventário com abas Itens/Mapa, grade 5×3, painel de detalhes (ícone/nome/tipo/descrição/quantidade) e footer "ADVENTURE KITTY" — sem assets de madeira.
+- **Validação:** live **55/55 OK** (checks do M-toggle removidos; "inventário abre pela ação (E por padrão)"; "Salvar e sair" re-ancorado ao texto do HTML), flow ACEITAÇÃO OK, smoke ✓, headless ✓; probes: banner objetivo, abas do inventário, captura de remapeamento F→J→F com `binding_text` atualizando em tempo real.
+
 ### Rodada 3 (G45) — hover sem movimento + tela de slots conforme newGame.html
 
 - **Configurações — "← Voltar para Controle" não se move mais no hover:** o stylebox de hover (StyleBoxEmpty) não tinha as margens de conteúdo do normal e deslocava o texto; regra aplicada a TODOS os botões customizados (hover/focus/pressed preservam as margens do normal — só a cor muda).
