@@ -158,7 +158,9 @@ func _nav_button(label: String) -> Button:
 	button.add_theme_stylebox_override("hover", hover)
 	button.add_theme_stylebox_override("pressed", active)
 	button.add_theme_stylebox_override("hover_pressed", active)
-	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	# Foco preserva as margens (StyleBoxEmpty deslocaria o texto ao focar).
+	var focus := transparent.duplicate() as StyleBoxFlat
+	button.add_theme_stylebox_override("focus", focus)
 	button.add_theme_color_override("font_color", MUTED)
 	button.add_theme_color_override("font_hover_color", YELLOW)
 	button.add_theme_color_override("font_pressed_color", YELLOW)
@@ -365,7 +367,10 @@ func _secondary_button(label: String, handler: Callable) -> Button:
 	button.add_theme_stylebox_override("normal", normal)
 	button.add_theme_stylebox_override("hover", hover)
 	button.add_theme_stylebox_override("pressed", hover)
-	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	# Foco preserva as margens (StyleBoxEmpty deslocaria o texto ao focar).
+	var focus := normal.duplicate() as StyleBoxFlat
+	focus.bg_color = Color(1, 1, 1, 0.04)
+	button.add_theme_stylebox_override("focus", focus)
 	button.add_theme_color_override("font_color", WHITE)
 	button.add_theme_color_override("font_hover_color", YELLOW)
 	button.add_theme_color_override("font_pressed_color", YELLOW)
@@ -585,7 +590,10 @@ func _control_card(title: String, subtitle: String, page: Page) -> Button:
 	button.add_theme_stylebox_override("normal", normal)
 	button.add_theme_stylebox_override("hover", hover)
 	button.add_theme_stylebox_override("pressed", hover)
-	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	# Foco preserva as margens (StyleBoxEmpty deslocaria o texto ao focar).
+	var card_focus := normal.duplicate() as StyleBoxFlat
+	card_focus.border_color = YELLOW
+	button.add_theme_stylebox_override("focus", card_focus)
 	var box := MarginContainer.new()
 	box.set_anchors_preset(Control.PRESET_FULL_RECT)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -630,8 +638,12 @@ func _build_bindings(rows: Array[Dictionary], gamepad: bool) -> void:
 	back.add_theme_color_override("font_color", MUTED)
 	back.add_theme_color_override("font_hover_color", YELLOW)
 	back.add_theme_font_size_override("font_size", 7)
-	# .binding-back do HTML: hover muda só a cor, sem fundo.
-	back.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
+	# .binding-back do HTML: hover muda SÓ a cor — o stylebox de hover
+	# preserva as margens do normal (StyleBoxEmpty deslocava o texto).
+	var back_normal := back.get_theme_stylebox("normal") as StyleBoxFlat
+	var back_hover := back_normal.duplicate() as StyleBoxFlat
+	back_hover.bg_color = Color(0, 0, 0, 0)
+	back.add_theme_stylebox_override("hover", back_hover)
 	back.pressed.connect(_show_page.bind(Page.CONTROL))
 	var back_holder := VBoxContainer.new()
 	back_holder.add_theme_constant_override("separation", 0)
