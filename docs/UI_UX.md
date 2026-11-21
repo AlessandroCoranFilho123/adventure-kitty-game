@@ -53,10 +53,10 @@ Este documento define os requisitos de interface de Adventure Kitty. Os layouts 
 | Mapa | Visualização de áreas, exploração, fast travel |
 | Log de missões | Objetivos e progresso |
 | Diálogo | Conversas com NPCs e eventos |
-| Pausa | Acesso rápido a opções — inclui **Salvar e Sair** (G30) e Resumo (G29: Tab) |
+| Pausa | **Retomar / Configurações / Salvar e Sair** (spec do criador, G43 — 21/11/2026): três opções, sem rótulo de slot; **Salvar e Sair** persiste e volta ao menu (G30); Configurações abre como overlay dentro da pausa (AK-141); a música da região segue tocando **abafada** enquanto a pausa está aberta; o Resumo continua acessível via Tab (G29) |
 | Resumo do jogador | Vida, XP, tempo de jogo, progresso, itens e abates — aberto via Tab/pausa (G29) |
 | Inventário | Grade por categorias (G21), aberto via R (G29; gamepad Y — D6) |
-| Configurações | Áudio, vídeo, controles, acessibilidade |
+| Configurações | **Implementada (G43 — spec settings.html do criador, 21/11/2026):** painel cinza arredondado com menu lateral Vídeo / Áudio / Controle, título branco sem contorno, "Restaurar padrão" e "Voltar"; aplicação e persistência imediatas (`settings.cfg` via GameSettings) |
 | Game over | **Tela de Fim de Jogo** (spec 10/11/2026): overlay escuro animado, texto "Fim de Jogo" centralizado em Cinzel, áudio de game over; dissolve ao renascer — substitui o antigo texto "Neko caiu..." |
 | Baú | Sem janela convencional: interação E → animação da tampa → animação de obtenção do item sobre Neko → item no inventário (fluxo inspirado em Zelda) |
 | Árvore de habilidades | **Acessível somente em pontos de descanso (R1/G25); não faz parte do inventário.** Interface: menu superior com três guias (ref. Sekiro — imagem enviada pelo criador); estados bloqueada/disponível/adquirida; spec em SKILL_TREE_DESIGN.md (D20) |
@@ -126,10 +126,12 @@ Regras confirmadas (LEVEL_DESIGN.md):
 
 # 9. Configurações
 
-**Status: CONFIRMED — requisitos**
+**Status: CONFIRMED — requisitos; implementação parcial (G43, 21/11/2026)**
 
-- Volumes independentes: Master, Music, SFX, Ambience (AUDIO_BIBLE.md).
-- Opções de tela: janela/tela cheia.
+- Volumes independentes: Master, Music, SFX, Ambience (AUDIO_BIBLE.md). **Implementado:** Master/Música/SFX com sliders 0–100% na aba Áudio (bus Ambience aguarda conteúdo).
+- Opções de tela: janela/tela cheia. **Implementado:** aba Vídeo com Tela cheia (checkbox) e Resolução (1280×720/1600×900/1920×1080/2560×1440 — lista provisória).
+- **Implementado (aba Controle):** sensibilidade da câmera (0.2–3.0×), inversão do eixo Y e cartões **Teclado e mouse / Controle** com as ligações LIDAS do InputMap, display-only (remapeamento = PD-21).
+- **Implementado:** "Restaurar padrão" (volta todos os valores e atualiza os controles in-place); opções aplicam e persistem na hora, sem aviso de salvamento.
 - Remapeamento de controles, quando viável (ACCESSIBILITY.md).
 - Opções de acessibilidade listadas em ACCESSIBILITY.md.
 
