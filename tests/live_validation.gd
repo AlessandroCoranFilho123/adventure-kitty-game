@@ -148,7 +148,7 @@ func _run() -> void:
 			option = node
 	_check("Configurações abre como overlay (AK-204)", option != null)
 	if option != null:
-		(_find_button(menu, "Voltar") as Button).pressed.emit()
+		(_find_button(menu, "← Voltar") as Button).pressed.emit()
 		await _frames(3)
 		var novo := _find_button(menu, "Novo Jogo")
 		_check("Voltar retorna ao menu sem recarregar a cena (AK-204)",

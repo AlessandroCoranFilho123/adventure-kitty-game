@@ -1,360 +1,731 @@
 extends Control
 
-## Configurações do jogo (spec settings.html do criador, 21/11/2026):
-## menu lateral com abas Vídeo / Áudio / Controle, título branco sem
-## contorno, cartões de Teclado/Controle display-only (ligações lidas do
-## InputMap) e "Restaurar padrão". Sem aviso de salvamento: as opções
-## aplicam e persistem na hora via GameSettings.
-## AK-204: a tela abre como OVERLAY (menu principal e pausa) e fecha por
-## sinal — sem trocar/recarregar cenas.
+## Configurações do jogo — réplica EXATA do spec settings.html do criador
+## (21/11/2026): layout de CARDS independentes (barra lateral + título +
+## conteúdo), toggle switch, select de resolução com "Automática", sliders
+## com acento laranja, chips de binding e páginas por dispositivo
+## (Teclado/Mouse e Controle). Sem assets de madeira — todos os controles
+## são StyleBoxFlat próprios. Escala: o HTML foi desenhado para ~1000 px de
+## janela; a base do jogo é 640×360 ⇒ design px = HTML px ÷ 2.
+## As opções aplicam e persistem na hora via GameSettings (sem aviso).
+## AK-204: abre como OVERLAY (menu principal e pausa) e fecha por sinal.
 
 signal closed
 
-## AK-141: as ligações são DISPLAY-ONLY (restruturação de bindings é
-## PD-21); os cartões refletem o InputMap real, não listas manuais.
-const BINDING_ROWS: Array[Dictionary] = [
-	{"label": "Mover", "actions": [&"move_up", &"move_down", &"move_left", &"move_right"]},
-	{"label": "Pular", "actions": [&"jump"]},
-	{"label": "Atacar", "actions": [&"attack"]},
-	{"label": "Defender", "actions": [&"block"]},
-	{"label": "Esquivar", "actions": [&"dodge"]},
-	{"label": "Lock-on", "actions": [&"lock_on"]},
-	{"label": "Tirar alvo próximo", "actions": [&"target_next"]},
-	{"label": "Tirar alvo anterior", "actions": [&"target_prev"]},
-	{"label": "Interagir", "actions": [&"interact"]},
-	{"label": "Inventário", "actions": [&"open_inventory"]},
-	{"label": "Mapa", "actions": [&"open_map"]},
-	{"label": "Resumo", "actions": [&"open_summary"]},
-	{"label": "Pausa", "actions": [&"pause"]},
+enum Page { VIDEO, AUDIO, CONTROL, KEYBOARD_BINDINGS, GAMEPAD_BINDINGS }
+
+## Paleta do settings.html (÷2 já aplicado nas MEDIDAS; cores integrais).
+const PANEL_BG := Color(0.137, 0.137, 0.153, 0.87)          # rgba(35,35,39,.87)
+const PANEL_LIGHT_BG := Color(0.216, 0.216, 0.235, 0.72)    # rgba(55,55,60,.72)
+const CARD_HOVER_BG := Color(0.839, 0.643, 0.294, 0.12)     # rgba(214,164,75,.12)
+const WHITE := Color("f7f5ef")
+const MUTED := Color("bdbbb5")
+const ORANGE := Color("ff941f")
+const YELLOW := Color("ffd166")
+const BORDER := Color(1.0, 1.0, 1.0, 0.12)
+const BORDER_HOVER := Color(1.0, 1.0, 1.0, 0.22)
+const SELECT_BG := Color("343438")
+const TOGGLE_OFF := Color("55555a")
+const TOGGLE_ON := Color("c78b35")
+
+## Linhas de binding POR DISPOSITIVO (rótulos do settings.html; valores
+## lidos do InputMap — display-only, remapear = PD-21).
+const KEYBOARD_ROWS: Array[Dictionary] = [
+	{"label": "Movimentar para frente", "action": &"move_up"},
+	{"label": "Movimentar para trás", "action": &"move_down"},
+	{"label": "Esquivar", "action": &"dodge"},
+	{"label": "Travar alvo", "action": &"lock_on"},
+	{"label": "Interagir", "action": &"interact"},
+	{"label": "Inventário", "action": &"open_inventory"},
+	{"label": "Mapa", "action": &"open_map"},
+	{"label": "Resumo", "action": &"open_summary"},
+	{"label": "Pausar", "action": &"pause"},
+]
+const GAMEPAD_ROWS: Array[Dictionary] = [
+	{"label": "Atacar", "action": &"attack"},
+	{"label": "Defender", "action": &"block"},
+	{"label": "Travar alvo", "action": &"lock_on"},
+	{"label": "Esquivar / Cancelar", "action": &"dodge"},
+	{"label": "Pular", "action": &"jump"},
+	{"label": "Interagir", "action": &"interact"},
+	{"label": "Inventário", "action": &"open_inventory"},
+	{"label": "Mapa", "action": &"open_map"},
+	{"label": "Pausar", "action": &"pause"},
 ]
 
-const TAB_WHITE := Color(0.96, 0.94, 0.90)
-const TAB_HOVER := Color(1.0, 0.84, 0.30)
-const CARD_BG := Color(0.24, 0.25, 0.28)
-
-enum Tab { VIDEO, AUDIO, CONTROLS }
-
-var _tab_group := ButtonGroup.new()
-var _first_tab: Button
-var _current_tab: Tab = Tab.VIDEO
-var _content: VBoxContainer
-## Controles guardados para o "Restaurar padrão" atualizar in-place.
-var _resolution_option: OptionButton
-var _fullscreen_check: CheckBox
-var _sens_slider: HSlider
-var _sens_value: Label
-var _invert_check: CheckBox
-var _master_slider: HSlider
-var _master_value: Label
-var _music_slider: HSlider
-var _music_value: Label
-var _sfx_slider: HSlider
-var _sfx_value: Label
+var _current_page: Page = Page.VIDEO
+var _pages_box: VBoxContainer
+var _nav_buttons: Array[Button] = []
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	theme = UiTheme.get_theme()
-	# G40: sem dim de tela cheia — painel cinza arredondado central; a tela
-	# por baixo aparece nos cantos.
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
-	var panel := PanelContainer.new()
-	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color(0.30, 0.31, 0.34)
-	panel_style.set_corner_radius_all(14)
-	panel_style.content_margin_left = 18.0
-	panel_style.content_margin_right = 18.0
-	panel_style.content_margin_top = 14.0
-	panel_style.content_margin_bottom = 14.0
-	panel.add_theme_stylebox_override("panel", panel_style)
-	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.anchor_left = 0.5
-	panel.anchor_right = 0.5
-	panel.anchor_top = 0.5
-	panel.anchor_bottom = 0.5
-	panel.offset_left = -240
-	panel.offset_right = 240
-	panel.offset_top = -155
-	panel.offset_bottom = 155
-	add_child(panel)
+	# Véu suave sobre a tela por baixo (gradiente 0.12→0.18 do HTML,
+	# aproximado por um véu único).
+	var veil := ColorRect.new()
+	veil.color = Color(0.039, 0.047, 0.086, 0.15)
+	veil.set_anchors_preset(Control.PRESET_FULL_RECT)
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(veil)
+
+	var layout := Control.new()
+	layout.set_anchors_preset(Control.PRESET_CENTER)
+	layout.anchor_left = 0.5
+	layout.anchor_right = 0.5
+	layout.anchor_top = 0.5
+	layout.anchor_bottom = 0.5
+	layout.custom_minimum_size = Vector2(500, 312)
+	layout.offset_left = -250
+	layout.offset_right = 250
+	layout.offset_top = -156
+	layout.offset_bottom = 156
+	layout.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	layout.grow_vertical = Control.GROW_DIRECTION_BOTH
+	add_child(layout)
 
 	var hbox := HBoxContainer.new()
-	hbox.add_theme_constant_override("separation", 16)
-	panel.add_child(hbox)
+	hbox.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hbox.add_theme_constant_override("separation", 10)
+	layout.add_child(hbox)
 
 	hbox.add_child(_build_sidebar())
+	hbox.add_child(_build_content())
 
-	_content = VBoxContainer.new()
-	_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_content.add_theme_constant_override("separation", 10)
-	hbox.add_child(_content)
-
-	_show_tab(Tab.VIDEO)
-	# AK-023: foco inicial na primeira aba (setas navegam, Tab/controle avançam).
-	if _first_tab != null:
-		_first_tab.grab_focus()
+	_show_page(Page.VIDEO)
+	if not _nav_buttons.is_empty():
+		_nav_buttons[0].grab_focus()
 
 
-## Coluna esquerda: título branco (sem contorno), abas, ações da tela.
-func _build_sidebar() -> VBoxContainer:
-	var sidebar := VBoxContainer.new()
-	sidebar.custom_minimum_size = Vector2(132, 0)
-	sidebar.add_theme_constant_override("separation", 6)
+# ------------------------------------------------------------- barra lateral
+func _build_sidebar() -> PanelContainer:
+	var sidebar := PanelContainer.new()
+	sidebar.custom_minimum_size = Vector2(112, 0)
+	sidebar.add_theme_stylebox_override("panel", _panel_style())
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 4)
+	sidebar.add_child(vbox)
 
-	var title := Label.new()
-	title.text = "Configurações"
-	title.add_theme_font_size_override("font_size", 18)
-	if UiTheme.get_title_font() != null:
-		title.add_theme_font_override("font", UiTheme.get_title_font())
-	title.add_theme_color_override("font_color", Color.WHITE)
-	title.add_theme_constant_override("outline_size", 0)
-	sidebar.add_child(title)
-	sidebar.add_child(_make_spacer(6))
-
-	_add_tab(sidebar, "Vídeo", Tab.VIDEO)
-	_add_tab(sidebar, "Áudio", Tab.AUDIO)
-	_add_tab(sidebar, "Controle", Tab.CONTROLS)
+	for entry: Dictionary in [
+		{"label": "Vídeo", "page": Page.VIDEO},
+		{"label": "Áudio", "page": Page.AUDIO},
+		{"label": "Controle", "page": Page.CONTROL},
+	]:
+		var button := _nav_button(entry["label"])
+		button.pressed.connect(_show_page.bind(entry["page"] as int))
+		vbox.add_child(button)
+		_nav_buttons.append(button)
 
 	var spacer := Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	sidebar.add_child(spacer)
+	vbox.add_child(spacer)
 
-	var reset := _make_text_button("Restaurar padrão", 11)
-	reset.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
-	reset.add_theme_color_override("font_focus_color", UiTheme.TEXT_DIM)
-	reset.pressed.connect(_on_reset)
-	sidebar.add_child(reset)
+	var divider := ColorRect.new()
+	divider.color = BORDER
+	divider.custom_minimum_size = Vector2(0, 1)
+	vbox.add_child(divider)
 
-	var back := _make_text_button("Voltar", 11)
-	back.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
-	back.add_theme_color_override("font_focus_color", UiTheme.TEXT_DIM)
+	var back := _nav_button("← Voltar")
+	back.add_theme_color_override("font_color", WHITE)
+	back.add_theme_color_override("font_hover_color", YELLOW)
+	back.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	back.pressed.connect(_close)
-	sidebar.add_child(back)
+	vbox.add_child(back)
 	return sidebar
 
 
-func _add_tab(parent: Container, text: String, tab: Tab) -> void:
-	var button := _make_text_button(text, 13)
-	button.toggle_mode = true
-	button.button_group = _tab_group
-	button.set_meta("tab", tab)
-	button.toggled.connect(_on_tab_toggled.bind(button))
-	parent.add_child(button)
-	if _first_tab == null:
-		_first_tab = button
-
-
-## Botão minimalista (mesmo idioma do menu inicial): texto, hover amarelo.
-func _make_text_button(text: String, font_size: int) -> Button:
+func _nav_button(label: String) -> Button:
 	var button := Button.new()
-	button.text = text
-	button.focus_mode = Control.FOCUS_ALL
-	button.add_theme_font_size_override("font_size", font_size)
+	button.text = label
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	var empty := StyleBoxEmpty.new()
-	for state: String in ["normal", "hover", "pressed", "hover_pressed",
-			"focus", "disabled"]:
-		button.add_theme_stylebox_override(state, empty)
-	button.add_theme_color_override("font_color", TAB_WHITE)
-	button.add_theme_color_override("font_hover_color", TAB_HOVER)
-	button.add_theme_color_override("font_pressed_color", TAB_HOVER)
-	button.add_theme_color_override("font_focus_color", TAB_WHITE)
-	button.add_theme_color_override("font_hover_pressed_color", TAB_HOVER)
+	button.focus_mode = Control.FOCUS_ALL
+	button.add_theme_font_override("font", UiTheme.get_button_font())
+	button.add_theme_font_size_override("font_size", 8)
+	var transparent := StyleBoxFlat.new()
+	transparent.bg_color = Color(0, 0, 0, 0)
+	transparent.set_corner_radius_all(3)
+	transparent.content_margin_left = 7.0
+	transparent.content_margin_right = 7.0
+	transparent.content_margin_top = 6.0
+	transparent.content_margin_bottom = 6.0
+	var hover := transparent.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(1, 1, 1, 0.05)
+	var active := transparent.duplicate() as StyleBoxFlat
+	active.bg_color = Color(1, 1, 1, 0.09)
+	button.add_theme_stylebox_override("normal", transparent)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", active)
+	button.add_theme_stylebox_override("hover_pressed", active)
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	button.add_theme_color_override("font_color", MUTED)
+	button.add_theme_color_override("font_hover_color", YELLOW)
+	button.add_theme_color_override("font_pressed_color", YELLOW)
+	button.add_theme_color_override("font_focus_color", MUTED)
+	button.add_theme_color_override("font_hover_pressed_color", YELLOW)
 	return button
 
 
-func _make_spacer(height: float) -> Control:
-	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(0, height)
-	return spacer
+# ---------------------------------------------------------- coluna direita
+func _build_content() -> VBoxContainer:
+	var content := VBoxContainer.new()
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	content.add_theme_constant_override("separation", 9)
+
+	# CARD 2 — título centralizado.
+	var header := PanelContainer.new()
+	header.custom_minimum_size = Vector2(0, 37)
+	header.add_theme_stylebox_override("panel", _panel_style())
+	var title := Label.new()
+	title.text = "Configurações"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	if UiTheme.get_title_font() != null:
+		title.add_theme_font_override("font", UiTheme.get_title_font())
+	title.add_theme_font_size_override("font_size", 14)
+	title.add_theme_color_override("font_color", Color.WHITE)
+	title.add_theme_constant_override("outline_size", 0)
+	header.add_child(title)
+	content.add_child(header)
+
+	# CARD 3 — conteúdo (com rolagem vertical, como o overflow-y do HTML).
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	panel.add_theme_stylebox_override("panel", _panel_style(16.0, 14.0))
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_style_scrollbar(scroll.get_v_scroll_bar())
+	panel.add_child(scroll)
+	_pages_box = VBoxContainer.new()
+	_pages_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_pages_box.add_theme_constant_override("separation", 0)
+	scroll.add_child(_pages_box)
+	content.add_child(panel)
+	return content
 
 
-func _make_row(label_text: String, font_size: int = 12) -> Array:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	var label := Label.new()
-	label.text = label_text
-	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_color", TAB_WHITE)
-	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(label)
-	return [row, label]
+func _panel_style(margin_h: float = 7.5, margin_v: float = 12.5) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = PANEL_BG
+	style.border_color = BORDER
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(5)
+	style.content_margin_left = margin_h
+	style.content_margin_right = margin_h
+	style.content_margin_top = margin_v
+	style.content_margin_bottom = margin_v
+	return style
 
 
-func _show_tab(tab: Tab) -> void:
-	_current_tab = tab
-	for child in _content.get_children():
+func _style_scrollbar(bar: VScrollBar) -> void:
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color(0, 0, 0, 0.0)
+	bar.add_theme_stylebox_override("scroll", track)
+	var grabber := _circle_icon(Color(1, 1, 1, 0.28), 6)
+	bar.add_theme_icon_override("grabber", grabber)
+	bar.add_theme_icon_override("grabber_highlight", _circle_icon(YELLOW, 6))
+	bar.add_theme_icon_override("grabber_pressed", _circle_icon(YELLOW, 6))
+
+
+## Círculo sólido como ícone (grabber do slider/scrollbar) — sem assets.
+func _circle_icon(color: Color, size: int) -> ImageTexture:
+	var img := Image.create_empty(size, size, false, Image.FORMAT_RGBA8)
+	var radius := size / 2.0
+	for y: int in size:
+		for x: int in size:
+			var dx := x + 0.5 - radius
+			var dy := y + 0.5 - radius
+			if dx * dx + dy * dy <= radius * radius:
+				img.set_pixel(x, y, color)
+	return ImageTexture.create_from_image(img)
+
+
+# ----------------------------------------------------------------- páginas
+func _show_page(page: Page) -> void:
+	_current_page = page
+	for child in _pages_box.get_children():
 		child.queue_free()
-	match tab:
-		Tab.VIDEO:
-			_build_video_tab()
-		Tab.AUDIO:
-			_build_audio_tab()
-		Tab.CONTROLS:
-			_build_controls_tab()
+	match page:
+		Page.VIDEO:
+			_build_video()
+		Page.AUDIO:
+			_build_audio()
+		Page.CONTROL:
+			_build_control()
+		Page.KEYBOARD_BINDINGS:
+			_build_bindings(KEYBOARD_ROWS, false)
+		Page.GAMEPAD_BINDINGS:
+			_build_bindings(GAMEPAD_ROWS, true)
+	# Nav: amarelo + fundo só na página correspondente (ligações avançadas
+	# deixam todas neutras, como no HTML).
+	for i: int in _nav_buttons.size():
+		var button := _nav_buttons[i]
+		var active: bool = (i == 0 and page == Page.VIDEO) \
+				or (i == 1 and page == Page.AUDIO) \
+				or (i == 2 and page == Page.CONTROL)
+		var normal := button.get_theme_stylebox("normal") as StyleBoxFlat
+		normal.bg_color = Color(1, 1, 1, 0.09) if active else Color(0, 0, 0, 0)
+		button.add_theme_color_override("font_color",
+				YELLOW if active else MUTED)
 
 
-func _on_tab_toggled(pressed: bool, button: Button) -> void:
-	if pressed:
-		_show_tab(button.get_meta("tab") as int)
+func _description(text: String) -> Control:
+	var label := Label.new()
+	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_override("font", UiTheme.get_body_font())
+	label.add_theme_font_size_override("font_size", 7)
+	label.add_theme_color_override("font_color", MUTED)
+	# margin-bottom 12 do HTML.
+	var holder := VBoxContainer.new()
+	holder.add_theme_constant_override("separation", 0)
+	holder.add_child(label)
+	var spacer := Control.new()
+	spacer.custom_minimum_size = Vector2(0, 12)
+	holder.add_child(spacer)
+	return holder
 
 
-func _build_video_tab() -> void:
-	var row_res := _make_row("Resolução")
-	_content.add_child(row_res[0])
-	_resolution_option = OptionButton.new()
+## Linha .setting-row: info à esquerda (nome + descrição), controle à
+## direita, borda inferior; min-height 36.
+func _setting_row(name: String, description: String, control: Control) -> Control:
+	var row := PanelContainer.new()
+	row.custom_minimum_size = Vector2(0, 36)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0, 0, 0, 0)
+	style.border_color = BORDER
+	style.border_width_bottom = 1
+	style.content_margin_top = 6.0
+	style.content_margin_bottom = 6.0
+	row.add_theme_stylebox_override("panel", style)
+	var hbox := HBoxContainer.new()
+	hbox.add_theme_constant_override("separation", 12)
+	row.add_child(hbox)
+	var info := VBoxContainer.new()
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	info.add_theme_constant_override("separation", 2)
+	var name_label := Label.new()
+	name_label.text = name
+	name_label.add_theme_font_override("font", UiTheme.get_button_font())
+	name_label.add_theme_font_size_override("font_size", 8)
+	name_label.add_theme_color_override("font_color", WHITE)
+	info.add_child(name_label)
+	var desc_label := Label.new()
+	desc_label.text = description
+	desc_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	desc_label.add_theme_font_override("font", UiTheme.get_body_font())
+	desc_label.add_theme_font_size_override("font_size", 6)
+	desc_label.add_theme_color_override("font_color", MUTED)
+	info.add_child(desc_label)
+	hbox.add_child(info)
+	control.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hbox.add_child(control)
+	return row
+
+
+## .panel-footer: "Configuração Padrão" alinhado à direita.
+func _footer(handler: Callable) -> Control:
+	var footer := HBoxContainer.new()
+	footer.add_theme_constant_override("separation", 0)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	footer.add_child(spacer)
+	footer.add_child(_secondary_button("Configuração Padrão", handler))
+	var holder := VBoxContainer.new()
+	holder.add_theme_constant_override("separation", 0)
+	var top := Control.new()
+	top.custom_minimum_size = Vector2(0, 12)
+	holder.add_child(top)
+	holder.add_child(footer)
+	return holder
+
+
+## Botão secundário do HTML (borda fina, fundo translúcido — SEM madeira).
+func _secondary_button(label: String, handler: Callable) -> Button:
+	var button := Button.new()
+	button.text = label
+	button.focus_mode = Control.FOCUS_ALL
+	button.add_theme_font_override("font", UiTheme.get_button_font())
+	button.add_theme_font_size_override("font_size", 7)
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(1, 1, 1, 0.04)
+	normal.border_color = BORDER_HOVER
+	normal.set_border_width_all(1)
+	normal.set_corner_radius_all(2)
+	normal.content_margin_left = 9.0
+	normal.content_margin_right = 9.0
+	normal.content_margin_top = 5.0
+	normal.content_margin_bottom = 5.0
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.border_color = YELLOW
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", hover)
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	button.add_theme_color_override("font_color", WHITE)
+	button.add_theme_color_override("font_hover_color", YELLOW)
+	button.add_theme_color_override("font_pressed_color", YELLOW)
+	button.add_theme_color_override("font_focus_color", WHITE)
+	button.add_theme_color_override("font_hover_pressed_color", YELLOW)
+	button.pressed.connect(handler)
+	return button
+
+
+# ------------------------------------------------------------------- vídeo
+func _build_video() -> void:
+	_pages_box.add_child(_description(
+			"Configure a resolução e o modo de exibição do jogo."))
+
+	var option := OptionButton.new()
+	option.custom_minimum_size = Vector2(90, 0)
+	option.focus_mode = Control.FOCUS_ALL
+	option.add_theme_font_override("font", UiTheme.get_body_font())
+	option.add_theme_font_size_override("font_size", 7)
+	var select_style := StyleBoxFlat.new()
+	select_style.bg_color = SELECT_BG
+	select_style.border_color = BORDER
+	select_style.set_border_width_all(1)
+	select_style.set_corner_radius_all(2)
+	select_style.content_margin_left = 6.0
+	select_style.content_margin_right = 6.0
+	select_style.content_margin_top = 4.0
+	select_style.content_margin_bottom = 4.0
+	option.add_theme_stylebox_override("normal", select_style)
+	option.add_theme_stylebox_override("hover", select_style)
+	option.add_theme_stylebox_override("pressed", select_style)
+	var focus_style := select_style.duplicate() as StyleBoxFlat
+	focus_style.border_color = YELLOW
+	option.add_theme_stylebox_override("focus", focus_style)
+	option.add_theme_color_override("font_color", WHITE)
+	option.add_theme_color_override("font_hover_color", WHITE)
+	option.add_theme_color_override("font_pressed_color", WHITE)
+	option.add_theme_color_override("font_focus_color", WHITE)
+	option.add_theme_color_override("font_hover_pressed_color", WHITE)
+	option.add_theme_icon_override("arrow", _arrow_icon(MUTED))
 	for res: Vector2i in GameSettings.RESOLUTIONS:
-		_resolution_option.add_item("%d × %d" % [res.x, res.y])
-	_resolution_option.selected = GameSettings.get_resolution()
-	_resolution_option.item_selected.connect(
+		option.add_item("Automática" if res == Vector2i.ZERO
+				else "%d × %d" % [res.x, res.y])
+	option.selected = GameSettings.get_resolution()
+	var popup := option.get_popup()
+	var popup_style := StyleBoxFlat.new()
+	popup_style.bg_color = SELECT_BG
+	popup_style.border_color = BORDER
+	popup_style.set_border_width_all(1)
+	popup_style.set_corner_radius_all(2)
+	popup_style.content_margin_left = 4.0
+	popup_style.content_margin_top = 3.0
+	popup_style.content_margin_bottom = 3.0
+	popup.add_theme_stylebox_override("panel", popup_style)
+	popup.add_theme_font_override("font", UiTheme.get_body_font())
+	popup.add_theme_font_size_override("font_size", 7)
+	popup.add_theme_color_override("font_color", WHITE)
+	popup.add_theme_color_override("font_hover_color", YELLOW)
+	popup.add_theme_color_override("font_focus_color", YELLOW)
+	option.item_selected.connect(
 			func(index: int) -> void: GameSettings.set_resolution(index))
-	row_res[0].add_child(_resolution_option)
+	_pages_box.add_child(_setting_row("Resolução",
+			"Auto utiliza a resolução atual do monitor.", option))
 
-	var row_full := _make_row("Tela cheia")
-	_content.add_child(row_full[0])
-	_fullscreen_check = CheckBox.new()
-	_fullscreen_check.button_pressed = GameSettings.get_fullscreen()
-	_fullscreen_check.toggled.connect(
-			func(pressed: bool) -> void: GameSettings.set_fullscreen(pressed))
-	row_full[0].add_child(_fullscreen_check)
+	_pages_box.add_child(_setting_row("Tela Cheia",
+			"Executar o jogo em tela cheia.",
+			_toggle(GameSettings.get_fullscreen(), _set_fullscreen)))
 
-
-func _build_audio_tab() -> void:
-	var row_master := _make_row("Master")
-	_content.add_child(row_master[0])
-	var master_pair := _make_volume_slider(row_master[0], GameSettings.set_master_volume)
-	_master_slider = master_pair[0]
-	_master_value = master_pair[1]
-
-	var row_music := _make_row("Música")
-	_content.add_child(row_music[0])
-	var music_pair := _make_volume_slider(row_music[0], GameSettings.set_music_volume)
-	_music_slider = music_pair[0]
-	_music_value = music_pair[1]
-
-	var row_sfx := _make_row("SFX")
-	_content.add_child(row_sfx[0])
-	var sfx_pair := _make_volume_slider(row_sfx[0], GameSettings.set_sfx_volume)
-	_sfx_slider = sfx_pair[0]
-	_sfx_value = sfx_pair[1]
-
-	_refresh_controls()
+	_pages_box.add_child(_footer(func() -> void:
+		GameSettings.set_resolution(GameSettings.AUTO_RESOLUTION_INDEX)
+		GameSettings.set_fullscreen(GameSettings.DEFAULT_FULLSCREEN)
+		_show_page(Page.VIDEO)))
 
 
-## Slider 0–100% com rótulo; `value_changed` aplica pelo setter recebido.
-## Retorna [slider, rótulo] — quem chama guarda as duas referências.
-func _make_volume_slider(row: HBoxContainer, setter: Callable) -> Array:
+## Toggle switch do HTML: trilha 23×12.5, botão branco 9.5, ON laranja.
+func _toggle(initial: bool, handler: Callable) -> Control:
+	var holder := Control.new()
+	holder.custom_minimum_size = Vector2(23, 12.5)
+	var button := Button.new()
+	button.toggle_mode = true
+	button.button_pressed = initial
+	button.set_anchors_preset(Control.PRESET_FULL_RECT)
+	button.focus_mode = Control.FOCUS_ALL
+	var off := StyleBoxFlat.new()
+	off.bg_color = TOGGLE_OFF
+	off.set_corner_radius_all(6)
+	var on := off.duplicate() as StyleBoxFlat
+	on.bg_color = TOGGLE_ON
+	button.add_theme_stylebox_override("normal", off)
+	button.add_theme_stylebox_override("hover", off)
+	button.add_theme_stylebox_override("pressed", on)
+	button.add_theme_stylebox_override("hover_pressed", on)
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	var knob := Panel.new()
+	knob.size = Vector2(9.5, 9.5)
+	knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var knob_style := StyleBoxFlat.new()
+	knob_style.bg_color = Color.WHITE
+	knob_style.set_corner_radius_all(5)
+	knob.add_theme_stylebox_override("panel", knob_style)
+	holder.add_child(button)
+	holder.add_child(knob)
+	var apply_knob := func(pressed: bool) -> void:
+		knob.position = Vector2(12.0 if pressed else 1.5, 1.5)
+	apply_knob.call(initial)
+	button.toggled.connect(func(pressed: bool) -> void:
+		apply_knob.call(pressed)
+		handler.call(pressed))
+	return holder
+
+
+func _set_fullscreen(value: bool) -> void:
+	GameSettings.set_fullscreen(value)
+
+
+# ------------------------------------------------------------------- áudio
+func _build_audio() -> void:
+	_pages_box.add_child(_description(
+			"Ajuste individualmente os volumes do jogo."))
+	_pages_box.add_child(_setting_row("Volume Principal",
+			"Volume geral de todo o áudio.",
+			_audio_control(GameSettings.get_master_volume(),
+					GameSettings.set_master_volume)))
+	_pages_box.add_child(_setting_row("Música",
+			"Volume de todas as músicas do jogo.",
+			_audio_control(GameSettings.get_music_volume(),
+					GameSettings.set_music_volume)))
+	_pages_box.add_child(_setting_row("Efeitos Sonoros",
+			"Sons de combate, movimentação e interação.",
+			_audio_control(GameSettings.get_sfx_volume(),
+					GameSettings.set_sfx_volume)))
+	_pages_box.add_child(_footer(func() -> void:
+		GameSettings.set_master_volume(1.0)
+		GameSettings.set_music_volume(1.0)
+		GameSettings.set_sfx_volume(1.0)
+		_show_page(Page.AUDIO)))
+
+
+## .audio-control: slider laranja + valor "100%" à direita.
+func _audio_control(volume: float, setter: Callable) -> Control:
+	var control := HBoxContainer.new()
+	control.custom_minimum_size = Vector2(115, 0)
+	control.add_theme_constant_override("separation", 7)
 	var slider := HSlider.new()
 	slider.min_value = 0.0
 	slider.max_value = 1.0
 	slider.step = 0.05
-	slider.custom_minimum_size = Vector2(180, 20)
+	slider.value = volume
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	slider.value_changed.connect(func(value: float) -> void:
-		setter.call(value))
-	row.add_child(slider)
+	slider.custom_minimum_size = Vector2(0, 12)
+	slider.focus_mode = Control.FOCUS_ALL
+	var track := StyleBoxFlat.new()
+	track.bg_color = TOGGLE_OFF
+	track.set_corner_radius_all(1)
+	track.content_margin_top = 5.0
+	track.content_margin_bottom = 5.0
+	slider.add_theme_stylebox_override("slider", track)
+	slider.add_theme_stylebox_override("grabber_area", StyleBoxEmpty.new())
+	slider.add_theme_stylebox_override("grabber_area_highlight",
+			StyleBoxEmpty.new())
+	var grabber := _circle_icon(ORANGE, 10)
+	slider.add_theme_icon_override("grabber", grabber)
+	slider.add_theme_icon_override("grabber_highlight", grabber)
+	slider.add_theme_icon_override("grabber_disabled", grabber)
+	slider.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	var value := Label.new()
-	value.custom_minimum_size = Vector2(42, 0)
-	value.add_theme_font_size_override("font_size", 12)
-	value.add_theme_color_override("font_color", TAB_WHITE)
-	row.add_child(value)
-	return [slider, value]
+	value.custom_minimum_size = Vector2(21, 0)
+	value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	value.text = "%d%%" % roundi(volume * 100.0)
+	value.add_theme_font_override("font", UiTheme.get_body_font())
+	value.add_theme_font_size_override("font_size", 7)
+	value.add_theme_color_override("font_color", WHITE)
+	control.add_child(slider)
+	control.add_child(value)
+	slider.value_changed.connect(func(v: float) -> void:
+		setter.call(v)
+		value.text = "%d%%" % roundi(v * 100.0))
+	return control
 
 
-func _build_controls_tab() -> void:
-	var row_sens := _make_row("Sensibilidade da câmera")
-	_content.add_child(row_sens[0])
-	_sens_slider = HSlider.new()
-	_sens_slider.min_value = 0.2
-	_sens_slider.max_value = 3.0
-	_sens_slider.step = 0.1
-	_sens_slider.custom_minimum_size = Vector2(140, 20)
-	_sens_slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_sens_slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_sens_slider.value_changed.connect(func(value: float) -> void:
-		GameSettings.set_sensitivity(value)
-		_sens_value.text = "%.1fx" % value)
-	row_sens[0].add_child(_sens_slider)
-	_sens_value = Label.new()
-	_sens_value.custom_minimum_size = Vector2(42, 0)
-	_sens_value.add_theme_font_size_override("font_size", 12)
-	_sens_value.add_theme_color_override("font_color", TAB_WHITE)
-	row_sens[0].add_child(_sens_value)
-	_sens_slider.value = GameSettings.get_sensitivity()
-	_sens_value.text = "%.1fx" % _sens_slider.value
+# ---------------------------------------------------------------- controle
+func _build_control() -> void:
+	_pages_box.add_child(_description(
+			"Escolha o dispositivo cujas ações deseja personalizar."))
+	var grid := HBoxContainer.new()
+	grid.add_theme_constant_override("separation", 8)
+	_pages_box.add_child(grid)
+	var top := Control.new()
+	top.custom_minimum_size = Vector2(0, 10)
+	_pages_box.add_child(top)
 
-	var row_invert := _make_row("Inverter eixo Y da câmera")
-	_content.add_child(row_invert[0])
-	_invert_check = CheckBox.new()
-	_invert_check.button_pressed = GameSettings.get_invert_y()
-	_invert_check.toggled.connect(
-			func(pressed: bool) -> void: GameSettings.set_invert_y(pressed))
-	row_invert[0].add_child(_invert_check)
-
-	_content.add_child(_make_bindings_card("Teclado e mouse", false))
-	_content.add_child(_make_bindings_card("Controle", true))
+	grid.add_child(_control_card("Teclado / Mouse",
+			"Personalizar as teclas e ações do jogo.", Page.KEYBOARD_BINDINGS))
+	grid.add_child(_control_card("Controle",
+			"Personalizar os botões do controle.", Page.GAMEPAD_BINDINGS))
 
 
-## Cartão de ligações (display-only): lê o InputMap e lista por dispositivo.
-func _make_bindings_card(header_text: String, controller: bool) -> PanelContainer:
-	var card := PanelContainer.new()
+## Card .control-card clicável (título + descrição + "Configurar →").
+func _control_card(title: String, subtitle: String, page: Page) -> Button:
+	var button := Button.new()
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.custom_minimum_size = Vector2(0, 72)
+	button.focus_mode = Control.FOCUS_ALL
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = PANEL_LIGHT_BG
+	normal.border_color = BORDER
+	normal.set_border_width_all(1)
+	normal.set_corner_radius_all(4)
+	normal.content_margin_left = 10.0
+	normal.content_margin_right = 10.0
+	normal.content_margin_top = 8.0
+	normal.content_margin_bottom = 8.0
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = CARD_HOVER_BG
+	hover.border_color = YELLOW
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", hover)
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	var box := MarginContainer.new()
+	box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_theme_constant_override("margin_left", 10)
+	box.add_theme_constant_override("margin_right", 10)
+	box.add_theme_constant_override("margin_top", 8)
+	box.add_theme_constant_override("margin_bottom", 8)
+	var inner := VBoxContainer.new()
+	inner.add_theme_constant_override("separation", 3)
+	box.add_child(inner)
+	var strong := Label.new()
+	strong.text = title
+	strong.add_theme_font_override("font", UiTheme.get_button_font())
+	strong.add_theme_font_size_override("font_size", 9)
+	strong.add_theme_color_override("font_color", WHITE)
+	inner.add_child(strong)
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	inner.add_child(spacer)
+	var desc := Label.new()
+	desc.text = subtitle
+	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	desc.add_theme_font_override("font", UiTheme.get_body_font())
+	desc.add_theme_font_size_override("font_size", 6)
+	desc.add_theme_color_override("font_color", MUTED)
+	inner.add_child(desc)
+	var action := Label.new()
+	action.text = "Configurar →"
+	action.add_theme_font_override("font", UiTheme.get_button_font())
+	action.add_theme_font_size_override("font_size", 7)
+	action.add_theme_color_override("font_color", YELLOW)
+	inner.add_child(action)
+	button.add_child(box)
+	button.pressed.connect(_show_page.bind(page))
+	return button
+
+
+# ---------------------------------------------------------------- bindings
+## Páginas de ligações por dispositivo (display-only — PD-21).
+func _build_bindings(rows: Array[Dictionary], gamepad: bool) -> void:
+	var back := _nav_button("← Voltar para Controle")
+	back.add_theme_color_override("font_color", MUTED)
+	back.add_theme_color_override("font_hover_color", YELLOW)
+	back.add_theme_font_size_override("font_size", 7)
+	# .binding-back do HTML: hover muda só a cor, sem fundo.
+	back.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
+	back.pressed.connect(_show_page.bind(Page.CONTROL))
+	var back_holder := VBoxContainer.new()
+	back_holder.add_theme_constant_override("separation", 0)
+	back_holder.add_child(back)
+	var bottom := Control.new()
+	bottom.custom_minimum_size = Vector2(0, 6)
+	back_holder.add_child(bottom)
+	_pages_box.add_child(back_holder)
+
+	_pages_box.add_child(_description(
+			"Personalize os comandos do controle." if gamepad
+			else "Personalize os comandos do teclado e mouse."))
+
+	for entry: Dictionary in rows:
+		_pages_box.add_child(_binding_row(entry["label"],
+				_gamepad_binding(entry["action"]) if gamepad
+				else _keyboard_binding(entry["action"])))
+
+	_pages_box.add_child(_footer(func() -> void:
+		# Sem remapeamento ainda (PD-21): reler o InputMap repõe os valores.
+		_show_page(Page.GAMEPAD_BINDINGS if gamepad else Page.KEYBOARD_BINDINGS)))
+
+
+func _binding_row(label: String, value: String) -> Control:
+	var row := PanelContainer.new()
+	row.custom_minimum_size = Vector2(0, 26)
 	var style := StyleBoxFlat.new()
-	style.bg_color = CARD_BG
-	style.set_corner_radius_all(8)
-	style.content_margin_left = 10.0
-	style.content_margin_right = 10.0
-	style.content_margin_top = 8.0
-	style.content_margin_bottom = 8.0
-	card.add_theme_stylebox_override("panel", style)
-
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 2)
-	card.add_child(box)
-	var header := Label.new()
-	header.text = header_text
-	header.add_theme_font_size_override("font_size", 11)
-	header.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
-	box.add_child(header)
-
-	for entry: Dictionary in BINDING_ROWS:
-		var text := _binding_text(entry["actions"], controller)
-		if text.is_empty():
-			continue
-		var row := Label.new()
-		row.text = "%s — %s" % [entry["label"], text]
-		row.add_theme_font_size_override("font_size", 11)
-		row.add_theme_color_override("font_color", TAB_WHITE)
-		box.add_child(row)
-	return card
-
-
-## Ligações de um conjunto de ações para o dispositivo; vazio = nada
-## ligado nesse dispositivo (a linha some do cartão).
-func _binding_text(actions: Array, controller: bool) -> String:
-	var parts: PackedStringArray = []
-	for action: StringName in actions:
-		if not InputMap.has_action(action):
-			continue
-		for event: InputEvent in InputMap.action_get_events(action):
-			var text := ""
-			if not controller:
-				if event is InputEventKey:
-					text = _key_text(event as InputEventKey)
-				elif event is InputEventMouseButton:
-					text = _mouse_button_text((event as InputEventMouseButton).button_index)
-			elif event is InputEventJoypadButton:
-				text = _joy_button_text((event as InputEventJoypadButton).button_index)
-			elif event is InputEventJoypadMotion:
-				text = _joy_axis_text((event as InputEventJoypadMotion).axis)
-			if not text.is_empty() and not parts.has(text):
-				parts.append(text)
-	return " / ".join(parts)
+	style.bg_color = Color(0, 0, 0, 0)
+	style.border_color = BORDER
+	style.border_width_bottom = 1
+	row.add_theme_stylebox_override("panel", style)
+	var hbox := HBoxContainer.new()
+	hbox.add_theme_constant_override("separation", 12)
+	row.add_child(hbox)
+	var name_label := Label.new()
+	name_label.text = label
+	name_label.add_theme_font_override("font", UiTheme.get_body_font())
+	name_label.add_theme_font_size_override("font_size", 7)
+	name_label.add_theme_color_override("font_color", WHITE)
+	name_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hbox.add_child(name_label)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hbox.add_child(spacer)
+	var chip := PanelContainer.new()
+	chip.custom_minimum_size = Vector2(52, 0)
+	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var chip_style := StyleBoxFlat.new()
+	chip_style.bg_color = Color(1, 1, 1, 0.06)
+	chip_style.border_color = BORDER
+	chip_style.set_border_width_all(1)
+	chip_style.set_corner_radius_all(2)
+	chip_style.content_margin_left = 6.0
+	chip_style.content_margin_right = 6.0
+	chip_style.content_margin_top = 3.0
+	chip_style.content_margin_bottom = 3.0
+	chip.add_theme_stylebox_override("panel", chip_style)
+	var chip_label := Label.new()
+	chip_label.text = value
+	chip_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	chip_label.add_theme_font_override("font", UiTheme.get_button_font())
+	chip_label.add_theme_font_size_override("font_size", 7)
+	chip_label.add_theme_color_override("font_color", YELLOW)
+	chip.add_child(chip_label)
+	hbox.add_child(chip)
+	return row
 
 
-## Nomes das teclas em pt-BR quando importa (setas/espaço); demais usam o
-## nome do Godot (W, K, M...). Bindings físicos (WASD) usam o keycode físico.
+## Ligação de TECLADO/mouse para a ação — tecla tem prioridade (o HTML
+## mostra a tecla; ações com mouse+tecla, como lock-on, exibem Q).
+func _keyboard_binding(action: StringName) -> String:
+	if not InputMap.has_action(action):
+		return "—"
+	var mouse := ""
+	for event: InputEvent in InputMap.action_get_events(action):
+		if event is InputEventKey:
+			return _key_text(event as InputEventKey)
+		if mouse.is_empty() and event is InputEventMouseButton:
+			mouse = _mouse_short((event as InputEventMouseButton).button_index)
+	return mouse if not mouse.is_empty() else "—"
+
+
+## Ligação de CONTROLE para a ação (primeiro evento de joystick).
+func _gamepad_binding(action: StringName) -> String:
+	if not InputMap.has_action(action):
+		return "—"
+	for event: InputEvent in InputMap.action_get_events(action):
+		if event is InputEventJoypadButton:
+			return _joy_button_short((event as InputEventJoypadButton).button_index)
+		if event is InputEventJoypadMotion:
+			return _joy_axis_short((event as InputEventJoypadMotion).axis)
+	return "—"
+
+
 func _key_text(key: InputEventKey) -> String:
 	var code := key.keycode if key.keycode != KEY_NONE else key.physical_keycode
 	match code:
@@ -382,32 +753,32 @@ func _key_text(key: InputEventKey) -> String:
 			return OS.get_keycode_string(code)
 
 
-func _mouse_button_text(button_index: int) -> String:
+func _mouse_short(button_index: int) -> String:
 	match button_index:
 		MOUSE_BUTTON_LEFT:
-			return "Botão esquerdo"
+			return "Mouse Esq."
 		MOUSE_BUTTON_RIGHT:
-			return "Botão direito"
+			return "Mouse Dir."
 		MOUSE_BUTTON_MIDDLE:
-			return "Botão do meio"
+			return "Mouse Meio"
 		MOUSE_BUTTON_WHEEL_UP:
-			return "Roda para cima"
+			return "Roda ↑"
 		MOUSE_BUTTON_WHEEL_DOWN:
-			return "Roda para baixo"
+			return "Roda ↓"
 		_:
-			return "Botão %d" % button_index
+			return "Mouse %d" % button_index
 
 
-func _joy_button_text(button_index: int) -> String:
+func _joy_button_short(button_index: int) -> String:
 	match button_index:
 		JOY_BUTTON_A:
-			return "Botão A"
+			return "A"
 		JOY_BUTTON_B:
-			return "Botão B"
+			return "B"
 		JOY_BUTTON_X:
-			return "Botão X"
+			return "X"
 		JOY_BUTTON_Y:
-			return "Botão Y"
+			return "Y"
 		JOY_BUTTON_BACK:
 			return "Back"
 		JOY_BUTTON_START:
@@ -416,62 +787,47 @@ func _joy_button_text(button_index: int) -> String:
 			return "LB"
 		JOY_BUTTON_RIGHT_SHOULDER:
 			return "RB"
+		JOY_BUTTON_LEFT_STICK:
+			return "L3"
+		JOY_BUTTON_RIGHT_STICK:
+			return "R3"
 		JOY_BUTTON_DPAD_UP:
-			return "D-pad ↑"
+			return "Direcional ↑"
 		JOY_BUTTON_DPAD_DOWN:
-			return "D-pad ↓"
+			return "Direcional ↓"
 		JOY_BUTTON_DPAD_LEFT:
-			return "D-pad ←"
+			return "Direcional ←"
 		JOY_BUTTON_DPAD_RIGHT:
-			return "D-pad →"
+			return "Direcional →"
 		_:
 			return "Botão %d" % button_index
 
 
-func _joy_axis_text(axis: JoyAxis) -> String:
+func _joy_axis_short(axis: JoyAxis) -> String:
 	match axis:
 		JOY_AXIS_LEFT_X:
-			return "Alavanca esquerda ←/→"
+			return "Analógico Esq. ←/→"
 		JOY_AXIS_LEFT_Y:
-			return "Alavanca esquerda ↑/↓"
+			return "Analógico Esq. ↑/↓"
 		JOY_AXIS_RIGHT_X:
-			return "Alavanca direita ←/→"
+			return "Analógico Dir. ←/→"
 		JOY_AXIS_RIGHT_Y:
-			return "Alavanca direita ↑/↓"
+			return "Analógico Dir. ↑/↓"
 		JOY_AXIS_TRIGGER_LEFT:
-			return "Gatilho esquerdo"
+			return "LT"
 		JOY_AXIS_TRIGGER_RIGHT:
-			return "Gatilho direito"
+			return "RT"
 		_:
 			return "Eixo %d" % axis
 
 
-## "Restaurar padrão": volta os valores e atualiza os controles in-place.
-func _on_reset() -> void:
-	GameSettings.reset_to_defaults()
-	_refresh_controls()
-
-
-func _refresh_controls() -> void:
-	if _resolution_option != null and is_instance_valid(_resolution_option):
-		_resolution_option.selected = GameSettings.get_resolution()
-	if _fullscreen_check != null and is_instance_valid(_fullscreen_check):
-		_fullscreen_check.button_pressed = GameSettings.get_fullscreen()
-	if _sens_slider != null and is_instance_valid(_sens_slider):
-		_sens_slider.value = GameSettings.get_sensitivity()
-		_sens_value.text = "%.1fx" % _sens_slider.value
-	if _invert_check != null and is_instance_valid(_invert_check):
-		_invert_check.button_pressed = GameSettings.get_invert_y()
-	_refresh_volume(_master_slider, _master_value, GameSettings.get_master_volume())
-	_refresh_volume(_music_slider, _music_value, GameSettings.get_music_volume())
-	_refresh_volume(_sfx_slider, _sfx_value, GameSettings.get_sfx_volume())
-
-
-func _refresh_volume(slider: HSlider, value_slot: Label, volume: float) -> void:
-	if slider == null or not is_instance_valid(slider):
-		return
-	slider.set_value_no_signal(volume)
-	value_slot.text = "%d%%" % roundi(volume * 100.0)
+## Seta do OptionButton desenhada (triângulo) — sem depender de tema.
+func _arrow_icon(color: Color) -> ImageTexture:
+	var img := Image.create_empty(8, 8, false, Image.FORMAT_RGBA8)
+	for y: int in range(2, 6):
+		for x: int in range(y - 2, 8 - (y - 2)):
+			img.set_pixel(x, y, color)
+	return ImageTexture.create_from_image(img)
 
 
 func _close() -> void:
