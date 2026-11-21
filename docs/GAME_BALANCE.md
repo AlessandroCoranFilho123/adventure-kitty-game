@@ -108,7 +108,7 @@ Os valores abaixo existem apenas para tornar o protótipo jogável e testável. 
 
 **Revisão 04/11/2026 (playtest do criador):** janelas de parry ampliadas (0,30/0,15), windup do inimigo mais longo e antecipável (2 fases de animação + indicador "!" + direção travada nos primeiros 40%), quebra de postura mais longa e punitiva (dano ×1,5 durante stagger; reset do inimigo para 35%), recuperação de postura mais rápida (0,8 s). Todos os valores seguem PROPOSED até nova rodada de playtest.
 
-**Revisão 14/11/2026 (Parte E — casos 6 e 11 do COMBAT_GATE reprovados no playtest, R2/D22):** (1) a janela de parry sobrevive à soltura do botão — um toque defende os 0,30 s completos (antes, soltar encerrava a defesa e o golpe seguinte era dano total; medido em `tests/measure_defense_sweep.gd`); (2) custos defensivos padrão rebaixados: parry imperfeito 6→3, bloqueio 6→4 (canon O5/Q3 de 6/6 registrado em §7 com nota de divergência). Valores PROVISÓRIOS até o re-playtest do gate (gate segue PASS CONDICIONAL).
+**Revisão 14/11/2026 (Parte E — casos 6 e 11 do COMBAT_GATE reprovados no playtest, R2/D22):** (1) a janela de parry sobrevive à soltura do botão — um toque defende os 0,30 s completos (antes, soltar encerrava a defesa e o golpe seguinte era dano total; medido em `tests/measure_defense_sweep.gd`); (2) custos defensivos padrão rebaixados: parry imperfeito 6→3, bloqueio 6→4 (canon O5/Q3 de 6/6 registrado em §7 com nota de divergência). **VALIDADOS no re-playtest do gate (21/11/2026 — PD-10: "pd10 certo"; gate PASS 11/11). Deixam de ser provisórios.**
 
 **Revisão 16/11/2026 (G38 — Kirigakure com 7 baús e minibosses):**
 
