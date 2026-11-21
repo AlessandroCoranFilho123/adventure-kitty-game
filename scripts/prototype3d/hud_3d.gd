@@ -31,6 +31,9 @@ const POSTURE_ALERT_THRESHOLD := 0.75
 @onready var message_label: Label = $MessageLabel
 
 var _message_tween: Tween
+## G46 item 1 — banner de OBJETIVO (topo da tela, some após 2 s).
+var _objective_panel: PanelContainer
+var _objective_tween: Tween
 var _hearts_root: Control
 var _posture_frame: Panel
 var _posture_fill: TextureProgressBar
@@ -161,9 +164,6 @@ func unlock_minimap(player: Player3D) -> void:
 	minimap.add_child(_map_overlay)
 
 
-## D6/G29: M/dpad↑ alterna a exibição do minimapa.
-func toggle_minimap() -> void:
-	minimap.visible = not minimap.visible
 
 
 ## G41 — barra de postura de Neko (sob os corações): calha escura com
@@ -673,3 +673,56 @@ func dismiss_game_over() -> void:
 		var tween := create_tween()
 		tween.tween_property(overlay, "color:a", 0.0, 0.4)
 		tween.tween_callback(overlay.queue_free)
+
+
+## G46 item 1 — banner de OBJETIVO no topo da tela (padrões visuais das
+## telas de menu: painel escuro, borda, Cinzel/Nunito). Aparece com fade,
+## fica 2 s (o criador pediu 2 s) e some. Criado sob demanda.
+func show_objective(text: String, duration: float = 2.0) -> void:
+	if _objective_tween != null and _objective_tween.is_valid():
+		_objective_tween.kill()
+	if _objective_panel != null and is_instance_valid(_objective_panel):
+		_objective_panel.queue_free()
+	_objective_panel = PanelContainer.new()
+	_objective_panel.name = "ObjectiveBanner"
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.075, 0.071, 0.063, 0.82)
+	style.border_color = Color(0.863, 0.773, 0.616, 0.25)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(4)
+	style.content_margin_left = 10.0
+	style.content_margin_right = 10.0
+	style.content_margin_top = 6.0
+	style.content_margin_bottom = 6.0
+	_objective_panel.add_theme_stylebox_override("panel", style)
+	_objective_panel.anchor_left = 0.5
+	_objective_panel.anchor_right = 0.5
+	_objective_panel.anchor_top = 0.0
+	_objective_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_objective_panel.grow_vertical = Control.GROW_DIRECTION_END
+	_objective_panel.offset_top = 10.0
+	_objective_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var hbox := HBoxContainer.new()
+	hbox.add_theme_constant_override("separation", 6)
+	_objective_panel.add_child(hbox)
+	var tag := Label.new()
+	tag.text = "OBJETIVO"
+	if UiTheme.get_title_font() != null:
+		tag.add_theme_font_override("font", UiTheme.get_title_font())
+	tag.add_theme_font_size_override("font_size", 8)
+	tag.add_theme_color_override("font_color", Color("ffb45e"))
+	hbox.add_child(tag)
+	var body := Label.new()
+	body.text = text
+	body.add_theme_font_override("font", UiTheme.get_body_font())
+	body.add_theme_font_size_override("font_size", 8)
+	body.add_theme_color_override("font_color", Color("f5f1e9"))
+	hbox.add_child(body)
+	add_child(_objective_panel)
+	_objective_panel.modulate.a = 0.0
+	_objective_tween = create_tween()
+	_objective_tween.tween_property(_objective_panel, "modulate:a", 1.0, 0.2)
+	_objective_tween.tween_interval(duration)
+	_objective_tween.tween_property(_objective_panel, "modulate:a", 0.0, 0.4)
+	_objective_tween.tween_callback(_objective_panel.queue_free)
+	_objective_panel = null
