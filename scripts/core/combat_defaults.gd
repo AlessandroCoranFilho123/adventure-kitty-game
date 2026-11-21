@@ -61,6 +61,31 @@ const MINIBOSS_SCALE: float = 1.35
 const MINIBOSS_DAMAGE_MULTIPLIER: float = 1.5
 const INPUT_BUFFER_WINDOW: float = 0.15
 
+## FASE 3 (FASE 3 prompt — 3.2 Pílula Curativa, G18/Q5) — PROVISÓRIO:
+## cargas da cura, fração da vida MÁXIMA por carga e duração do uso
+## (vulnerável durante). Ícone: placeholder do agente (o asset é do criador).
+const CURE_CHARGES_MAX: int = 4
+const CURE_HEAL_FRACTION: float = 0.4
+const CURE_USE_DURATION: float = 1.0
+
+## FASE 3 (3.4 — Q10 confirmado): ataque carregado e arco — PROVISÓRIO.
+const CHARGE_THRESHOLD: float = 0.7
+const CHARGED_DAMAGE_MULT: float = 2.0
+const CHARGED_POSTURE_MULT: float = 1.5
+const BOW_DAMAGE_RATIO: float = 0.5
+const BOW_POSTURE_RATIO: float = 0.5
+const BOW_RELOAD: float = 5.0
+
+## FASE 3 (3.5 — G32): pulo e dano de queda — PROVISÓRIO.
+const JUMP_SPEED: float = 6.6
+const FALL_DAMAGE_MIN_HEIGHT: float = 7.0
+const FALL_DAMAGE_PER_METER: float = 5.0
+
+## FASE 3 (3.6 — G22/Q8): progressão — tabela de XP PROVISÓRIA
+## (injetável; NÃO são efeitos de habilidade). Listada em PENDING_DECISIONS.
+const PROGRESSION_XP_TABLE: Array = [100, 250, 450, 700, 1000, 1350,
+        1750, 2200, 2700]
+
 ## Estados de dano / postura quebrada — reforçados após playtest 04/11/2026
 const STAGGER_DURATION_PLAYER: float = 1.0
 const STAGGER_DURATION_ENEMY: float = 2.0

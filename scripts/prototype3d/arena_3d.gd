@@ -313,7 +313,12 @@ func _on_travel_requested(point: Dictionary) -> void:
 func _on_rest() -> void:
 	if player != null:
 		player.health.heal(player.health.max_health)
+		player.restore_cure_charges()
 		player.stand()
+		# FASE 3 3.1 (Q6): o descanso vira o ponto de respawn da morte.
+		player.last_rest_position = player.global_position
+		player.has_last_rest = true
+		_respawn_common_enemies()
 	if SaveManager.current_slot >= 0:
 		SaveManager.save_slot(SaveManager.current_slot, collect_save_data())
 		hud.show_message("Descansou. Progresso salvo.")
@@ -324,6 +329,22 @@ func _on_rest() -> void:
 	if not _rest_monsters_spawned:
 		_rest_monsters_spawned = true
 		_spawn_rest_guards()
+
+
+## FASE 3 3.1 (G25): os inimigos COMUNS mortos reaparecem nos pontos
+## originais ao descansar; especiais/minibosses derrotados permanecem.
+func _respawn_common_enemies() -> void:
+	if _enemy_spawns.is_empty():
+		return
+	for record: Dictionary in _enemy_spawns:
+		var enemy: Enemy3D = (load("res://scenes/prototype3d/enemy_3d.tscn")
+				as PackedScene).instantiate()
+		enemy.position = record["position"]
+		enemy.rotation.y = record["rotation_y"]
+		add_child(enemy)
+		enemy.set_player(player)
+		enemy.combat_message.connect(hud.show_message)
+		enemy.enemy_died.connect(_on_enemy_died)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -379,6 +400,9 @@ func _process(_delta: float) -> void:
 
 func _on_enemy_died() -> void:
 	enemies_defeated += 1
+	# G16: qualquer abate reduz em 50% a pressão acumulada de Neko.
+	if player != null:
+		player.posture.reduce_half()
 
 
 ## Ambientação da arena expandida: platô com rampa, rochas, árvores,
@@ -387,7 +411,10 @@ func _on_enemy_died() -> void:
 func _on_player_died() -> void:
 	await get_tree().create_timer(CombatDefaults.RESPAWN_DELAY).timeout
 	if is_instance_valid(player):
-		player.respawn(SPAWN_POSITION)
+		if player.has_last_rest:
+			player.respawn(player.last_rest_position)
+		else:
+			player.respawn(SPAWN_POSITION)
 		hud.dismiss_game_over()
 
 

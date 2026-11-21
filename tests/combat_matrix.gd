@@ -143,7 +143,7 @@ func _run_apply_invariants() -> void:
 	# D4: ×1,5 de dano de postura no stagger SÓ para inimigos.
 	enemy.posture.reset(20.0)
 	var enemy_hp_before: float = enemy.health.current_health
-	enemy._set_state(3)  # STAGGERED (Enemy3D.States.STAGGERED = 3)
+	enemy._set_state(Enemy3D.State.STAGGERED)
 	CombatResolver.apply_outcome(enemy, player, attack,
 			CombatResolver.Outcome.HIT)
 	_check(enemy.posture.current_posture >= 20.0 + attack_posture * 1.5 - 0.01,
