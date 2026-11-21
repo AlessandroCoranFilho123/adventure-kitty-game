@@ -726,7 +726,7 @@ position = Vector3(0, 1.175, 0)
 shape = SubResource("house_shape_b")
 
 [node name="House5" type="Node3D" parent="Village"]
-position = Vector3(-24, 0.8, 26)
+position = Vector3(-27, 0.8, 27)
 rotation.y = -2.2
 [node name="Model" type="MeshInstance3D" parent="Village/House5"]
 mesh = ExtResource("res42")

@@ -197,27 +197,10 @@ def tri_count(obj: bpy.types.Object) -> int:
 
 # ---------------------------------------------------------------- export ----
 def export_glb(out_base: str) -> str:
-    """Exporta .glb; fallback OBJ+MTL se o addon glTF falhar (5.3)."""
+    """Exporta OBJ+MTL (o writer próprio — o addon glTF do 5.3 quebra o
+    PROCESSO com segfault em cenas com UV, além do AttributeError já
+    conhecido; nome mantido por compatibilidade com os scripts)."""
     os.makedirs(os.path.dirname(os.path.abspath(out_base)), exist_ok=True)
-    bpy.ops.object.select_all(action="DESELECT")
-    for o in bpy.context.scene.objects:
-        if o.type == "MESH":
-            o.select_set(True)
-    attempts = [
-        dict(export_format="GLB", use_selection=True, export_apply=True),
-        dict(export_format="GLB", use_selection=True, export_apply=False),
-        dict(export_format="GLB", export_apply=True),
-    ]
-    last_exc = None
-    for kwargs in attempts:
-        try:
-            bpy.ops.export_scene.gltf(filepath=out_base + ".glb", **kwargs)
-            print("EXPORT GLB:", out_base + ".glb", "(%s)" % kwargs)
-            return out_base + ".glb"
-        except Exception as exc:  # noqa: BLE001 — addon 5.3 instável
-            last_exc = exc
-            print("glTF tentativa falhou:", exc)
-    print("glTF falhou (%s) — fallback OBJ" % last_exc)
     _export_obj(out_base)
     return out_base + ".obj"
 
