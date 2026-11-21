@@ -165,7 +165,7 @@ As perguntas abaixo permanecem sem resposta oficial e devem ser mantidas no regi
 1. Por que Sabu escolheu Neko? (motivo macro confirmado; detalhes do potencial em aberto)
 2. Qual é o custo exato do uso dos poderes dimensionais?
 3. Por que Sabu não pode simplesmente enviar Neko de volta? (motivo macro confirmado; limites dos poderes em aberto)
-4. Os detalhes das batalhas e das mortes individuais dos nove anciões (o destino macro — morte pelo desgaste dos poderes — tornou-se público na cutscene de abertura, N13; as histórias individuais permanecem em aberto).
+4. Os detalhes das batalhas e das mortes individuais dos nove anciões (o destino macro — **ATUALIZADO POR N32: derrotados em batalha ao longo de anos de guerra** — tornou-se público na cutscene de abertura, N13; as histórias individuais permanecem em aberto).
 5. O que causou o ódio do antagonista à humanidade? (sem resposta por decisão do criador — não é obrigatório justificar)
 6. Como o antagonista obteve os três sachês sob seu controle? (a distribuição está definida — N25; o método permanece aberto)
 7. Como cada sachê chegou à sua localização atual nos reinos — **mecanismo macro definido (N15):** os sachês permanecem onde seus portadores morreram e podem ser protegidos, roubados ou encontrados independentemente dos sábios. O histórico específico de cada um dos dez permanece em aberto.

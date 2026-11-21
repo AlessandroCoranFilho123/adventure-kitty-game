@@ -13,7 +13,7 @@
 
 - **Formato:** JSON (`JSON.stringify` com indentação), um arquivo por slot.
 - **Localização:** `user://saves/slot_N.json` (N = 0..2 — três slots; `SLOT_COUNT = 3`).
-- **Versão do schema:** `SAVE_VERSION = 3` (`"save_version"` no payload). Save de versão
+- **Versão do schema:** `SAVE_VERSION = 4` (`"save_version"` no payload — confirmado em `scripts/save/save_manager.gd`). Save de versão
   **mais nova** que a do jogo é recusado com aviso (`push_warning`) e tratado como não carregável.
 - **Escrita atômica (AK-030/L4):** grava em `slot_N.json.tmp`, valida relendo o `.tmp`
   (JSON parseável + `save_version` presente) e só então promove com rename; o slot anterior
@@ -33,7 +33,7 @@
 
 ```json
 {
-  "save_version": 2,
+  "save_version": 4,
   "saved_at": "<data/hora UTC do sistema>",
   "meta": {
     "character": "Neko",
@@ -46,7 +46,7 @@
     "health": <meios-corações atuais>,
     "max_health": <meios-corações máximos>,
     "xp": 0.0,
-    "kibble": 0.0,
+    "crunchies": 0.0,
     "has_sword": true,
     "inventory": { "<item_id>": { "count": 1 } }
   },
@@ -59,7 +59,7 @@
 ```
 
 Notas:
-- **`player.kibble` é a chave de serialização histórica da moeda** — o nome exibido é
+- **`player.crunchies` é a chave da moeda desde a v4 (G37 — 18/11/2026; a chave histórica `kibble` foi REMOVIDA na v4 — saves todos novos, sem migração, decisão do criador)**
   **Crunchies** (D14/A3). A chave permanece por compatibilidade; não renomear sem migração
   documentada.
 - **`player.has_sword` (v3, G36):** posse da espada — o ataque fica bloqueado enquanto
@@ -91,6 +91,7 @@ O tempo de jogo é contabilizado por sessão (`_session_seconds`) e consolidado 
 do slot (`_slot_base_seconds`) em `get_total_playtime()`; `start_session()` reinicia a
 contagem (novo jogo) ou parte do tempo gravado (continuar).
 
+**v4 (18/11/2026 — G37):** `player.kibble` → **`player.crunchies`** (rename SEM migração — saves todos novos, decisão do criador).
 **v2 → v3 (16/11/2026 — G36):** saves v2 ganham `player.has_sword = true` (a era v2
 sempre tinha a espada equipada), `world.map_unlocked = false` e `world.rest_points = []`.
 A aplicação dos campos acontece no consumo (`player.load_save_data` / arena).

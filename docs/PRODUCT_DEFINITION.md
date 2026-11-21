@@ -55,7 +55,7 @@ O jogador deve sentir que está aprendendo a dominar Neko e suas habilidades, de
 | Gênero principal | Action-adventure |
 | Gêneros secundários | RPG, exploração e puzzle |
 | Perspectiva | 3D, terceira pessoa (câmera atrás de Neko, com lock-on em combate) |
-| Estilo visual | 3D — direção visual definitiva em definição (DECISIONS.md O26) |
+| Estilo visual | 3D — **cel shading inspirado em Wind Waker (G39 — encerra O26)** |
 | Estrutura | Dez reinos |
 | Modo de jogo | Single-player |
 | Conectividade | Offline |
@@ -189,7 +189,7 @@ Melhorias permanentes também deverão permitir evolução dos atributos.
 
 ## 4.4. Identidade visual marcante
 
-A direção artística será 3D, com identidade própria e densidade de detalhes como objetivo de qualidade (estilo definitivo em definição — DECISIONS.md O26).
+A direção artística será 3D, com identidade própria e densidade de detalhes como objetivo de qualidade (**cel shading Wind Waker — G39, encerra O26**).
 
 O mundo deverá possuir identidade visual própria, com cenários expressivos, personagens reconhecíveis, animações consistentes e efeitos visuais que reforcem o combate.
 
@@ -550,7 +550,7 @@ A cura utiliza um **item principal com cargas limitadas** (referência funcional
 
 ## 9.1. Estilo visual
 
-**Status:** CONFIRMED — identidade própria; OPEN — estilo 3D definitivo (DECISIONS.md O26).
+**Status:** CONFIRMED — identidade própria; **estilo 3D: cel shading Wind Waker (G39 — encerra O26)**.
 
 Jogo 3D com identidade visual própria e densidade de detalhes como objetivo de qualidade. O estilo definitivo (realista, low-poly, estilizado ou outro) não foi decidido e não deve ser presumido.
 
@@ -576,9 +576,9 @@ Neko deverá manter consistência visual entre todas as animações, cenas e mat
 
 **Status:** CONFIRMED
 
-O fluxo de criação será baseado em IA para concept art, seguido de seleção, adaptação e eventuais correções manuais.
+~~O fluxo de criação será baseado em IA para concept art...~~ **SUPERSEDED POR P1/Q20 (pipeline: CC0/CC-BY + modelagem própria — Blender por script, PR19)**.
 
-A produção final deverá respeitar os requisitos da direção visual 3D (modelos, materiais, animação) e a consistência visual. O pipeline 3D definitivo depende da decisão de estilo (O26).
+A produção final deverá respeitar os requisitos da direção visual 3D (modelos, materiais, animação) e a consistência visual. O pipeline 3D definitivo: **Blender por script + Blockbench (PR19/G39)**.
 
 O uso de IA não elimina a necessidade de revisão dos assets.
 

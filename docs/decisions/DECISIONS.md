@@ -301,12 +301,12 @@ exceto Q26 (linha acima, complementando D11). Remissões conferidas em 15/11/202
 | O23 | **Nenhuma ferramenta de exploração aprovada por enquanto** (o arco é ferramenta de combate — G20); lista permanece em construção |
 | O24 | Validação do requisito Windows 10 22H2+ — **R8: validar apenas na máquina do criador; não é requisito de produto/distribuição** |
 | O25 | ~~Nome do Reino 1 (Japão) e dos demais reinos~~ **CONFIRMED** — movido para §2.3 (M6, 06/11/2026) | KINGDOMS.md §2.1 |
-| O26 | **Estilo e pipeline confirmados** (G31): estilizado, escala humana, assets gratuitos adaptados com padronização; **especificações detalhadas de modelos/materiais/animação permanecem OPEN** |
+| O26 | **Estilo e pipeline confirmados** (G31): estilizado, escala humana, assets gratuitos adaptados com padronização; **especificações detalhadas de modelos/materiais/animação permanecem OPEN** | **→ ENCERRADO POR G39 (18/11/2026): cel shading Wind Waker = estilo oficial**
 | O27 | **Movimentos básicos confirmados** (G32): andar, correr, pular, escalar, nadar; exploração vertical moderada; **mecânicas adicionais de traversal permanecem OPEN** |
 | O28 | **Ajustes separados confirmados** (G15): sensibilidade H/V e inversão H/V configuráveis separadamente; **valores padrão e faixas permanecem OPEN** |
 | O30 | **Sacrifício confirmado em detalhe** (N29): usa todo o poder restante abrindo um portal sabendo que morrerá, antes de Ryco, Neko presencia, cena longa com diálogo; **gatilho específico, ataque e conteúdo do diálogo permanecem OPEN** |
 | O31 | Nove futuros sábios: nomes, espécies, profissões, aparências, habilidades, histórias individuais e posição de cada um |
-| O32 | **Fontes de XP, níveis, pontos de habilidade, desbloqueio e as 4 categorias da árvore confirmados** (G22–G24); fórmula de XP, custos, quantidade, interface e limite de nível permanecem OPEN |
+| O32 | **Fontes de XP, níveis, pontos de habilidade, desbloqueio e as 4 categorias da árvore confirmados** (G22–G24); fórmula de XP, custos, quantidade, interface e limite de nível permanecem OPEN | **→ CORRIGIDO POR D20 (18/11/2026): a árvore tem TRÊS ramificações (espada/postura/movimentação+especiais conforme SKILL_TREE_DESIGN), não 4 categorias**
 | ~~O33~~ **CONFIRMED/ENCERRADO por Q1 (12/11/2026):** cooldown de 0,5 s do início da tentativa; soltar antes do fim da janela não reinicia; nova tentativa exige soltar e reapertar | — |
 | ~~O34~~ **CONFIRMED/ENCERRADO por Q11 (12/11/2026):** roda para baixo = próximo, cima = anterior; debounce de 150 ms por notch | — |
 | ~~O35~~ **ENCERRADO por Q12 (12/11/2026):** áudio continua (opção de silenciar, padrão off); ao perder foco, liberar mouse/ações; física/timers continuam (D13). Otimização de renderização minimizada: fora de escopo (uso pessoal) | — |

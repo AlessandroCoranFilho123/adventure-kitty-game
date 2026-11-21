@@ -33,7 +33,7 @@ Por isso, controlar o escopo é fundamental para garantir que o projeto possa se
 | Orçamento | R$ 0,00 |
 | Prazo | Sem prazo definido |
 | Desenvolvedor | Desenvolvimento independente assistido por IA |
-| Engine | Godot 4.7.2 Stable (baseline proposta) |
+| Engine | Godot 4.7.2 Stable (baseline CONFIRMED — ADR-001) |
 | Linguagem | GDScript |
 | Plataforma inicial | Windows 10 22H2 ou superior (validação pendente) |
 | Modo | Single-player |
@@ -555,11 +555,11 @@ Registrados em 05/11/2026 — a migração para 3D amplia riscos de produção s
 
 | Risco | Impacto | Mitigação |
 |---|---|---|
-| Produção de modelos/ambientes 3D com orçamento zero | Alto | Estilo definitivo em aberto (O26); placeholders legíveis; ferramentas gratuitas (Blender); IA assistindo concept |
+| Produção de modelos/ambientes 3D com orçamento zero | Alto | ~~Estilo definitivo em aberto (O26)~~ **G39: cel shading WW (encerra O26)**; placeholders legíveis; ferramentas gratuitas (Blender CONFIRMADO — PR19); ~~IA assistindo concept~~ (P1/Q20 deprecado) |
 | Animação 3D (rigging + conjunto de animações) | Alto | Foco em animações essenciais de combate primeiro; AnimationTree só com modelos reais |
 | Câmera third-person com qualidade (colisão, legibilidade, conforto) | Médio | SpringArm3D nativo; playtest obrigatório; parâmetros configuráveis |
 | Leitura de telegraphs a partir da câmera 3D | Médio | Validar em playtest com múltiplos ângulos e lock-on |
-| Desempenho 3D em GPUs antigas (Compatibility) | Médio | ADR-003 reavaliado com O24/O26; protótipo medirá custo |
+| Desempenho 3D em GPUs antigas (Compatibility) | Médio | ADR-003 CONFIRMED (Q19 — sem migração preventiva); gate de medição em hardware = O24 |
 | Reaprendizado de ferramentas (desenvolvedor individual) | Médio | Sem prazo; fases com entregáveis verificáveis |
 
 A quantidade de conteúdo planejada (dez reinos, duração, chefes) **não muda** com a migração — apenas o custo unitário por asset aumenta.

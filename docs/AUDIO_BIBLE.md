@@ -37,7 +37,7 @@ Este documento define a direção sonora de Adventure Kitty. A identidade musica
 | SFX de combate | Ataques, impactos, bloqueio, parry, parry perfeito, quebra de postura, dano, morte |
 | SFX de mundo | Inimigos, NPCs, ambiente interativo, coleta |
 | SFX de interface | Menus, confirmação, erro, notificações |
-| Áudio de chefes | Vocais/assinaturas próprias, quando aprovado |
+| Áudio de chefes | Vocais/assinaturas próprias, quando aprovado — **ver PD-39 (×D17: sem voz/dublagem; vocalizações não verbais são SFX)** |
 
 # 4. Em aberto
 
