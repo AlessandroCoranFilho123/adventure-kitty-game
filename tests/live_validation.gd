@@ -227,6 +227,36 @@ func _run() -> void:
 	_check("jogador ativo na arena", player != null)
 	await _shot("arena_inicio")
 
+	# 5b. RE-ANCORAGEM (Sessão C 2.7 — mundo G35/G38): a fase de abertura
+	# exige baú da espada → banner → tutorial carrossel ANTES de qualquer
+	# seção de combate/UI (os inimigos só retornam depois do tutorial e o
+	# carrossel pausa o jogo). Cada âncora daqui em diante pressupõe o gate
+	# concluído — posições justificadas: baú na mata (55, 0.02, −35).
+	var chest := arena.get_node_or_null("Chest") as Node3D
+	if chest != null:
+		player.global_position = chest.global_position + Vector3(0.0, 0.4, 1.4)
+		for wait_frame in 12:
+			await get_tree().physics_frame
+		var chest_press := InputEventAction.new()
+		chest_press.action = "interact"
+		chest_press.pressed = true
+		Input.parse_input_event(chest_press)
+		await get_tree().physics_frame
+		await get_tree().physics_frame
+		var tutorial_wait := get_tree().create_timer(3.0)
+		var tutorial: TutorialCarousel = null
+		while tutorial == null and tutorial_wait.time_left > 0.0:
+			await get_tree().physics_frame
+			tutorial = get_tree().current_scene.get_node_or_null(
+					"TutorialCarousel") as TutorialCarousel
+		if tutorial != null:
+			while get_tree().paused:
+				var skip := InputEventAction.new()
+				skip.action = "ui_accept"
+				skip.pressed = true
+				Input.parse_input_event(skip)
+				await get_tree().physics_frame
+
 	# 6. Movimento (WASD — input real via action press).
 	var start := player.global_position
 	Input.action_press("move_up")
