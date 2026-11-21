@@ -56,7 +56,7 @@ Este documento define os requisitos de interface de Adventure Kitty. Os layouts 
 | Pausa | **Retomar / Configurações / Salvar e Sair** (spec do criador, G43 — 21/11/2026): três opções, sem rótulo de slot; **Salvar e Sair** persiste e volta ao menu (G30); Configurações abre como overlay dentro da pausa (AK-141); a música da região segue tocando **abafada** enquanto a pausa está aberta; o Resumo continua acessível via Tab (G29) |
 | Resumo do jogador | Vida, XP, tempo de jogo, progresso, itens e abates — aberto via Tab/pausa (G29) |
 | Inventário | Grade por categorias (G21), aberto via R (G29; gamepad Y — D6) |
-| Configurações | **Implementada (G43 — spec settings.html do criador, 21/11/2026):** painel cinza arredondado com menu lateral Vídeo / Áudio / Controle, título branco sem contorno, "Restaurar padrão" e "Voltar"; aplicação e persistência imediatas (`settings.cfg` via GameSettings) |
+| Configurações | **Réplica exata do `settings.html` do criador (G44 — 21/11/2026):** cards independentes (lateral Vídeo/Áudio/Controle, título Cinzel, conteúdo com rolagem), select de Resolução com Automática, toggle de Tela Cheia, sliders laranja, "Configuração Padrão" por aba e páginas de ligações por dispositivo (chips display-only) — aplicação e persistência imediatas (`settings.cfg` via GameSettings) |
 | Game over | **Tela de Fim de Jogo** (spec 10/11/2026): overlay escuro animado, texto "Fim de Jogo" centralizado em Cinzel, áudio de game over; dissolve ao renascer — substitui o antigo texto "Neko caiu..." |
 | Baú | Sem janela convencional: interação E → animação da tampa → animação de obtenção do item sobre Neko → item no inventário (fluxo inspirado em Zelda) |
 | Árvore de habilidades | **Acessível somente em pontos de descanso (R1/G25); não faz parte do inventário.** Interface: menu superior com três guias (ref. Sekiro — imagem enviada pelo criador); estados bloqueada/disponível/adquirida; spec em SKILL_TREE_DESIGN.md (D20) |
@@ -126,12 +126,13 @@ Regras confirmadas (LEVEL_DESIGN.md):
 
 # 9. Configurações
 
-**Status: CONFIRMED — requisitos; implementação parcial (G43, 21/11/2026)**
+**Status: CONFIRMED — réplica exata do `settings.html` do criador (G44, 21/11/2026)**
 
-- Volumes independentes: Master, Music, SFX, Ambience (AUDIO_BIBLE.md). **Implementado:** Master/Música/SFX com sliders 0–100% na aba Áudio (bus Ambience aguarda conteúdo).
-- Opções de tela: janela/tela cheia. **Implementado:** aba Vídeo com Tela cheia (checkbox) e Resolução (1280×720/1600×900/1920×1080/2560×1440 — lista provisória).
-- **Implementado (aba Controle):** sensibilidade da câmera (0.2–3.0×), inversão do eixo Y e cartões **Teclado e mouse / Controle** com as ligações LIDAS do InputMap, display-only (remapeamento = PD-21).
-- **Implementado:** "Restaurar padrão" (volta todos os valores e atualiza os controles in-place); opções aplicam e persistem na hora, sem aviso de salvamento.
+- **Layout:** cards independentes — barra lateral (Vídeo / Áudio / Controle + "← Voltar" centralizado), card de título "Configurações" (Cinzel, branco) e card de conteúdo com rolagem vertical. Sem assets de madeira (todo controle em StyleBoxFlat); escala = HTML px ÷ 2 (base 640×360).
+- **Vídeo:** Resolução — select com **Automática** (usa a resolução atual do monitor) + 1920×1080, 1680×1050, 1600×900, 1366×768, 1280×720; Tela Cheia — **toggle switch** (trilha cinza→laranja). "Configuração Padrão" da aba restaura Automática + tela cheia LIGADA (defaults do HTML).
+- **Áudio:** Volume Principal / Música / Efeitos Sonoros — sliders com acento laranja + rótulo "100%"; "Configuração Padrão" restaura 100% nos três (bus Ambience aguarda conteúdo — AK-080 parcial).
+- **Controle:** cartões **Teclado / Mouse** e **Controle** ("Configurar →") abrem páginas de ligações por dispositivo — linhas com rótulos do HTML e **chips** com os valores REAIS do InputMap (lock-on = Q / R3 — G44), display-only (remapeamento = PD-21); "← Voltar para Controle" retorna.
+- Aplicação e persistência imediatas (`settings.cfg` via GameSettings), sem aviso de salvamento.
 - Remapeamento de controles, quando viável (ACCESSIBILITY.md).
 - Opções de acessibilidade listadas em ACCESSIBILITY.md.
 
