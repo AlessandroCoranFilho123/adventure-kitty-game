@@ -62,6 +62,19 @@ func _find_button(root: Node, text: String) -> Button:
 	return null
 
 
+## G45: os slots são Buttons SEM texto (info em Labels) — achar pelo meta.
+func _find_slot_button(root: Node, slot: int) -> Button:
+	var stack: Array[Node] = [root]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		if node is Button and (node as Button).has_meta("slot_index") \
+				and int((node as Button).get_meta("slot_index")) == slot:
+			return node
+		for child in node.get_children():
+			stack.append(child)
+	return null
+
+
 func _find_by_instance(root: Node, sought: Variant) -> Node:
 	# `sought` é a classe (script) — ex.: chamada com InventoryUi direto.
 	var stack: Array[Node] = [root]
@@ -155,19 +168,24 @@ func _run() -> void:
 				get_tree().current_scene == menu and novo != null
 				and novo.is_visible_in_tree())
 
-	# 2. Novo Jogo → slots → slot 1.
+	# 2. Novo Jogo → slots (G45: selecionar o slot 1 e iniciar jornada).
 	(_find_button(menu, "Novo Jogo") as Button).pressed.emit()
 	await _frames(3)
 	var slots := _find_by_instance(get_tree().root, SaveSlotsUi)
 	_check("tela de slots abre", slots != null)
 	await _shot("slots")
-	var slot_button := _find_button(slots, "Iniciar novo jogo neste slot")
-	_check("botão de novo jogo no slot 1", slot_button != null)
+	var slot_button := _find_slot_button(slots, 0)
+	var start_button := _find_button(slots, "Iniciar Jornada")
+	_check("slot 1 e 'Iniciar Jornada' presentes (G45)",
+			slot_button != null and start_button != null)
 	SaveManager.current_slot = 0
 	SaveManager.start_session(0.0)
 	SaveManager.pending_load = {}
 	if slot_button != null:
 		slot_button.pressed.emit()
+		await _frames(2)
+	if start_button != null:
+		start_button.pressed.emit()
 	var is_cutscene := func() -> bool: return get_tree().current_scene is OpeningCutscene3D
 	_check("cutscene assume após escolher slot", await _wait_until(is_cutscene, 300))
 	await _frames(10)
