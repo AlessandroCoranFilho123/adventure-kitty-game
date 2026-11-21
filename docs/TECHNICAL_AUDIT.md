@@ -1144,6 +1144,25 @@ estática (310 funções)** foi registrada como evidência positiva de qualidade
 
 ---
 
+
+## B-extra (Sessão C — triagem 2.3, 21/11/2026)
+
+- **AK-060/061/147/148 (cutscene): SUPERADO POR N32** — a cutscene será
+  refeita do zero (narração oficial v2; cenas v1.1/v1.2 históricas). Não
+  corrigir na implementação atual. Requisitos que reaparecerem na nova
+  cutscene: pool de AudioStreamPlayer e concorrência de _hold (notas de
+  requisito). AK-063 (redução de shake/flash) vai para a Sessão D como
+  opção global.
+- **2.7 re-ancoragem da live: IMPLEMENTADA, run travou.** O gate da fase de
+  abertura (baú → banner → tutorial) foi inserido antes das seções de
+  combate/UI em `tests/live_validation.gd` (justificativa por âncora no
+  próprio bloco: os inimigos só retornam após o tutorial e o carrossel
+  pausa o jogo — sem o gate, 12 checks falham em cascata). O run em janela
+  real TRAVOU no skip do carrossel (ui_accept em janela real; o mesmo skip
+  funciona headless no smoke_newgame_flow). **Diagnóstico pendente** —
+  suspect: roteamento de input em janela vs. headless no TutorialCarousel.
+  Enquanto pendente, as 12 falhas permanecem KNOWN (39/51).
+
 # Parte 5 — Auditoria GLM (21/11/2026)
 
 > Sessão B do protocolo GLM (branch `glm/2026-11-20-fase1`). Somente leitura
