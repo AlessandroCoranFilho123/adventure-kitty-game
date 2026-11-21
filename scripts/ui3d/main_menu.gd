@@ -193,7 +193,10 @@ func _add_button(parent: Container, text: String, handler: Callable) -> Button:
 	button.add_theme_color_override("font_color", MENU_WHITE)
 	button.add_theme_color_override("font_hover_color", MENU_HOVER)
 	button.add_theme_color_override("font_pressed_color", MENU_HOVER)
-	button.add_theme_color_override("font_focus_color", MENU_HOVER)
+	# O amarelo é EXCLUSIVO do hover (criador, 21/11/2026): foco (clique
+	# residual ou grab_focus ao fechar overlays) fica na cor normal — sem
+	# opção "pintada" sem o mouse por cima.
+	button.add_theme_color_override("font_focus_color", MENU_WHITE)
 	button.add_theme_color_override("font_hover_pressed_color", MENU_HOVER)
 	button.add_theme_color_override("font_disabled_color",
 			Color(MENU_WHITE.r, MENU_WHITE.g, MENU_WHITE.b, 0.4))
