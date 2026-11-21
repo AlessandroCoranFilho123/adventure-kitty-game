@@ -16,6 +16,13 @@
 - **Pipeline de assets (Fases 0–1 do PROMPT visual):** criados `docs/asset_production/DIAGNOSTICO_VISUAL.md` (iluminação/materiais pesam mais que modelagem) e `docs/asset_production/ASSET_BACKLOG.md` (inventário A/B/C com canon citado) — aguardando aprovação do criador para a Fase 2 (guia de estilo).
 - Correção técnica: cabeçalho `load_steps` do .tres sincronizado (stale da era de 7 blocos — `b3a06e9`).
 
+### Menu no spec do criador + novo tema + varredura documental + FASE 5 iniciada (19/11/2026)
+
+- **Menu conforme `assets/temp/index.html` do criador:** botões menores (9/19 design px), texto centralizado, coluna vertical central à direita; hover = **amarelo + som (glow removido)**; foco pinta amarelo (focus-visible); título sobre **placa cinza translúcida** (sem sublinhado).
+- **Novo tema da tela inicial** (`Tela inicial.mp3`, 2:24): substitui o anterior; loop toca a faixa INTEIRA; fade-in 1,8 s; pasta temp removida.
+- **Varredura documental:** ROADMAP (PR19 resolvido; bloqueio da Vertical Slice atualizado), TEST_PLAN (live 51 checks + re-ancoragem pendente), TECHNICAL_DESIGN §16 (renderer CONFIRMED/Q19), AUDIO_BIBLE (tema novo), STYLE_GUIDE §5 CONFIRMED, ITEMS 3.4 (formato do sachê — N33), BLENDER_PIPELINE/THIRD_PARTY_LICENSES/ASSET_BACKLOG (refs a arquivos removidos sincronizadas); **PD-36/37/38 criadas**.
+- **FASE 5 iniciada:** 3 variações de proporção de Neko (blockouts com a paleta oficial) para ESCOLHA do criador — `tests/pilot_neko_variants.tscn`; posições das 10 casas ajustadas (spacing ≥8 m).
+
 ### FASE 4 — 10 casas de Kirigakure reconstruídas com texturas (A-08/N33)
 
 - **3 variantes machiya paramétricas** (`tools/blender/assets/kirigakure_houses.py`: worker 3,6 m / shop 4,2 m / grande 4,6 m — piso, paredes com porta/janelas, oitões, telhado de 2 taludes + cumeeira) — **validador PASS** (~84 tris por casa; pivô na base; frente −Z).
