@@ -40,7 +40,7 @@ const KEYBOARD_ROWS: Array[Dictionary] = [
 	{"label": "Atacar", "action": &"attack"},
 	{"label": "Defender", "action": &"block"},
 	{"label": "Esquivar", "action": &"dodge"},
-	{"label": "Correr", "action": &"dodge", "fixed": "Shift (segurado)"},
+	{"label": "Correr (segurado)", "action": &"run_modifier"},
 	{"label": "Pular", "action": &"jump"},
 	{"label": "Travar alvo", "action": &"lock_on"},
 	{"label": "Tirar alvo próximo", "action": &"target_next"},
@@ -754,6 +754,8 @@ func _chip_button(text: String, gamepad: bool) -> Button:
 	chip.add_theme_color_override("font_hover_color", YELLOW)
 	chip.add_theme_color_override("font_pressed_color", YELLOW)
 	chip.add_theme_color_override("font_focus_color", YELLOW)
+	var chip_disabled := chip_style.duplicate() as StyleBoxFlat
+	chip.add_theme_stylebox_override("disabled", chip_disabled)
 	chip.add_theme_color_override("font_disabled_color",
 			Color(1.0, 0.820, 0.400, 0.45))
 	return chip

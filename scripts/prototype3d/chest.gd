@@ -47,7 +47,8 @@ func _ready() -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player3D and not _opened:
 		_nearby_player = body
-		prompt.text = locked_prompt if locked else "E"
+		prompt.text = locked_prompt if locked \
+				else GameSettings.binding_text(&"interact")
 		prompt.visible = true
 
 
@@ -61,7 +62,7 @@ func _on_body_exited(body: Node3D) -> void:
 func unlock() -> void:
 	locked = false
 	if _nearby_player != null:
-		prompt.text = "E"
+		prompt.text = GameSettings.binding_text(&"interact")
 		prompt.visible = true
 
 

@@ -1,0 +1,5 @@
+# Adventure Kitty — export fallback OBJ (lib_ak)
+newmtl MountainGrass
+Kd 0.800 0.800 0.800
+newmtl MountainRock
+Kd 0.800 0.800 0.800

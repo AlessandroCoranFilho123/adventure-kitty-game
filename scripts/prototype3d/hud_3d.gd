@@ -46,8 +46,6 @@ var _enemy_health: TextureProgressBar
 var _enemy_bound_target: Node3D
 var player: Player3D
 var _crunchies_label: Label
-var minimap: Control
-var _map_overlay: MinimapMapOverlay
 var _event_sfx: EventSfx
 var _game_over_active: bool = false
 var _banner_label: Label
@@ -68,7 +66,6 @@ func _ready() -> void:
 	_build_enemy_posture_bar()
 	_build_hotbars()
 	_build_crunchies_counter()
-	_build_minimap()
 	_build_item_banner()
 
 
@@ -121,49 +118,6 @@ func setup(player: Player3D) -> void:
 	_on_posture_changed(player.posture.current_posture, player.posture.max_posture)
 	_on_cure_changed(player.cure_charges)
 	_on_crunchies_changed(player.crunchies_total)
-
-
-## Minimapa (ui_map_locked.png) no canto inferior esquerdo — pergaminho
-## base 512×512 em escala uniforme 4:1 (128 px). O conteúdo descoberto
-## (G28) será desenhado sobre ele quando o sistema de mapa existir.
-func _build_minimap() -> void:
-	minimap = Control.new()
-	minimap.name = "MinimapDisplay"
-	minimap.anchor_top = 1.0
-	minimap.anchor_bottom = 1.0
-	minimap.offset_left = 6.0
-	minimap.offset_right = 134.0
-	minimap.offset_top = -134.0
-	minimap.offset_bottom = -6.0
-	minimap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(minimap)
-	var frame := TextureRect.new()
-	frame.name = "MapFrame"
-	frame.texture = load(UiTheme.TEX_MAP_LOCKED)
-	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
-	frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	frame.stretch_mode = TextureRect.STRETCH_SCALE
-	frame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	minimap.add_child(frame)
-
-
-## Desbloqueio do mapa no minimapa (G36 — criador, 16/11/2026): a primeira
-## interação com o banco de descanso libera a vista 2D de topo com o ponto
-## laranja de Neko sobre o pergaminho. Estado de sessão (persistência:
-## lacuna G30 — mapa).
-func unlock_minimap(player: Player3D) -> void:
-	if _map_overlay != null:
-		return
-	_map_overlay = MinimapMapOverlay.new()
-	_map_overlay.name = "MapOverlay"
-	_map_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_map_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_map_overlay.tracked_player = player
-	_map_overlay.visible = false
-	minimap.add_child(_map_overlay)
-
-
 
 
 ## G41 — barra de postura de Neko (sob os corações): calha escura com

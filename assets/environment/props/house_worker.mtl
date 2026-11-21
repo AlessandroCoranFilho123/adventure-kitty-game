@@ -2,3 +2,12 @@
 newmtl HouseBeam
 Kd 0.800 0.800 0.800
 map_Kd house_beam_wood.png
+newmtl HouseWood
+Kd 0.800 0.800 0.800
+map_Kd house_wall_wood.png
+newmtl HousePlaster
+Kd 0.800 0.800 0.800
+map_Kd house_wall_plaster.png
+newmtl HouseRoof
+Kd 0.800 0.800 0.800
+map_Kd house_roof_tiles.png

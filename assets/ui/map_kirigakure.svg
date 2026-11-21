@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <pattern id="waterLines" width="100" height="72" patternUnits="userSpaceOnUse">
+                                    <path d="M8 22 Q22 14 36 22 T64 22" fill="none" stroke="#d0eee0" stroke-width="2.2" opacity=".48"/>
+                                    <path d="M47 55 Q61 47 75 55 T103 55" fill="none" stroke="#397f83" stroke-width="2" opacity=".25"/>
+                                </pattern>
+                                <filter id="islandShadow" x="-20%" y="-20%" width="150%" height="160%">
+                                    <feDropShadow dx="0" dy="9" stdDeviation="5" flood-color="#244d4b" flood-opacity=".38"/>
+                                </filter>
+                            </defs>
+
+                            <!-- Oceano -->
+                            <rect width="1000" height="560" fill="#70b9b5"/>
+                            <rect width="1000" height="560" fill="url(#waterLines)"/>
+                            <path d="M0 120 Q150 90 280 125 T560 120 T1000 115" fill="none" stroke="#b9dfd1" stroke-width="3" opacity=".45"/>
+                            <path d="M0 440 Q180 410 350 442 T700 435 T1000 445" fill="none" stroke="#b9dfd1" stroke-width="3" opacity=".38"/>
+
+                            <!-- Ilhotas ao redor da ilha principal -->
+                            <g filter="url(#islandShadow)" stroke="#3d5542" stroke-width="5" stroke-linejoin="round">
+                                <path d="M104 115 Q132 91 163 103 Q190 115 184 142 Q170 165 132 160 Q101 151 104 115Z" fill="#d7d49b"/>
+                                <path d="M785 95 Q820 75 848 96 Q864 119 843 139 Q808 153 781 130 Q768 111 785 95Z" fill="#d7d49b"/>
+                                <path d="M843 402 Q873 380 901 398 Q920 418 902 443 Q872 456 847 438 Q831 420 843 402Z" fill="#d7d49b"/>
+                                <path d="M78 390 Q103 368 128 381 Q145 399 129 420 Q101 435 80 415 Q67 402 78 390Z" fill="#d7d49b"/>
+                            </g>
+                            <g fill="#65936b" stroke="#3d5542" stroke-width="3">
+                                <path d="M125 119 l13 -17 14 19 -9 17Z"/>
+                                <path d="M803 99 l15 -18 14 22 -12 14Z"/>
+                                <path d="M864 404 l13 -15 12 19 -11 13Z"/>
+                            </g>
+
+                            <!-- Ilha principal -->
+                            <g filter="url(#islandShadow)" stroke="#3c5140" stroke-width="7" stroke-linejoin="round">
+                                <path d="M222 95
+                                    Q270 68 319 88
+                                    Q365 52 414 82
+                                    Q460 57 507 83
+                                    Q566 60 612 96
+                                    Q674 82 706 126
+                                    Q760 147 751 197
+                                    Q790 242 758 282
+                                    Q779 328 741 361
+                                    Q752 411 704 432
+                                    Q675 481 620 463
+                                    Q573 499 526 474
+                                    Q472 506 424 473
+                                    Q365 497 328 458
+                                    Q273 468 252 424
+                                    Q202 404 218 354
+                                    Q184 314 213 273
+                                    Q184 224 212 187
+                                    Q190 137 222 95Z"
+                                    fill="#d9d49d"/>
+                                <path d="M222 95
+                                    Q270 68 319 88
+                                    Q365 52 414 82
+                                    Q460 57 507 83
+                                    Q566 60 612 96
+                                    Q674 82 706 126
+                                    Q760 147 751 197
+                                    Q790 242 758 282
+                                    Q779 328 741 361
+                                    Q752 411 704 432
+                                    Q675 481 620 463
+                                    Q573 499 526 474
+                                    Q472 506 424 473
+                                    Q365 497 328 458
+                                    Q273 468 252 424
+                                    Q202 404 218 354
+                                    Q184 314 213 273
+                                    Q184 224 212 187
+                                    Q190 137 222 95Z"
+                                    fill="none" stroke="#f0e6b9" stroke-width="3" stroke-dasharray="4 9"/>
+                            </g>
+
+                            <!-- Faixa costeira -->
+                            <path d="M233 119 Q280 88 321 108 Q368 75 411 101 Q463 78 507 101 Q563 82 605 113 Q665 101 692 144 Q739 160 729 202 Q765 244 738 279 Q754 324 722 350 Q731 398 690 415 Q660 455 617 445 Q570 479 529 456 Q475 484 430 453 Q374 478 339 438 Q286 447 267 409 Q225 388 237 350 Q204 312 231 274 Q205 228 230 190 Q211 146 233 119Z"
+                                fill="none" stroke="#f2e3b0" stroke-width="8" opacity=".9"/>
+
+                            <!-- Floresta a oeste -->
+                            <g stroke="#34513e" stroke-width="4" stroke-linejoin="round">
+                                <path d="M274 190 Q305 147 341 177 Q368 142 399 177 Q427 153 451 190 L440 266 Q390 289 330 270 L280 246Z" fill="#6f9b68"/>
+                                <g fill="#4e8058">
+                                    <path d="M291 219 l24 -57 25 57Z"/>
+                                    <path d="M324 231 l27 -67 28 67Z"/>
+                                    <path d="M359 219 l23 -56 25 56Z"/>
+                                    <path d="M393 235 l27 -62 28 62Z"/>
+                                </g>
+                                <g fill="#9ab779" stroke-width="3">
+                                    <path d="M304 214 l11 -26 12 26Z"/>
+                                    <path d="M338 222 l13 -31 13 31Z"/>
+                                    <path d="M375 211 l9 -23 10 23Z"/>
+                                </g>
+                            </g>
+
+                            <!-- Montanhas ao norte -->
+                            <g stroke="#465448" stroke-width="5" stroke-linejoin="round">
+                                <path d="M424 181 L478 88 L527 165 L560 111 L621 196Z" fill="#7b8c79"/>
+                                <path d="M478 88 L462 119 L481 113 L495 133 L507 116Z" fill="#f0ead1" stroke="#59685a" stroke-width="3"/>
+                                <path d="M560 111 L542 141 L562 135 L580 158 L592 143Z" fill="#f0ead1" stroke="#59685a" stroke-width="3"/>
+                                <path d="M424 181 L478 88 L527 165 L560 111 L621 196" fill="none" stroke="#394c42" stroke-width="5"/>
+                                <path d="M457 177 Q489 150 515 179 Q546 150 581 184" fill="none" stroke="#a9b28c" stroke-width="8"/>
+                            </g>
+
+                            <!-- Colinas e campos -->
+                            <g stroke="#536c49" stroke-width="4">
+                                <path d="M477 260 Q515 212 566 248 Q603 226 638 267 Q617 309 559 309 Q508 314 477 260Z" fill="#a7b978"/>
+                                <path d="M485 274 Q527 239 565 267 Q602 250 625 276" fill="none" stroke="#d3d39a" stroke-width="5"/>
+                                <path d="M490 336 Q531 301 575 328 Q616 304 652 344 Q628 385 568 382 Q519 382 490 336Z" fill="#91aa6e"/>
+                            </g>
+
+                            <!-- Vila japonesa estilizada -->
+                            <g stroke="#4a4035" stroke-width="4" stroke-linejoin="round">
+                                <path d="M564 294 L604 260 L645 294 L639 333 L570 333Z" fill="#e6d6ae"/>
+                                <path d="M551 294 L604 248 L658 294 L645 302 L604 269 L564 302Z" fill="#a9573e"/>
+                                <path d="M585 308 L585 333 M621 307 L621 333" stroke="#7c5941" stroke-width="5"/>
+                                <path d="M580 287 L604 269 L628 287" fill="none" stroke="#f1c77f" stroke-width="3"/>
+                                <path d="M650 328 L677 304 L705 328 L700 357 L655 357Z" fill="#e2d0a4"/>
+                                <path d="M640 328 L677 296 L714 328 L704 335 L677 312 L650 335Z" fill="#a9573e"/>
+                            </g>
+
+                            <!-- Pequeno santuário/portão decorativo -->
+                            <g stroke="#704735" stroke-width="5" stroke-linejoin="round">
+                                <path d="M351 330 L351 385 M395 330 L395 385" stroke="#a94f38" stroke-width="8"/>
+                                <path d="M338 329 L408 329 M344 317 Q373 306 402 317" fill="none" stroke="#a94f38" stroke-width="9"/>
+                                <path d="M342 319 Q373 309 404 319" fill="none" stroke="#e6a05c" stroke-width="3"/>
+                            </g>
+
+                            <!-- Caminhos -->
+                            <g fill="none" stroke="#f1e2b2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M605 354 Q578 390 538 392 Q490 399 465 365 Q440 336 407 350 Q385 360 373 350"/>
+                                <path d="M538 392 Q552 421 584 430"/>
+                                <path d="M465 365 Q451 315 477 278"/>
+                            </g>
+                            <g fill="none" stroke="#b49c70" stroke-width="2.5" stroke-dasharray="5 8">
+                                <path d="M605 354 Q578 390 538 392 Q490 399 465 365 Q440 336 407 350 Q385 360 373 350"/>
+                                <path d="M538 392 Q552 421 584 430"/>
+                                <path d="M465 365 Q451 315 477 278"/>
+                            </g>
+
+                            <!-- Ponte -->
+                            <g stroke="#624b38" stroke-width="4" stroke-linejoin="round">
+                                <path d="M664 382 Q690 357 716 382 L712 395 Q690 374 668 395Z" fill="#b96c48"/>
+                                <path d="M670 382 L670 397 M710 382 L710 397" stroke="#f0c18a" stroke-width="3"/>
+                            </g>
+
+                            <!-- Vegetação pontual -->
+                            <g stroke="#3e5b43" stroke-width="3" stroke-linejoin="round">
+                                <g fill="#54875b">
+                                    <path d="M282 337 Q266 309 287 294 Q310 302 302 332Z"/>
+                                    <path d="M309 365 Q293 337 316 324 Q339 336 329 362Z"/>
+                                    <path d="M688 224 Q674 198 694 185 Q716 196 706 222Z"/>
+                                    <path d="M699 247 Q685 222 707 211 Q727 225 717 247Z"/>
+                                </g>
+                                <g fill="#9bb979" stroke-width="2">
+                                    <path d="M287 322 Q280 307 291 303"/>
+                                    <path d="M315 352 Q307 337 319 332"/>
+                                    <path d="M696 211 Q690 198 700 193"/>
+                                </g>
+                            </g>
+
+                            <!-- Ondas junto à costa -->
+                            <g fill="none" stroke="#e0f0d8" stroke-width="3" opacity=".8">
+                                <path d="M174 205 q16 -10 32 0 t32 0"/>
+                                <path d="M770 300 q16 -10 32 0 t32 0"/>
+                                <path d="M390 500 q16 -10 32 0 t32 0"/>
+                                <path d="M730 475 q16 -10 32 0 t32 0"/>
+                            </g>
+
+                            <!-- Marcador ilustrativo sem posição canônica -->
+                            <g transform="translate(604 350)">
+                                <circle r="17" fill="#fff0c5" stroke="#3c5140" stroke-width="4"/>
+                                <circle r="7" fill="#e97828" stroke="#713f2a" stroke-width="2"/>
+                                <path d="M0 -29 L0 -20" stroke="#3c5140" stroke-width="4" stroke-linecap="round"/>
+                            </g>
+
+                                                    </svg>
