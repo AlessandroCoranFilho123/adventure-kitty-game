@@ -35,7 +35,6 @@ var _hearts_root: Control
 var _posture_frame: Panel
 var _posture_fill: TextureProgressBar
 var _posture_alert: ColorRect
-var _posture_label: Label
 var _break_label: Label
 var _alert_tween: Tween
 var _enemy_bar: Control
@@ -168,9 +167,9 @@ func toggle_minimap() -> void:
 
 
 ## G41 — barra de postura de Neko (sob os corações): calha escura com
-## marcas a cada 10 pontos, fill âmbar (gradiente), moldura bronze, texto
-## "POSTURA X / 60"; alerta >75% (matiz + pulsação) e quebra com flash +
-## shake (posture_broken).
+## marcas a cada 10 pontos, fill âmbar (gradiente), moldura bronze; alerta
+## >75% (matiz + pulsação) e quebra com flash + shake (posture_broken).
+## Sem texto numérico (criador, 21/11/2026).
 func _build_posture_bar() -> void:
 	_posture_frame = Panel.new()
 	_posture_frame.name = "PostureBar"
@@ -222,20 +221,6 @@ func _build_posture_bar() -> void:
 	_posture_alert.modulate.a = 0.0
 	_posture_alert.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_posture_fill.add_child(_posture_alert)
-
-	_posture_label = Label.new()
-	_posture_label.name = "PostureLabel"
-	_posture_label.text = "POSTURA 0 / 60"
-	_posture_label.add_theme_font_override("font", UiTheme.get_body_font())
-	_posture_label.add_theme_font_size_override("font_size", 10)
-	_posture_label.add_theme_color_override("font_color", POSTURE_NEKO_TEXT)
-	_posture_label.add_theme_color_override("font_shadow_color",
-			Color(0, 0, 0, 0.8))
-	_posture_label.add_theme_constant_override("shadow_offset_y", 1)
-	_posture_label.position = Vector2(10, 42)
-	_posture_label.size = Vector2(140, 14)
-	_posture_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_posture_label)
 
 	_break_label = Label.new()
 	_break_label.name = "PostureBreakLabel"
@@ -580,14 +565,14 @@ func _on_cure_changed(charges: int) -> void:
 		_cure_charges_label.text = "x%d" % charges
 
 
-## G41: preenchimento com interpolação amortecida (0,15 s), texto
-## "POSTURA X / 60" e alerta >75% (matiz #FF4A36 + pulsação senoidal).
+## G41: preenchimento com interpolação amortecida (0,15 s) e alerta >75%
+## (matiz #FF4A36 + pulsação senoidal). Sem texto numérico (criador,
+## 21/11/2026: remover "POSTURA X / 60" — a barra basta).
 func _on_posture_changed(current: float, maximum: float) -> void:
 	var ratio := current / maxf(maximum, 0.001)
 	_posture_fill.max_value = maximum
 	var tween := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(_posture_fill, "value", current, 0.15)
-	_posture_label.text = "POSTURA %d / %d" % [int(current), int(maximum)]
 	if ratio >= POSTURE_ALERT_THRESHOLD:
 		tween.parallel().tween_property(_posture_fill, "tint_progress",
 				POSTURE_ALERT, 0.1)
