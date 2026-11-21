@@ -1,0 +1,29 @@
+# GLM_HANDOFF — estado entre sessões (atualizado por cada sessão)
+
+> **Última atualização:** 21/11/2026 (pré-SESSÃO A — estado inicial escrito pelo agente da rodada anterior)
+> **Branch:** `glm/2026-11-20-fase1` (criada de `master` @ `0db51fe` + barras G41 `931841a`)
+> **Próximo passo exato:** executar a SESSÃO A (docs/GLM_REPORT_2026-11-20.md — Fase 0 baseline + Fase 1 varredura de conflitos, itens 1–13)
+> **HEAD na criação:** `931841a`
+
+## Estado
+- Working tree LIMPA ✓ (todos os lotes anteriores commitados em master antes do branch).
+- Push: origin/master sincronizado até `3550c76` (18/11); `931841a` (barras G41) + este branch estão SEM push — NÃO fazer push (regra 1).
+
+## Feito antes do branch (já em master — NÃO refazer)
+- Menu reconstruído conforme o index.html do criador (G40; `9c23504`): botões menores/centralizados, hover amarelo+som SEM glow, placa cinza do título, novo tema (2:24, loop inteiro, fade-in 1,8 s).
+- Varredura documental parcial (19/11, `b58bb43`): ROADMAP (PR19 resolvido), TEST_PLAN (live 51 checks), TD §16 (Q19), AUDIO_BIBLE (tema novo), STYLE_GUIDE §5, ITEMS (sachê N33), THIRD_PARTY/BACKLOG (kit medieval removido), PD-36/37/38 criadas.
+- FASE 4 concluída (espada/torii/cajado/cinta/10 casas — `f4ff489`); FASE 5 iniciada (3 variações de Neko — `e295001`).
+- **Barras de postura G41 implementadas** (`931841a`): hud_3d.gd (barra de Neko + barra de inimigo em screen-space via unproject), nós antigos removidos do tscn. PD-02/04/06/19/31/33/34/35/10 REGISTRADAS como respondidas; G41 em DECISIONS.
+- Correções críticas na lib Blender (`0db51fe`): writer OBJ com UV/mtllib; join_all remove fontes (geometria dupla corrigida; espada/torii/cajado/cinta re-exportados).
+
+## Próximo passo exato (SESSÃO A)
+1. Fase 0: bateria completa (contagens reais por suíte) — **esperado**: todas verdes exceto live_validation 39/51 (12 âncoras desalinhadas com o mundo G38 — baseline documentado em DIAGNOSTICO_VISUAL.md; a re-ancoragem é SESSÃO C 2.7).
+2. Fase 1: varredura dos 13 itens do prompt (AUDIO_BIBLE ×D17, localização ×D16, SCOPE ×R8/ADR-001/G39, ADR-005..009 corpo, lançamento/Steam, PRODUCT_DEFINITION, O26/O32, N32×N13 + objetivo de Ryco, pendências resolvidas ainda abertas, SAVE_SCHEMA v2×código (REAL: SAVE_VERSION=4 — confirmar em scripts/save/save_manager.gd), higiene de ~~riscados~~/cabeçalhos, Input Map×CONTROLS, contagens de testes). Classe A corrige; B registra; C investiga; D registra.
+3. **IDs:** próximo achado AK-207; PD-36/37/38 JÁ EXISTEM (criadas em 18/11) — **próxima PD: PD-39**.
+4. Novo desde o prompt: PD-04 RESOLVIDA (G41 — spec das barras recebida; barras implementadas); PD-33/34 RESOLVIDAS; PD-19 RESOLVIDA (NOITE); PD-10 parcial ("distinção de sons ok").
+
+## Riscos
+- live_validation: 12 âncoras desalinhadas (39/51) — NÃO relaxar asserts; a re-ancoragem é Sessão C 2.7.
+- O addon glTF do Blender 5.3 segfaulta o processo (além do AttributeError) — o `export_glb` da lib vai DIRETO ao OBJ (formato do pipeline).
+- Blender EEVEE crasha nativamente nas fotos de alguns assets (casas/neko) — fotos puladas (photos=False) e a prova visual é feita em Godot.
+- ~2.4k assets órfãos foram removidos em 18/11 (−305 MB) — se um doc citar arquivo removido, verifique ASSET_REGISTRY/CHANGELOG antes de restaurar.
