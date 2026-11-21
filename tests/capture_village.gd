@@ -43,7 +43,7 @@ func _run() -> void:
 	cam.position = Vector3(6, 11, 62)
 	cam.fov = 55.0
 	add_child(cam)
-	cam.look_at(Vector3(2, 1, 22))
+	cam.look_at(Vector3(10, 1, 10))
 	await tree.create_timer(0.7).timeout
 	DirAccess.make_dir_recursive_absolute(
 			ProjectSettings.globalize_path("res://build/captures/pilot/"))
