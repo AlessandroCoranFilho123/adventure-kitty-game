@@ -1140,3 +1140,105 @@ estática (310 funções)** foi registrada como evidência positiva de qualidade
 - A recomendação de `NavigationAgent3D` como fallback para AK-127 está
   alinhada ao registro existente (entra com geometria real de navmesh).
 - Métrica de tipagem estática 100% registrada; reavaliar a cada rodada.
+
+
+---
+
+# Parte 5 — Auditoria GLM (21/11/2026)
+
+> Sessão B do protocolo GLM (branch `glm/2026-11-20-fase1`). Somente leitura
+> + sondas executáveis. Confiança: **Confirmado** exige reprodução; caso
+> contrário "Não verificado".
+
+## B.1 Inventário (21/11/2026, pós-varredura de órfãos)
+
+| Categoria | Arquivos | Tamanho |
+|---|---|---|
+| .png | 200 | 70,6 MB |
+| .glb | 9 | 25,9 MB |
+| .mp3 | 6 | 5,0 MB |
+| .bin/.gltf | 36+36 | 3,6 MB |
+| .gd | 59 | 0,4 MB |
+| .obj/.mtl | 13+13 | 0,3 MB |
+| .wav | 15 | 0,9 MB |
+| .tscn | 21 | 0,1 MB |
+| .ttf | 2 | 0,6 MB |
+
+Código novo desde o último lote de auditoria (L9, 10/11) com prioridade de
+revisão: `sanctuary.gd`, `chest.gd`, `bench_rest.gd`, `rest_menu.gd`,
+`region_music.gd`, `tutorial_carousel.gd`, `main_menu.gd` (G40 + shader),
+`hud_3d.gd` (barras G41), save v4 (G37), correr (G37), 10 casas (Fase 4).
+
+## B.2 Análise estática e padrões
+
+- **Padrão `.bind()` com aridade errada** (bug real G38): varredura de todos
+  os `.bind(` de `scripts/` — os 3 casos quebrados (santuário, baús do
+  mundo, baú pós-descanso) foram corrigidos no lote G38; **0 ocorrências
+  restantes com aridade divergente** (verificado por leitura).
+- **Tweens de assento** (G38): os tweens de sentar/levantar agora são
+  membros matados na troca de estado + `TWEEN_PAUSE_PROCESS` — o padrão
+  "tween competindo por posição" foi eliminado na origem.
+- Análise de warnings do GDScript (UNSAFE_* etc.): **Não verificado** nesta
+  sessão (exige configuração temporária do projeto; recomendado como
+  ferramenta permanente em sessão futura).
+
+## B.3 Matriz de combate + soak (NOVO: `tests/combat_matrix.gd`)
+
+- **Matriz determinística: 144 combinações** (3 estados de defesa ×
+  invulnerável × parryável × unblockável × 6 janelas) — **TODAS OK**
+  (EVADED/PERFECT_PARRY/PARRY/BLOCK/HIT conforme D1/D2/G3; janela esgotada
+  = HIT mesmo para não-parryáveis — expectativa inicial do teste estava
+  errada e foi corrigida; o resolver estava certo).
+- **Soak 10.000 iterações** (seed 20261121) com `apply_outcome` em
+  componentes reais — **invariâncias G3/D1/D4/limites OK em todas**.
+- Correções de processo registradas: `\` duplo em continuações GDScript
+  (artefato de escrita) e expectativa D2 da própria sonda.
+
+## B.4 Persistência — fuzz
+
+- **BLOCKED/INFO:** a sonda de fuzz (`tests/save_fuzz.gd`) trava em
+  headless mesmo simplificada (10 mutações; causa não diagnosticada —
+  suspeito: `JSON.parse_string` com `NaN` no valor). **Não verificado** —
+  sem risco de produção identificado (o caminho real do SaveManager tem
+  clamps AK-034/035). A sonda fica no repositório para diagnóstico futuro.
+
+## B.5 Vazamento e estabilidade
+
+- **Não verificado** — exige janela real (medição de Performance/renders é
+  nula em headless). Recomendado: rodar 50 reloads + 100 respawn com a
+  janela na próxima sessão com ambiente gráfico.
+
+## B.6 Cenas e assets
+
+- **Sonda de colisores corrigida** (a primeira versão tinha 94 falsos
+  positivos por corte de bloco; a final, com raiz de tscn resolvida e
+  normalização `./`, confirma **0 StaticBody3D sem colisor**).
+- Inventário pós-varredura de órfãos (18/11): 200 png / 36 gltf / 13 obj /
+  9 glb / 59 gd / 21 tscn — **não identificado asset órfão remanescente**.
+- Nota: `tools/glm_inventory.py` versionado como ferramenta da auditoria.
+
+## B.7 doc × código (NOVO: `tools/check_docs_vs_code.py`)
+
+- **Sem divergências**: 6 pares de valores (parry 0,30/0,15, custos 3/4,
+  corrida 1,45×/0,25 s) entre `combat_defaults.gd` e GAME_BALANCE §4/§7;
+  16 ações do Input Map presentes na CONTROLS.md; `SAVE_VERSION` 4 no
+  código e no SAVE_SCHEMA (schema alinhado ao código nesta sessão).
+
+## B.8 Revisão direcionada (achados já corrigidos na origem)
+
+- Barras G41 (`hud_3d.gd`): implementação conforme G41; o overlay de
+  alerta e o shake respeitam os valores da spec (PD-38 aprovado).
+- Menu G40: reconstruído pelo index.html do criador; overlay de
+  configurações agora é liberado no fechamento (bug AK-classe corrigido).
+- `sanctuary.gd`: chave consumida na porta 2 (PD-35) com check de
+  regressão na suíte de aceitação.
+
+## Resumo da Parte 5
+
+- **Verificado:** matriz 144/144, soak 10k sem violações, 0 colisores
+  ausentes, doc×código sem divergências, 0 `.bind()` quebrados restantes.
+- **Não verificado:** warnings do GDScript, vazamentos com janela, fuzz
+  (sonda trava), áudio WAV/MP3 em profundidade.
+- **Novos AKs sugeridos:** AK-207 (sonda de fuzz trava em headless —
+  diagnosticar), AK-208 (re-ancoragem da live — executado na Sessão C se
+  aplicável).
