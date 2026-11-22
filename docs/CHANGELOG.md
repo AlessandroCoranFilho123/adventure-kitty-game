@@ -8,6 +8,13 @@
 
 ## 2026-11-21
 
+### Rodada 7 (G49) — resumo exato, grama do torii e corrida verificada
+
+- **Resumo (Tab) EXATO conforme resumo.html (item 1):** 5 linhas (Vida, EXP TOTAL, Tempo de jogo, Localização, Progresso); valores na segunda coluna do grid alinhados à esquerda (não na borda direita).
+- **Grama com colisão ACHADA por query física (item 2):** `Small35` estava DENTRO do collider do pilar direito do torii (a grama escondia o pilar fino → "parede"); movida para (2,95, 13,35). Query física nas 49 peças de vegetação confirma que nenhuma outra toca collider ilegítimo.
+- **Correr verificado com teclas REAIS (item 7):** Ctrl (keycode 4194326) + W físico → `running=true` com velocity ×1,45 no jogo real com o settings.cfg atual do criador — o código funciona; o teste dele falhou por scene-cache do editor desatualizado (**reabrir o Godot** resolve).
+- **Validação:** live 54/54, flow ACEITAÇÃO OK, smoke ✓, unitários ✓, headless ✓.
+
 ### Rodada 6 (G48) — softlock da espada, resumo réplica, prompts dinâmicos, montanhas re-posicionadas
 
 - **SOFTLOCK REAL (item 5):** continuar um save anterior à espada não recriava o baú da mata — agora o baú da espada existe SEMPRE que Neko está sem espada (novo jogo OU load), com objetivo e inimigos escondidos; baú de teste genérico só com a espada obtida.
