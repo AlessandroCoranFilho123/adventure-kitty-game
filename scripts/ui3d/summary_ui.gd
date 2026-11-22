@@ -154,13 +154,12 @@ func back_button_center(parent: MarginContainer) -> void:
 func open(data: Dictionary) -> void:
 	for child in _stats.get_children():
 		child.queue_free()
-	_add_stat("Vida", "%d / %d corações" % [data.get("hearts_current", 0), data.get("hearts_max", 0)], true)
+	# G49 item 6: EXATAMENTE as 5 linhas do resumo.html.
+	_add_stat("Vida", "%d Corações" % int(data.get("hearts_current", 0)), true)
 	_add_stat("EXP TOTAL", str(int(data.get("xp", 0.0))), true)
 	_add_stat("Tempo de jogo", str(data.get("playtime", "—")), false)
 	_add_stat("Localização", str(data.get("location", "—")), false)
 	_add_stat("Progresso", str(data.get("progress", "—")), false)
-	_add_stat("Itens no inventário", str(data.get("items", 0)), false)
-	_add_stat("Inimigos derrotados", str(data.get("enemies_defeated", 0)), false)
 	visible = true
 	# AK-023: foco inicial navegável (o grab_focus no _ready era inócuo —
 	# o painel ainda estava invisível).
@@ -190,25 +189,25 @@ func _add_stat(label_text: String, value: String, highlight: bool) -> void:
 	style.border_width_bottom = 1
 	row.add_theme_stylebox_override("panel", style)
 	var hbox := HBoxContainer.new()
-	hbox.add_theme_constant_override("separation", 10)
 	row.add_child(hbox)
 	var label := Label.new()
 	label.text = label_text
 	label.add_theme_font_override("font", UiTheme.get_button_font())
 	label.add_theme_font_size_override("font_size", 8)
 	label.add_theme_color_override("font_color", MUTED)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hbox.add_child(label)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hbox.add_child(spacer)
+	# Coluna do valor: segunda metade da linha, valor ALINHADO À ESQUERDA
+	# (o grid 1fr/1fr do HTML — não gruda na borda direita).
 	var value_label := Label.new()
 	value_label.text = value
-	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	value_label.add_theme_font_override("font", UiTheme.get_button_font())
 	value_label.add_theme_font_size_override("font_size", 8)
 	value_label.add_theme_color_override("font_color",
 			ORANGE_LIGHT if highlight else WHITE)
+	value_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	value_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hbox.add_child(value_label)
 	_stats.add_child(row)
