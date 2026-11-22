@@ -490,7 +490,8 @@ func _summary_data() -> Dictionary:
 		"hearts_max": int(player.health.max_health / 2.0),
 		"xp": player.xp_total,
 		"playtime": _format_playtime(SaveManager.get_total_playtime()),
-		"location": "Domínio de Kirigakure — arena de teste",
+		# G50: somente o NOME DO REINO na localização do resumo.
+		"location": "Domínio de Kirigakure",
 		"progress": "%d inimigos derrotados" % enemies_defeated,
 		"items": player.inventory.total_items(),
 		"enemies_defeated": enemies_defeated,

@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://scripts/cinematics3d/opening_cutscene_3d.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/cinematics3d/narrator_bar.gd" id="2"]
 [ext_resource type="Resource" path="res://data/dialogue/opening_narration.tres" id="3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/ui_dialog_background.png" id="4"]
 
 [sub_resource type="Environment" id="1"]
 background_mode = 1
@@ -39,58 +38,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
-
-[node name="BarRoot" type="Control" parent="NarratorLayer"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-
-[node name="Backing" type="NinePatchRect" parent="NarratorLayer/BarRoot"]
-offset_left = 80.0
-offset_top = 186.0
-offset_right = 560.0
-offset_bottom = 348.0
-texture = ExtResource("4")
-
-[node name="LineTop" type="ColorRect" parent="NarratorLayer/BarRoot"]
-offset_left = 80.0
-offset_top = 184.0
-offset_right = 560.0
-offset_bottom = 186.0
-color = Color(0.72, 0.58, 0.26, 1)
-
-[node name="LineBottom" type="ColorRect" parent="NarratorLayer/BarRoot"]
-offset_left = 80.0
-offset_top = 348.0
-offset_right = 560.0
-offset_bottom = 350.0
-color = Color(0.72, 0.58, 0.26, 1)
-
-[node name="Emblem" type="ColorRect" parent="NarratorLayer/BarRoot"]
-offset_left = 108.0
-offset_top = 312.0
-offset_right = 118.0
-offset_bottom = 322.0
-rotation = 0.785398
-color = Color(0.72, 0.58, 0.26, 0.55)
-
-[node name="Margin" type="MarginContainer" parent="NarratorLayer/BarRoot/Backing"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-theme_override_constants/margin_left = 42
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 16
-
-[node name="Text" type="Label" parent="NarratorLayer/BarRoot/Backing/Margin"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.24, 0.12, 0.06, 1)
-theme_override_font_sizes/font_size = 11
-autowrap_mode = 3
-text = ""
 
 [node name="TitleCard" type="Control" parent="NarratorLayer"]
 layout_mode = 3
