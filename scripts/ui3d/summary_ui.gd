@@ -155,7 +155,8 @@ func open(data: Dictionary) -> void:
 	for child in _stats.get_children():
 		child.queue_free()
 	# G49 item 6: EXATAMENTE as 5 linhas do resumo.html.
-	_add_stat("Vida", "%d Corações" % int(data.get("hearts_current", 0)), true)
+	# G50 item 1: vida = a QUANTIDADE TOTAL de corações (não o HP atual).
+	_add_stat("Vida", "%d Corações" % int(data.get("hearts_max", 0)), true)
 	_add_stat("EXP TOTAL", str(int(data.get("xp", 0.0))), true)
 	_add_stat("Tempo de jogo", str(data.get("playtime", "—")), false)
 	_add_stat("Localização", str(data.get("location", "—")), false)

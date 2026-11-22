@@ -33,6 +33,12 @@ signal finished
 
 ## Contadores para validação automatizada.
 var acts_done: int = 0
+
+
+## G50: atualiza a barra de progresso dos atos (cutscene_dialog.html).
+func _bump_act() -> void:
+	acts_done += 1
+	bar.set_progress(acts_done, bar.TOTAL_ACTS)
 var finished_flag: bool = false
 
 var _aim: Node3D
@@ -58,52 +64,11 @@ func _ready() -> void:
 	_build_all_sets()
 	_activate("")
 	bar.fade_to(1.0, 0.0)
-	_show_input_hint()
 	_run()
 
 
 ## G46 item 6: dica de controle por 2 s no começo (só a tecla de interagir
 ## acelera e ESC pula — o clique do mouse NÃO acelera mais).
-func _show_input_hint() -> void:
-	var layer := CanvasLayer.new()
-	layer.name = "InputHint"
-	add_child(layer)
-	var panel := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.075, 0.071, 0.063, 0.82)
-	style.border_color = Color(0.863, 0.773, 0.616, 0.25)
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(4)
-	style.content_margin_left = 10.0
-	style.content_margin_right = 10.0
-	style.content_margin_top = 6.0
-	style.content_margin_bottom = 6.0
-	panel.add_theme_stylebox_override("panel", style)
-	panel.anchor_left = 0.5
-	panel.anchor_right = 0.5
-	panel.anchor_top = 1.0
-	panel.anchor_bottom = 1.0
-	panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	panel.offset_top = -30.0
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var label := Label.new()
-	label.text = "%s para acelerar  ·  ESC para pular" \
-			% GameSettings.binding_text(&"interact")
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_override("font", UiTheme.get_body_font())
-	label.add_theme_font_size_override("font_size", 8)
-	label.add_theme_color_override("font_color", Color("f5f1e9"))
-	panel.add_child(label)
-	layer.add_child(panel)
-	panel.modulate.a = 0.0
-	var tween := create_tween()
-	tween.tween_property(panel, "modulate:a", 1.0, 0.2)
-	tween.tween_interval(2.0)
-	tween.tween_property(panel, "modulate:a", 0.0, 0.4)
-	tween.tween_callback(layer.queue_free)
-
-
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		_skip = true
@@ -548,7 +513,7 @@ func _run() -> void:
 	if _skip:
 		_finish()
 		return
-	acts_done += 1
+	_bump_act()
 
 	# CENA 2 — voo sobre Zephyros.
 	_activate("world")
@@ -568,7 +533,7 @@ func _run() -> void:
 	if _skip:
 		_finish()
 		return
-	acts_done += 1
+	_bump_act()
 
 	# CENA 3 — mural dos sábios.
 	_activate("mural")
@@ -612,7 +577,7 @@ func _run() -> void:
 	if _skip:
 		_finish()
 		return
-	acts_done += 1
+	_bump_act()
 
 	# CENA 4 — guerras e o preço.
 	_activate("wars")
@@ -644,7 +609,7 @@ func _run() -> void:
 	if _skip:
 		_finish()
 		return
-	acts_done += 1
+	_bump_act()
 
 	# CENA 5 — a geração atual.
 	_activate("grove")
@@ -684,7 +649,7 @@ func _run() -> void:
 	if _skip:
 		_finish()
 		return
-	acts_done += 1
+	_bump_act()
 
 	# CENA 6 — Ryco.
 	_activate("tower")
@@ -720,7 +685,7 @@ func _run() -> void:
 	if _skip:
 		_finish()
 		return
-	acts_done += 1
+	_bump_act()
 
 	# CENA 7 — a decisão de Sabu.
 	_activate("room")
@@ -759,7 +724,7 @@ func _run() -> void:
 	if _skip:
 		_finish()
 		return
-	acts_done += 1
+	_bump_act()
 
 	# CENA 8 — a estrela e o título.
 	_activate("sky")
@@ -781,7 +746,7 @@ func _run() -> void:
 	bar.show_title()
 	_play(SFX_BELL, -6.0)
 	await _hold(3.5)
-	acts_done += 1
+	_bump_act()
 	_finish()
 
 

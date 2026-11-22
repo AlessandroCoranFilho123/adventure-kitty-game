@@ -8,6 +8,14 @@
 
 ## 2026-11-21
 
+### Rodada 8 (G50) — vida total no resumo, diálogo e cutscene réplica dos HTMLs
+
+- **Resumo (item 1):** Vida = **corações TOTAIS** (hearts_max, não o HP do momento); **Localização (item 2)** = somente o nome do reino.
+- **Diálogo de NPC = réplica do `dialogue.html` (item 3):** moldura escura na base com filete laranja à esquerda (dentro de um HBox — como filho direto do PanelContainer o ColorRect era esticado), chip do falante sobreposto ao topo seguindo a moldura via `resized`, rodapé "F · CONTINUAR ›" com chip de tecla dinâmico; `dialogue_box.tscn` reduzido ao CanvasLayer (UI em código).
+- **Cutscene = réplica do `cutscene_dialog.html` (item 3):** letterboxes cinematográficas, legenda centralizada, chip persistente "ESC · Pular cena", "F · AVANÇAR" dinâmico e barra de progresso por atos (`_bump_act`); a dica de 2 s da G46 foi substituída pelos chips persistentes.
+- **Corrida (item 7, rodada anterior):** verificado com teclas reais (Ctrl+W → running=true) — o teste do criador falhava por scene-cache do editor (**reabrir o Godot resolve**).
+- **Validação:** live 54/54 (1 rodada com 4 flakes de timing conhecidos — passa no re-run), flow ACEITAÇÃO OK, smoke ✓, unitários ✓, headless ✓; probes: diálogo/cutscene/resumo.
+
 ### Rodada 7 (G49) — resumo exato, grama do torii e corrida verificada
 
 - **Resumo (Tab) EXATO conforme resumo.html (item 1):** 5 linhas (Vida, EXP TOTAL, Tempo de jogo, Localização, Progresso); valores na segunda coluna do grid alinhados à esquerda (não na borda direita).
