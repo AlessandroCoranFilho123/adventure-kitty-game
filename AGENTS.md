@@ -66,6 +66,7 @@ Não afirmar que algo foi testado sem executar. Playtest manual continua obrigat
 
 - Repositório no diretório do projeto (ADR-010). Commits coerentes com tipos: feat, fix, refactor, perf, test, docs, art, audio, build.
 - Não fazer push sem autorização explícita. Não reescrever histórico. Não commitar `.godot/`, caches, saves de teste ou segredos.
+- Trabalho paralelo por agentes: `git worktree` próprio por sessão (PROJECT_RULES 9.3). `.gitattributes` marca binários; LFS não é usado. CI espelha a validação headless (`.github/workflows/validate.yml`).
 - Revisar o diff antes de commitar; não incluir mudanças não relacionadas.
 
 ## Proibições rápidas
