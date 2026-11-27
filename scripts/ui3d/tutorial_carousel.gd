@@ -25,6 +25,7 @@ const PAGES: Array[String] = [
 	"Parry Imperfeito: clique com o botão direito do mouse durante o ataque inimigo, fora do instante perfeito. Custa menos postura que o bloqueio.",
 	"Parry Perfeito: clique com o botão direito do mouse no momento certo. Você não sofre dano, não gasta postura e ainda fere a postura do inimigo.",
 	"Postura cheia quebra! Quem cai de joelhos fica vulnerável a ataques por um tempo. Fora de combate a postura é recuperada e derrotar um inimigo perdoa metade do dano acumulado!",
+	"A Pílula Curativa: eu te entreguei 4 cargas antes de partir. Use com a tecla de cura (R por padrão) quando sua vida estiver baixa — cada pílula recupera parte da sua vida. Use sem medo, gatinho.",
 ]
 
 var _root: Control
