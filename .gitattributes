@@ -1,0 +1,37 @@
+# Normalização de texto e marcação de binários.
+# Git LFS: NÃO usado — exigiria reescrever histórico (PROJECT_RULES §9.2)
+# e o repositório é de uso pessoal (D15); revisitar acima de ~500 MB.
+* text=auto
+
+# Texto do projeto (Godot, Python, docs, CI)
+*.gd text
+*.tscn text
+*.tres text
+*.import text
+*.md text
+*.py text
+*.json text
+*.yml text
+*.yaml text
+*.cfg text
+*.toml text
+*.svg text
+
+# Gerados pelo pipeline Blender: texto, mas diff gigante sem valor
+*.obj -diff
+*.mtl -diff
+
+# Binários
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.ttf binary
+*.otf binary
+*.glb binary
+*.gltf binary
+*.blend binary
+*.zip binary

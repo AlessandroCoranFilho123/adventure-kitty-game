@@ -317,6 +317,32 @@ test: add posture recovery tests
 
 Antes de operações potencialmente destrutivas, inspecionar o estado do repositório.
 
+## 9.3. Trabalho em paralelo com `git worktree` (agentes)
+
+Para mais de um agente/sessão trabalhando ao mesmo tempo, cada um usa seu
+próprio worktree — nunca compartilhar o diretório do editor nem a pasta
+`.godot/` entre sessões:
+
+```bash
+# um worktree por sessão, FORA do repositório (mesma máquina)
+git worktree add ../AK-wt-<tarefa> -b glm/<data>-<tarefa>
+cd ../AK-wt-<tarefa>
+# cada worktree precisa do próprio import (cache .godot é local ao diretório)
+godot --headless --path . --import
+```
+
+- Branch por tarefa com o prefixo `glm/`; merge via PR ou merge explícito no
+  `master` pelo responsável — nunca commitar no `master` de outro worktree.
+- `build/` e `user://` são por diretório; saves de teste continuam em
+  `user://test_saves` (§8) — o `user://` é compartilhado entre worktrees,
+  então a isolação de saves segue obrigatória.
+- Encerrada a tarefa: `git worktree remove ../AK-wt-<tarefa>` e apagar o
+  branch mesclado.
+
+`Git LFS` NÃO é usado: exigiria reescrever histórico (§9.2) e o repositório
+é de uso pessoal (D15). `.gitattributes` na raiz marca os binários para
+evitar diffs poluídos; revisitar apenas se o repositório passar de ~500 MB.
+
 # 10. Dependências
 
 Toda dependência externa deverá possuir justificativa.
@@ -352,6 +378,22 @@ Atualizar o documento correspondente.
 Não modificar documentos apenas para registrar alterações triviais de código.
 
 Não apagar decisões anteriores sem registrar sua substituição quando isso for relevante.
+
+## 11.1. Verificação automática de documentação
+
+- `python tools/validate_decisions.py` — íntegridade do registro de decisões
+  (roda em toda validação; CI espelha em `.github/workflows/validate.yml`).
+- `python tools/generate_decisions.py` + `python tools/generate_canon_summary.py`
+  — REGERAR o espelho estruturado após editar DECISIONS.md/PENDING_DECISIONS.md
+  (o JSON/canon versionado precisa casar com as fontes).
+- `npx markdownlint-cli2 '**/*.md' '!docs/archive/**'` — estilo markdown
+  (config: `.markdownlint.json`).
+- `npx cspell 'docs/**/*.md'` — ortografia pt-BR/en (config: `cspell.json`;
+  requer `npm i -g @cspell/dict-pt-br`).
+- `lychee --offline 'docs/**/*.md'` — links internos quebrados.
+
+A verificação não substitui a revisão de conteúdo — erros factuais passam
+pelas ferramentas.
 
 # 12. Segurança e integridade
 

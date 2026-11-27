@@ -108,7 +108,7 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
    (decisões PD-*, conteúdo DIA-* e a classificação dos parâmetros atuais);
    especificações vindas do criador (ex.: árvore de habilidades/lojas) nunca são
    preenchidas por conta própria.
-7. **Backlog do site**: durante qualquer tarefa, observar e registrar oportunidades de
+6. **Backlog do site**: durante qualquer tarefa, observar e registrar oportunidades de
    melhoria para o site oficial em `docs/WEBSITE_FUTURE_IMPROVEMENTS.md` (estados e regras
    no próprio documento). Não interromper a tarefa atual para implementá-las; mencionar os
    itens novos no relatório. Não misturar com o backlog do jogo.

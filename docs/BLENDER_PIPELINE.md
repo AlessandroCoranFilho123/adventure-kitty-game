@@ -18,11 +18,13 @@ Fluxo em uma linha: **script Python versionado** (`tools/blender/`) → **Blende
 
 - **Blender:** `C:\Program Files\Blender Foundation\Blender 5.3` (instalado pelo criador; 5.3 → Git Bash: `/c/Program Files/Blender Foundation/Blender 5.3/blender.exe`).
 - **Executar COM JANELA** (o criador acompanha em tempo real — regra do AGENTS.md): o script roda igual, mas sem `--background`. Ao final, a janela fica aberta para orbitar.
+
   ```bash
   "/c/Program Files/Blender Foundation/Blender 5.3/blender.exe" \
       --python tools/blender/build_sabu_sanctuary.py \
       -- assets/environment/props/sabu_sanctuary build/sanctuary_entrada.png build/sanctuary_altar.png
   ```
+
   Tudo após `--` vai para `sys.argv[sys.argv.index("--") + 1:]` no script (caminho de saída + fotos de conferência).
 - **Headless puro** (sem conferência visual): adicionar `--background` no lugar da janela.
 - Os **fotos EEVEE** (render de câmeras posicionadas pelo script) servem de conferência — olhar as PNGs antes de integrar no Godot.
