@@ -19,7 +19,7 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 - Godot 4.7.2 Stable, GDScript tipado. Não usar beta. Não migrar versão sem avaliação.
 - Renderizador **Compatibility (CONFIRMED — ADR-003/Q19)**; não migrar sem decisão do criador. UI em `CanvasLayer` com stretch `canvas_items`; a cena 3D renderiza em resolução de janela. **Estilo visual 3D OFICIAL: cel shading inspirado em The Legend of Zelda: The Wind Waker (G39)** — toon shading em bandas + outline.
 - Autoloads com moderação (ADR-009): só SaveManager hoje. Comunicação local por sinais; referências diretas apenas locais e previsíveis.
-- Nomes de actions do Input Map (G29 + D5/D6 — teclado, mouse e gamepad confirmados): `move_up/down/left/right` (WASD/setas/analógico), `attack` (LMB/RT), `block` (RMB/LT — bloqueio/parry), `dodge` (Shift/B), `lock_on` (Q/botão do meio/R3), `switch_target` (roda — direção O34), `target_next`/`target_prev` (RB/LB), `interact` (E/X), `open_inventory` (R/Y), `open_summary` (Tab/View), `open_map` (M/dpad↑ — minimapa alternável), `pause` (Esc/Start), `jump` (Espaço/A — pulo ainda não implementado). O `ui_cancel` (Esc/B) fica para cancelar menus.
+- Nomes de actions do Input Map (G29 + D5/D6 — teclado, mouse e gamepad confirmados): `move_up/down/left/right` (WASD/setas/analógico), `attack` (LMB/RT), `block` (RMB/LT — bloqueio/parry), `dodge` (Shift/B), `lock_on` (Q/botão do meio/R3), `switch_target` (roda — direção O34), `target_next`/`target_prev` (RB/LB), `interact` (E/X), `open_inventory` (R/Y), `open_summary` (Tab/View), `~~open_map~~ removida (G47 — mapa no inventário)` (M/dpad↑ — minimapa alternável), `pause` (Esc/Start), `jump` (Espaço/A — pulo ainda não implementado). O `ui_cancel` (Esc/B) fica para cancelar menus.
 - IDs estáveis para dados: `item_dry_leaf`, `weapon_iron_sword`, `enemy_...`, `kingdom_01_map`.
 
 ## 3. Arquitetura de combate (padrões obrigatórios)
@@ -59,7 +59,7 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 
 ## 5. Visual e animação 3D
 
-- Estilo visual 3D definitivo é OPEN (O26) — não presumir estilo; placeholders legíveis (primitivas) são a política atual (ART_BIBLE.md 6).
+- Estilo visual 3D OFICIAL: cel shading WW (G39) — não presumir estilo; placeholders legíveis (primitivas) são a política atual (ART_BIBLE.md 6).
 - Modelos reais usarão `Skeleton3D` + `AnimationPlayer`/`AnimationTree` com facing contínuo; no protótipo, feedback visual é procedural (arco de arma, flashes de material, Label3D de telegraph, barras billboard).
 - Hitboxes acompanham a janela ativa da ação; dano só na janela ativa; sem hitbox genérica sempre ligada.
 - Placeholders são provisórios e registrados (ART_BIBLE.md 6, ASSET_REGISTRY.md).
