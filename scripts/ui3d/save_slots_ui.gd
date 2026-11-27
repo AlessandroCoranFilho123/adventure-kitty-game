@@ -82,6 +82,9 @@ func _ready() -> void:
 	_confirm = _make_confirm(root)
 
 	_rebuild_slots()
+	# G52: sons de hover nos slots e botões.
+	for node: Node in find_children("*", "Button", true, false):
+		UiTheme.add_button_sounds(node as Button)
 
 
 # ------------------------------------------------------------------ título
