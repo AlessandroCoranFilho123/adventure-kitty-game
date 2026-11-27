@@ -2,8 +2,8 @@
 
 > **Projeto:** Adventure Kitty  
 > **Documento:** Schema REAL de save (descrição do código — não é decisão)  
-> **Versão:** 1.1
-> **Última atualização:** 16/11/2026
+> **Versão:** 2.0
+> **Última atualização:** 22/11/2026 (A-12: seções renumeradas para v5; nível/skill_points/cure_charges documentados; chave kibble removida — v4)
 > **Status:** descrição da implementação atual (`scripts/save/save_manager.gd`, `scripts/prototype3d/arena_3d.gd`, `scripts/prototype3d/player_3d.gd`, `scripts/core/inventory.gd`)  
 > **Referências:** G30 (política), Q26 (.bak), D11 (quarentena), D14 (chave legada), TECHNICAL_DESIGN.md §13
 
@@ -64,9 +64,7 @@
 ```
 
 Notas:
-- **`player.crunchies` é a chave da moeda desde a v4 (G37 — 18/11/2026; a chave histórica `kibble` foi REMOVIDA na v4 — saves todos novos, sem migração, decisão do criador)**
-  **Crunchies** (D14/A3). A chave permanece por compatibilidade; não renomear sem migração
-  documentada.
+- **`player.crunchies` é a chave da moeda desde a v4 (rename SEM migração — saves todos novos; decisão do criador registrada no CHANGELOG 16/11/2026 e REFORÇADA em P3/G48: a D14/D18 ficam revogadas NESTE PONTO)**
 - **`player.has_sword` (v3, G36):** posse da espada — o ataque fica bloqueado enquanto
   `false` (fase de abertura). Saves antigos sem o campo: migrado para `true`.
 - **`world.map_unlocked` / `world.rest_points` (v3, G36):** desbloqueio do minimapa
@@ -76,7 +74,7 @@ Notas:
   preservados com id e contagem (não descartados silenciosamente).
 - **`meta`/`player` com tipo inválido** no nível principal → slot tratado como corrompido (AK-138).
 - No load, `max_health` é clampeado a `[1, 40]` (PLAYER_MAX_HEALTH_MAX), `health` a
-  `[1, max_health]`, `xp`/`kibble` a `≥ 0`, posição dentro da área jogável (AK-034/035).
+  `[1, max_health]`, `xp` a `≥ 0`, posição dentro da área jogável (AK-034/035).
 
 # 3. Migração v1 → v2 → v3
 
@@ -96,7 +94,8 @@ O tempo de jogo é contabilizado por sessão (`_session_seconds`) e consolidado 
 do slot (`_slot_base_seconds`) em `get_total_playtime()`; `start_session()` reinicia a
 contagem (novo jogo) ou parte do tempo gravado (continuar).
 
-**v4 (18/11/2026 — G37):** `player.kibble` → **`player.crunchies`** (rename SEM migração — saves todos novos, decisão do criador).
+**v4 (16/11/2026 — decisão do criador no CHANGELOG; P3/G48 revoga D14/D18 neste ponto):** `player.kibble` → **`player.crunchies`** (rename SEM migração — saves todos novos).
+**v5 (21/11/2026 — Fase 3/Sessão C):** adiciona `player.level`, `player.skill_points`, `player.cure_charges` e `world.map_unlocked`/`world.rest_points` (G36); sem migração de campos renomeados (saves todos novos desde a v4).
 **v2 → v3 (16/11/2026 — G36):** saves v2 ganham `player.has_sword = true` (a era v2
 sempre tinha a espada equipada), `world.map_unlocked = false` e `world.rest_points = []`.
 A aplicação dos campos acontece no consumo (`player.load_save_data` / arena).
@@ -115,15 +114,16 @@ A aplicação dos campos acontece no consumo (`player.load_save_data` / arena).
 
 # 5. O que o G30 exige e ainda NÃO é persistido
 
-Lista comparativa entre G30 ("Persistir: ...") e o schema atual (v3):
+Lista comparativa entre G30 ("Persistir: ...") e o schema atual (v5):
 
 - ~~Equipamentos~~ — **a Espada Comum persiste desde a v3 (G36)**; equipamentos futuros
   entram conforme implementados.
 - ~~Pontos de descanso descobertos / rede de fast travel~~ — **persistidos desde a v3**
   (`world.rest_points`), junto com o desbloqueio do minimapa (`world.map_unlocked`).
-- Progresso dos reinos (o protótipo tem apenas a arena — `meta.location` é fixo do protótipo).
+- Progresso dos reinos (o protótipo tem apenas Kirigakure — `meta.location` fixa do protótipo; G50: o resumo mostra só o reino).
 - Sachês recuperados.
 - Chefes derrotados (`world.enemies_defeated` conta apenas inimigos comuns da arena).
+- **Já persistidos desde a v5 (Fase 3):** `level`, `skill_points`, `cure_charges` — a tabela de XP/níveis está em GAME_BALANCE §5 (P4/G48).
 - Habilidades desbloqueadas e pontos de habilidade (só XP acumulado).
 - Progresso de exploração (categorias G28) e mapas comprados.
 - Missões (ativas/concluídas).
