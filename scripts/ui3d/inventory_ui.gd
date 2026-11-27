@@ -53,6 +53,9 @@ var _items: Array[Dictionary] = []
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# G52: sons de hover em todos os botões (igual na tela inicial).
+	for node: Node in find_children("*", "Button", true, false):
+		UiTheme.add_button_sounds(node as Button)
 	visible = false
 	_root = Control.new()
 	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
