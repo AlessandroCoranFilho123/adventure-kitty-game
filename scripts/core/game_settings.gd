@@ -37,7 +37,8 @@ const DEFAULT_FULLSCREEN: bool = true
 const REMAPPABLE_ACTIONS: Array[StringName] = [
 	&"move_up", &"move_down", &"move_left", &"move_right",
 	&"attack", &"block", &"dodge", &"jump", &"interact", &"run_modifier",
-	&"lock_on", &"target_next", &"target_prev", &"use_cure",
+	&"lock_on", &"target_next", &"target_prev", &"use_cure", &"use_bow",
+	&"equip_sword", &"equip_bow",
 	&"open_inventory", &"open_summary", &"pause",
 ]
 
@@ -48,6 +49,11 @@ static var _resolution: int = AUTO_RESOLUTION_INDEX
 static var _master_volume: float = 1.0
 static var _music_volume: float = 1.0
 static var _sfx_volume: float = 1.0
+static var _ambience_volume: float = 1.0
+static var _reduce_shake: bool = false
+static var _reduce_flash: bool = false
+static var _ui_scale: float = 1.0
+static var _subtitles: bool = true
 static var _loaded: bool = false
 ## Overrides de binding por ação: {StringName: {"key": Dictionary, "joy": Dictionary}}
 ## (Dictionary vazio/ausente = usa os defaults do project.godot).
@@ -110,6 +116,15 @@ static func apply_all() -> void:
 	_apply_volumes()
 	_apply_video()
 	apply_bindings()
+	_apply_ui_scale()
+
+
+## Escala da interface (G51 — Q25): aplica content_scale_factor no viewport.
+static func _apply_ui_scale() -> void:
+	var scene := Engine.get_main_loop() as SceneTree
+	if scene == null or scene.root == null:
+		return
+	scene.root.content_scale_factor = _ui_scale
 
 
 # --------------------------------------------------- ligações (G46, PD-21)
@@ -535,3 +550,46 @@ static func set_sfx_volume(value: float) -> void:
 	_sfx_volume = clampf(value, 0.0, 1.0)
 	save_settings()
 	_apply_volumes()
+
+# ---------------------------------------------------- acessibilidade (G51)
+static func get_ambience_volume() -> float:
+	load_settings()
+	return _ambience_volume
+
+static func set_ambience_volume(value: float) -> void:
+	_ambience_volume = clampf(value, 0.0, 1.0)
+	save_settings()
+	_apply_volumes()
+
+static func get_reduce_shake() -> bool:
+	load_settings()
+	return _reduce_shake
+
+static func set_reduce_shake(value: bool) -> void:
+	_reduce_shake = value
+	save_settings()
+
+static func get_reduce_flash() -> bool:
+	load_settings()
+	return _reduce_flash
+
+static func set_reduce_flash(value: bool) -> void:
+	_reduce_flash = value
+	save_settings()
+
+static func get_ui_scale() -> float:
+	load_settings()
+	return _ui_scale
+
+static func set_ui_scale(value: float) -> void:
+	_ui_scale = clampf(value, 0.8, 1.2)
+	save_settings()
+	_apply_ui_scale()
+
+static func get_subtitles() -> bool:
+	load_settings()
+	return _subtitles
+
+static func set_subtitles(value: bool) -> void:
+	_subtitles = value
+	save_settings()
