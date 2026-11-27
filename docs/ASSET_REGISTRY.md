@@ -147,7 +147,7 @@ o backup original em `assets/temporario/sons/` não permanece no disco (pasta re
 | Representação | Descrição | Uso |
 |---|---|---|
 | Rig de Neko (torso, cabeça com orelhas/focinho/olhos, cauda em 2 segmentos, braços, pernas, espada com lâmina/pegas/punho) | Placeholder legível com facing em -Z | `player_3d.tscn` |
-| Poses procedurais de combate | Guarda alta de parry, guarda de bloqueio, golpe em 3 fases com rastro, flick de deflexão, rolamento de esquiva, cambalheota de stagger, queda de morte, corrida/idle | `player_visual_3d.gd` |
+| Poses procedurais de combate | Guarda alta de parry, guarda de bloqueio, golpe em 3 fases com rastro, flick de deflexão, rolamento de esquiva, cambalhota de stagger, queda de morte, corrida/idle | `player_visual_3d.gd` |
 | Rig do inimigo (torso, cabeça com chifres/olhos emissivos, garra, pernas) | Placeholder do inimigo de teste | `enemy_3d.tscn` |
 | Telegraph reforçado | "!" em Label3D + garra erguida com pulso emissivo no windup | `enemy_visual_3d.gd` |
 | Barras de vida/postura | Quads billboard sobre o inimigo | `enemy_3d.tscn` |

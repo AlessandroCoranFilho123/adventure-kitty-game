@@ -165,7 +165,7 @@
 
 - **`docs/asset_production/STYLE_GUIDE.md`** (Fase 2 do PROMPT visual): linguagem cel shading Wind Waker (G39), paleta hex por categoria, regra de materiais (1–3 por asset, flat), orçamentos de triângulos (prop pequeno ≤600 etc.), convenções (nomes, frente −Z, pivô na base), regras de silhueta/legibilidade de combate — **PROPOSED, aguardando aprovação escrita do criador**.
 - **Pipeline em `tools/blender/`**: `lib_ak.py` (reset, materiais da paleta, primitivas, bevel, join via bmesh — o `bpy.ops.object.join` falha sem contexto de janela no 5.3 —, validador, export glb→fallback OBJ, render de revisão com 4 ângulos + close + silhueta + manequim 1,80 m) e `assets/stone_lantern.py` (reprodutível).
-- **Piloto aprovado pelo validador**: lanterna de pedra 1,63 m, **572 tris** (≤600), origem na base, paleta do guia; 4 iterações do loop de crítica (silhueta/columna/telhado/janelas/triângulos). Fotos: `build/blender_review/stone_lantern/`.
+- **Piloto aprovado pelo validador**: lanterna de pedra 1,63 m, **572 tris** (≤600), origem na base, paleta do guia; 4 iterações do loop de crítica (silhueta/coluna/telhado/janelas/triângulos). Fotos: `build/blender_review/stone_lantern/`.
 - **Prova do toon no Compatibility**: `assets/shaders/toon.gdshader` (2 bandas) + `outline.gdshader` (inverted hull) aplicados ao piloto — screenshot `build/captures/pilot/01_piloto_toon.png`; import sem erros.
 - Registado no ASSET_REGISTRY (piloto + shaders, origem: scripts do projeto).
 
@@ -362,7 +362,7 @@
 
 ### Protótipo
 
-- Rigs placeholder articulados e animação 100% procedural (ART_BIBLE 6): poses de guarda alta (janela de parry), guarda de bloqueio com agachamento, golpe em três fases (antecipação → corte com rastro → follow-through), flick de deflexão em parry/perfeito, rolamento de esquiva, cambalheota de postura quebrada, quedas de morte, corrida e idle com cauda; cabeça de Neko acompanha o alvo travado.
+- Rigs placeholder articulados e animação 100% procedural (ART_BIBLE 6): poses de guarda alta (janela de parry), guarda de bloqueio com agachamento, golpe em três fases (antecipação → corte com rastro → follow-through), flick de deflexão em parry/perfeito, rolamento de esquiva, cambalhota de postura quebrada, quedas de morte, corrida e idle com cauda; cabeça de Neko acompanha o alvo travado.
 - Inimigo com windup legível reforçado: garra erguida com pulso emissivo além do "!" em Label3D; arco de golpe; flinch, stagger e desmoronamento.
 - Efeitos one-shot (`CombatFx3D`): faíscas de parry (dourado/perfeito, azul/normal, cinza/bloqueio), anel de choque do parry perfeito e impactos.
 - Marcador de lock-on ("▼" dourado) sobre o alvo travado, controlado pelo LockOnComponent.
