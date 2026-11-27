@@ -8,7 +8,7 @@
  "counts": {
   "DEPRECATED": 10,
   "CONFIRMED": 204,
-  "PROPOSED": 5,
+  "PROPOSED": 6,
   "SUPERSEDED": 10,
   "OPEN": 38,
   "BLOCKED": 2
@@ -1036,6 +1036,17 @@
    "date": "",
    "source": "Implementação G55 (27/11/2026)",
    "text": "Input replay determinístico + overlay de debug (implementação G55 — prioridade máxima do criador): (1) tests/replay/replay_runner.gd: reproduz sequências de input em frames EXATOS de física (JSON em tests/replays/) e valida expectativas de estado (sujeitos player/enemyN; props state/posture/health/pos); determinismo VERIFICADO (traces byte-idênticos entre runs, sem RNG no combate); (2) replays de regressão: parry_perfeito_basico.json (G3 end-to-end via INPUT REAL: postura de Neko intacta, sem dano de vida, inimigo +20 e FLINCHED) e parry_imperfeito_bloqueio.json (controle: custo 3.0, sem flinch) — 11 expectativas; (3) calibracao_ia.json: traço para recalibrar frames se ENEMY_WINDUP/ENEMY_SPEED mudarem; (4) CombatDebugHud (AK_DEBUG=1): overlay com estado FSM/postura/vida/janela do parry/inimigo mais próximo — nunca visível sem a variável; no headless o replay escreve CSV (--trace). Suíte 8.5 no TEST_PLAN + passo no CI",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "G58",
+   "status": "PROPOSED",
+   "date": "",
+   "source": "Implementação G55 (27/11/2026)",
+   "text": "Replays adicionais + modelo de XP/economia (pendências do G57, criador): (1) 3 novos replays determinísticos (23 expectativas no total, todas passando; determinismo verificado): esquiva_iframes (G19 end-to-end — i-frames evadem sem postura, ataque NÃO interrompido), bloqueio_puro (3º desfecho de defesa — custo 4.0, D2 sem dano de vida), quebra_postura_3_parrys (valida end-to-end a estimativa §C-25/PD-15: quebra no 3º parry perfeito consecutivo com recuperação 12/s — postura 0→20→31→22+20=40, STAGGERED 2.0 s); ataque não-parryável fica nas suítes unitárias (a IA do protótipo não tem ataques não-parryáveis — conteúdo futuro); (2) tools/xp_economy_model.py (PROPOSTO — insumo p/ O32/PENDING §6): curvas por nível calibradas ao constraint do criador (53 pontos/nível 54 — linear/quadrática/geométrica), oferta da campanha por cenário de inimigos e Monte Carlo de 1000 execuções do orçamento — achados: a perda de 5% nunca causa insolvência (é taxa sobre acumulação; 10–15% do orçamento com mortes casuais em loja leve) e preço de loja > ganho do reino força grind (15 inimigos extras/reino no cenário mínimo com loja 900) — a alavanca de design é a razão preço/ganho; CI roda TODOS os replays (tests/replays/*.json)",
    "closes": "",
    "alias_of": "",
    "superseded_by": [],
