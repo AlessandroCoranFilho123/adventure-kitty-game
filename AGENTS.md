@@ -57,7 +57,7 @@ godot --headless --path . --script res://tests/run_tests.gd
 godot --headless --path . --script res://tests/smoke_proto3d.gd
 # 4. Fluxo de Novo Jogo (aceitação — menu → cutscene → casa → combate)
 godot --headless --path . res://tests/smoke_newgame_flow.tscn
-# 5. Execução headless da cena principal (verificar AUSENCIA de "SCRIPT ERROR")
+# 5. Execução headless da cena principal (verificar AUSÊNCIA de "SCRIPT ERROR")
 godot --headless --path . --quit-after 300
 ```
 

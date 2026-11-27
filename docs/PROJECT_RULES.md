@@ -36,7 +36,7 @@ Em caso de divergência entre documentos, utilizar a seguinte ordem:
 8. Documentos específicos de sistemas e conteúdos (mapa completo com "ler quando": `docs/INDEX.md`).
 9. Implementação atual do código.
 
-Conteúdo morto e referência histórica vivem em `docs/archive/` (não reanimar) e não são lidos por agentes por padrão (`.agentignore` na raiz). O registro de decisões tem espelho estruturado gerado: `docs/decisions/decisions.json` + `docs/decisions/CANON_SUMMARY.md` — edita-se SEMPRE o markdown; o JSON/canon regeneram com `python tools/generate_decisions.py` + `python tools/generate_canon_summary.py`, e `python tools/validate_decisions.py` valida íntegridade.
+Conteúdo morto e referência histórica vivem em `docs/archive/` (não reanimar) e não são lidos por agentes por padrão (`.agentignore` na raiz). O registro de decisões tem espelho estruturado gerado: `docs/decisions/decisions.json` + `docs/decisions/CANON_SUMMARY.md` — edita-se SEMPRE o markdown; o JSON/canon regeneram com `python tools/generate_decisions.py` + `python tools/generate_canon_summary.py`, e `python tools/validate_decisions.py` valida integridade.
 
 Uma decisão só é considerada propagada quando todos os documentos que a mencionam foram atualizados ou receberam banner `SUPERSEDED POR <ID>`.
 
@@ -390,7 +390,7 @@ Não apagar decisões anteriores sem registrar sua substituição quando isso fo
 
 ## 11.1. Verificação automática de documentação
 
-- `python tools/validate_decisions.py` — íntegridade do registro de decisões
+- `python tools/validate_decisions.py` — integridade do registro de decisões
   (roda em toda validação; CI espelha em `.github/workflows/validate.yml`).
 - `python tools/generate_decisions.py` + `python tools/generate_canon_summary.py`
   — REGERAR o espelho estruturado após editar DECISIONS.md/PENDING_DECISIONS.md

@@ -356,7 +356,7 @@ Essa reação não deve ser confundida com uma quebra automática de postura. O 
 - **Pequena janela de invulnerabilidade** independente da duração total da esquiva.
 - **Sem consumo de postura** e **sem sistema de stamina**.
 - **Repetição limitada** (tempo mínimo entre esquivas) contra spam.
-- Não cancela indiscriminadamente ataques/animções: respeita o estado atual e o compromisso de combate.
+- Não cancela indiscriminadamente ataques/animações: respeita o estado atual e o compromisso de combate.
 - Não atravessa paredes ou obstáculos sólidos.
 - Valores de duração/distância/i-frames: **provisórios**, centralizados em `combat_defaults.gd`.
 
