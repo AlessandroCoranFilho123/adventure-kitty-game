@@ -61,6 +61,7 @@
 | `AUDIO_BIBLE.md` | Qualquer decisão de áudio (buses Music/SFX/Ambience, D17 sem voz) |
 | `ASSET_REGISTRY.md` | Antes de criar/usar/remover assets — registro e procedência (PD-30) |
 | `THIRD_PARTY_LICENSES.md` | Antes de redistribuir ou integrar packs de terceiros |
+| `TOOLBOX.md` | Antes de adotar QUALQUER ferramenta nova — estado/gate/licença por área (G55) |
 | `asset_production/STYLE_GUIDE.md` | Produzindo arte nova (paletas, formas) |
 | `asset_production/ASSET_BACKLOG.md` | Planejando produção de assets |
 | `docs/licenses/assets-3d-pack/` | Licenças preservadas do pack 3D (PD-08) |
