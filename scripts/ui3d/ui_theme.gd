@@ -205,3 +205,26 @@ static func make_title(text: String, size: int = 34, on_wood: bool = false) -> L
 	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9) if not on_wood else Color(0.9, 0.82, 0.7, 0.55))
 	label.add_theme_constant_override("outline_size", 6 if not on_wood else 3)
 	return label
+
+
+## G52: sons de hover/press em todos os botões (igual na tela inicial).
+## Chamar após criar qualquer Button para conectar os sons automaticamente.
+const HOVER_SFX := "res://assets/audio/sfx/ui/ui_hover.mp3"
+static var _hover_stream: AudioStream
+static var _press_stream: AudioStream
+
+
+static func add_button_sounds(button: Button) -> void:
+	if _hover_stream == null:
+		_hover_stream = load(HOVER_SFX)
+	if _hover_stream == null:
+		return
+	button.mouse_entered.connect(func() -> void:
+		var p := AudioStreamPlayer.new()
+		p.stream = _hover_stream
+		p.bus = "SFX" if AudioServer.get_bus_index("SFX") != -1 else "Master"
+		p.volume_db = -6.0
+		p.finished.connect(p.queue_free)
+		p.autoplay = true
+		button.get_tree().root.add_child(p)
+		p.play())
