@@ -562,7 +562,7 @@ Exemplo:
 
 ```text
 weapon_iron_sword
-item_crunchies  (exemplo na nomenclatura atual — D14/A3; a chave de save histórica "kibble" permanece por compatibilidade e IDs legados reais recebem nota de legado, sem renomear — D18)
+item_crunchies  (exemplo na nomenclatura atual — D14/A3; a chave de save é `crunchies` desde a v4 (a "kibble" foi REMOVIDA — P3/G48 revoga a compatibilidade da D18) e IDs legados reais recebem nota de legado, sem renomear — D18)
 enemy_basic_guard
 kingdom_01_map
 ```

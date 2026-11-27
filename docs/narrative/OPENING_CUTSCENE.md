@@ -38,6 +38,8 @@ Apresentar Zephyros, a instituição dos sábios, o peso da geração atual e a 
 
 ## I.2. Função narrativa
 
+**G48/P15 (22/11/2026):** o objetivo de Ryco É revelado na abertura (N32); a introdução indireta vale SOMENTE para a aparência dele. A "Barra do Cronista" (sugestão) foi substituída pelo design do `cutscene_dialog.html` (G50).
+
 1. Estabelecer Zephyros como um mundo vivo e culturalmente diverso.
 2. Estabelecer a mitologia: gerações de sábios escolhidos pelo destino, cada um guardião de um sachê.
 3. Plantar o tema central: **todo poder tem um preço** (pago pelos sábios ao longo da história — semente da revelação sobre Sabu, NARRATIVE.md 3.3).

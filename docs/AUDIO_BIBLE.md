@@ -22,7 +22,7 @@ Este documento define a direção sonora de Adventure Kitty. A identidade musica
 - Os efeitos de **parry** e **parry perfeito** são especialmente importantes: devem transmitir precisão e satisfação, e o parry perfeito deve possuir identidade sonora facilmente reconhecível.
 - O combate deve possuir efeitos distintos para: ataque, impacto, bloqueio, parry, parry perfeito, quebra de postura, dano recebido e morte.
 - O sistema de áudio deve suportar canais separados de volume: **Master, Music, SFX e Ambience**.
-- O orçamento de áudio é R$ 0,00: priorizar ferramentas gratuitas e recursos com licença compatível com uso comercial.
+- O orçamento de áudio é R$ 0,00: priorizar ferramentas gratuitas e recursos com licença compatível com o escopo (D15: uso pessoal — sem exigência comercial).
 - Não utilizar músicas ou efeitos protegidos como assets de produção.
 - Manter registro de origem e licença de todo áudio de terceiros em ASSET_REGISTRY.md e THIRD_PARTY_LICENSES.md.
 
@@ -118,6 +118,7 @@ mantidos como backup). Formato MP3; durações 2,88/3,08/3,29 s.
 | Evento | Arquivo | Momento |
 |---|---|---|
 | Tema do menu principal | `assets/audio/music/main_menu_theme.mp3` | **NOVO tema do criador (18/11/2026 — "Tela inicial.mp3", 2:24; substitui o anterior, removido)** — loop toca a faixa INTEIRA; entra zerado com fade-in de 1,8 s até −8 dB (G40); encerra ao entrar no mundo (novo jogo OU continuar) ou ao sair do jogo — a troca de cena libera o nó de áudio, sem stop manual |
+| Música da cutscene | `assets/audio/music/cutscene.mp3` | **G51 (22/11/2026):** toca durante TODA a cutscene de abertura (RegionMusic, −8 dB, fade-out no _finish); os SFX da cutscene foram REMOVIDOS |
 
 Origem: fornecido pelo criador — proveniência original a confirmar (PD-30). Reprodução no bus **Music** (AK-080 resolvido parcialmente em 21/11/2026: buses Music/SFX criados por `GameSettings`; bus Ambience aguarda conteúdo).
 
@@ -125,6 +126,6 @@ Origem: fornecido pelo criador — proveniência original a confirmar (PD-30). R
 
 | Evento | Arquivo | Momento |
 |---|---|---|
-| Tema de Kirigakure | `assets/audio/music/kirigakure_theme.mp3` | No mundo de Kirigakure E na casa de Sabu (G36). **Ciclo (G43 — criador, 21/11/2026):** a faixa toca POR INTEIRO (sem loop contínuo), com cooldown de 30 s em silêncio antes de recomeçar com fade-in; em **−6 dB** (volume menor pedido pelo criador); no bus **Music**. Com o jogo pausado, a música segue tocando **abafada** (dip de volume + passe-baixa no bus Music via `GameSettings.set_music_muffled`). A troca de cena reinicia a faixa — sem gestor de música global enquanto PR9 veta autoloads além do SaveManager |
+| Tema de Kirigakure | `assets/audio/music/japanese.mp3` | No mundo de Kirigakure E na casa de Sabu (G36). **Ciclo (G43 — criador, 21/11/2026):** a faixa toca POR INTEIRO (sem loop contínuo), com cooldown de 30 s em silêncio antes de recomeçar com fade-in; em **−12 dB** (G51 — volume normalizado); no bus **Music**. Com o jogo pausado, a música segue tocando **abafada** (dip de volume + passe-baixa no bus Music via `GameSettings.set_music_muffled`). A troca de cena reinicia a faixa — sem gestor de música global enquanto PR9 veta autoloads além do SaveManager |
 
 Origem: fornecido pelo criador — proveniência original a confirmar (PD-30). Reprodução no bus **Music**. **Fades (criador, 16/11/2026):** as faixas de região usam `RegionMusic` — fade-in suave ao começar e fade-out antes de qualquer troca de cena (sem cortes secos). **Ciclo por faixa inteira (G43, 21/11/2026):** `loop = false`; ao terminar, fade-out natural + cooldown de 30 s + recomeço — o tema não cola em loop contínuo.
