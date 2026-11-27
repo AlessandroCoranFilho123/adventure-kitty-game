@@ -18,6 +18,13 @@
 - **Context7:** MCP no workspace (`.zcode/config.json`); repository ID `6fc573dde9684532` (indexação pendente).
 - **Assets:** `tools/asset_coverage.py` — cobertura 100% (42 arquivos registrados em ASSET_REGISTRY §2.5.1); gate `--gate` para PD-12/PD-30 (16 não-redistribuíveis).
 
+### Input replay determinístico + overlay de debug (G57)
+
+- **`tests/replay/replay_runner.gd`:** regressão de combate em frames EXATOS — input JSON por frame de física, expectativas de estado (G3 end-to-end via input real: parry perfeito = postura de Neko intacta, +20 no inimigo, FLINCHED; imperfeito = custo 3.0 sem flinch). Determinismo verificado (traces idênticos).
+- **`tests/replays/`:** `parry_perfeito_basico`, `parry_imperfeito_bloqueio`, `calibracao_ia` (recalibração de frames).
+- **Overlay `AK_DEBUG=1`:** `CombatDebugHud` (estado FSM, postura, vida, janela/cooldown do parry, inimigo mais próximo).
+- Suíte 8.5 no TEST_PLAN; passo novo no CI; TOOLBOX: os 2 itens de prioridade máxima do criador → FEITO.
+
 ### Context7 — fonte pública gratuita (G56)
 
 - **Docs7 descartado:** plano pago para repo privado; tornar o repo público vetado pelo gate PD-12/PD-30.

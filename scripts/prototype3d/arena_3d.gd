@@ -78,6 +78,10 @@ func _ready() -> void:
 	add_child(sanctuary)
 	sanctuary.setup(player, hud)
 	player.player_died.connect(func() -> void: sanctuary.reset())
+	# Overlay de debug de combate (G57) — só com AK_DEBUG=1 no ambiente;
+	# nunca aparece no jogo normal (TOOLBOX §3).
+	if OS.get_environment("AK_DEBUG") == "1":
+		add_child(CombatDebugHud.new(player))
 	# Baús estáticos do mundo (G38): banner de Crunchies e o desbloqueio
 	# do baú oeste quando o miniboss cai.
 	for chest_path in ["Environment/ChestParkour", "Environment/ChestHouse",
