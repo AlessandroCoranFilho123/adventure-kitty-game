@@ -1,7 +1,7 @@
 # Adventure Kitty — Resumo Canônico (CONFIRMED)
 
 > **GERADO** por `tools/generate_canon_summary.py` a partir de `decisions.json` (fontes: DECISIONS.md + PENDING_DECISIONS.md) — **não editar à mão**.
-> 204 de 269 decisões são canon (CONFIRMED). Validação: `python tools/validate_decisions.py`.
+> 204 de 270 decisões são canon (CONFIRMED). Validação: `python tools/validate_decisions.py`.
 > Atualizado em: 27/11/2026
 
 ## Decisões de combate e produto (D)

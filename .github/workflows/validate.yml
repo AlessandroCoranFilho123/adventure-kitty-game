@@ -37,7 +37,7 @@ jobs:
         run: godot --headless --path . --quit-after 300 | tee /tmp/main_scene.log && ! grep -q "SCRIPT ERROR" /tmp/main_scene.log
       - name: Input replay (regressão de combate em frames exatos)
         run: |
-          for f in tests/replays/parry_*.json; do
+          for f in tests/replays/*.json; do
             godot --headless --path . --script res://tests/replay/replay_runner.gd -- "res://$f" || exit 1
           done
 
