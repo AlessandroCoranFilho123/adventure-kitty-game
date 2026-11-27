@@ -36,6 +36,7 @@ var inventory: Inventory
 var _root: Control
 var _items_page: Control
 var _map_page: Control
+var _missions_page: Control
 var _tab_buttons: Array[Button] = []
 var _tab_underlines: Array[ColorRect] = []
 var _grid: GridContainer
@@ -103,6 +104,8 @@ func _ready() -> void:
 	vbox.add_child(_items_page)
 	_map_page = _build_map_page()
 	vbox.add_child(_map_page)
+	_missions_page = _build_missions_page()
+	vbox.add_child(_missions_page)
 	_set_tab(0)
 
 
@@ -156,7 +159,7 @@ func _build_tabs() -> Control:
 	var tabs := HBoxContainer.new()
 	tabs.add_theme_constant_override("separation", 4)
 	bar.add_child(tabs)
-	for entry: Dictionary in [{"label": "Itens", "page": 0}, {"label": "Mapa", "page": 1}]:
+	for entry: Dictionary in [{"label": "Itens", "page": 0}, {"label": "Mapa", "page": 1}, {"label": "Missões", "page": 2}]:
 		var tab := Button.new()
 		tab.text = entry["label"]
 		tab.custom_minimum_size = Vector2(58, 0)
@@ -204,6 +207,7 @@ func _set_tab(index: int) -> void:
 		_tab_underlines[i].visible = active
 	_items_page.visible = index == 0
 	_map_page.visible = index == 1
+	_missions_page.visible = index == 2
 
 
 # -------------------------------------------------------------- aba Itens
@@ -387,6 +391,82 @@ func _make_item_slot(index: int) -> Dictionary:
 
 
 # -------------------------------------------------------------- aba Mapa
+func _build_missions_page() -> Control:
+	# G53 (P10/G48): aba de MISSÕES — o jogador relê o objetivo atual depois
+	# que o banner de 2 s some (QUESTS §2.2).
+	var missions_area := PanelContainer.new()
+	missions_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	missions_area.add_theme_stylebox_override("panel", _area_style(9.0))
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 7)
+	missions_area.add_child(box)
+	var heading := HBoxContainer.new()
+	var heading_title := Label.new()
+	heading_title.text = "Missões"
+	if UiTheme.get_title_font() != null:
+		heading_title.add_theme_font_override("font", UiTheme.get_title_font())
+	heading_title.add_theme_font_size_override("font_size", 8)
+	heading_title.add_theme_color_override("font_color", WHITE)
+	heading_title.add_theme_constant_override("outline_size", 0)
+	heading.add_child(heading_title)
+	var heading_spacer := Control.new()
+	heading_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading.add_child(heading_spacer)
+	var heading_hint := Label.new()
+	heading_hint.text = "Objetivos da jornada"
+	heading_hint.add_theme_font_override("font", UiTheme.get_body_font())
+	heading_hint.add_theme_font_size_override("font_size", 6)
+	heading_hint.add_theme_color_override("font_color", MUTED)
+	heading.add_child(heading_hint)
+	box.add_child(heading)
+
+	var mission_card := PanelContainer.new()
+	var card_style := StyleBoxFlat.new()
+	card_style.bg_color = Color(0.0, 0.0, 0.0, 0.17)
+	card_style.border_color = Color(0.863, 0.773, 0.616, 0.16)
+	card_style.set_border_width_all(1)
+	card_style.set_corner_radius_all(2)
+	card_style.content_margin_left = 7.5
+	card_style.content_margin_right = 7.5
+	card_style.content_margin_top = 6.5
+	card_style.content_margin_bottom = 6.5
+	mission_card.add_theme_stylebox_override("panel", card_style)
+	box.add_child(mission_card)
+	var card_box := VBoxContainer.new()
+	card_box.add_theme_constant_override("separation", 3)
+	mission_card.add_child(card_box)
+	var mission_title := Label.new()
+	mission_title.name = "MissionTitle"
+	mission_title.text = "OBJETIVO ATUAL"
+	mission_title.add_theme_font_override("font", UiTheme.get_button_font())
+	mission_title.add_theme_font_size_override("font_size", 7)
+	mission_title.add_theme_color_override("font_color", WHITE)
+	card_box.add_child(mission_title)
+	var mission_desc := Label.new()
+	mission_desc.name = "MissionDesc"
+	mission_desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	mission_desc.add_theme_font_override("font", UiTheme.get_body_font())
+	mission_desc.add_theme_font_size_override("font_size", 6)
+	mission_desc.add_theme_color_override("font_color", MUTED)
+	card_box.add_child(mission_desc)
+	var status_row := HBoxContainer.new()
+	status_row.add_theme_constant_override("separation", 3)
+	card_box.add_child(status_row)
+	var dot := ColorRect.new()
+	dot.custom_minimum_size = Vector2(3, 3)
+	dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	dot.color = ORANGE_LIGHT
+	status_row.add_child(dot)
+	var status_label := Label.new()
+	status_label.name = "MissionStatus"
+	status_label.text = "EM ANDAMENTO"
+	status_label.add_theme_font_override("font", UiTheme.get_button_font())
+	status_label.add_theme_font_size_override("font_size", 5)
+	status_label.add_theme_color_override("font_color", ORANGE_LIGHT)
+	status_row.add_child(status_label)
+	return missions_area
+
+
 func _build_map_page() -> Control:
 	# G47 item 3: réplica do mapa ilustrado do map.html do criador — o
 	# pergaminho (ui_map_locked) NÃO é mais usado; a arte é o SVG importado.
@@ -665,3 +745,10 @@ func _set_detail() -> void:
 	_detail_description.text = item["description"] if not str(item["description"]).is_empty() \
 			else "Sem descrição registrada."
 	_detail_quantity.text = "Quantidade: %d" % int(item["count"])
+
+
+## G53: define o objetivo atual exibido na aba Missões.
+func set_objective(text: String) -> void:
+	var desc := _missions_page.find_children("*", "MissionDesc", true, false)
+	if not desc.is_empty():
+		(desc[0] as Label).text = text
