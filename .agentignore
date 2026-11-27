@@ -1,0 +1,10 @@
+# .agentignore — conteúdo que agentes de IA NÃO devem ler por padrão.
+# Motivo: contexto morto ou binário (peso sem valor para o raciocínio).
+# Arquivos daqui só são abertos sob referência EXPLÍCITA de outro documento
+# ou de uma tarefa (ex.: regenerar um asset). Ver docs/INDEX.md.
+docs/archive/
+build/
+.godot/
+# Binários (áudio, modelos, texturas) — registro/procedência em ASSET_REGISTRY.md
+assets/audio/
+assets/models/
