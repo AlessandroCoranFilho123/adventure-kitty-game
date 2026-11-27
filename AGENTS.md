@@ -11,7 +11,7 @@ Instruções práticas para qualquer agente de IA trabalhando neste projeto. As 
 - **Câmera:** third-person atrás de Neko, controle livre na exploração, lock-on nos combates (referência de experiência: Sekiro, com identidade própria).
 - **Mecânica central:** postura + parry perfeito (parry perfeito não consome a postura de Neko e reduz a do inimigo — regra preservada da migração).
 - **Estrutura:** 10 reinos, 10 sachês místicos (N25/Q13 — Kirigakure e Zuleida sem sachê; Skalheim com dois; chefes de Kirigakure/Zuleida protegem habilidade e equipamento), 2 reinos do terror, antagonista no último reino.
-- **Estilo visual 3D:** em aberto (O26) — não presumir estilo; placeholders 3D legíveis durante o desenvolvimento.
+- **Estilo visual 3D:** cel shading Wind Waker (G39 — CONFIRMED); pipeline Blender + Blockbench ativo (Fase 4 concluída).
 
 ## Hierarquia de documentos
 
@@ -23,9 +23,10 @@ Ler antes de modificar qualquer coisa, na ordem:
 4. `docs/GDD.md` — funcionamento do jogo.
 5. `docs/TECHNICAL_DESIGN.md` — arquitetura.
 6. `docs/decisions/DECISIONS.md` — registro central de decisões (CONFIRMED/PROPOSED/OPEN).
-7. Documentos específicos: NARRATIVE, CHARACTERS, KINGDOMS, ART_BIBLE, AUDIO_BIBLE, GAME_BALANCE, LEVEL_DESIGN, ENEMIES, BOSSES, ITEMS, QUESTS, UI_UX, ACCESSIBILITY, TEST_PLAN, ASSET_REGISTRY, THIRD_PARTY_LICENSES, RELEASE_PLAN, ARCHITECTURE_DECISIONS, CHANGELOG.
+7. Documentos específicos: NARRATIVE, CHARACTERS, KINGDOMS, ART_BIBLE, AUDIO_BIBLE, GAME_BALANCE, LEVEL_DESIGN, ENEMIES, BOSSES, ITEMS, QUESTS, UI_UX, ACCESSIBILITY, TEST_PLAN, ASSET_REGISTRY, THIRD_PARTY_LICENSES, ARCHITECTURE_DECISIONS, CHANGELOG, CONTROLS, GLOSSARY, CAMPAIGN_BEATS, SAVE_SCHEMA, SKILL_TREE_DESIGN, COMBAT_GATE, PENDING_DECISIONS, P24-archive.
 
 Divergência entre documentos: registrar, não resolver silenciosamente (PROJECT_RULES.md 2).
+- **Regra permanente:** toda instrução do criador vira atualização documental na MESMA rodada.
 
 ## Regras de decisão
 
@@ -52,7 +53,9 @@ godot --headless --path . --import
 godot --headless --path . --script res://tests/run_tests.gd
 # 3. Smoke do protótipo 3D (movimento, câmera, lock-on, combate espacial)
 godot --headless --path . --script res://tests/smoke_proto3d.gd
-# 4. Execução headless da cena principal (arena 3D; verificar AUSENCIA de "SCRIPT ERROR" no log)
+# 4. Fluxo de Novo Jogo (aceitação — menu → cutscene → casa → combate)
+godot --headless --path . res://tests/smoke_newgame_flow.tscn
+# 5. Execução headless da cena principal (verificar AUSENCIA de "SCRIPT ERROR")
 godot --headless --path . --quit-after 300
 ```
 
@@ -67,7 +70,7 @@ Não afirmar que algo foi testado sem executar. Playtest manual continua obrigat
 ## Proibições rápidas
 
 - Não reescrever arquivos inteiros sem necessidade; não deletar trabalho válido; não refatorar fora do escopo da tarefa.
-- Não implementar mecânicas não aprovadas (cura, consumíveis, machado, crafting, postura final sem protótipo, traversal 3D — O27).
+- Não implementar mecânicas não aprovadas (machado, crafting, postura final sem protótipo). Cura (G18/Q5), traversal (G32), pulo e corrida (G37/G47) estão CONFIRMED e implementados.
 - Não decidir o estilo visual 3D nem produzir arte final sem decisão do criador (O26); placeholders legíveis apenas.
 - Não produzir chefes/reinos antes da validação do combate 3D (gates do ROADMAP.md).
 - Não adicionar dependências pagas ou sem avaliação de licença (orçamento zero).
