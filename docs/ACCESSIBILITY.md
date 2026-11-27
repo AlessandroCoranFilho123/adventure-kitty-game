@@ -65,7 +65,7 @@ Este documento define os requisitos de acessibilidade de Adventure Kitty. O púb
 - O sistema de entrada deve usar o Input Map da Godot, com remapeamento avaliado no escopo de acessibilidade (TECHNICAL_DESIGN.md, seção 15).
 - Movimentação 3D relativa à câmera deve ser acessível tanto no stick analógico quanto no teclado.
 - Ações previstas: mover, ataque básico, ataque carregado, ataque à distância, bloqueio/parry, esquiva, interagir, inventário, mapa, pausa, controle de câmera e lock-on/troca de alvo.
-- Mapeamento do protótipo 3D (G29/D5/D6): WASD/setas mover; botão esquerdo/RT atacar; botão direito/LT bloquear-parry; Shift/B esquivar; **Q/R3 lock-on** (o botão do meio NÃO está confirmado — Q11); roda do mouse (baixo = próximo, cima = anterior — Q11) ou LB/RB trocar alvo; mouse/analógico direito câmera; E/X interagir; R/Y inventário; Tab/View resumo; Esc/Start pausa; M/dpad↑ mapa.
+- Mapeamento do protótipo 3D (G29/D5/D6, **atualizado G49/B-06 — sempre por NOME DE AÇÃO**: mover WASD/setas; atacar = botão esquerdo/RT; bloquear = botão direito/LT; esquivar = Shift/B; correr = Control+W (G47); pular = Espaço/A; interagir = **tecla de interação** (F por padrão — G46)/X; inventário = **tecla de inventário** (E)/Y; lock-on = Q ou clique da roda (Q11 resolvida — G46)/R3; resumo = Tab/Back; pausa = Esc/Start; cura = **tecla de cura** (R — G46); mapa = **sem tecla** — vive na aba do inventário (G47))
 
 # 6. Regras de manutenção
 

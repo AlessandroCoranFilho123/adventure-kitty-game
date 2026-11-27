@@ -48,6 +48,30 @@ Este documento define as regras de itens de Adventure Kitty. O catálogo de iten
 - **Descrição (provisória — DIA-03):** "Uma espada simples encontrada na mata de Kirigakure."
 - Enquanto Neko não a possui, o ataque fica bloqueado (G35).
 
+## 3.2a. Chave do Santuário
+
+**Status: CONFIRMED (G38 — implementada)**
+
+- **ID:** `key_kirigakure` · **Categoria:** item de missão (chave)
+- **Origem em jogo:** baú do santuário após derrotar os 3 inimigos (G38)
+- **Função:** abre a porta 2 do santuário; **CONSUMIDA ao abrir** (PD-35 — implementado)
+
+## 3.2b. Chave Especial
+
+**Status: CONFIRMED (G38 — implementada)**
+
+- **ID:** `key_kirigakure_special` · **Categoria:** item de missão (chave especial)
+- **Origem em jogo:** baú após o miniboss do santuário (G38)
+- **Função:** abre a porta do boss (sala do Ignis — boss entrega futura)
+
+## 3.2c. Dispositivo de comunicação (N31)
+
+**Status: CONFIRMED (N31 — canon; sem sprite dedicado)**
+
+- **ID:** `com_device` · **Categoria:** item de missão
+- **Origem em jogo:** entregue por Sabu durante o diálogo da casa (N31)
+- **Nota:** ícone/visual a produzir pelo criador (PD família de ícones)
+
 ## 3.3. Folha seca
 
 **Status: CONFIRMED — exemplo de item vendável**
@@ -113,7 +137,7 @@ A classificação final acompanhará os itens efetivamente criados.
 
 **Status: CONFIRMED — diretrizes**
 
-- Itens definidos como Resources data-driven, com ID estável (`item_dry_leaf`, `item_crunchies` — exemplo na nomenclatura atual; **chave de save histórica `kibble` preservada (D14/A3)**; IDs legados, se existirem em dados reais, recebem nota de legado sem renomear — D18 —, `map_kingdom_01`).
+- Itens definidos como Resources data-driven, com ID estável (`item_dry_leaf`, `item_crunchies` — exemplo na nomenclatura atual; moeda **Crunchies** — a chave de save é `crunchies` desde a v4 (a `kibble` foi REMOVIDA; P3/G48 revoga a compatibilidade — D14/A3); IDs legados, se existirem em dados reais, recebem nota de legado sem renomear — D18 —, `map_kingdom_01`).
 - Campos mínimos por item: ID, categoria, nome (localizável), descrição (localizável), empilhável (sim/não), quantidade máxima (quando aplicável), permissão de venda e preço base.
 - Dados de item não devem ser duplicados em múltiplos scripts.
 - Segurança numérica: quantidades com limites definidos e tratamento seguro de overflow.

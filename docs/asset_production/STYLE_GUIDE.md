@@ -11,7 +11,7 @@
 
 # 1. Linguagem visual (G39 — cel shading Wind Waker)
 
-**Status: CONFIRMED pelo G39; parâmetros abaixo PROPOSED**
+**Status: CONFIRMED pelo G39/G40; parâmetros VALIDADOS no playtest (G44/38 — PD-38)**
 
 - **Toon shading em 2 bandas** (luz direta: banda clara / banda de sombra) — sem gradientes suaves; a transição é desenhada, não difusa.
 - **Outline (contorno de tinta)** em toda silhueta interna/externa relevante — cor de tinta quente escura, largura proporcional ao tamanho do asset.
@@ -26,7 +26,7 @@
 - Neko ≈1,80 m (G14); Sabu ≈1,75 m; portas ~2,1 m; casas ~3–4 m de pé-direito visual.
 - Manequim de referência de escala: 1,80 m (cinza neutro) nas fotos de revisão (`render_review` do `lib_ak.py`).
 
-# 3. Paleta (hex por categoria) — PROPOSED
+# 3. Paleta (hex por categoria) — CONFIRMED (G40)
 
 Paleta-base Wind Waker-like: saturadas, quentes, harmonizadas; tons de sombra quentes (nunca azuis mortos). Ajuste fino por playtest visual.
 

@@ -219,7 +219,7 @@ Transformar o protótipo de combate em uma base de gameplay mais completa.
 
 Construir uma pequena experiência que represente a qualidade pretendida para o jogo completo.
 
-**Ordem de produção (criador, 12/11/2026 — D.4):** a **primeira área a produzir é Kirigakure** (tutorial; Pílula Curativa via Sabu — Q5; casa de Sabu; arena temática já reformulada). **Bloqueios válidos para iniciar a Vertical Slice:** ~~PD-09~~ resolvido (A6); ~~playtest dos 3 casos do gate~~ executado (R2 — 1 aprovado, 2 reprovados → ajustes na Parte E; gate condicional até novo teste); ~~PR19~~ **RESOLVIDO (Blender CONFIRMADO — pipeline ativo, Fase 4 concluída)**; ~~ferramenta de texturização~~ Blockbench CONFIRMADO (18/11/2026).
+**Ordem de produção (criador, 12/11/2026 — D.4):** a **primeira área a produzir é Kirigakure** (tutorial; Pílula Curativa via Sabu — Q5; casa de Sabu; arena temática já reformulada). **Bloqueios válidos para iniciar a Vertical Slice:** ~~PD-09~~ resolvido (A6); ~~playtest dos 3 casos do gate~~ **EXECUTADO E APROVADO (21/11/2026 — 'pd10 certo'; COMBAT_GATE fechado: PASS INTEGRAL)**; ~~PR19~~ **RESOLVIDO (Blender CONFIRMADO — pipeline ativo, Fase 4 concluída)**; ~~ferramenta de texturização~~ Blockbench CONFIRMADO (18/11/2026).
 
 ## Conteúdo
 

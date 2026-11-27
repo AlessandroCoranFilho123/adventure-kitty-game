@@ -148,7 +148,7 @@ O movimento é tridimensional, relativo à orientação da câmera:
 - Neko rotaciona suavemente para a direção de movimento.
 - Com lock-on ativo, Neko encara o alvo e o movimento passa a ser strafe.
 
-**Confirmado (G32):** traversal com caminhar, correr, pular, escalar e nadar; exploração vertical moderada; dano de queda somente em quedas muito altas. Mecânicas adicionais de traversal permanecem OPEN. *(Pulo/escalada/natação ainda não implementados no protótipo.)*
+**Confirmado (G32):** traversal com caminhar, correr, pular, escalar e nadar; exploração vertical moderada; dano de queda somente em quedas muito altas. Mecânicas adicionais de traversal permanecem OPEN. *(Pulo implementado — Fase 3; escalada/natação ainda não.)*
 
 ## 3.3. Animações
 
@@ -159,7 +159,7 @@ Os personagens serão modelos 3D animados por esqueleto (`Skeleton3D` + `Animati
 Neko deverá possuir, conforme a necessidade de cada ação:
 - Idle.
 - Walk.
-- Run, caso seja aprovado.
+- Correr — **aprovado e implementado (G37/G47: Control+W)**.
 - Basic attack.
 - Charged attack.
 - Ranged attack.
@@ -291,7 +291,7 @@ A mecânica deverá considerar:
 
 **PROPOSTA:** ataques bloqueados podem causar pressão na postura de Neko, enquanto ataques não bloqueáveis exigem esquiva ou outra resposta específica.
 
-**Confirmado (O5):** o bloqueio mantido consome **6** pontos de postura de Neko. **Confirmado (Q2):** o dano residual em bloqueio é **0% global** — o campo opcional `chip_damage_ratio` em `AttackData` (padrão 0) existe para ataques pesados específicos.
+**Confirmado (O5):** o bloqueio mantido consome **4** pontos de postura de Neko (P2/G48 — canon definitivo; era 6 em O5). **Confirmado (Q2):** o dano residual em bloqueio é **0% global** — o campo opcional `chip_damage_ratio` em `AttackData` (padrão 0) existe para ataques pesados específicos.
 
 **Confirmado (G16):** segurar o botão de defesa também permite **recuperar postura** (além da recuperação automática fora de combate).
 
@@ -316,7 +316,7 @@ O sistema deverá considerar:
 
 É importante distinguir o bloqueio normal do parry e do parry perfeito.
 
-**Confirmado (O5):** o parry imperfeito consome **6** pontos de postura de Neko.
+**Confirmado (O5):** o parry imperfeito consome **3** pontos de postura de Neko (P2/G48 — canon definitivo; era 6 em O5).
 
 ## 4.8. Parry perfeito
 
@@ -892,7 +892,7 @@ O jogador poderá viajar rapidamente entre os reinos.
 
 O sistema deverá respeitar a progressão da campanha.
 
-**Confirmado (G27):** desbloqueio pela primeira interação com **E** no ponto de descanso; viagem livre entre todos os reinos já visitados. **OPEN:** quantidades de pontos por reino (G26) e eventuais restrições durante dungeons.
+**Confirmado (G27):** desbloqueio pela primeira interação com a **tecla de interação** (regra G46/B-06: sempre por nome de ação) no ponto de descanso; viagem livre entre todos os reinos já visitados. **OPEN:** quantidades de pontos por reino (G26) e eventuais restrições durante dungeons.
 
 ---
 
@@ -1398,9 +1398,9 @@ Jogo 3D com câmera em terceira pessoa atrás de Neko.
 
 ## 22.2. Direção visual 3D
 
-**Status: CONFIRMED — estilo e pipeline (G31, 07/11/2026); OPEN — especificações detalhadas (O26 parcial)**
+**Status: CONFIRMED — estilo e pipeline (G31, 07/11/2026); OPEN — especificações detalhadas (O26 ENCERRADO pela G39 (cel shading WW))**
 
-O jogo é 3D. Estilo confirmado (G31): personagens e cenários **estilizados**, geometria simples e legível, escala próxima à humana (Neko ≈1,80 m), pipeline de **assets gratuitos adaptados com padronização** (geração de modelos por IA não é requisito). A identidade de Neko e do mundo (cores, formas, personalidade) deve ser preservada. Especificações detalhadas de modelos/materiais/animação permanecem OPEN (O26 parcial).
+O jogo é 3D. Estilo confirmado (G31): personagens e cenários **estilizados**, geometria simples e legível, escala próxima à humana (Neko ≈1,80 m), pipeline de **assets gratuitos adaptados com padronização** (geração de modelos por IA não é requisito). A identidade de Neko e do mundo (cores, formas, personalidade) deve ser preservada. Especificações detalhadas de modelos/materiais/animação permanecem OPEN (O26 ENCERRADO pela G39 (cel shading WW)).
 
 ## 22.3. Câmera
 
@@ -1637,7 +1637,7 @@ As seguintes decisões ainda precisam ser tomadas:
 
 ## Combate
 - Janela de parry perfeito (valores provisórios em `combat_defaults.gd`).
-- Valores de dano e postura — base confirmada (O5: espada 10, inimigos fracos 30 HP, postura de Neko 60 fixa, parry imperfeito/bloqueio 6); demais valores em aberto.
+- Valores de dano e postura — base confirmada (O5: espada 10, inimigos fracos 30 HP, postura de Neko 60 fixa, parry imperfeito 3/bloqueio 4 — P2/G48); demais valores em aberto.
 - ~~Recuperação de postura.~~ **Regras CONFIRMED (G16)** — recuperação automática, também segurando defesa, −50% do acumulado por abate; taxas provisórias em `combat_defaults.gd`.
 - ~~Condições de quebra de postura.~~ **CONFIRMED (G17)** — postura cheia quebra.
 - ~~Efeitos da quebra de postura.~~ **CONFIRMED (G17)** — Neko cai de joelhos, vulnerável, levantamento acelerável por botão.

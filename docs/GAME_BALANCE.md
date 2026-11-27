@@ -23,7 +23,7 @@ Este documento centraliza as regras de balanceamento de Adventure Kitty. Valores
 | Parry imperfeito | Consome **6** pontos de postura de Neko |
 | Bloqueio mantido | Consome **6** pontos de postura de Neko; mecânica distinta do parry perfeito |
 | Golpes diretos em Neko | Causam **exclusivamente dano de vida**; **não aumentam a postura de Neko** (D1) — a postura de Neko só sobe por bloqueio (6) e parry imperfeito (6). O dano de postura a **inimigos** é regra distinta, com valores próprios (§4, PROPOSTO) |
-| Ataques não parryáveis, mas bloqueáveis | Executam o **bloqueio normal** (6 de postura); parry perfeito indisponível contra eles; bloqueio bem-sucedido impede dano de vida; sem defesa, causam dano normalmente (D2). `blockable` e `parryable` são **propriedades independentes**; ataques não bloqueáveis são categoria distinta |
+| Ataques não parryáveis, mas bloqueáveis | Executam o **bloqueio normal** (4 de postura — P2/G48); parry perfeito indisponível contra eles; bloqueio bem-sucedido impede dano de vida; sem defesa, causam dano normalmente (D2). `blockable` e `parryable` são **propriedades independentes**; ataques não bloqueáveis são categoria distinta |
 | Reabertura da janela de parry | **Cooldown entre tentativas**, sem custo adicional de postura; o bloqueio normal permanece disponível durante o cooldown; manter a defesa pressionada **não** reinicia a janela automaticamente ao fim do cooldown (D3). Duração: **0,5 s contados do início da tentativa (Q1 — complementa D3)**; nova tentativa exige soltar e reapertar; ajuste fino por playtest (PD-07/PD-10) |
 | Dano no stagger | **Somente inimigos** recebem **×1,5** de dano durante stagger; Neko em stagger recebe dano normal, sem multiplicador, e continua vulnerável durante a recuperação (D4) |
 | Vida de Neko | Em **corações**: inicial 5 corações (10 meios-corações); máxima **20 corações** (40 meios) — O5 |
@@ -133,6 +133,23 @@ Esses valores devem ser ajustados por playtest. O objetivo do protótipo é vali
 - A campanha deve ser concluível por jogadores que ignoram conteúdo opcional.
 - Balanceamento construído para a dificuldade única.
 
+# 5b. Valores implementados na FASE 3 (P4/G48 — 21/11/2026)
+
+Registrados a pedido do criador (P4): a Fase 3 implementou sistemas sem ID de decisão — os valores abaixo são PROVISÓRIOS (PR10) centralizados em `combat_defaults.gd`:
+
+| Sistema | Valor no código | Conforme spec? |
+|---|---|---|
+| Tabela de XP/níveis (3.6) | `PROGRESSION_XP_TABLE = [100, 250, 450, 700, 1000, 1350, 1750, 2200, 2700]` (níveis 2–10) | **NÃO LIGADA** — `add_xp()` só acumula; a tabela está declarada mas nenhum sistema de nível consome (SKILL_TREE_DESIGN diz "não definida — não inventar"; o array é PROVISÓRIO injetável e está em PENDING) |
+| XP por inimigo fraco (Q8) | `ENEMY_XP = 10` | ✓ Q8 (faixa 8–15) |
+| Crunchies (G23) | `XP × 2` automático | ✓ G23 |
+| Cura (Q5) | `CURE_HEAL_FRACTION = 0.4` (~40% da vida máxima); 4 cargas iniciais (G38); uso trava ações 1,0 s | ✓ Q5 (~40%) |
+| Ataque carregado (Q10) | `CHARGE_THRESHOLD = 0.7` s; `CHARGED_DAMAGE_MULT = 2.0`; `CHARGED_POSTURE_MULT = 1.5` | ✓ Q10 (~0,7 s; 2×/1,5×) |
+| Arco (G20) | `BOW_DAMAGE_RATIO = 0.5`; `BOW_POSTURE_RATIO = 0.5`; `BOW_RELOAD = 5.0` | **NOVO** — G20 não definiu números (PROVISÓRIO) |
+| Pulo (G32) | `JUMP_SPEED = 6.6` | **NOVO** — sem número em decisão (PROVISÓRIO) |
+| Corrida (G47) | `RUN_SPEED_MULTIPLIER = 1.45`; `RUN_STICK_THRESHOLD = 0.95` | PROVISÓRIO (G37) |
+
+**Resposta P4:** carregado, cura e pulo **batem** com Q10/Q5; o arco e o pulo são novos números sem origem em decisão (PROVISÓRIO PR10); a tabela de XP não está ligada a nenhum sistema de nível.
+
 # 6. Processo
 
 1. Alterar valores apenas em `combat_defaults.gd` / Resources de dados.
@@ -150,15 +167,15 @@ Esses valores devem ser ajustados por playtest. O objetivo do protótipo é vali
 | Vida máxima de Neko | 20 corações (40 meios-corações) |
 | Melhorias de vida | Itens de +1 coração completo, de minibosses (reinos 1–5: dois por reino; reinos 6–10: um por reino) |
 | Postura máxima de Neko | 60, fixa durante todo o jogo |
-| Parry imperfeito | Consome 6 de postura *(canon O5 — ajuste provisório da Parte E no protótipo: 3; ver nota)* |
-| Bloqueio mantido | Consome 6 de postura *(canon O5 — ajuste provisório da Parte E no protótipo: 4; ver nota)* |
+| Parry imperfeito | Consome **3** de postura *(P2/G48 — canon definitivo, substitui os 6 de O5)* |
+| Bloqueio mantido | Consome **4** de postura *(P2/G48 — canon definitivo, substitui os 6 de O5)* |
 | Parry perfeito | Sem custo de postura e sem dano de vida |
 | Dano da espada inicial | 10 |
 | HP de inimigos fracos iniciais | 30 |
 
 **Alinhamento (06/11/2026):** o protótipo 3D foi alinhado aos valores confirmados — corações (10 meios iniciais/40 máximos, HUD em corações), postura 60 fixa, parry imperfeito e bloqueio 6, espada 10, inimigo fraco 30 HP, XP direto (+500 EXP flutuante, valor PROPOSTO à época; referência atual: 10 XP — Q8). Permanecem provisórios: postura do inimigo (**40 — valor atual de referência desde Q4, 12/11/2026**; era 80), dano do ataque inimigo (4 meios — PROPOSTO), dano de postura do parry perfeito (20) e fórmulas de XP (O32).
 
-**Divergência provisória da Parte E (14/11/2026 — R2/D22):** o playtest do COMBAT_GATE reprovou o caso 11 ("postura desce rápido"); os custos do protótipo foram rebaixados para **3 (parry imperfeito) e 4 (bloqueio)** como ajuste PROVISÓRIO pendente do re-playtest do gate. O mecanismo de O5/Q3 (custo fixo por ataque, independente do ataque, com override em `AttackData`) permanece. Os valores de 6/6 acima seguem como canon O5; a reavaliação dos números finais acontece no novo playtest com o criador.
+**CANON DEFINITIVO (P2/G48 — 22/11/2026, re-playtest aprovado 'pd10 certo'):** os custos **3 (parry imperfeito) e 4 (bloqueio)** e a janela de 0,30 s substituem os 6/6 de O5/Q3 em TODO o canon (GDD/G13/G16/D1 atualizados na G48). O mecanismo de O5/Q3 (custo fixo por ataque, independente do ataque, com override em `AttackData`) permanece.
 
 **Dano residual em bloqueios imperfeitos: definido (Q2, 12/11/2026) — 0% global** — campo opcional `chip_damage_ratio` em `AttackData` (padrão 0) para ataques pesados específicos; propriedade independente do custo de postura de bloqueio. Nenhuma porcentagem global é aplicada.
 
