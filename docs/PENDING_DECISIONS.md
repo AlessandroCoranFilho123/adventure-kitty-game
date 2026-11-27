@@ -1,29 +1,26 @@
 # Adventure Kitty — Pendências do Criador
 
 > **Documento:** decisões e conteúdo que dependem do criador
-> **Última atualização:** 15/11/2026
+> **Última atualização:** 22/11/2026
 > **Regra:** nada daqui é implementado sem resposta; recomendações técnicas ficam marcadas como PROPOSED.
 
 ## 1. Linhas de diálogo (autoria do criador)
 
 | ID | Onde | Estado | O que se precisa |
-|---
-
-## DECISÕES QUE BLOQUEIAM (consolidação — GLM SESSÃO A, 21/11/2026)
-
-| Bloqueia | Pendências |
-|---|---|
-| **Vertical Slice** | PD-10 (re-playtest do gate — PARCIAL: sons ✓) · PD-11 (equipamento de Zuleida) · PD-15–PD-29 · SKILL_TREE_DESIGN §8 (efeitos numéricos) |
-| **Combate** | PD-22 (valores pós-Parte E) |
-| **Narrativa** | PD-16/17/18/20 (sachês/portais/humanidade) |
-| **Polimento** | PD-02 (spec de diálogo virá) · PD-06 (minimapa) · PD-31 (retrato) · PD-34 (nado + gate do baú) · PD-35 (chave consumida?) · PD-36/37/38 (locação/volume/toon) |
-
----
- | `data/dialogue/house_intro.tres` (10 falas Sabu/Neko) | **RESOLVIDO (15/11/2026)** | Roteiro DEFINITIVO entregue pelo criador (editado no .tres; canon registrado como N31). Fixes mecânicos aplicados sem tocar no texto criativo: escape de aspas internas (`\"`) e "pacífico" |
-| DIA-02 | `data/dialogue/opening_narration.tres` (narração da abertura) | ~~**PROVISÓRIO**~~ **RESOLVIDO (17/11/2026 — N32):** versão oficial do criador em 5 blocos, aplicada e validada (cutscene 8 atos OK); refeita a cutscene em si, é pendência separada (OPENING_CUTSCENE.md §0) | —
+|---|---|---|---|
+| DIA-01 | `data/dialogue/house_intro.tres` (10 falas Sabu/Neko) | **RESOLVIDO (15/11/2026)** | Roteiro DEFINITIVO entregue pelo criador (editado no .tres; canon registrado como N31). Fixes mecânicos aplicados sem tocar no texto criativo: escape de aspas internas (`\"`) e "pacífico" |
+| DIA-02 | `data/dialogue/opening_narration.tres` (narração da abertura) | ~~**PROVISÓRIO**~~ **RESOLVIDO (17/11/2026 — N32):** versão oficial do criador em 5 blocos, aplicada e validada (cutscene 8 atos OK); refeita a cutscene em si, é pendência separada (OPENING_CUTSCENE.md §0) | — |
 | DIA-03 | Baú (recompensa) | **RESOLVIDO para Kirigakure (21/11/2026 — o criador já havia enviado a definição):** o 1º reino está FECHADO com **7 baús e conteúdo definido** (G38 — Espada Comum, 5/10/15/50 Crunchies, Chave, Chave Especial; valores em GAME_BALANCE §4/§5, dados de cena em `kirigakure_environment.tscn`). Os baús dos DEMAIS reinos continuam OPEN | — |
 | DIA-04 | Tutoriais (G11 — carrossel pulável) | **RESOLVIDO (15/11/2026)** | Tutorial carrossel implementado na fundação 3D (`tutorial_carousel.gd`); **textos oficiais das páginas 2–6 entregues pelo criador** (página 1 = frase oficial de G35). Referências ao mouse nas falas: gamepad fica implícito no remapeamento/controles (D6) |
 | DIA-05 | Diálogos dos nove futuros sábios (N23/N28) | FUTURO | Um personagem por reino; sem nomes/definições ainda (O31) |
+
+## DECISÕES QUE BLOQUEIAM (consolidação atualizada — 22/11/2026, G48)
+
+| Bloqueia | Pendências |
+|---|---|
+| **Vertical Slice** | PD-11 (equipamento de Zuleida) · PD-15 (conta do 3º parry) · PD-16/17/18/20 (narrativa) · PD-24/25/26/27/28 (critérios de mundo/combate) · SKILL_TREE_DESIGN §8 (efeitos numéricos — design da G51 enviado, conflitos marcados pendentes) |
+| **Combate** | PD-22 (valores pós-Parte E — canonizados em P2/G48) |
+| **Polimento** | PD-02 (specs de polimento virão) · PD-06 (marcadores do mapa — adiada) · PD-31 (retrato à mão) · PD-34 (nado + gate do baú — polimento do 1º reino) · PD-36 (locação das casas) |
 
 ## 2. Decisões abertas
 

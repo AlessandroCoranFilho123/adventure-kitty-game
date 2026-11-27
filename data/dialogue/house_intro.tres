@@ -31,7 +31,7 @@ text = "Kirigakure? Mundo de Zephyros? Será que bati a cabeça? Tenho certeza q
 script = ExtResource("2")
 speaker = "Sabu"
 portrait = &""
-text = "Sorypez? Hmm, já ouvi esse nome antes... Já sei! Olha, pode parecer estranho, mas acredite, existe mais de um mundo. Aqui em Zephyros existem diversos livros que citam a existência de um mundo paralelo chamado Sorypez. Mundo ao qual só pode ser acessado através de um portal criado exclusivamente com os poderes de sachê. Não sei como esse portal foi ativado nem como você veio para aqui. Mas se quiser voltar a Sorypez, não será fácil, nem rápido."
+text = "Sorypez? Hmm, já ouvi esse nome antes... Já sei! Olha, pode parecer estranho, mas acredite, existe mais de um mundo. Aqui em Zephyros existem diversos livros que citam a existência de um mundo paralelo chamado Sorypez. Mundo que só pode ser acessado através de um portal criado exclusivamente com os poderes de sachê. Não sei como esse portal foi ativado nem como você veio para cá. Mas se quiser voltar a Sorypez, não será fácil, nem rápido."
 
 [sub_resource type="Resource" id="6"]
 script = ExtResource("2")
@@ -49,7 +49,7 @@ text = "Então é isso. Eu reúno os dez e peço pra ir embora!"
 script = ExtResource("2")
 speaker = "Sabu"
 portrait = &""
-text = "Hehe jovens, parece que não se importou muito com \"não será fácil, nem rápido\". Mas te adianto, se quiser realmente iniciar uma jornada em busca dos sachês, é preciso estar minimamente preparado. Você não tem sequer uma arma para combate. Sabe, Zephyros não anda sendo um mundo tão pacífico quanto um dia foi. Infelizmente, não posso te ajudar quanto a localização dos sachês, não sei onde estão, mas se conseguir uma arma, posso te ensinar o básico. Aqui, leve esse dispositivo, ele vai garantir a nossa comunicação a distância."
+text = "Hehe jovem, parece que não se importou muito com \"não será fácil, nem rápido\". Mas te adianto, se quiser realmente iniciar uma jornada em busca dos sachês, é preciso estar minimamente preparado. Você não tem sequer uma arma para combate. Sabe, Zephyros não anda sendo um mundo tão pacífico quanto um dia foi. Infelizmente, não posso te ajudar quanto à localização dos sachês, não sei onde estão, mas se conseguir uma arma, posso te ensinar o básico. Aqui, leve esse dispositivo, ele vai garantir a nossa comunicação a distância."
 
 [sub_resource type="Resource" id="9"]
 script = ExtResource("2")
