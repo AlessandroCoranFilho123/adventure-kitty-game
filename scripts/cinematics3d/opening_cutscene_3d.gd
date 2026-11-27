@@ -12,12 +12,6 @@ extends Node3D
 
 const NEXT_SCENE: String = "res://scenes/world/house.tscn"
 
-const SFX_BELL := preload("res://assets/audio/sfx/cinematic/bell.wav")
-const SFX_BELL_DEEP := preload("res://assets/audio/sfx/cinematic/bell_deep.wav")
-const SFX_DRONE := preload("res://assets/audio/sfx/cinematic/drone_dark.wav")
-const SFX_WHOOSH := preload("res://assets/audio/sfx/cinematic/whoosh_long.wav")
-const SFX_CHIME := preload("res://assets/audio/sfx/cinematic/chime.wav")
-const SFX_THUD := preload("res://assets/audio/sfx/cinematic/thud.wav")
 
 ## Multiplicador para testes automatizados (smoke test usa valor alto).
 @export var playback_speed: float = 1.0
@@ -50,8 +44,8 @@ var _skip: bool = false
 var _advance: bool = false
 var _shake: float = 0.0
 var _finished: bool = false
-var _sfx: AudioStreamPlayer
 var _narration: DialogueSequence
+var _bg_music: RegionMusic
 
 
 func _ready() -> void:
@@ -59,11 +53,14 @@ func _ready() -> void:
 	_aim = Node3D.new()
 	_aim.name = "CameraAim"
 	add_child(_aim)
-	_sfx = AudioStreamPlayer.new()
-	add_child(_sfx)
 	_build_all_sets()
 	_activate("")
 	bar.fade_to(1.0, 0.0)
+	# G50 item 4: música de fundo durante TODA a cutscene (fade-out ao sair).
+	_bg_music = RegionMusic.new()
+	_bg_music.name = "CutsceneMusic"
+	add_child(_bg_music)
+	_bg_music.play("res://assets/audio/music/cutscene.mp3", -8.0)
 	_run()
 
 
@@ -142,12 +139,6 @@ func _sphere_mesh(r: float) -> SphereMesh:
 	m.radius = r
 	m.height = r * 2.0
 	return m
-
-
-func _play(sfx: AudioStream, volume_db: float = 0.0) -> void:
-	_sfx.stream = sfx
-	_sfx.volume_db = volume_db
-	_sfx.play()
 
 
 func _cam_to(pos: Vector3, aim: Vector3, duration: float) -> void:
@@ -505,7 +496,6 @@ func _run() -> void:
 	_mood(Color(0.01, 0.01, 0.015), Color(0.05, 0.05, 0.06), Color(1, 1, 1), 0.0)
 	camera.position = Vector3(0, 1.2, 4)
 	_aim.position = Vector3(0, 0.8, 0)
-	_play(SFX_DRONE, -6.0)
 	await _hold(2.5)
 	bar.fade_to(0.0, 1.5)
 	await _hold(1.5)
@@ -520,12 +510,10 @@ func _run() -> void:
 	_mood(Color(0.45, 0.55, 0.68), Color(0.5, 0.5, 0.55), Color(1.0, 0.93, 0.8), 1.1)
 	camera.position = Vector3(0, 30, 42)
 	_aim.position = Vector3(0, 0, 0)
-	_play(SFX_WHOOSH, -6.0)
 	bar.fade_to(0.0, 1.6)
 	_show_narration(1)
 	_cam_to(Vector3(8, 7, 20), Vector3(0, 1, 0), 12.0)
 	await _hold(12.0)
-	_play(SFX_WHOOSH, -8.0)
 	_cam_to(Vector3(66, 9, 22), Vector3(70, 1.5, 6), 12.0)
 	await _hold(12.0)
 	_cam_to(Vector3(35, 26, 34), Vector3(35, 0, 0), 12.0)
@@ -550,10 +538,8 @@ func _run() -> void:
 		var tw := create_tween()
 		tw.tween_property(beam, "position:y", 6.0, 1.1)
 		tw.parallel().tween_property(beam, "scale", Vector3(1, 1, 1), 1.1)
-		_play(SFX_CHIME, -14.0)
 		await _hold(1.35)
 	# Dois dons ilustrativos: fogo e gelo (proteção).
-	_play(SFX_THUD, -4.0)
 	for i in 7:
 		var ember := _mesh(_sets["mural"], _sphere_mesh(0.09),
 				Vector3(-2.0 + randf_range(-0.5, 0.5), 0.6, 2.0),
@@ -565,14 +551,12 @@ func _run() -> void:
 		etw.tween_property((ember.material_override as StandardMaterial3D), "albedo_color:a", 0.0, 0.7)
 	var fire_tween := create_tween()
 	fire_tween.tween_interval(0.75)
-	fire_tween.tween_callback(_play.bind(SFX_THUD, -4.0))
 	await _hold(2.2)
 	var ice := _mesh(_sets["mural"], _box_mesh(Vector3(3.2, 1.8, 0.4)), Vector3(2.5, 0.9, 2.2),
 			_mat("ice3", Color(0.55, 0.8, 0.95, 0.0), false, 0.0), Vector3.ONE, "IceWall")
 	var itw := ice.create_tween().set_parallel(true)
 	itw.tween_property(ice, "scale:y", 1.0, 0.9)
 	itw.tween_property((ice.material_override as StandardMaterial3D), "albedo_color:a", 0.75, 0.9)
-	_play(SFX_CHIME, -8.0)
 	await _hold(2.5)
 	if _skip:
 		_finish()
@@ -587,7 +571,6 @@ func _run() -> void:
 	bar.fade_to(0.0, 1.6)
 	_show_narration(3)
 	_shake = 0.05
-	_play(SFX_THUD, -2.0)
 	var wflash := _mesh(_sets["wars"], _sphere_mesh(0.4), Vector3(-3.0, 1.0, 0.0),
 			_mat("war_flash", Color(1.0, 0.6, 0.2), true), Vector3.ONE, "WFlash")
 	var wtw := wflash.create_tween()
@@ -597,9 +580,7 @@ func _run() -> void:
 	var ice2 := (_sets["wars"] as Node3D).get_meta("ice") as MeshInstance3D
 	var itw2 := ice2.create_tween().set_parallel(true)
 	itw2.tween_property(ice2, "scale", Vector3(1, 1, 1), 0.8)
-	_play(SFX_CHIME, -10.0)
 	await _hold(6.0)
-	_play(SFX_BELL_DEEP, -8.0)
 	var kneeler := (_sets["wars"] as Node3D).get_meta("kneeler") as MeshInstance3D
 	var ktw := kneeler.create_tween()
 	ktw.tween_property(kneeler, "rotation:x", -1.1, 1.2)
@@ -627,7 +608,6 @@ func _run() -> void:
 	for i in elders.size():
 		if _skip:
 			break
-		_play(SFX_BELL if i % 2 == 0 else SFX_BELL_DEEP, -10.0)
 		var elder := elders[i] as MeshInstance3D
 		var emat := elder.material_override as StandardMaterial3D
 		var etw := create_tween().set_parallel(true)
@@ -643,7 +623,6 @@ func _run() -> void:
 		await _hold(1.9)
 	var sabu := grove.get_meta("sabu") as Node3D
 	sabu.visible = true
-	_play(SFX_BELL_DEEP, -4.0)
 	_cam_to(Vector3(2.4, 1.8, 4.6), Vector3(0, 1.1, 0), 4.0)
 	await _hold(7.0)
 	if _skip:
@@ -657,15 +636,11 @@ func _run() -> void:
 	camera.position = Vector3(-1.4, 0.7, 4.2)
 	_aim.position = Vector3(0.3, 1.3, 0)
 	bar.fade_to(0.0, 1.6)
-	_play(SFX_DRONE, -8.0)
 	await _hold(2.0)
-	_play(SFX_THUD, -6.0)
 	await _hold(2.2)
-	_play(SFX_THUD, -6.0)
 	await _hold(2.6)
 	_show_narration(5)
 	await _hold(4.0)
-	_play(SFX_THUD, -2.0)
 	_shake = 0.08
 	var tower := _sets["tower"] as Node3D
 	var top := tower.get_meta("pillar_top") as MeshInstance3D
@@ -701,10 +676,8 @@ func _run() -> void:
 		var stroke := _mesh(room, _box_mesh(Vector3(0.34, 0.02, 0.03)), Vector3(-1.6 + i * 0.36, 0.6, -1.72),
 				_mat("stroke", Color(0.5, 0.15, 0.1)), Vector3.ONE, "Stroke%d" % i)
 		stroke.rotation.y = 0.5
-		_play(SFX_CHIME, -20.0)
 		await _hold(0.7)
 	# A visão: fios dourados e o quintal de Sorypez.
-	_play(SFX_CHIME, -8.0)
 	var threads: Array = room.get_meta("threads")
 	for thread in threads:
 		var ttw := create_tween()
@@ -734,17 +707,14 @@ func _run() -> void:
 	bar.fade_to(0.0, 1.8)
 	await _hold(1.5)
 	_show_narration(7)
-	_play(SFX_WHOOSH, -4.0)
 	var stw := create_tween()
 	stw.tween_property(_star, "position", Vector3(18, 4, -48), 6.0) \
 			.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	await _hold(6.0)
 	bar.flash_white(0.4)
-	_play(SFX_CHIME, -2.0)
 	await _hold(1.2)
 	bar.hide_bar()
 	bar.show_title()
-	_play(SFX_BELL, -6.0)
 	await _hold(3.5)
 	_bump_act()
 	_finish()
@@ -757,6 +727,8 @@ func _finish() -> void:
 	finished_flag = true
 	bar.hide_bar()
 	bar.fade_to(1.0, 0.9)
+	if _bg_music != null and is_instance_valid(_bg_music):
+		_bg_music.fade_out()
 	await _hold(1.0)
 	finished.emit()
 	if get_tree().current_scene == self:

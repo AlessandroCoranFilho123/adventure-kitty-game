@@ -108,7 +108,7 @@ func _build_skip_chip() -> void:
 	chip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	chip.offset_left = -86.0
 	chip.offset_right = -8.5
-	chip.offset_top = BAR_HEIGHT + 13.0
+	chip.offset_top = 5.0
 	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.047, 0.051, 0.051, 0.55)
@@ -149,6 +149,7 @@ func _build_advance_control() -> void:
 	control.offset_top = -BAR_HEIGHT - 10.0
 	control.add_theme_constant_override("separation", 4)
 	control.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	control.add_child(_key_chip(GameSettings.binding_text(&"interact")))
 	var label := Label.new()
 	label.text = "AVANÇAR"
 	label.add_theme_font_override("font", UiTheme.get_button_font())
@@ -156,7 +157,6 @@ func _build_advance_control() -> void:
 	label.add_theme_color_override("font_color", WHITE_SOFT)
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	control.add_child(label)
-	control.add_child(_key_chip(GameSettings.binding_text(&"interact")))
 	add_child(control)
 
 
@@ -177,6 +177,7 @@ func _key_chip(text: String) -> PanelContainer:
 	var label := Label.new()
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.add_theme_font_override("font", UiTheme.get_button_font())
 	label.add_theme_font_size_override("font_size", 6)
 	label.add_theme_color_override("font_color", WHITE)
