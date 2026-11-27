@@ -37,8 +37,8 @@
 | Ferramenta | Estado | Gate | Licença/termos | Observação |
 |---|---|---|---|---|
 | ripgrep / fd / jq | **CONFIRMED** (uso de agente) | — | MIT/Apache — ferramentas locais | Buscar antes de ler inteiro (PROJECT_RULES §3.1.1) |
-| Input replay determinístico | **PROPOSED — PRIORIDADE MÁXIMA** | Próxima rodada de desenvolvimento | própria (GDScript) | Gravar/reproduzir sequências de input → parry em frames exatos vira regressão; o criador aponta como o que mais falta ao gate manual |
-| Overlay de debug de frames (estado, janela de parry, i-frames) | PROPOSED — junto do input replay | Mesma rodada | própria (GDScript) | Ajustar sensação sem adivinhar; desligável em produção |
+| Input replay determinístico | **FEITO (G57)** | — | própria (GDScript) | `tests/replay/replay_runner.gd` + replays JSON em `tests/replays/` (parry perfeito/imperfeito em frames exatos, determinismo verificado por diff de trace); suíte 8.5 no TEST_PLAN e no CI |
+| Overlay de debug de frames (estado, janela de parry, i-frames) | **FEITO (G57)** | — | própria (GDScript) | `AK_DEBUG=1 godot --path .` — CombatDebugHud (estado/postura/vida/janela do parry + inimigo mais próximo); no headless o replay escreve CSV (--trace) |
 | RenderDoc | PROPOSED | Validação de desempenho do O24 | Apache-2.0, gratuito | Medir custo do outline/toon no Compatibility (OpenGL) |
 | Profilers nativos da Godot | **CONFIRMED** | — | Godot (MIT) | Monitores + profiler de scripts, sem plugin |
 

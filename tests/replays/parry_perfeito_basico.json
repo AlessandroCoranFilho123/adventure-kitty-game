@@ -1,0 +1,29 @@
+{
+ "meta": {
+  "name": "parry_perfeito_basico",
+  "scene": "res://scenes/prototype3d/arena_3d.tscn",
+  "total_frames": 220,
+  "created": "27/11/2026",
+  "note": "Regressão de combate em frames exatos (G57): Neko anda para engajar, pressiona bloqueio em 169 e o golpe da IA (frame 174, windup determinístico de 45 frames) chega 5 frames após a pressão — DENTRO da janela perfeita (0,15 s = 9 frames). Valida G3: postura de Neko intacta, sem dano de vida, postura do inimigo reduzida (20) e flinch. O timing depende de ENEMY_WINDUP/ENEMY_SPEED/DETECT — recalibrar via tests/replays/calibracao_ia.json se essas constantes mudarem."
+ },
+ "setup": {
+  "teleport": [
+   {"subject": "enemy1", "position": [-18.0, 0.4, -18.0]},
+   {"subject": "enemy2", "position": [18.0, 0.4, -18.0]}
+  ]
+ },
+ "events": [
+  {"frame": 5, "action": "move_up", "pressed": true},
+  {"frame": 35, "action": "move_up", "pressed": false},
+  {"frame": 169, "action": "block", "pressed": true},
+  {"frame": 205, "action": "block", "pressed": false}
+ ],
+ "expectations": [
+  {"frame": 168, "subject": "player", "prop": "state", "op": "==", "value": "IDLE", "label": "frame exato: bloqueio ainda não pressionado"},
+  {"frame": 170, "subject": "player", "prop": "state", "op": "==", "value": "PARRY_WINDOW", "label": "pressão em 169 abriu a janela de parry"},
+  {"frame": 175, "subject": "enemy0", "prop": "state", "op": "==", "value": "FLINCHED", "label": "parry perfeito interrompe o atacante"},
+  {"frame": 176, "subject": "player", "prop": "posture", "op": "==", "value": 0.0, "label": "G3: parry perfeito não acumula pressão de postura"},
+  {"frame": 176, "subject": "player", "prop": "health", "op": "==", "value": 10.0, "label": "G3/O5: parry perfeito não causa dano de vida"},
+  {"frame": 176, "subject": "enemy0", "prop": "posture", "op": ">", "value": 0.0, "label": "G3: parry perfeito reduz a postura do inimigo (+20)"}
+ ]
+}
