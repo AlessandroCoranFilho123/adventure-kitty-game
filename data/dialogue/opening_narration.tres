@@ -13,7 +13,7 @@ text = "Há muito, muito tempo atrás... quando as terras de Zephyros ainda eram
 script = ExtResource("2")
 speaker = ""
 portrait = &""
-text = "No mundo de Zephyros, dez anciões ocupavam as posições de sábios. Fizeram uma promessa — tornar o mundo um lugar pacífico — e usaram os poderes recebidos do destino para cumpri-la."
+text = "No mundo de Zephyros, dez anciões ocupavam as posições de sábios. Fizeram uma promessa: tornar o mundo um lugar pacífico. E usaram os poderes recebidos do destino para cumpri-la."
 
 [sub_resource type="Resource" id="3"]
 script = ExtResource("2")

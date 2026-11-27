@@ -75,26 +75,12 @@ func _build_ui() -> void:
 	_frame.add_theme_stylebox_override("panel", frame_style)
 	wrapper.add_child(_frame)
 
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
-	_frame.add_child(row)
-
-	# ::before — filete laranja vertical na borda esquerda (DENTRO do HBox:
-	# como filho direto do PanelContainer ele era esticado pelo layout).
-	var accent := ColorRect.new()
-	accent.color = ORANGE
-	accent.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	accent.custom_minimum_size = Vector2(2, 0)
-	accent.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(accent)
-
 	var margin := MarginContainer.new()
-	margin.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	margin.add_theme_constant_override("margin_left", 10)
 	margin.add_theme_constant_override("margin_right", 10)
 	margin.add_theme_constant_override("margin_top", 4)
 	margin.add_theme_constant_override("margin_bottom", 2)
-	row.add_child(margin)
+	_frame.add_child(margin)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 6)
 	margin.add_child(vbox)
@@ -184,6 +170,7 @@ func _key_chip(text: String) -> PanelContainer:
 	var label := Label.new()
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.add_theme_font_override("font", UiTheme.get_button_font())
 	label.add_theme_font_size_override("font_size", 6)
 	label.add_theme_color_override("font_color", WHITE)
