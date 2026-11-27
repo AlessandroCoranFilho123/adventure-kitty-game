@@ -1,0 +1,27 @@
+{
+ "meta": {
+  "name": "bloqueio_puro",
+  "scene": "res://scenes/prototype3d/arena_3d.tscn",
+  "total_frames": 220,
+  "created": "27/11/2026",
+  "note": "Terceiro desfecho de defesa (G57): bloqueio pressionado em 100 — a janela de parry (0,30 s) expira no ~118 e Neko segue em BLOCKING quando o golpe chega (174) → BLOCK puro: custo 4.0 (BLOCK_POSTURE_COST), sem dano de vida (D2), inimigo NÃO interrompido. Complementa os replays de parry perfeito/imperfeito."
+ },
+ "setup": {
+  "teleport": [
+   {"subject": "enemy1", "position": [-18.0, 0.4, -18.0]},
+   {"subject": "enemy2", "position": [18.0, 0.4, -18.0]}
+  ]
+ },
+ "events": [
+  {"frame": 5, "action": "move_up", "pressed": true},
+  {"frame": 35, "action": "move_up", "pressed": false},
+  {"frame": 100, "action": "block", "pressed": true},
+  {"frame": 205, "action": "block", "pressed": false}
+ ],
+ "expectations": [
+  {"frame": 120, "subject": "player", "prop": "state", "op": "==", "value": "BLOCKING", "label": "janela de parry expirou — defesa mantida vira bloqueio puro"},
+  {"frame": 175, "subject": "enemy0", "prop": "state", "op": "in", "value": ["ATTACK", "RECOVER"], "label": "bloqueio NÃO interrompe o atacante"},
+  {"frame": 176, "subject": "player", "prop": "posture", "op": "==", "value": 4.0, "label": "BLOCK_POSTURE_COST: bloqueio custa 4.0"},
+  {"frame": 176, "subject": "player", "prop": "health", "op": "==", "value": 10.0, "label": "D2: bloqueável não causa dano de vida"}
+ ]
+}

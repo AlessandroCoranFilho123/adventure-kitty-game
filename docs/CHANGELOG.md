@@ -18,6 +18,11 @@
 - **Context7:** MCP no workspace (`.zcode/config.json`); repository ID `6fc573dde9684532` (indexação pendente).
 - **Assets:** `tools/asset_coverage.py` — cobertura 100% (42 arquivos registrados em ASSET_REGISTRY §2.5.1); gate `--gate` para PD-12/PD-30 (16 não-redistribuíveis).
 
+### Replays adicionais + modelo de XP/economia (G58)
+
+- **+3 replays determinísticos (23 expectativas, todas passando):** `esquiva_iframes` (G19), `bloqueio_puro` (custo 4.0/D2) e `quebra_postura_3_parrys` — **confirma por input real a estimativa §C-25/PD-15 (quebra no 3º parry perfeito consecutivo)**. CI roda todos os `tests/replays/*.json`.
+- **`tools/xp_economy_model.py` (PROPOSTO):** curvas por nível (53 pontos/nível 54), oferta por cenário de inimigos e Monte Carlo de 1000 execuções — perda de 5% nunca trava o orçamento (10–15% com mortes casuais); **preço > ganho do reino = grind forçado** — insumo para O32/PENDING §6.
+
 ### Input replay determinístico + overlay de debug (G57)
 
 - **`tests/replay/replay_runner.gd`:** regressão de combate em frames EXATOS — input JSON por frame de física, expectativas de estado (G3 end-to-end via input real: parry perfeito = postura de Neko intacta, +20 no inimigo, FLINCHED; imperfeito = custo 3.0 sem flinch). Determinismo verificado (traces idênticos).

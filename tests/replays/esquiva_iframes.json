@@ -1,0 +1,26 @@
+{
+ "meta": {
+  "name": "esquiva_iframes",
+  "scene": "res://scenes/prototype3d/arena_3d.tscn",
+  "total_frames": 220,
+  "created": "27/11/2026",
+  "note": "G19 via INPUT REAL: esquiva (toque) pressionada em 169 — o golpe da IA (frame 174) chega 5 frames após o toque, dentro dos i-frames (0,18 s = 11 frames + grace 2). Valida: sem dano de vida, sem postura, e o ataque NÃO é interrompido (i-frames não são parry). Mesma cadeia IA da calibração."
+ },
+ "setup": {
+  "teleport": [
+   {"subject": "enemy1", "position": [-18.0, 0.4, -18.0]},
+   {"subject": "enemy2", "position": [18.0, 0.4, -18.0]}
+  ]
+ },
+ "events": [
+  {"frame": 5, "action": "move_up", "pressed": true},
+  {"frame": 35, "action": "move_up", "pressed": false},
+  {"frame": 169, "action": "dodge", "pressed": true}
+ ],
+ "expectations": [
+  {"frame": 170, "subject": "player", "prop": "state", "op": "==", "value": "DODGING", "label": "toque em 169 abriu a esquiva"},
+  {"frame": 175, "subject": "enemy0", "prop": "state", "op": "in", "value": ["ATTACK", "RECOVER"], "label": "i-frames NÃO interrompem o atacante"},
+  {"frame": 176, "subject": "player", "prop": "health", "op": "==", "value": 10.0, "label": "G19: i-frames evadiram o golpe"},
+  {"frame": 176, "subject": "player", "prop": "posture", "op": "==", "value": 0.0, "label": "G19: esquiva não consome postura"}
+ ]
+}

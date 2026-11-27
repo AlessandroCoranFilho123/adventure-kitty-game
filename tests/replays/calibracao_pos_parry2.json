@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "name": "calibracao_pos_parry2",
+  "scene": "res://scenes/prototype3d/arena_3d.tscn",
+  "total_frames": 500,
+  "created": "27/11/2026",
+  "note": "Calibração do 2º parry: presses em 169 e 261 — trace mostra WINDUP3/ATTACK3 para fixar o 3º press."
+ },
+ "setup": {
+  "teleport": [
+   {
+    "subject": "enemy1",
+    "position": [
+     -18.0,
+     0.4,
+     -18.0
+    ]
+   },
+   {
+    "subject": "enemy2",
+    "position": [
+     18.0,
+     0.4,
+     -18.0
+    ]
+   }
+  ]
+ },
+ "events": [
+  {
+   "frame": 5,
+   "action": "move_up",
+   "pressed": true
+  },
+  {
+   "frame": 35,
+   "action": "move_up",
+   "pressed": false
+  },
+  {
+   "frame": 169,
+   "action": "block",
+   "pressed": true
+  },
+  {
+   "frame": 205,
+   "action": "block",
+   "pressed": false
+  },
+  {
+   "frame": 261,
+   "action": "block",
+   "pressed": true
+  },
+  {
+   "frame": 300,
+   "action": "block",
+   "pressed": false
+  }
+ ],
+ "expectations": []
+}
