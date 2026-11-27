@@ -6,7 +6,7 @@
 > **HEAD na criação:** `931841a`
 
 ## Estado
-- **SESSÃO A CONCLUÍDA (21/11):** Fase 0 (bateria verde, tempos no GLM_REPORT §SESSÃO A) + Fase 1 (23 linhas de varredura: classe A corrigida — ROADMAP/SCOPE/ADRs/PRODUCT/DECISIONS O26+O32/N32 anotações/SAVE_SCHEMA v4/PENDING PR19; classe B — PD-39 + consolidação 'Decisões que bloqueiam'; classes C/D verificadas). Commits:  (casas espalhadas),  (Fase 1). **Próximo passo exato: SESSÃO B** (auditoria técnica — ler o handoff item 1B.1).
+- **SESSÃO A CONCLUÍDA (21/11):** Fase 0 (bateria verde, tempos em docs/archive/GLM_REPORT_2026-11-20.md §SESSÃO A) + Fase 1 (23 linhas de varredura: classe A corrigida — ROADMAP/SCOPE/ADRs/PRODUCT/DECISIONS O26+O32/N32 anotações/SAVE_SCHEMA v4/PENDING PR19; classe B — PD-39 + consolidação 'Decisões que bloqueiam'; classes C/D verificadas). Commits:  (casas espalhadas),  (Fase 1). **Próximo passo exato: SESSÃO B** (auditoria técnica — ler o handoff item 1B.1).
 - Working tree LIMPA ✓ (todos os lotes anteriores commitados em master antes do branch).
 - Push: origin/master sincronizado até `3550c76` (18/11); `931841a` (barras G41) + este branch estão SEM push — NÃO fazer push (regra 1).
 
