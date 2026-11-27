@@ -74,5 +74,5 @@ jobs:
         run: npx --yes markdownlint-cli2 '**/*.md' '!docs/archive/**' '!build/**'
       - name: cspell (pt-BR + en)
         run: |
-          npm install --global @cspell/dict-pt-br
+          npm install --no-save @cspell/dict-pt-br@latest
           npx --yes cspell --no-progress 'docs/**/*.md' 'AGENTS.md' 'README.md'

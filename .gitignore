@@ -26,3 +26,8 @@ build/
 # assets/<domínio>/) — mesmo padrão do antigo assets/temporario/ (os zips de
 # 153 MB que rejeitaram o push em 12/11/2026 entraram por descuido aqui).
 assets/temp/
+
+# Dependências locais de ferramentas (cspell dict)
+node_modules/
+package-lock.json
+package.json
