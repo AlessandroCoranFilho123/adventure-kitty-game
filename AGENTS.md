@@ -24,6 +24,7 @@ Ler antes de modificar qualquer coisa, na ordem:
 5. `docs/TECHNICAL_DESIGN.md` — arquitetura.
 6. `docs/decisions/DECISIONS.md` — registro central de decisões (CONFIRMED/PROPOSED/OPEN).
 7. Documentos específicos: NARRATIVE, CHARACTERS, KINGDOMS, ART_BIBLE, AUDIO_BIBLE, GAME_BALANCE, LEVEL_DESIGN, ENEMIES, BOSSES, ITEMS, QUESTS, UI_UX, ACCESSIBILITY, TEST_PLAN, ASSET_REGISTRY, THIRD_PARTY_LICENSES, ARCHITECTURE_DECISIONS, CHANGELOG, CONTROLS, GLOSSARY, CAMPAIGN_BEATS, SAVE_SCHEMA, SKILL_TREE_DESIGN, COMBAT_GATE, PENDING_DECISIONS, P24-archive.
+8. Mapa com "ler quando" de cada documento: `docs/INDEX.md`. Conteúdo morto fica em `docs/archive/` (referência histórica — não reanimar) e está listado em `.agentignore` na raiz: agentes não leem archive/, `build/`, `.godot/` nem binários de assets por padrão.
 
 Divergência entre documentos: registrar, não resolver silenciosamente (PROJECT_RULES.md 2).
 - **Regra permanente:** toda instrução do criador vira atualização documental na MESMA rodada.
