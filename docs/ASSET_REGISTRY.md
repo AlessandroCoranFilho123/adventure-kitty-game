@@ -30,7 +30,6 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 
 | Arquivo | Descrição | Uso |
 |---|---|---|
-~~Kibble.png~~ (removido 17/11 — lixo não utilizado) · ~~RoundMenuButton.png~~ · ~~SquareMenuButton.png~~ · ~~Map.png~~ · ~~Setting menu.png~~ (**removidos 18/11/2026 — varredura de órfãos; não utilizados; a questão de proveniência PD-12 destes encerra-se pela remoção**)
 | `assets/sprites/MenuButton.png` (1510×206) | Barra de madeira larga | Nine-patch dos botões de menu (tema Button) |
 | `assets/sprites/Container1.png` (281×292) | Painel de madeira arredondado | Nine-patch de painéis (pausa, inventário, resumo, diálogo, descrição) |
 | `assets/sprites/SquareMenuButton.png` (152×160) | Slot quadrado de madeira | Slots do inventário |
@@ -40,6 +39,8 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 | `assets/sprites/Hotbar.png` (137×148) | Slot escuro (hotbar) | Não utilizado — reservado para hotbar/atalhos futuros |
 | `assets/sprites/Map.png` (224×224) | Pergaminho de mapa | Não utilizado — será integrado na tela de mapa (O14/G28) |
 | `assets/sprites/Setting menu.png` (256×144) | Molde de settings com texto "SETTINGS" pré-renderizado | Não utilizado — texto embutido em inglês em baixa resolução conflita com a tipografia própria |
+
+~~Kibble.png~~ (removido 17/11 — lixo não utilizado) · ~~RoundMenuButton.png~~ · ~~SquareMenuButton.png~~ · ~~Map.png~~ · ~~Setting menu.png~~ (**removidos 18/11/2026 — varredura de órfãos; não utilizados; a questão de proveniência PD-12 destes encerra-se pela remoção**)
 
 
 **Derivados gerados (AK-105/106 — 10/11/2026):** as versões usadas em tela são geradas a partir dos originais acima por `tools/generate_ui_derivatives.gd` (redução para a escala 2× da UI + preenchimento do entalhe superior que o nine-patch esticava):
@@ -51,6 +52,7 @@ Inventário de todos os assets do projeto, com proveniência e condições de us
 | `assets/sprites/ui_map_locked.png` (512×512) | Pergaminho-base do mapa (bloqueado) | Minimapa da HUD, canto inferior esquerdo, 128×128 (spec: SPRITE_INTEGRATION_SPEC.md) |
 | `assets/ui/generated/container1_half.png` (141×146) | Container1.png | Nine-patch de painéis |
 | `assets/ui/generated/hotbar_slot.png` (69×74) | Hotbar.png | Casa dos slots do inventário (AK-105) |
+
 ## 2.0.2. Sprites pixel art de gameplay — autoria do criador confirmada (10/11/2026)
 
 **Origem:** criados pelo próprio criador (autoria CONFIRMADA — Q22, 12/11/2026; distinção

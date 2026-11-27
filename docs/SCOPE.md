@@ -636,7 +636,7 @@ Adventure Kitty estará pronto para a versão final (R3) quando:
 - Interface estiver funcional.
 - Licenças de recursos externos estiverem verificadas.
 
-## Comercial — **SUPERSEDED POR D15/A4 (12/11/2026): sem comercialização.** Critério de versão final (R3): campanha principal completa e jogável (modo história, chefes obrigatórios, diálogos completos) — opcionais não obrigatórios.
+## Comercial — **SUPERSEDED POR D15/A4 (12/11/2026): sem comercialização.** Critério de versão final (R3): campanha principal completa e jogável (modo história, chefes obrigatórios, diálogos completos) — opcionais não obrigatórios
 - ~~Página de distribuição preparada.~~ (D15 — sem distribuição)
 - ~~Materiais promocionais disponíveis.~~ (D15)
 - ~~Preço definido.~~ (D15 — sem venda)
