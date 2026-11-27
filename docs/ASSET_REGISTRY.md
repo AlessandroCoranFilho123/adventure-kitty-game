@@ -124,6 +124,8 @@ declaram origem. Não redistribuir (site/galeria) até esclarecer (Q22/D15).
 | `assets/audio/sfx/cinematic/whoosh_long.wav` | Whoosh longo | Transições de voo e a estrela (CENA 8) |
 | `assets/audio/sfx/cinematic/chime.wav` | Sineta brilhante | Beams de luz, visão dimensional, título |
 | `assets/audio/sfx/cinematic/thud.wav` | Impacto grave | Guerras (CENA 4) e demonstração de Ryco (CENA 6) |
+| `assets/audio/music/japanese.mp3` | Tema de Kirigakure (G51 — substitui `assets/audio/music/kirigakure_theme.mp3`, removida); **proveniência a confirmar — PD-30** | arena+casa, −12 dB, faixa inteira (loop=false), cooldown 30 s |
+| `assets/audio/music/cutscene.mp3` | Faixa da cutscene de abertura (G51); **proveniência a confirmar — PD-30** | cutscene inteira, −8 dB, fade-out no fim |
 
 ## 2.1.1. Áudio — eventos integrados fornecidos pelo criador (10/11/2026)
 
@@ -172,6 +174,25 @@ Modelos glTF/GLB integrados à árvore ativa; licenças/readmes originais preser
 | ~~Medieval Village MegaKit — 176 módulos~~ | ~~`assets/environment/buildings/glTF/`~~ | origem nunca comprovada | — | **REMOVIDO 18/11/2026 (varredura de órfãos — nenhum módulo em uso); a PD-14 encerra-se pela remoção.** Se um dia o pack fizer falta: re-download + verificação de licença ANTES de integrar | — |
 | Pixel Fantasy Modular Home Kit | `assets/environment/buildings/pixel_fantasy_modular_home_kit/` | autor a confirmar (PD-30) — LICENSE.txt (CC0) e README preservados | **CC0 1.0 (comprovado pelo LICENSE.txt do pack)** | **3 assemblies em uso** (fachadas das casas atuais); os demais módulos/presets foram removidos pela varredura de órfãos (18/11) e voltam por re-download | Montagem das 10 casas (A-08/N33) |
 | Fantasy Props MegaKit (Standard, versão FREE) | `assets/environment/furniture/` | **@Quaternius** (CC0 comprovado) | CC0 1.0 | **13 glTF em uso** (mobília da casa de Sabu + banco); os demais da versão FREE removidos pela varredura de órfãos (18/11) — re-download em quaternius.com quando os reinos precisarem | — |
+
+## 2.5.1. Cobertura G54 — sidecars, derivados do pipeline, shaders, mapa e ícones (27/11/2026)
+
+Arquivos que acompanhavam assets já registrados (ou entraram nas rodadas
+G47/G51/G53) sem linha própria — completados pela varredura de cobertura
+(`tools/asset_coverage.py`). Caminhos literais para checagem automática.
+
+| Arquivo | Tipo | Origem | Licença | Uso | Data |
+|---|---|---|---|---|---|
+| `assets/environment/props/house_grande.obj` · `assets/environment/props/house_grande.mtl` · `assets/environment/props/house_shop.obj` · `assets/environment/props/house_shop.mtl` · `assets/environment/props/house_worker.mtl` · `assets/environment/props/house_beam_wood.png` · `assets/environment/props/house_roof_tiles.png` · `assets/environment/props/house_wall_plaster.png` | modelos + texturas | gerados pelo pipeline Blender (`tools/blender/kirigakure_houses.py`, AK-208 — writer multi-material) a partir do Pixel Fantasy Modular Home Kit (§2.5) | CC0 (kit) + derivados próprios | casas de Kirigakure em `kirigakure_environment.tscn` (D9) | 27/11/2026 |
+| `assets/environment/props/mountain_a.obj` · `assets/environment/props/mountain_a.mtl` · `assets/environment/props/mountain_b.obj` · `assets/environment/props/mountain_b.mtl` · `assets/environment/props/mountain_c.obj` · `assets/environment/props/mountain_c.mtl` | modelos | gerados pelo pipeline Blender (`tools/blender/kirigakure_mountains.py`, G47 — 3 variantes, cel shading WW) | autoria própria | anel de 60 montanhas de Kirigakure | 27/11/2026 |
+| `assets/environment/props/neko_a_windwaker.mtl` · `assets/environment/props/neko_b_esbelto.obj` · `assets/environment/props/neko_b_esbelto.mtl` · `assets/environment/props/neko_c_robusto.obj` · `assets/environment/props/neko_c_robusto.mtl` | modelos (sidecars) | gerados pelo pipeline Blender (variantes da G42; sidecars .mtl da era pré-AK-208) | autoria própria | protótipos de Neko (variante A em uso) | 27/11/2026 |
+| `assets/environment/props/sabu_house_shell.obj` · `assets/environment/props/sabu_house_shell.mtl` · `assets/environment/props/sabu_sanctuary.mtl` · `assets/environment/props/sabu_sash.mtl` · `assets/environment/props/sabu_staff.mtl` · `assets/environment/props/common_sword.mtl` · `assets/environment/props/stone_lantern.mtl` · `assets/environment/props/torii.mtl` | modelos (sidecars .mtl dos .obj já registrados) | gerados pelo pipeline Blender (`tools/blender/`) | autoria própria | casa de Sabu, santuário, cajado/faixa, espada, lanterna, torii | 27/11/2026 |
+| `assets/environment/props/fallen_woodland_oak_log_FGA-119-albedo-256.png` · `assets/environment/props/hollow_veteran_oak_stump_FGA-117-albedo-128.png` | texturas | criador — acompanham os .glb de carvalho (§2.0.3); **proveniência a confirmar — PD-30** | a confirmar | albedo dos troncos de Kirigakure | 27/11/2026 |
+| `assets/environment/props/treasure_chest_Fresh pixel basecolor.png` · `assets/environment/props/treasure_chest_Fresh pixel normal.png` · `assets/environment/props/treasure_chest_Fresh pixel orm.png` | texturas | acompanham `assets/environment/props/treasure_chest.glb` (§2.0.3); **proveniência a confirmar — PD-30** | a confirmar | material do baú interativo | 27/11/2026 |
+| `assets/shaders/menu_background.gdshader` · `assets/shaders/outline.gdshader` | shaders | gerados no projeto (fundo procedural do menu; outline = next_pass do toon) | autoria própria | G40 menu principal; cel shading G39/G47 | 27/11/2026 |
+| `assets/sprites/ui_pill_icon.png` | sprite | gerado por código (P5 — ícone pixel-art 16×16 provisório; arte do criador substitui) | autoria própria | página da Pílula Curativa no carrossel (Q5) | 27/11/2026 |
+| `assets/ui/hud/pill_placeholder.png` | sprite | placeholder do projeto | autoria própria | ícone da cura na hotbar | 27/11/2026 |
+| `assets/ui/map_kirigakure.svg` | arte vetorial | gerada no projeto (G47 — réplica do `map.html` do criador) | autoria própria | aba Mapa do inventário (carta ilustrada) | 27/11/2026 |
 
 # 3. Estrutura de registro para assets futuros
 
