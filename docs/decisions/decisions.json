@@ -7,7 +7,7 @@
  ],
  "counts": {
   "DEPRECATED": 10,
-  "CONFIRMED": 200,
+  "CONFIRMED": 201,
   "PROPOSED": 5,
   "SUPERSEDED": 10,
   "OPEN": 38,
@@ -988,6 +988,23 @@
    "alias_of": "",
    "superseded_by": [],
    "docs_affected": []
+  },
+  {
+   "id": "G54",
+   "status": "CONFIRMED",
+   "date": "27/11/2026",
+   "source": "Criador (27/11/2026)",
+   "text": "Side task — reestruturação para eficiência de agentes (criador, 27/11/2026): (1) registro de decisões estruturado: docs/decisions/decisions.json (265 registros) gerado por tools/generate_decisions.py a partir de DECISIONS.md + PENDING_DECISIONS.md (o markdown continua a fonte da verdade); validador tools/validate_decisions.py (estrutura, referências internas, sincronia com as fontes, PD resolvido ≠ aberto, citações em docs com whitelist de namespaces); tools/generate_canon_summary.py → CANON_SUMMARY.md (200 canon CONFIRMED); com o registro corrigido: G48 duplicado removido, G51/G52/G53 registradas (faltavam) e O29 registrada (encerrada pela N14); (2) higiene de docs: docs/INDEX.md (uma linha por documento + \"ler quando\"), docs/archive/ com README (GLM_REPORT_2026-11-20 movido), .agentignore (archive/build/.godot/binários fora do contexto padrão de agentes); (3) peso de contexto: tools/doc_weight.py — top 5: DECISIONS ~18,7K, CANON_SUMMARY ~15,0K, CHANGELOG ~14,2K, GDD ~10,9K, PRODUCT_DEFINITION ~6,5K tokens; corpus ~143K; (4) Godot nativo: warnings GDScript como ERRO (corpus sem nenhum warning de compilação; unitários+smoke revalidados), sonda tools/probe_godot_api.gd confirma AudioStreamInteractive/Synchronized/Polyphonic, BoneMap e SkeletonProfile(Humanoid) na 4.7.2, dump da extension API em docs/ENGINE_API.md (on demand em build/); (5) infra de repo: .gitattributes (binários marcados; LFS NÃO — exigiria reescrever histórico), CI .github/workflows/validate.yml (headless: import + unitários + smoke 3D + fluxo Novo Jogo + cena principal sem SCRIPT ERROR; registro de decisões idempotente; lychee offline; markdownlint; cspell pt-BR), worktree por sessão de agente (PROJECT_RULES §9.3), linters com 18 violações pré-existentes corrigidas (0 issues); (6) Context7: MCP configurado em .zcode/config.json (server verificado v4.9.1); repository ID 6fc573dde9684532 registrado no AGENTS (formato de consulta /owner/repo; indexação pendente no context7.com); (7) cobertura de assets: tools/asset_coverage.py — 353 arquivos TODOS registrados (§2.5.1 nova no ASSET_REGISTRY); --gate = exit 1 se asset PD-12/PD-30 presente (16 não-redistribuíveis hoje)",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": [
+    "DECISIONS",
+    "PENDING_DECISIONS",
+    "CANON_SUMMARY",
+    "INDEX",
+    "ENGINE_API"
+   ]
   },
   {
    "id": "M1",

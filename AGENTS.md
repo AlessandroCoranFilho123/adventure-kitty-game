@@ -23,7 +23,7 @@ Ler antes de modificar qualquer coisa, na ordem:
 4. `docs/GDD.md` — funcionamento do jogo.
 5. `docs/TECHNICAL_DESIGN.md` — arquitetura.
 6. `docs/decisions/DECISIONS.md` — registro central de decisões (CONFIRMED/PROPOSED/OPEN).
-7. Documentos específicos: NARRATIVE, CHARACTERS, KINGDOMS, ART_BIBLE, AUDIO_BIBLE, GAME_BALANCE, LEVEL_DESIGN, ENEMIES, BOSSES, ITEMS, QUESTS, UI_UX, ACCESSIBILITY, TEST_PLAN, ASSET_REGISTRY, THIRD_PARTY_LICENSES, ARCHITECTURE_DECISIONS, CHANGELOG, CONTROLS, GLOSSARY, CAMPAIGN_BEATS, SAVE_SCHEMA, SKILL_TREE_DESIGN, COMBAT_GATE, PENDING_DECISIONS, P24-archive.
+7. Documentos específicos: NARRATIVE, CHARACTERS, KINGDOMS, ART_BIBLE, AUDIO_BIBLE, GAME_BALANCE, LEVEL_DESIGN, ENEMIES, BOSSES, ITEMS, QUESTS, UI_UX, ACCESSIBILITY, TEST_PLAN, ASSET_REGISTRY, THIRD_PARTY_LICENSES, ARCHITECTURE_DECISIONS, CHANGELOG, CONTROLS, GLOSSARY, CAMPAIGN_BEATS, SAVE_SCHEMA, SKILL_TREE_DESIGN, COMBAT_GATE, PENDING_DECISIONS, ENGINE_API, P24-archive.
 8. Mapa com "ler quando" de cada documento: `docs/INDEX.md`. Conteúdo morto fica em `docs/archive/` (referência histórica — não reanimar) e está listado em `.agentignore` na raiz: agentes não leem archive/, `build/`, `.godot/` nem binários de assets por padrão.
 9. Context7 (MCP em `.zcode/config.json`): docs de bibliotecas externas via `query-docs`. O projeto tem repository ID próprio no context7.com (`6fc573dde9684532`); ao consultar, usar o libraryId no formato `/owner/repo` que o context7.com exibir para esse ID (formato verificado exigido pela ferramenta; o repositório ainda não respondia em 27/11/2026 — provavelmente pendente de indexação).
 
