@@ -5,7 +5,7 @@ extends CanvasLayer
 ## fundação 3D (15/11/2026 — instrução do criador). Pop-ups com o retrato
 ## do Sabu ao lado, como se ensinasse a distância; abre após o baú da
 ## Espada Comum com a frase oficial. Pausa o jogo enquanto aberto;
-## avança com E/Enter/clique; ESC encerra.
+## avança SOMENTE com Enter; ESC encerra.
 ## Os textos além da frase de abertura são PROVISÓRIOS (DIA-04).
 
 signal finished
@@ -119,7 +119,7 @@ func _build_ui() -> void:
 	hint.name = "SkipHint"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.add_theme_color_override("font_color", INK_DIM)
-	hint.text = "E / Enter avança  ·  ESC pula o tutorial"
+	hint.text = "Enter avança  ·  ESC pula o tutorial"
 	hint.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	hint.anchor_left = 0.5
 	hint.anchor_right = 0.5
@@ -139,8 +139,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_finish()
 		get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept") \
-			or (event is InputEventMouseButton and event.is_pressed()):
+	if event.is_action_pressed("ui_accept"):
 		_advance()
 		get_viewport().set_input_as_handled()
 
