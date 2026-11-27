@@ -6,6 +6,24 @@
 
 ---
 
+## 2026-11-27
+
+### Side task G54 — reestruturação para agentes (registro estruturado, higiene de docs, CI, Godot nativo, cobertura de assets)
+
+- **Registro de decisões:** `decisions.json` (265 registros) + validador + `CANON_SUMMARY.md` (200 canon) — o markdown segue sendo a fonte; correções de fundo: G48 duplicado removido, **G51/G52/G53 e O29 registradas** no DECISIONS (faltavam).
+- **Higiene:** `docs/INDEX.md` (uma linha por doc + "ler quando"); `docs/archive/` com README e GLM_REPORT_2026-11-20 movido para lá; `.agentignore` na raiz.
+- **Peso de contexto:** `tools/doc_weight.py` — top 5 e total do corpus (~143K tokens).
+- **Godot nativo:** warnings GDScript como erro (sem nenhum warning de compilação no corpus; suítes revalidadas); sonda `tools/probe_godot_api.gd` confirma AudioStreamInteractive/Synchronized/Polyphonic e BoneMap/SkeletonProfile em 4.7.2; `docs/ENGINE_API.md` com o dump da extension API.
+- **Infra:** `.gitattributes`; CI headless em `.github/workflows/validate.yml`; worktree por sessão (PROJECT_RULES §9.3); markdownlint/cspell/lychee configurados (18 violações corrigidas — 0 issues).
+- **Context7:** MCP no workspace (`.zcode/config.json`); repository ID `6fc573dde9684532` (indexação pendente).
+- **Assets:** `tools/asset_coverage.py` — cobertura 100% (42 arquivos registrados em ASSET_REGISTRY §2.5.1); gate `--gate` para PD-12/PD-30 (16 não-redistribuíveis).
+
+### Rodadas 9–11 (G51–G53) — implementadas em 27/11, registradas no DECISIONS nesta sessão
+
+- **G51:** trilhas novas (`japanese.mp3`/`cutscene.mp3`), aba Acessibilidade (Q25) + bus Ambience + escala de UI, página da Pílula Curativa no carrossel, design da árvore de habilidades enviado (§8 pendente).
+- **G52:** sons de hover (`UiTheme.add_button_sounds`) + auditoria documental blocos A/E e B-01..B-14 + fixes D-01..D-03 (LB(9)/RB(10), tecla K do block, snap_2d removido).
+- **G53:** carrossel somente-Enter, aba Missões (P10), chips sem indicador de override + popups com tema unificado, AGENTS/README/SKILL (blocos F/G/H).
+
 ## 2026-11-21
 
 ### Rodada 8 (G50) — vida total no resumo, diálogo e cutscene réplica dos HTMLs
