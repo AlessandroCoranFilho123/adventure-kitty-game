@@ -50,6 +50,8 @@ jobs:
           python tools/generate_decisions.py
           python tools/generate_canon_summary.py
           git diff --exit-code docs/decisions/
+      - name: Cobertura de assets (ASSET_REGISTRY)
+        run: python tools/asset_coverage.py
 
   links-docs:
     runs-on: ubuntu-latest

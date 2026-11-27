@@ -391,6 +391,10 @@ Não apagar decisões anteriores sem registrar sua substituição quando isso fo
 - `npx cspell 'docs/**/*.md'` — ortografia pt-BR/en (config: `cspell.json`;
   requer `npm i -g @cspell/dict-pt-br`).
 - `lychee --offline 'docs/**/*.md'` — links internos quebrados.
+- `python tools/asset_coverage.py` — todo arquivo em `assets/` registrado no
+  ASSET_REGISTRY (exit 1 se houver órfão). Com `--gate`, exit 1 se qualquer
+  asset de proveniência a confirmar (PD-12/PD-30) estiver presente — rodar
+  ANTES de qualquer distribuição/publicação.
 
 A verificação não substitui a revisão de conteúdo — erros factuais passam
 pelas ferramentas.
