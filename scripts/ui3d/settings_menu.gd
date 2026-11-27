@@ -12,7 +12,7 @@ extends Control
 
 signal closed
 
-enum Page { VIDEO, AUDIO, CONTROL, KEYBOARD_BINDINGS, GAMEPAD_BINDINGS }
+enum Page { VIDEO, AUDIO, ACCESSIBILITY, CONTROL, KEYBOARD_BINDINGS, GAMEPAD_BINDINGS }
 
 ## Paleta do settings.html (÷2 já aplicado nas MEDIDAS; cores integrais).
 const PANEL_BG := Color(0.137, 0.137, 0.153, 0.87)          # rgba(35,35,39,.87)
@@ -125,6 +125,7 @@ func _build_sidebar() -> PanelContainer:
 	for entry: Dictionary in [
 		{"label": "Vídeo", "page": Page.VIDEO},
 		{"label": "Áudio", "page": Page.AUDIO},
+		{"label": "Acessibilidade", "page": Page.ACCESSIBILITY},
 		{"label": "Controle", "page": Page.CONTROL},
 	]:
 		var button := _nav_button(entry["label"])
@@ -271,6 +272,8 @@ func _show_page(page: Page) -> void:
 			_build_video()
 		Page.AUDIO:
 			_build_audio()
+		Page.ACCESSIBILITY:
+			_build_accessibility()
 		Page.CONTROL:
 			_build_control()
 		Page.KEYBOARD_BINDINGS:
@@ -283,7 +286,7 @@ func _show_page(page: Page) -> void:
 		var button := _nav_buttons[i]
 		var active: bool = (i == 0 and page == Page.VIDEO) \
 				or (i == 1 and page == Page.AUDIO) \
-				or (i == 2 and page == Page.CONTROL)
+				or (i == 2 and page == Page.ACCESSIBILITY) 			or (i == 3 and page in [Page.CONTROL, Page.KEYBOARD_BINDINGS, Page.GAMEPAD_BINDINGS])
 		var normal := button.get_theme_stylebox("normal") as StyleBoxFlat
 		normal.bg_color = Color(1, 1, 1, 0.09) if active else Color(0, 0, 0, 0)
 		button.add_theme_color_override("font_color",
@@ -518,10 +521,15 @@ func _build_audio() -> void:
 			"Sons de combate, movimentação e interação.",
 			_audio_control(GameSettings.get_sfx_volume(),
 					GameSettings.set_sfx_volume)))
+	_pages_box.add_child(_setting_row("Ambience",
+			"Volume de sons ambientes e atmosféricos.",
+			_audio_control(GameSettings.get_ambience_volume(),
+					GameSettings.set_ambience_volume)))
 	_pages_box.add_child(_footer(func() -> void:
 		GameSettings.set_master_volume(1.0)
 		GameSettings.set_music_volume(1.0)
 		GameSettings.set_sfx_volume(1.0)
+		GameSettings.set_ambience_volume(1.0)
 		_show_page(Page.AUDIO)))
 
 
@@ -569,6 +577,69 @@ func _audio_control(volume: float, setter: Callable) -> Control:
 
 
 # ---------------------------------------------------------------- controle
+## G51 item 11 (Q25): aba de acessibilidade — shake/flash/UI scale/legendas.
+func _build_accessibility() -> void:
+	_pages_box.add_child(_description(
+	"Ajuste a apresentação visual e os recursos narrativos."))
+
+	_pages_box.add_child(_setting_row("Reduzir vibração da câmera",
+	"Reduz a intensidade dos efeitos de screen shake.",
+	_toggle(GameSettings.get_reduce_shake(),
+			GameSettings.set_reduce_shake)))
+
+	_pages_box.add_child(_setting_row("Reduzir flashes",
+	"Reduz flashes e estímulos visuais intensos.",
+	_toggle(GameSettings.get_reduce_flash(),
+			GameSettings.set_reduce_flash)))
+
+	# Escala da interface.
+	var scale_option := OptionButton.new()
+	scale_option.custom_minimum_size = Vector2(90, 0)
+	scale_option.add_theme_font_override("font", UiTheme.get_body_font())
+	scale_option.add_theme_font_size_override("font_size", 7)
+	var sel_style := StyleBoxFlat.new()
+	sel_style.bg_color = SELECT_BG
+	sel_style.border_color = BORDER
+	sel_style.set_border_width_all(1)
+	sel_style.set_corner_radius_all(2)
+	sel_style.content_margin_left = 6.0
+	sel_style.content_margin_right = 6.0
+	sel_style.content_margin_top = 4.0
+	sel_style.content_margin_bottom = 4.0
+	scale_option.add_theme_stylebox_override("normal", sel_style)
+	scale_option.add_theme_stylebox_override("hover", sel_style)
+	scale_option.add_theme_stylebox_override("pressed", sel_style)
+	scale_option.add_theme_stylebox_override("focus", sel_style)
+	scale_option.add_theme_color_override("font_color", WHITE)
+	scale_option.add_theme_color_override("font_hover_color", WHITE)
+	scale_option.add_theme_color_override("font_pressed_color", WHITE)
+	scale_option.add_theme_color_override("font_focus_color", WHITE)
+	scale_option.add_theme_color_override("font_hover_pressed_color", WHITE)
+	for label_text: String in ["80%", "90%", "100% — Padrão", "110%", "120%"]:
+		scale_option.add_item(label_text)
+	var scales: Array[float] = [0.8, 0.9, 1.0, 1.1, 1.2]
+	var current := GameSettings.get_ui_scale()
+	var idx := scales.find(current)
+	scale_option.selected = idx if idx != -1 else 2
+	scale_option.item_selected.connect(func(i: int) -> void:
+		GameSettings.set_ui_scale(scales[i]))
+	_pages_box.add_child(_setting_row("Escala da interface",
+	"Ajusta o tamanho dos elementos da interface.",
+	scale_option))
+
+	_pages_box.add_child(_setting_row("Legendas",
+	"Exibe o texto dos diálogos e das cenas narrativas.",
+	_toggle(GameSettings.get_subtitles(),
+			GameSettings.set_subtitles)))
+
+	_pages_box.add_child(_footer(func() -> void:
+		GameSettings.set_reduce_shake(false)
+		GameSettings.set_reduce_flash(false)
+		GameSettings.set_ui_scale(1.0)
+		GameSettings.set_subtitles(true)
+		_show_page(Page.ACCESSIBILITY)))
+
+
 func _build_control() -> void:
 	_pages_box.add_child(_description(
 			"Escolha o dispositivo cujas ações deseja personalizar."))
