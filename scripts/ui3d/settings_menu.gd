@@ -434,21 +434,7 @@ func _build_video() -> void:
 		option.add_item("Automática" if res == Vector2i.ZERO
 				else "%d × %d" % [res.x, res.y])
 	option.selected = GameSettings.get_resolution()
-	var popup := option.get_popup()
-	var popup_style := StyleBoxFlat.new()
-	popup_style.bg_color = SELECT_BG
-	popup_style.border_color = BORDER
-	popup_style.set_border_width_all(1)
-	popup_style.set_corner_radius_all(2)
-	popup_style.content_margin_left = 4.0
-	popup_style.content_margin_top = 3.0
-	popup_style.content_margin_bottom = 3.0
-	popup.add_theme_stylebox_override("panel", popup_style)
-	popup.add_theme_font_override("font", UiTheme.get_body_font())
-	popup.add_theme_font_size_override("font_size", 7)
-	popup.add_theme_color_override("font_color", WHITE)
-	popup.add_theme_color_override("font_hover_color", YELLOW)
-	popup.add_theme_color_override("font_focus_color", YELLOW)
+	_theme_popup(option.get_popup())
 	option.item_selected.connect(
 			func(index: int) -> void: GameSettings.set_resolution(index))
 	_pages_box.add_child(_setting_row("Resolução",
@@ -621,6 +607,7 @@ func _build_accessibility() -> void:
 	var current := GameSettings.get_ui_scale()
 	var idx := scales.find(current)
 	scale_option.selected = idx if idx != -1 else 2
+	_theme_popup(scale_option.get_popup())
 	scale_option.item_selected.connect(func(i: int) -> void:
 		GameSettings.set_ui_scale(scales[i]))
 	_pages_box.add_child(_setting_row("Escala da interface",
@@ -891,9 +878,29 @@ func _refresh_chips() -> void:
 		var action: StringName = entry["action"]
 		var controller: bool = entry["controller"]
 		chip.text = GameSettings.gamepad_binding_text(action) if controller 				else GameSettings.binding_text(action)
-		var overridden: bool = GameSettings.has_binding_override(action, controller)
-		var style := chip.get_theme_stylebox("normal") as StyleBoxFlat
-		style.border_color = ORANGE if overridden else BORDER
+
+
+
+## Popups de OptionButton com o mesmo tema da tela (fonte Nunito, cores,
+# tamanho — o padrão da Godot "vaza" e o criador percebeu a diferença).
+func _theme_popup(popup: PopupMenu) -> void:
+	var style := StyleBoxFlat.new()
+	style.bg_color = SELECT_BG
+	style.border_color = BORDER
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(2)
+	style.content_margin_left = 6.0
+	style.content_margin_right = 6.0
+	style.content_margin_top = 4.0
+	style.content_margin_bottom = 4.0
+	popup.add_theme_stylebox_override("panel", style)
+	popup.add_theme_font_override("font", UiTheme.get_body_font())
+	popup.add_theme_font_size_override("font_size", 7)
+	popup.add_theme_color_override("font_color", WHITE)
+	popup.add_theme_color_override("font_hover_color", YELLOW)
+	popup.add_theme_color_override("font_focus_color", YELLOW)
+	popup.add_theme_color_override("font_pressed_color", WHITE)
+	popup.add_theme_constant_override("v_separation", 2)
 
 
 func _arrow_icon(color: Color) -> ImageTexture:
