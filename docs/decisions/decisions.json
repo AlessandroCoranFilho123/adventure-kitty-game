@@ -7,7 +7,7 @@
  ],
  "counts": {
   "DEPRECATED": 10,
-  "CONFIRMED": 203,
+  "CONFIRMED": 204,
   "PROPOSED": 5,
   "SUPERSEDED": 10,
   "OPEN": 38,
@@ -1025,6 +1025,17 @@
    "date": "27/11/2026",
    "source": "Criador (27/11/2026)",
    "text": "Context7 via site público (criador, 27/11/2026): o caminho Docs7 (site 6fc573dde9684532) exigia Docs7 Pro (assinatura) para repositório privado — DESCARTADO (orçamento R$ 0,00 / TOOLBOX §11); tornar o repo do jogo público também descartado (gate PD-12/PD-30 — 16 assets não-redistribuíveis). Escolha do criador: publicar os TEXTOS dos docs no site público (AlessandroCoranFilho123/adventure-kitty, commit 2e0ceb1) e indexar como fonte GRATUITA do Context7: libraryId /llmstxt/adventure-kitty_vercel_app_llms_txt (43 docs, ~198K tokens; índice em https://adventure-kitty.vercel.app/llms.txt; consulta verificada — GDD §4.8 parry perfeito retorna com atribuição). O espelho é SNAPSHOT: após editar docs no jogo, copiar docs/ para o repo do site + push (Vercel publica) e refrescar a fonte. Repositório do jogo continua privado; nenhum asset é publicado — só texto",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "G57",
+   "status": "CONFIRMED",
+   "date": "",
+   "source": "Implementação G55 (27/11/2026)",
+   "text": "Input replay determinístico + overlay de debug (implementação G55 — prioridade máxima do criador): (1) tests/replay/replay_runner.gd: reproduz sequências de input em frames EXATOS de física (JSON em tests/replays/) e valida expectativas de estado (sujeitos player/enemyN; props state/posture/health/pos); determinismo VERIFICADO (traces byte-idênticos entre runs, sem RNG no combate); (2) replays de regressão: parry_perfeito_basico.json (G3 end-to-end via INPUT REAL: postura de Neko intacta, sem dano de vida, inimigo +20 e FLINCHED) e parry_imperfeito_bloqueio.json (controle: custo 3.0, sem flinch) — 11 expectativas; (3) calibracao_ia.json: traço para recalibrar frames se ENEMY_WINDUP/ENEMY_SPEED mudarem; (4) CombatDebugHud (AK_DEBUG=1): overlay com estado FSM/postura/vida/janela do parry/inimigo mais próximo — nunca visível sem a variável; no headless o replay escreve CSV (--trace). Suíte 8.5 no TEST_PLAN + passo no CI",
    "closes": "",
    "alias_of": "",
    "superseded_by": [],
