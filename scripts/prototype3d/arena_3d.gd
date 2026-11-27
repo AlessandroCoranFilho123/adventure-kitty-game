@@ -136,6 +136,7 @@ func _ready() -> void:
 		# Objetivo reaparece também no load sem espada (G46 item 1) e os
 		# inimigos seguem escondidos até o pós-tutorial.
 		hud.show_objective("Encontre uma espada")
+		inventory_ui.set_objective("Encontre uma espada na mata de Kirigakure")
 		if not _intro_phase:
 			_hide_intro_enemies()
 			_intro_phase = true
