@@ -32,7 +32,7 @@ Com a câmera third-person, o level design ganha responsabilidades novas:
 - **Visibilidade vertical:** paredes/elevações ocultam o que a câmera atrás de Neko não vê; telegraphs e inimigos devem permanecer legíveis.
 - **Arenas de combate:** espaço para lock-on, flanqueio e i-frames de esquiva; sem becos sem saída que punam a esquiva.
 - **Navegação:** inimigos usam movimento direto no protótipo; NavigationAgent3D/navmesh entram com geometria real — layouts devem ser navegáveis sem degraus implícitos não resolvidos (traversal como pulo/escalada permanece OPEN — O27).
-- **Village 2D aposentada:** a aldeia do Reino 1 (temática Japão — M5) foi removida com o protótipo 2D; o spawn 3D da campanha será projetado conforme LEVEL_DESIGN quando a fundação estiver validada.
+- **Village 2D aposentada:** a aldeia do Reino 1 (temática Japão — M5) foi removida com o protótipo 2D; o spawn 3D da campanha EXISTE (Kirigakure implementada — casa/arena/santuário) conforme LEVEL_DESIGN quando a fundação estiver validada.
 
 # 3. Elementos de exploração
 

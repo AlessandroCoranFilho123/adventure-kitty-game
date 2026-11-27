@@ -26,11 +26,11 @@ aqui. A fonte de verdade de cada termo é `docs/decisions/DECISIONS.md`.
 | **Sábio** | Ocupante de uma posição; protegido pelo destino; guarda um sachê (durante a geração ativa, o sachê permanece com o portador mesmo após a morte — N15/N17) | N12/N15 |
 | **Anciões** | Designa a **geração atual** (Sabu, Kaj, Bipo, Coby, Auri, Equi, Fabu, Geti, Hiku, Joup — nove mortos); "sábios" designa a instituição e suas gerações | N13 |
 | **Reino** | Uma das dez nações de Zephyros com nome e ordem oficiais (Kirigakure → Skalheim); país real é apenas referência cultural | M6/O25 |
-| **Ponto de descanso** | **= checkpoint = ponto de fast travel** (mesmo sistema — G25): primeira interação com E desbloqueia; descansar restaura vida e cargas da cura e salva automaticamente; inimigos comuns reaparecem, especiais/chefes permanecem derrotados | G25/G27 |
+| **Ponto de descanso** | **= checkpoint = ponto de fast travel** (mesmo sistema — G25): primeira interação com tecla de interação (F — G46) desbloqueia; descansar restaura vida e cargas da cura e salva automaticamente; inimigos comuns reaparecem, especiais/chefes permanecem derrotados | G25/G27 |
 | **Pílula Curativa** | Item principal de cura: 4 cargas fixas, cada uma cura ~40% da vida máxima; obtida no reino 1, no tutorial, via Sabu; categoria Acessórios | G18/Q5 |
 | **Miniboss** | Encontro leve: arena compartilhada/reaproveitada, rig base reutilizado, 1 fase, 2–3 ataques próprios; **15 no total** (reinos 1–5: dois por reino; 6–10: um); concede +1 coração; não obrigatório | G6/Q18 |
 | **Chefe de reino** | Confronto obrigatório associado à progressão do reino (ex.: Ignis, a Chama Profanada, em Kirigakure); produção só após o gate do combate (BOSSES §6) | A6/D21, BOSSES |
-| **Crunchies** | Moeda do jogo (ícone: o peixe — D14/A3); Crunchies recebido = XP × 2 (G23); na morte perde-se exatamente 5% do carregado; **chave de save histórica `"kibble"` preservada** | G23/D14/A3 |
+| **Crunchies** | Moeda do jogo (ícone: o peixe — D14/A3); Crunchies recebido = XP × 2 (G23); na morte perde-se exatamente 5% do carregado; chave de save **`crunchies`** desde a v4 (a `kibble` foi REMOVIDA — P3/G48) | G23/D14/A3 |
 | **XP** | Experiência concedida ao derrotar inimigos/chefes e por desafios/segredos, contabilizada diretamente no jogador (sem item físico); aumenta o nível, que concede pontos de habilidade; inimigo fraco: 10 XP (referência — Q8) | N24/G22/Q8 |
 
 # 3. Notas de terminologia

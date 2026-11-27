@@ -23,8 +23,8 @@ preenchidas por conta própria** — só entram com decisão registrada em DECIS
 | 3 | Selva de Brasa-Verde | Brasil | Sim (chefe) | OPEN | 2 | OPEN | Destino de Neko no final (N18 — construir família) |
 | 4 | Oásis de Zuleida | Marrocos | **Não** (Q13) | OPEN — protege um **equipamento** (D21; qual item: PD-11) | 2 | OPEN | — |
 | 5 | Cordilharia de Kazlora | Chile | Sim (chefe) | OPEN | 2 | OPEN | — |
-| 6 | Sultanato de Khem-Amun | Egito | Sim (chefe) | OPEN | 1 | OPEN | **Após este reino: cutscene N26** (5º sachê de reino → Neko tem 6; revelação dos 3 de Ryco + reino devastado — Q16) |
-| 7 | Ilha de Elderglen | Irlanda | Sim (chefe) | OPEN | 1 | OPEN | — |
+| 6 | Sultanato de Khem-Amun | Egito | Sim (chefe) | OPEN | 1 | OPEN | Após este reino Neko tem 4 sachês de reino + o de Sabu = 5 no total (contagem P1/G48: Ourobor 1, Brasa-Verde 2, Kazlora 3, Khem-Amun 4) |
+| 7 | Ilha de Elderglen | Irlanda | Sim (chefe) | OPEN | 1 | OPEN | **Após este reino: cutscene N26** (5º sachê de reino → Neko tem 6 no total; revelação dos 3 de Ryco + reino devastado — Q16; correção P1/G48) |
 | 8 | Mirante de Veridia | Costa Rica | Sim (chefe — 6º e último sachê de reino, fechando a conta de Neko: 7) | OPEN | 1 | OPEN | — |
 | 9 | Domínio de Phra-Siam | Tailândia | Sim — **1º chefe subordinado** | **Pitbull preto** (N27; nome/história OPEN) | 1 | OPEN | Backtracking/preparação antes dos dois reinos do terror (N26) |
 | 10 | Fiordes de Skalheim | Noruega | Sim — **2 (2º chefe subordinado + Ryco)** | **Pinscher marrom-claro** (N27) + **Ryco** (confronto final) | 1 | OPEN | Morte de Sabu ANTES do confronto com Ryco (N19/N29); sucessão; final único (N18) |

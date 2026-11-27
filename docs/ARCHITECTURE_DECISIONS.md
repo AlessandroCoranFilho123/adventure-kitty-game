@@ -48,7 +48,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 **Decisão:** usar o renderizador **Compatibility** no projeto. É o único que atende GPUs tão antigas via OpenGL 3.3, e para 2D pixel art o ganho do Forward+ é irrelevante.
 
-**Consequências:** limita shaders 3D avançados (irrelevantes para este jogo); deve ser validada com a build de protótipo. A restrição de Windows 7 que motivava esta escolha foi removida pelo ADR-011; o Compatibility segue recomendado para cobrir GPUs antigas em máquinas com Windows 10. Reversível em `project.godot` se o criador decidir por Forward+.
+**Consequências:** limita shaders 3D avançados (o jogo usa toon/outline próprios simples — G39 — e rodam em Compatibility); deve ser validada com a build de protótipo. A restrição de Windows 7 que motivava esta escolha foi removida pelo ADR-011; o Compatibility segue recomendado para cobrir GPUs antigas em máquinas com Windows 10. Reversível em `project.godot` se o criador decidir por Forward+.
 
 ## ADR-004 — Resolução interna provisória 640×360
 
@@ -153,7 +153,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 3. Lógica de combate pura é reutilizada sem alteração: `CombatResolver`, `HealthComponent`, `PostureComponent`, `AttackData` e os valores de `combat_defaults.gd` (tempos de combate).
 4. Sistemas espaciais são refeitos com capacidades 3D nativas da Godot: `CharacterBody3D`, `Camera3D` + `SpringArm3D` (colisão de câmera nativa), `Area3D` (hitbox/hurtbox), movimento relativo à câmera com aceleração, lock-on como componente dedicado. A ordem de resolução de acertos (seção 3.2) permanece; a adaptação é espacial/animacional, não de regras.
 5. A implementação 2D sai da árvore ativa e permanece acessível no histórico Git (referência das regras). Nenhuma implementação dupla ativa.
-6. Visual 3D definitivo permanece OPEN (estilos realista/low-poly/estilizado não decididos — DECISIONS.md O26). Placeholders legíveis (primitivas 3D com indicação de facing, telegraph e barras) durante o desenvolvimento.
+6. Visual 3D definitivo: cel shading WW — G39 (17/11/2026) encerrou o OPEN (estilos realista/low-poly/estilizado não decididos — DECISIONS.md O26). Placeholders legíveis (primitivas 3D com indicação de facing, telegraph e barras) durante o desenvolvimento.
 
 **Consequências:** prioridade de produção passa a ser a fundação 3D (movimento, câmera, combate) antes de qualquer conteúdo em escala. ADR-004 (resolução/stretch orientados a 2D) será reavaliado junto com a direção visual. Modelos/ambientes 3D exigem pipeline de arte novo — riscos registrados em SCOPE.md. Animação real usará `AnimationPlayer`/`AnimationTree` + `Skeleton3D` (placeholders usam transformações procedurais). `NavigationAgent3D` entra quando houver geometria de navegação real (arena plana usa movimento direto). Sensibilidade/inversão de câmera serão configuráveis (ACCESSIBILITY.md/UI_UX.md).
 
@@ -169,3 +169,24 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 3. Escala de referência: Neko ≈1,80 m, proporções humanas com características felinas.
 
 **Consequências:** UI e HUD precisam ser revalidadas em resolução nativa (legibilidade e tamanhos) e em proporções distintas (D7) — pendente no lote de UI; cinemáticas e câmera não dependem da mudança. Verificação executada em 09/11/2026: janela 1280×800 → canvas expande para 640×400 (sem barras), contra 640×360 com barras na configuração anterior.
+
+
+## ADR-014 — Toon shader próprio (cel shading Wind Waker) — G39
+
+**Data:** 17/11/2026 (registrado na G52, 22/11/2026). **Status:** CONFIRMED.
+
+**Contexto:** G39 definiu o estilo oficial como cel shading WW (2 bandas + outline, sem chibi), dentro do Compatibility (ADR-003).
+
+**Decisão:** `assets/shaders/toon.gdshader` (ramp em 2 bandas, `albedo_color` + `shade_color`/`band_split`/`shadow_mix`) com `outline.gdshader` como NEXT PASS (casca invertida, largura configurável). Aplicação real no mundo: montanhas de Kirigakure (G47 — surface_material_override por slot).
+
+**Consequências:** materiais Standard não recebem o ramp (só via override); outline escala com o tamanho do asset (0,01 em props, 0,09 em montanhas).
+
+## ADR-015 — Pipeline Blender + Blockbench para assets 3D — PR19/G40
+
+**Data:** 17–18/11/2026 (registrado na G52). **Status:** CONFIRMED.
+
+**Contexto:** PR19 exigia avaliação de ferramenta de modelagem; a geometria em código era insuficiente.
+
+**Decisão:** Blender 5.3 modela/UV/exporta (writer OBJ próprio do `lib_ak.py` — o addon glTF do 5.3 segfaulta); Blockbench pinta texturas pixel (GPL-3.0); Godot ilumina. Fluxo em `docs/BLENDER_PIPELINE.md` e `docs/BLOCKBENCH_PIPELINE.md`.
+
+**Consequências:** OBJ+MTL importado como Mesh (não PackedScene); gotchas documentados no lib_ak (apply/location dobrado, matrix_world stale, multi-material AK-208).

@@ -520,7 +520,7 @@ O mapa deverá possuir uma opção para exibir a porcentagem de exploração.
 
 **Status:** CONFIRMED
 
-Os checkpoints são **pontos de descanso** — o mesmo sistema dos pontos de fast travel (G25/G27): desbloqueio com E; descansar restaura vida e cargas da cura, salva automaticamente, e inimigos comuns reaparecem (especiais e chefes permanecem derrotados).
+Os checkpoints são **pontos de descanso** — o mesmo sistema dos pontos de fast travel (G25/G27): desbloqueio com a tecla de interação (F — G46); descansar restaura vida e cargas da cura, salva automaticamente, e inimigos comuns reaparecem (especiais e chefes permanecem derrotados).
 
 Ao morrer, Neko perde **exatamente 5% do Crunchies total carregado** (G23).
 
@@ -552,7 +552,7 @@ A cura utiliza um **item principal com cargas limitadas** (referência funcional
 
 **Status:** CONFIRMED — identidade própria; **estilo 3D: cel shading Wind Waker (G39 — encerra O26)**.
 
-Jogo 3D com identidade visual própria e densidade de detalhes como objetivo de qualidade. O estilo definitivo (realista, low-poly, estilizado ou outro) não foi decidido e não deve ser presumido.
+**Estilo definitivo: cel shading Wind Waker (G39 — 17/11/2026, encerra O26).**
 
 Eastward permanece referência conceitual de densidade e composição; A Link to the Past permanece referência de estrutura e linguagem de aventura; Sekiro é a referência de experiência de câmera e combate (ADR-012).
 

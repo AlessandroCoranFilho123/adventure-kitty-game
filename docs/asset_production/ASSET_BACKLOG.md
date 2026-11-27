@@ -59,7 +59,7 @@
 | C-01 | Sprites de UI: corações, hotbars, ícones espada/arco/Crunchies, minimapa, botões/painéis de madeira (ASSET_REGISTRY §2.0.1/§2.0.2) | autoria do criador (antigos com proveniência a confirmar — PD-12) |
 | C-02 | `ui_dialog_background.png`, `grass_kirigakure_ground.png`, `sabu_house_floor.jpg`, `main_menu_theme.mp3`, `kirigakure_theme.mp3` | proveniência original a confirmar — PD-30 (usar como estão; **não modificar arquivos nem redistribuir**; ajustes de USO na cena — tiling/tint do material — são operação sobre a instância, permitidas) |
 | C-03 | `treasure_chest.glb`, `fallen_woodland_oak_log.glb`, `hollow_veteran_oak_stump.glb` | proveniência a confirmar — PD-30 |
-| C-04 | Ícone da **Pílula Curativa** e sprites de postura (`ui_posture_*`) | reservados ao criador (PD-04/Q5) — **nunca gerar** |
+| C-04 | Ícone da **Pílula Curativa** e sprites de postura (`ui_posture_*`) | reservados ao criador (PD-04/Q5) — **nunca gerar** — **SUPERSEDED (G41/PD-04): os sprites de postura são GERADOS pelo agente; barras implementadas na G41** |
 | C-05 | `sabu_portrait.png` (retrato dos tutoriais) | placeholder da era 2D; substituição é do criador — PD-31 |
 | C-06 | ~~Medieval Village MegaKit~~ | **REMOVIDO (18/11) — PD-14 encerrada pela remoção**; se re-integrar um dia: re-download + licença ANTES |
 | C-07 | Áudio (SFX sintéticos + eventos do criador) | fora do escopo visual deste pipeline (PD-13) |

@@ -631,7 +631,7 @@ Adventure Kitty estará pronto para a versão final (R3) quando:
 - Save/load estiver confiável.
 - Não existirem bugs críticos conhecidos.
 - Desempenho estiver adequado.
-- Requisito mínimo Windows 10 22H2+ validado em hardware real (build exportada).
+- Requisito mínimo Windows 10 22H2+ roda na máquina do criador (R8/O24) (build exportada).
 - Build Windows estiver validada.
 - Interface estiver funcional.
 - Licenças de recursos externos estiverem verificadas.

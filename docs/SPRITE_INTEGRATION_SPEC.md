@@ -27,7 +27,7 @@ A meia-vida (`ui_heart_half.png`) tem a **metade esquerda preenchida**, como esp
 | `ui_crunchies_icon.png` | 32×32 | Ícone da moeda **Crunchies** (peixe — D14; substitui o antigo Kibble.png) | HUD canto inferior direito, ao lado do número dinâmico | **Integrado/validado** |
 | `ui_dialog_background.png` | 1090×330 | Fundo pergaminho do DialogueBox e da barra de narração da cutscene — textura esticada proporcionalmente ao painel (9-slice deformava os furos do desenho), texto em tinta escura (0.24,0.12,0.06) sobre o pergaminho | Caixa de diálogo (casa/NPCs); Barra do Cronista | **Integrado** (15/11/2026 — entrega do criador; proveniência a confirmar — PD-30) |
 
-## 2.1. `ui_map_locked.png` — integrado como minimapa (10/11/2026)
+## 2.1. `ui_map_locked.png` — integrado como minimapa (10/11/2026) **(G49: o minimapa do HUD foi removido; o asset permanece como base da carta ilustrada no inventário)**
 
 512×512, pergaminho-base com cantos ornamentados (conteúdo bloqueado —
 G28). Exibido como **minimapa** no canto inferior esquerdo da HUD em
@@ -48,7 +48,7 @@ o pergaminho quando o sistema de mapa existir.
   (cheio/meio/vazio por coração), sem quantidade fixa.
 - Crunchies: número dinâmico (Nunito Sans/Theme), nunca incorporado à
   imagem; economia inalterada (moeda = XP × 2, −5% na morte — D14/G23).
-- Barra de postura permanece em retângulo: **nenhum sprite de postura foi
+- ~~Barra de postura permanece em retângulo~~ — **SUPERSEDED (G41): barras implementadas com sprites gerados pelo agente (PD-04)**
   fornecido** (dependência registrada — §9 da especificação).
 
 ## 4. Limitações e pendências

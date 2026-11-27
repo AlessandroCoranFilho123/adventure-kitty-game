@@ -31,7 +31,7 @@ documento).** Execução a partir do diretório do projeto; Godot 4.7.2:
 3. **Smoke 3D:** `godot --headless --path . --script res://tests/smoke_proto3d.gd` — fundação 3D (11 verificações): movimento relativo à câmera, câmera, lock-on, detecção espacial, regra G3, esquiva (G19), cadeia IA e suíte L3 (AK-002..004/008/009/120, D1/D3/D4).
 4. **Cutscene 3D:** `godot --headless --path . --script res://tests/smoke_cutscene3d.gd` — os 8 atos sem erros de runtime.
 5. **Fluxo:** `godot --headless --path . res://tests/smoke_flow3d.tscn` — menu, saves v2, casa/diálogo, morte de inimigo, inventário, O5.
-6. **Aceitação do Novo Jogo:** `godot --headless --path . res://tests/smoke_newgame_flow.tscn` — menu → slots (abrir/voltar) → cutscene → casa (diálogo oficial) → controle na casa → porta → fase de abertura de Kirigakure (sem monstros/espada) → baú da Espada Comum → banner + tutorial carrossel → dica do banco → banco (sentar, menu, árvore, minimapa desbloqueado, sair) → **correr (G37: estado ativa com Shift segurado e para ao soltar)** → **santuário (G38: entrada fecha, 3 inimigos → Chave → porta 2 → miniboss → Chave Especial → porta do boss)** → reinício ao menu → Continuar restaura → Descansar cura e salva.
+6. **Aceitação do Novo Jogo:** `godot --headless --path . res://tests/smoke_newgame_flow.tscn` — menu → slots (abrir/voltar) → cutscene → casa (diálogo oficial) → controle na casa → porta → fase de abertura de Kirigakure (sem monstros/espada) → baú da Espada Comum → banner + tutorial carrossel → dica do banco → banco (sentar, menu, árvore, minimapa desbloqueado, sair) → **correr (G47: Control+W ativa e para ao soltar)** → **santuário (G38: entrada fecha, 3 inimigos → Chave → porta 2 → miniboss → Chave Especial → porta do boss)** → reinício ao menu → Continuar restaura → Descansar cura e salva.
 7. **Menu headless:** `godot --headless --path . --quit-after 300` — verificar AUSÊNCIA de `SCRIPT ERROR` no log.
 8. **Validação ao vivo:** `godot --path . res://tests/live_validation.tscn` — janela real, input injetado, **57 verificações — 57/57 OK (21/11/2026)**: Sessão C 2.7 re-ancorou a live ao mundo G38 (gate baú→tutorial antes das seções de combate/UI, movimento em terreno livre, baú 9c com baú de teste dedicado) e a G43 removeu os 2 checks do fluxo Resumo-sobre-a-pausa (AK-205 superado — o botão "Resumo" saiu da pausa) + re-ancorou o check AK-204 à aba Vídeo das novas Configurações + screenshots em `build/captures/live/`.
 9. **Playtest manual:** sensação de combate, leitura visual e áudio — não substituível por automação.
@@ -93,23 +93,23 @@ As suítes usam `user://test_saves` (`SaveManager.save_dir` injetável) — o sa
 
 Checklist manual do protótipo técnico (SCOPE.md 4.4) — **caixas manuais permanecem NÃO
 marcadas** (o playtest do criador é irredutível); ao lado de cada item, a classificação
-formal do `docs/COMBAT_GATE.md` (Q24 — PASS = evidência de automação; MANUAL-PIVOT = exige
+formal do `docs/COMBAT_GATE.md` (Q24 — **PASS INTEGRAL 11/11 desde 21/11/2026**; os checks abaixo são de REGRESSÃO)
 playtest do criador):
 
 - [ ] Neko se movimenta corretamente de forma relativa à câmera (3D). *(COMBAT_GATE caso 1 — PASS)*
 - [ ] Câmera mantém enquadramento adequado. *(COMBAT_GATE caso 2 — PASS)*
 - [ ] Ataques atingem somente com hitbox ativa. *(COMBAT_GATE caso 3 — PASS)*
-- [ ] Inimigo apresenta telegraph compreensível. *(COMBAT_GATE caso 4 — MANUAL-PIVOT)*
+- [ ] Inimigo apresenta telegraph compreensível. *(COMBAT_GATE caso 4 — **validado pelo criador 21/11**)*
 - [ ] Bloqueio funciona consistentemente. *(COMBAT_GATE caso 5 — PASS)*
 - [ ] Parry e parry perfeito são distinguíveis (visual e sonoro). *(COMBAT_GATE caso 6 — PASS na mecânica; MANUAL na percepção)*
 - [ ] Parry perfeito não consome postura de Neko. *(COMBAT_GATE caso 7 — PASS)*
 - [ ] Parry perfeito reduz postura do inimigo. *(COMBAT_GATE caso 8 — PASS)*
 - [ ] Esquiva evita ataques durante i-frames. *(COMBAT_GATE caso 9 — PASS)*
 - [ ] Quebra de postura testável nos dois lados. *(COMBAT_GATE caso 10 — PASS)*
-- [ ] Feedback de combate suficiente para entender cada ação. *(COMBAT_GATE caso 11 — MANUAL-PIVOT)*
+- [ ] Feedback de combate suficiente para entender cada ação. *(COMBAT_GATE caso 11 — **validado pelo criador 21/11**)*
 - [ ] Sem erros críticos que impeçam o teste. *(critério geral — fora da tabela do gate)*
 
-**Estado do gate (12/11/2026, R2): PASS CONDICIONAL 8/11** — re-playtest dos casos 6/11
+**Estado do gate (21/11/2026): PASS INTEGRAL 11/11** — re-playtest aprovado pelo criador ('pd10 certo')
 ajustados pela Parte E pendente (PD-10).
 
 # 5. Processo

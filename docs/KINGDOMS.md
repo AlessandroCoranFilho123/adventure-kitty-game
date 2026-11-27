@@ -47,7 +47,7 @@ O país representa a **referência cultural** utilizada no desenvolvimento do re
 
 **OPEN (não criar sem aprovação do autor):** detalhes de arquitetura, clima, fauna, flora, culinária, costumes e habitantes de cada reino. A ordem de **produção** dos reinos permanece como proposta (§6/PR3) — a ordem confirmada acima é a de exploração na campanha.
 
-**Protótipo:** a aldeia inicial do Reino 1 (`scenes/world/village.tscn`) já refletia a temática japonesa com placeholders e foi **removida com o protótipo 2D** (ADR-012); o spawn 3D da campanha será projetado conforme LEVEL_DESIGN quando a fundação estiver validada.
+**Protótipo:** a aldeia inicial do Reino 1 (`scenes/world/village.tscn`) já refletia a temática japonesa com placeholders e foi **removida com o protótipo 2D** (ADR-012); o spawn 3D da campanha EXISTE (Kirigakure implementada) conforme LEVEL_DESIGN quando a fundação estiver validada.
 
 **Status: CONFIRMED — M4/Q17 (12/11/2026): hub como cena própria; reinos carregados sob demanda; conectados por rotas; fast travel = abstração de jogo (sem lore — N20)**
 
