@@ -62,6 +62,15 @@ Todo agente deverá:
 
 Não presumir que uma funcionalidade ainda não implementada está esquecida ou foi autorizada.
 
+## 3.1.1. Economia de contexto
+
+- Buscar ANTES de ler arquivos inteiros: `rg` (ripgrep) para conteúdo,
+  `fd` para arquivos, `jq` para JSON; ler por intervalo de linhas quando
+  o alvo é conhecido (G55).
+- Diffs e trechos no lugar de arquivos completos na comunicação.
+- Consultar o canon resumido (`docs/decisions/CANON_SUMMARY.md`) antes de
+  abrir o DECISIONS.md completo quando só precisar de decisões CONFIRMED.
+
 ## 3.2. Não inventar requisitos
 
 É proibido transformar automaticamente:
@@ -439,6 +448,14 @@ Ao finalizar uma tarefa relevante, o agente deverá apresentar:
 8. Pendências.
 9. Impactos na documentação.
 10. Hash do commit, caso tenha sido criado.
+
+## 14.1. Relatório curto (tarefas pequenas)
+
+Para tarefas pequenas (ajuste pontual, correção de um item, edição
+documental de rotina), basta um relatório com: resumo em 1-3 frases,
+testes executados, pendências (se houver) e hash do commit. A versão
+completa acima continua obrigatória para features, refatorações e
+entregas relevantes (G55).
 
 Não declarar a tarefa concluída se existirem falhas críticas não resolvidas.
 
