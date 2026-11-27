@@ -48,6 +48,7 @@
 | `TEST_PLAN.md` | Antes de validar — as 7 suítes e critérios |
 | `SAVE_SCHEMA.md` | Trabalhando saves (v5; slots, .bak, corrupção) |
 | `TECHNICAL_AUDIT.md` | Contexto de auditorias — log AK-xxx |
+| `ENGINE_API.md` | Antes de usar API nativa não coberta pelos docs — dump/sonda da engine (verificado em 4.7.2) |
 | `BLENDER_PIPELINE.md` | Gerando assets 3D via Blender (`tools/blender/lib_ak.py`) |
 | `BLOCKBENCH_PIPELINE.md` | Gerando assets via Blockbench |
 | `SPRITE_INTEGRATION_SPEC.md` | Contexto dos sprites de UI do criador (procedência PD-12) |

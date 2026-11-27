@@ -165,3 +165,7 @@ jump={
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+
+[debug]
+
+gdscript/warnings/treat_warnings_as_errors=true
