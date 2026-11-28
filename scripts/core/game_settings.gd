@@ -40,6 +40,7 @@ const REMAPPABLE_ACTIONS: Array[StringName] = [
 	&"lock_on", &"target_next", &"target_prev", &"use_cure", &"use_bow",
 	&"equip_sword", &"equip_bow",
 	&"open_inventory", &"open_summary", &"pause",
+	&"map_toggle_scope",   # G59: alterna mapa do reino <-> Zephyros (tecla C)
 ]
 
 static var _sensitivity: float = DEFAULT_SENSITIVITY

@@ -47,6 +47,7 @@ const KEYBOARD_ROWS: Array[Dictionary] = [
 	{"label": "Tirar alvo anterior", "action": &"target_prev"},
 	{"label": "Interagir", "action": &"interact"},
 	{"label": "Inventário", "action": &"open_inventory"},
+	{"label": "Alternar mapa (reino ↔ Zephyros)", "action": &"map_toggle_scope"},
 	{"label": "Usar cura", "action": &"use_cure"},
 	{"label": "Resumo", "action": &"open_summary"},
 	{"label": "Pausar", "action": &"pause"},

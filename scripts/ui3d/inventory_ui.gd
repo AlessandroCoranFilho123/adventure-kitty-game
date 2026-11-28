@@ -226,17 +226,7 @@ func _build_items_page() -> Control:
 	var items_box := VBoxContainer.new()
 	items_box.add_theme_constant_override("separation", 8)
 	items_area.add_child(items_box)
-	var heading := HBoxContainer.new()
-	heading.add_theme_constant_override("separation", 0)
-	var heading_title := Label.new()
-	heading_title.text = "Itens"
-	if UiTheme.get_title_font() != null:
-		heading_title.add_theme_font_override("font", UiTheme.get_title_font())
-	heading_title.add_theme_font_size_override("font_size", 8)
-	heading_title.add_theme_color_override("font_color", WHITE)
-	heading_title.add_theme_constant_override("outline_size", 0)
-	heading.add_child(heading_title)
-	items_box.add_child(heading)
+	# Sem título interno: o nome já está na ABA (duplicata removida — G59).
 
 	_grid = GridContainer.new()
 	_grid.columns = GRID_COLUMNS
@@ -401,17 +391,6 @@ func _build_missions_page() -> Control:
 	box.add_theme_constant_override("separation", 7)
 	missions_area.add_child(box)
 	var heading := HBoxContainer.new()
-	var heading_title := Label.new()
-	heading_title.text = "Missões"
-	if UiTheme.get_title_font() != null:
-		heading_title.add_theme_font_override("font", UiTheme.get_title_font())
-	heading_title.add_theme_font_size_override("font_size", 8)
-	heading_title.add_theme_color_override("font_color", WHITE)
-	heading_title.add_theme_constant_override("outline_size", 0)
-	heading.add_child(heading_title)
-	var heading_spacer := Control.new()
-	heading_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	heading.add_child(heading_spacer)
 	var heading_hint := Label.new()
 	heading_hint.text = "Objetivos da jornada"
 	heading_hint.add_theme_font_override("font", UiTheme.get_body_font())
@@ -476,25 +455,16 @@ func _build_map_page() -> Control:
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
 	map_area.add_child(box)
-	var heading := HBoxContainer.new()
-	var heading_title := Label.new()
-	heading_title.text = "Mapa"
-	if UiTheme.get_title_font() != null:
-		heading_title.add_theme_font_override("font", UiTheme.get_title_font())
-	heading_title.add_theme_font_size_override("font_size", 8)
-	heading_title.add_theme_color_override("font_color", WHITE)
-	heading_title.add_theme_constant_override("outline_size", 0)
-	heading.add_child(heading_title)
-	var heading_spacer := Control.new()
-	heading_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	heading.add_child(heading_spacer)
-	var heading_hint := Label.new()
-	heading_hint.text = "Domínio de Kirigakure"
-	heading_hint.add_theme_font_override("font", UiTheme.get_button_font())
-	heading_hint.add_theme_font_size_override("font_size", 6)
-	heading_hint.add_theme_color_override("font_color", ORANGE_LIGHT)
-	heading.add_child(heading_hint)
-	box.add_child(heading)
+	# Sem título "Mapa" (duplicata da aba — G59); o nome do reino fica
+	# CENTRALIZADO na própria linha.
+	var kingdom_title := Label.new()
+	kingdom_title.name = "KingdomTitle"
+	kingdom_title.text = "Domínio de Kirigakure"
+	kingdom_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	kingdom_title.add_theme_font_override("font", UiTheme.get_button_font())
+	kingdom_title.add_theme_font_size_override("font_size", 7)
+	kingdom_title.add_theme_color_override("font_color", ORANGE_LIGHT)
+	box.add_child(kingdom_title)
 
 	# .map-illustration: oceano teal + SVG da carta (94% centralizado).
 	var illustration := PanelContainer.new()
