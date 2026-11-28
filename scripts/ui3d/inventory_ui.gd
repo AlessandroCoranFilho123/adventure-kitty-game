@@ -39,6 +39,24 @@ var _map_page: Control
 var _missions_page: Control
 var _tab_buttons: Array[Button] = []
 var _tab_underlines: Array[ColorRect] = []
+
+# ---- Mapa (G59 — Fase 3): escopo, zoom/arrasto, marcadores, névoa ----
+var _kingdom_objectives: KingdomObjectives = null
+var _unlocked_rest_points: Array = []
+var _context_player: Player3D = null
+var _map_scope := 0                 # 0 = reino atual; 1 = Zephyros (provisório)
+var _last_kingdom_id := "kirigakure"
+var _map_zoom := 1.0
+var _map_offset := Vector2.ZERO
+var _map_dragging := false
+var _map_holder: Control
+var _map_surface: Control
+var _map_marker_root: Control
+var _map_kingdom_label: Label
+var _map_explore_label: Label
+var _zephyros_root: Control
+var _map_view_root: Control
+var _current_page := 0
 var _grid: GridContainer
 var _slots: Array[PanelContainer] = []
 var _detail_icon_box: PanelContainer
@@ -200,6 +218,12 @@ func _build_tabs() -> Control:
 
 
 func _set_tab(index: int) -> void:
+	_current_page = index
+	if index == 1:
+		# A holder pode ter sido dimensionada com a aba escondida —
+		# re-aplica a visão quando o mapa fica visível (deferred: o
+		# layout resolve no frame seguinte).
+		_refresh_map_view.call_deferred()
 	for i: int in _tab_buttons.size():
 		var active: bool = i == index
 		_tab_buttons[i].add_theme_color_override("font_color",
@@ -447,26 +471,34 @@ func _build_missions_page() -> Control:
 
 
 func _build_map_page() -> Control:
-	# G47 item 3: réplica do mapa ilustrado do map.html do criador — o
-	# pergaminho (ui_map_locked) NÃO é mais usado; a arte é o SVG importado.
+	# Frame aprovado mantido (réplica do map.html: selo, bússola, cartucho);
+	# a ilustração SVG deu lugar ao MAPA REAL capturado da cena (G59 Fase 2).
 	var map_area := PanelContainer.new()
 	map_area.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	map_area.add_theme_stylebox_override("panel", _area_style(8.0))
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 6)
+	box.add_theme_constant_override("separation", 4)
 	map_area.add_child(box)
-	# Sem título "Mapa" (duplicata da aba — G59); o nome do reino fica
-	# CENTRALIZADO na própria linha.
-	var kingdom_title := Label.new()
-	kingdom_title.name = "KingdomTitle"
-	kingdom_title.text = "Domínio de Kirigakure"
-	kingdom_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	kingdom_title.add_theme_font_override("font", UiTheme.get_button_font())
-	kingdom_title.add_theme_font_size_override("font_size", 7)
-	kingdom_title.add_theme_color_override("font_color", ORANGE_LIGHT)
-	box.add_child(kingdom_title)
 
-	# .map-illustration: oceano teal + SVG da carta (94% centralizado).
+	# Título do reino CENTRALIZADO (sem duplicar o nome da aba).
+	_map_kingdom_label = Label.new()
+	_map_kingdom_label.name = "KingdomTitle"
+	_map_kingdom_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_map_kingdom_label.add_theme_font_override("font", UiTheme.get_button_font())
+	_map_kingdom_label.add_theme_font_size_override("font_size", 7)
+	_map_kingdom_label.add_theme_color_override("font_color", ORANGE_LIGHT)
+	box.add_child(_map_kingdom_label)
+
+	# % de exploração do reino (emenda G28/GDD 11.5) — chip discreto.
+	_map_explore_label = Label.new()
+	_map_explore_label.name = "Exploration"
+	_map_explore_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_map_explore_label.add_theme_font_override("font", UiTheme.get_button_font())
+	_map_explore_label.add_theme_font_size_override("font_size", 6)
+	_map_explore_label.add_theme_color_override("font_color", WHITE)
+	box.add_child(_map_explore_label)
+
+	# .map-illustration: moldura sobre a água da carta.
 	var illustration := PanelContainer.new()
 	illustration.name = "MapIllustration"
 	illustration.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -481,31 +513,44 @@ func _build_map_page() -> Control:
 	illus_style.content_margin_bottom = 8.0
 	illustration.add_theme_stylebox_override("panel", illus_style)
 	box.add_child(illustration)
-	var holder := Control.new()
-	holder.name = "MapHolder"
-	holder.clip_contents = true
-	holder.custom_minimum_size = Vector2(0, 150)
-	illustration.add_child(holder)
-	var svg_map := TextureRect.new()
-	svg_map.name = "MapArt"
-	svg_map.texture = load("res://assets/ui/map_kirigakure.svg")
-	svg_map.set_anchors_preset(Control.PRESET_FULL_RECT)
-	svg_map.offset_left = 12
-	svg_map.offset_right = -12
-	svg_map.offset_top = 6
-	svg_map.offset_bottom = -6
-	svg_map.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	svg_map.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	svg_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_child(svg_map)
+	_map_holder = Control.new()
+	_map_holder.name = "MapHolder"
+	_map_holder.clip_contents = true
+	_map_holder.custom_minimum_size = Vector2(0, 150)
+	_map_holder.gui_input.connect(_on_map_gui_input)
+	illustration.add_child(_map_holder)
+	_map_holder.resized.connect(_apply_map_transform)
 
-	# .map-stamp (rotacionado -2°, canto superior esquerdo).
+	# Visão do REINO: textura real capturada + marcadores dinâmicos.
+	_map_view_root = Control.new()
+	_map_view_root.name = "KingdomMap"
+	_map_holder.add_child(_map_view_root)
+	_map_surface = Control.new()
+	_map_surface.name = "MapSurface"
+	_map_view_root.add_child(_map_surface)
+	var texture := TextureRect.new()
+	texture.name = "MapArt"
+	texture.texture = load(KingdomMaps.kingdom_texture("kirigakure"))
+	texture.size = Vector2(KingdomMaps.MAP_SIZE_PX, KingdomMaps.MAP_SIZE_PX)
+	texture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	texture.stretch_mode = TextureRect.STRETCH_SCALE
+	texture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_map_surface.add_child(texture)
+	_map_marker_root = Control.new()
+	_map_marker_root.name = "Markers"
+	_map_marker_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_map_holder.add_child(_map_marker_root)
+
+	# Visão de ZEPHYROS — layout PLACEHOLDER marcado PROVISÓRIO (G59 §6:
+	# Fase 4 bloqueada até o criador definir o layout oficial).
+	_zephyros_root = _build_zephyros()
+	_map_holder.add_child(_zephyros_root)
+
+	# Frame aprovado: selo, bússola e cartucho.
 	var stamp := _map_chip("ZEPHYROS · CARTA ILUSTRADA")
 	stamp.position = Vector2(8.5, 7.5)
 	stamp.rotation_degrees = -2.0
-	holder.add_child(stamp)
-
-	# .map-compass (canto superior direito): N + agulha.
+	_map_holder.add_child(stamp)
 	var compass := PanelContainer.new()
 	var compass_style := StyleBoxFlat.new()
 	compass_style.bg_color = Color(0.937, 0.882, 0.722, 0.9)
@@ -518,7 +563,6 @@ func _build_map_page() -> Control:
 	compass.add_theme_stylebox_override("panel", compass_style)
 	var compass_box := VBoxContainer.new()
 	compass_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	compass_box.add_theme_constant_override("separation", 0)
 	compass.add_child(compass_box)
 	var compass_n := Label.new()
 	compass_n.text = "N"
@@ -540,17 +584,284 @@ func _build_map_page() -> Control:
 	compass.offset_left = -56.5
 	compass.offset_right = -8.5
 	compass.offset_top = 7.5
-	holder.add_child(compass)
-
-	# Cartucho "KIRIGAKURE" (texto do SVG virou painel Godot — ThorVG não
-	# renderiza <text>).
+	_map_holder.add_child(compass)
 	var cartridge := _map_chip("KIRIGAKURE")
 	cartridge.anchor_top = 1.0
 	cartridge.anchor_bottom = 1.0
 	cartridge.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	cartridge.position = Vector2(17.0, -30.0)
-	holder.add_child(cartridge)
+	_map_holder.add_child(cartridge)
+
+	# Dica dinâmica de alternância (G46 — binding_text).
+	var scope_hint := HBoxContainer.new()
+	scope_hint.alignment = BoxContainer.ALIGNMENT_CENTER
+	scope_hint.add_theme_constant_override("separation", 4)
+	box.add_child(scope_hint)
+	scope_hint.add_child(_map_key_chip(GameSettings.binding_text(
+			&"map_toggle_scope")))
+	var scope_label := Label.new()
+	scope_label.text = "ALTERNAR MAPA"
+	scope_label.add_theme_font_override("font", UiTheme.get_button_font())
+	scope_label.add_theme_font_size_override("font_size", 6)
+	scope_label.add_theme_color_override("font_color", WHITE)
+	scope_hint.add_child(scope_label)
 	return map_area
+
+
+## Visão de ZEPHYROS: grade dos 10 reinos (nomes oficiais) — reinos com
+## mapa abrem ao clique; reinos sem mapa ficam SOB NÉVOA (desabilitados:
+## clique, teclado e gamepad não contornam — a textura nem existe).
+func _build_zephyros() -> Control:
+	var root_panel := PanelContainer.new()
+	root_panel.name = "Zephyros"
+	var fog_style := StyleBoxFlat.new()
+	fog_style.bg_color = Color(0.075, 0.071, 0.063, 0.94)
+	fog_style.border_color = Color(0.863, 0.773, 0.616, 0.25)
+	fog_style.set_border_width_all(1)
+	fog_style.set_corner_radius_all(2)
+	root_panel.add_theme_stylebox_override("panel", fog_style)
+	var vbox := VBoxContainer.new()
+	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	vbox.add_theme_constant_override("separation", 4)
+	root_panel.add_child(vbox)
+	var title := Label.new()
+	title.text = "ZEPHYROS — MAPA GERAL (PROVISÓRIO — layout oficial pendente)"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_override("font", UiTheme.get_button_font())
+	title.add_theme_font_size_override("font_size", 6)
+	title.add_theme_color_override("font_color", MUTED)
+	vbox.add_child(title)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 4)
+	grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	vbox.add_child(grid)
+	for kingdom: Dictionary in KingdomMaps.KINGDOMS:
+		var owned: bool = _kingdom_objectives != null \
+				and _kingdom_objectives.has_map(kingdom["id"])
+		var button := Button.new()
+		button.text = kingdom["name"] if owned \
+				else "%s — bloqueado (mapa não comprado)" % kingdom["name"]
+		button.disabled = not owned
+		button.focus_mode = Control.FOCUS_ALL if owned \
+				else Control.FOCUS_NONE
+		button.custom_minimum_size = Vector2(150, 0)
+		button.add_theme_font_override("font", UiTheme.get_button_font())
+		button.add_theme_font_size_override("font_size", 6)
+		if owned:
+			button.pressed.connect(func() -> void:
+				_last_kingdom_id = kingdom["id"]
+				_map_scope = 0
+				_refresh_map_view())
+		grid.add_child(button)
+	return root_panel
+
+
+## Chips de tecla do rodapé do mapa (dica dinâmica de alternância — G46).
+func _map_key_chip(text: String) -> PanelContainer:
+	var chip := PanelContainer.new()
+	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(1.0, 0.580, 0.122, 0.10)
+	style.border_color = Color(1.0, 0.706, 0.369, 0.55)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(2)
+	style.content_margin_left = 3.5
+	style.content_margin_right = 3.5
+	style.content_margin_top = 1.5
+	style.content_margin_bottom = 1.5
+	chip.add_theme_stylebox_override("panel", style)
+	var label := Label.new()
+	label.text = text
+	label.add_theme_font_override("font", UiTheme.get_button_font())
+	label.add_theme_font_size_override("font_size", 6)
+	label.add_theme_color_override("font_color", WHITE)
+	chip.add_child(label)
+	return chip
+
+
+## Zoom (roda) e arrasto (botão esquerdo) — nunca contornam a névoa: só a
+## visão do reino possuído chega aqui (Zephyros usa botões desabilitados).
+func _on_map_gui_input(event: InputEvent) -> void:
+	if _map_scope != 0:
+		return
+	if event is InputEventMouseButton and event.is_pressed():
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_map_zoom = minf(_map_zoom * 1.15, 4.0)
+			_apply_map_transform()
+			_map_holder.accept_event()
+		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_map_zoom = maxf(_map_zoom / 1.15, 1.0)
+			_apply_map_transform()
+			_map_holder.accept_event()
+		elif mb.button_index == MOUSE_BUTTON_LEFT:
+			_map_dragging = true
+	elif event is InputEventMouseButton \
+			and not (event as InputEventMouseButton).is_pressed() \
+			and (event as InputEventMouseButton).button_index \
+					== MOUSE_BUTTON_LEFT:
+		_map_dragging = false
+	elif event is InputEventMouseMotion and _map_dragging:
+		_map_offset += (event as InputEventMouseMotion).relative
+		_apply_map_transform()
+
+
+## Alternância reino ↔ Zephyros (C) — volta ao ÚLTIMO reino selecionado.
+func _toggle_map_scope() -> void:
+	_map_scope = 1 - _map_scope
+	_refresh_map_view()
+
+
+## Redesenha o estado visível do mapa (título, %, marcadores, escopo).
+func _refresh_map_view() -> void:
+	var kingdom_id := _last_kingdom_id
+	var owned: bool = _kingdom_objectives != null \
+			and _kingdom_objectives.has_map(kingdom_id)
+	_map_view_root.visible = _map_scope == 0 and owned
+	_zephyros_root.visible = _map_scope == 1 or not owned
+	if _map_scope == 0 and owned:
+		_map_kingdom_label.text = KingdomMaps.kingdom_name(kingdom_id)
+		var percent: float = 0.0
+		if _kingdom_objectives != null:
+			percent = _kingdom_objectives.exploration_percent(kingdom_id)
+		_map_explore_label.text = "Exploração: %d%%" % roundi(percent)
+	else:
+		_map_kingdom_label.text = "ZEPHYROS"
+		_map_explore_label.text = ""
+	_map_zoom = 1.0
+	_map_offset = Vector2.ZERO
+	_apply_map_transform()
+
+
+## Transformação da superfície: encaixa o mapa-base no holder e aplica
+## zoom/arrasto; marcadores ficam FORA da superfície (tamanho constante).
+func _apply_map_transform() -> void:
+	if _map_surface == null or _map_holder == null \
+			or not _map_holder.is_inside_tree():
+		return
+	var holder_size := _map_holder.size
+	if holder_size.x <= 0.0 or holder_size.y <= 0.0:
+		return
+	var fit: float = minf(holder_size.x, holder_size.y) \
+			/ float(KingdomMaps.MAP_SIZE_PX)
+	var scale_total := fit * _map_zoom
+	var map_px := float(KingdomMaps.MAP_SIZE_PX) * scale_total
+	var centered := (holder_size - Vector2(map_px, map_px)) / 2.0
+	_map_surface.scale = Vector2(scale_total, scale_total)
+	var margin := Vector2(map_px - holder_size.x,
+			map_px - holder_size.y) / 2.0
+	var offset := Vector2(
+			centered.x + clampf(_map_offset.x, -maxf(margin.x, 0.0),
+					maxf(margin.x, 0.0)),
+			centered.y + clampf(_map_offset.y, -maxf(margin.y, 0.0),
+					maxf(margin.y, 0.0)))
+	_map_surface.position = offset
+	_build_map_markers(offset, scale_total)
+
+
+## Marcadores dinâmicos (tamanho constante em qualquer zoom): baús (ouro),
+## minibosses (vermelho), chefe pendente (roxo) e descanso (marrom). Check
+## pequeno AO LADO do ícone quando concluído — marcadores nunca somem.
+func _build_map_markers(offset: Vector2 = Vector2.ZERO,
+		scale_total: float = 1.0) -> void:
+	if _map_marker_root == null:
+		return
+	for child in _map_marker_root.get_children():
+		child.queue_free()
+	if _map_scope != 0 or _kingdom_objectives == null:
+		return
+	for objective: Dictionary in _kingdom_objectives.objectives_for(
+			_last_kingdom_id):
+		var world_pos: Vector3 = _kingdom_objectives.objective_position(
+				objective["id"])
+		if world_pos == Vector3.ZERO:
+			continue
+		var marker := _make_objective_marker(objective["kind"],
+				_kingdom_objectives.is_completed(objective["id"]))
+		var px := KingdomMaps.world_to_map_px(world_pos)
+		marker.position = offset + px * scale_total \
+				- marker.custom_minimum_size / 2.0
+		_map_marker_root.add_child(marker)
+	# Pontos de descanso DESCOBERTOS (G25) — posições reais de REST_POINTS.
+	for point: Dictionary in RestMenu.REST_POINTS:
+		if not _unlocked_rest_points.has(point["id"]):
+			continue
+		var rest := _make_rest_marker()
+		var px := KingdomMaps.world_to_map_px(point["position"])
+		rest.position = offset + px * scale_total \
+				- rest.custom_minimum_size / 2.0
+		_map_marker_root.add_child(rest)
+	# Neko: ponto laranja com a orientação REAL (facing) — G59 §1.5.
+	var player: Player3D = _context_player
+	if player != null:
+		var neko := PanelContainer.new()
+		neko.name = "NekoMarker"
+		neko.custom_minimum_size = Vector2(9, 9)
+		neko.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var neko_style := StyleBoxFlat.new()
+		neko_style.bg_color = Color("ff941f")
+		neko_style.border_color = Color("463d30")
+		neko_style.set_border_width_all(1)
+		neko_style.set_corner_radius_all(4)
+		neko.add_theme_stylebox_override("panel", neko_style)
+		var px := KingdomMaps.world_to_map_px(player.global_position)
+		neko.position = offset + px * scale_total - Vector2(4.5, 4.5)
+		_map_marker_root.add_child(neko)
+		var facing := player.facing()
+		if facing.length() > 0.001:
+			var heading := ColorRect.new()
+			heading.color = Color("463d30")
+			heading.size = Vector2(2, 7)
+			heading.rotation = atan2(facing.x, facing.z)
+			heading.position = Vector2(3.5, 4.5)
+			neko.add_child(heading)
+
+
+## Ícone do objetivo (sem assets novos — formas da paleta da carta):
+## baú = quadrado dourado; miniboss = círculo vermelho; chefe pendente =
+## quadrado roxo. Check verde AO LADO quando concluído.
+func _make_objective_marker(kind: String, completed: bool) -> Control:
+	var marker := PanelContainer.new()
+	marker.custom_minimum_size = Vector2(10, 9)
+	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	match kind:
+		"miniboss":
+			style.bg_color = Color("a9573e")
+			style.set_corner_radius_all(4)
+		"boss":
+			style.bg_color = Color("6b4a8a")
+		_:
+			style.bg_color = Color("c99a4b")
+	style.border_color = Color("463d30")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(2)
+	marker.add_theme_stylebox_override("panel", style)
+	if completed:
+		var check := ColorRect.new()
+		check.color = Color("2e7d4f")
+		check.custom_minimum_size = Vector2(3, 6)
+		check.rotation_degrees = 18.0
+		check.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		check.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		marker.add_child(check)
+	return marker
+
+
+## Marcador de ponto de descanso (marrom arredondado — ídolo do escultor).
+func _make_rest_marker() -> Control:
+	var marker := PanelContainer.new()
+	marker.custom_minimum_size = Vector2(8, 8)
+	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("8a6f52")
+	style.border_color = Color("463d30")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(3)
+	marker.add_theme_stylebox_override("panel", style)
+	return marker
 
 
 ## Chip bege rotulado do mapa (stamp/cartucho — Cinzel, borda marrom).
@@ -578,6 +889,16 @@ func _map_chip(text: String) -> PanelContainer:
 
 
 # ------------------------------------------------------------ abrir/fechar
+## Contexto do mapa (G59): registro de objetivos + pontos de descanso
+## desbloqueados + player (marcador/orientação) — a arena fornece antes do
+## toggle. Referências não são guardadas além da sessão aberta.
+func set_map_context(registry: KingdomObjectives, rest_points: Array,
+		player: Player3D = null) -> void:
+	_kingdom_objectives = registry
+	_unlocked_rest_points = rest_points
+	_context_player = player
+
+
 func open(player_inventory: Inventory, player: Player3D = null) -> void:
 	inventory = player_inventory
 	inventory.changed.connect(_refresh)
@@ -613,6 +934,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("open_inventory") or event.is_action_pressed("ui_cancel"):
 		close()
+		get_viewport().set_input_as_handled()
+		return
+	# G59: C alterna mapa do reino ↔ Zephyros (e volta ao último reino).
+	if _current_page == 1 and event.is_action_pressed("map_toggle_scope"):
+		_toggle_map_scope()
 		get_viewport().set_input_as_handled()
 		return
 	var delta := 0

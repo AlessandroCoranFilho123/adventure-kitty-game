@@ -61,21 +61,6 @@ var _maps_owned: Dictionary = {"kirigakure": true}
 var _positions: Dictionary = {}          # id -> Vector3 (injetado pela cena)
 
 
-## Costura da resposta 1B-d: se o criador decidir que o marcador do chefe só
-## entra quando o Ignis existir, a cena chama isto na inicialização.
-func exclude_pending_boss() -> void:
-	_remove_objective("boss_kirigakure_01")
-
-
-func _remove_objective(objective_id: String) -> void:
-	for kingdom: String in DEFINITIONS:
-		var list: Array = DEFINITIONS[kingdom]
-		for i: int in list.size():
-			if list[i]["id"] == objective_id:
-				list.remove_at(i)
-				return
-
-
 ## Injeta a posição REAL de um nó (Fase 2: mundo→mapa).
 func set_objective_position(objective_id: String, world_position: Vector3) \
 		-> void:
