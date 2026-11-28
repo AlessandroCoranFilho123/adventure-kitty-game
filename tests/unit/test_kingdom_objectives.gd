@@ -15,7 +15,7 @@ static func run() -> Array[String]:
 	_test_maps_owned(failures)
 	_test_save_roundtrip(failures)
 	_test_reward_mapping(failures)
-	_test_pending_boss_seam(failures)
+	_test_map_transform(failures)
 	return failures
 
 
@@ -146,17 +146,35 @@ static func _test_reward_mapping(failures: Array[String]) -> void:
 	_check(failures, "posição injetada retorna o vetor real",
 			reg.objective_position("chest_kirigakure_01") == Vector3(1, 2, 3))
 
-
-static func _test_pending_boss_seam(failures: Array[String]) -> void:
-	var reg := _new()
-	var before := reg.objectives_for("kirigakure").size()
-	reg.exclude_pending_boss()
-	_check(failures, "excluir boss pendente reduz o registro em 1",
-			reg.objectives_for("kirigakure").size() == before - 1)
-	# % muda de denominador sem quebrar (3 concluídos de 9 = 33,33%).
-	reg.mark_completed("chest_kirigakure_01")
-	reg.mark_completed("chest_kirigakure_02")
-	reg.mark_completed("chest_kirigakure_03")
-	_check(failures, "exploração recalcula com o denominador novo",
-			absf(reg.exploration_percent("kirigakure")
-			- 100.0 * 3.0 / 9.0) < 0.001)
+static func _test_map_transform(failures: Array[String]) -> void:
+	# Prova mundo→mapa (G59 Fase 2 — documentada em kingdom_maps.gd):
+	# origem no centro, 9,31 px/m, norte no topo (Z do mundo → Y da imagem).
+	var s := KingdomMaps.scale_px_per_meter()
+	_check(failures, "escala 2048/220 ≈ 9,31 px/m",
+			absf(s - 2048.0 / 220.0) < 0.001)
+	# Origem do mundo → centro da imagem.
+	var origin_px := KingdomMaps.world_to_map_px(Vector3.ZERO)
+	_check(failures, "origem → (1024, 1024)",
+			origin_px == Vector2(1024, 1024))
+	# Banco de descanso (57, −33) — posição REAL de BENCH_POSITION.
+	var bench_px := KingdomMaps.world_to_map_px(Vector3(57.0, 0.0, -33.0))
+	_check(failures, "banco (57, −33) → (1554, 717)",
+			bench_px.distance_to(Vector2(1554, 717)) < 1.0)
+	# Baú da Chave Especial (0, −103.5) — norte perto do topo.
+	var chest_px := KingdomMaps.world_to_map_px(Vector3(0.0, 0.0, -103.5))
+	_check(failures, "chave especial (0, −103.5) → (1024, 61)",
+			chest_px.distance_to(Vector2(1024, 61)) < 1.0)
+	# Limites: muros ±110 caem dentro da imagem.
+	var corner := KingdomMaps.world_to_map_px(Vector3(110, 0, 110))
+	_check(failures, "muro SE dentro da imagem",
+			corner.x <= 2048 and corner.y <= 2048)
+	# Registro de reinos: nomes oficiais e só Kirigakure com textura hoje.
+	_check(failures, "10 reinos registrados",
+			KingdomMaps.KINGDOMS.size() == 10)
+	_check(failures, "só Kirigakure tem mapa-base capturado",
+			KingdomMaps.kingdom_texture("kirigakure") != ""
+			and KingdomMaps.kingdom_texture("ourobor") == "")
+	_check(failures, "nome oficial do reino (O25) intacto",
+			KingdomMaps.kingdom_name("kirigakure") == "Domínio de Kirigakure")
+	_check(failures, "id desconhecido → nome vazio (guarda)",
+			KingdomMaps.kingdom_name("x") == "")

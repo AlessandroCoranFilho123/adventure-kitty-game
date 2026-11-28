@@ -1,6 +1,6 @@
 # GLM_HANDOFF — estado entre sessões (atualizado por cada sessão)
 
-> **Última atualização:** 21/11/2026 (pré-SESSÃO A — estado inicial escrito pelo agente da rodada anterior)
+> **Última atualização:** 28/11/2026 (G57–G59 no master: input replay determinístico + overlays + sistema de mapas Fases 1–3 — SAVE v6, mapa real de Kirigakure com marcadores/%, C alterna Zephyros PROVISÓRIO; **Fase 4 BLOQUEADA** no layout de Zephyros do criador; push do G59 local aguarda autorização)
 > **Branch:** `glm/2026-11-20-fase1` (criada de `master` @ `0db51fe` + barras G41 `931841a`)
 > **Próximo passo exato:** NENHUM — as sessões A/B/C 2.7 foram CONCLUÍDAS no master (commits 4b78990/99b79a4/eb79506/ebb79506/d2a7c79... ver CHANGELOG 21/11) e as rodadas G43–G51 do criador consumiram os temas da SESSÃO D (buses, AK-141, AK-208-writer, remapeamento PD-21). A SESSÃO D resta apenas para: export presets/ícone (AK-083), .gitattributes e o que restar do inventário de UI
 > **HEAD na criação:** `931841a`

@@ -60,6 +60,7 @@ const GAMEPAD_ROWS: Array[Dictionary] = [
 	{"label": "Pular", "action": &"jump"},
 	{"label": "Interagir", "action": &"interact"},
 	{"label": "Inventário", "action": &"open_inventory"},
+	{"label": "Alternar mapa (reino ↔ Zephyros)", "action": &"map_toggle_scope"},
 	{"label": "Usar cura", "action": &"use_cure"},
 	{"label": "Pausar", "action": &"pause"},
 ]

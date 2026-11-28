@@ -81,10 +81,15 @@ func _ready() -> void:
 	# G59: baús do santuário (Chave/Chave Especial) e miniboss entram no
 	# registro via sinais — o santuário não conhece ids de objetivo.
 	sanctuary.chest_opened.connect(_on_sanctuary_objective_chest)
-	sanctuary.miniboss_died.connect(func() -> void:
-		kingdom_objectives.mark_completed("miniboss_kirigakure_02")
-		kingdom_objectives.set_objective_position(
-				"miniboss_kirigakure_02", sanctuary.miniboss_position()))
+	# G59/1B-d: Ignis entra como objetivo PENDENTE (100% só com ele). A
+	# sala do boss existe; o chefe em si é entrega futura — posição
+	# provisória no fundo do santuário até o cenário defini-la.
+	kingdom_objectives.set_objective_position("boss_kirigakure_01",
+			Vector3(0.0, 0.67, -104.0))
+	# G59/1B-c: o objetivo do miniboss do santuário conclui SOMENTE quando o
+	# baú da Chave Especial é aberto (morte no santuário reseta tudo — G38).
+	kingdom_objectives.set_objective_position("miniboss_kirigakure_02",
+			sanctuary.miniboss_position())
 	player.player_died.connect(func() -> void: sanctuary.reset())
 	# Overlay de debug de combate (G57) — só com AK_DEBUG=1 no ambiente;
 	# nunca aparece no jogo normal (TOOLBOX §3).
@@ -356,6 +361,10 @@ func _on_sanctuary_objective_chest(chest: Chest) -> void:
 	kingdom_objectives.set_objective_position(objective_id,
 			chest.global_position)
 	kingdom_objectives.mark_completed(objective_id)
+	# G59/1B-c: obter a Chave Especial implica o miniboss derrotado (a
+	# morte no santuário reseta tudo — G38 —, então a morte em si não conta).
+	if objective_id == "chest_kirigakure_07":
+		kingdom_objectives.mark_completed("miniboss_kirigakure_02")
 
 
 func _on_world_chest_opened(_reward_name: String, chest: Chest) -> void:
@@ -431,6 +440,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not pause_menu.visible and not summary_ui.visible:
 			_mouse_captured = false
 			# G46 item 4: o jogador é passado para o mapa da aba do inventário.
+			inventory_ui.set_map_context(kingdom_objectives,
+					_unlocked_rest_points, player)
 			inventory_ui.toggle(player)
 		get_viewport().set_input_as_handled()
 		return
