@@ -9,6 +9,8 @@ extends Node3D
 ## CHAVE ESPECIAL (abre a porta do boss). Se o jogador morrer, tudo volta.
 
 signal boss_door_opened
+signal chest_opened(chest: Chest)   # G59: arena mapeia reward_id → objetivo
+signal miniboss_died()              # G59: miniboss do santuário derrotado
 
 const ENEMY_SCENE := "res://scenes/prototype3d/enemy_3d.tscn"
 const CHEST_SCENE := "res://scenes/prototype3d/chest.tscn"
@@ -175,6 +177,11 @@ func _spawn_wave(spawns: Array[Vector3]) -> void:
 	_alive = spawns.size()
 
 
+## G59: posição REAL do spawn do miniboss do santuário (mundo→mapa).
+func miniboss_position() -> Vector3:
+	return SPAWN_MINIBOSS
+
+
 func _spawn_miniboss() -> void:
 	var enemy: Enemy3D = (load(ENEMY_SCENE) as PackedScene).instantiate()
 	enemy.position = SPAWN_MINIBOSS
@@ -183,6 +190,7 @@ func _spawn_miniboss() -> void:
 	enemy.set_player(player)
 	enemy.combat_message.connect(hud.show_message)
 	enemy.enemy_died.connect(_on_enemy_died.bind(enemy))
+	enemy.enemy_died.connect(func() -> void: miniboss_died.emit())
 	_spawned.append(enemy)
 	_alive = 1
 
@@ -198,6 +206,7 @@ func _spawn_chest(pos: Vector3, reward_id: String, reward_name: String,
 	add_child(chest)
 	_spawned.append(chest)
 	chest.opened.connect(_on_sanctuary_chest_opened.bind(reward_id))
+	chest.opened.connect(func(_n: String) -> void: chest_opened.emit(chest))
 	return chest
 
 

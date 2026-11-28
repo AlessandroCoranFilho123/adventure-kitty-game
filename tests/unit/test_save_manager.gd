@@ -15,6 +15,7 @@ static func run() -> Array[String]:
 	_test_atomic_write(failures)
 	_test_corrupted_slot(failures)
 	_test_nan_sanitized(failures)
+	_test_v5_to_v6_migration(failures)
 	return failures
 
 
@@ -36,6 +37,44 @@ static func _make_manager() -> Node:
 static func _remove_if_exists(path: String) -> void:
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(path)
+
+
+static func _test_v5_to_v6_migration(failures: Array[String]) -> void:
+	# G59: um save v5 REAL (sem world.objectives) migra na carga — nada
+	# concluído e apenas Kirigakure possuído (decisão §1.3).
+	var m := _make_manager()
+	var v5_path := "%s/slot_2.json" % TEST_DIR
+	_remove_if_exists(v5_path)
+	var v5_payload := {
+		"save_version": 5,
+		"meta": {"character": "Neko", "location": "Teste v5",
+			"progress": "", "playtime_seconds": 0.0},
+		"player": {"pos": [0.0, 0.4, 8.0], "health": 10.0, "xp": 0.0},
+		"world": {"enemies_defeated": 2, "map_unlocked": false,
+			"rest_points": ["camp"],
+			"objectives_missing": "campo do futuro ignorado"},
+	}
+	var file := FileAccess.open(v5_path, FileAccess.WRITE)
+	file.store_string(JSON.stringify(v5_payload))
+	file.close()
+	var loaded: Dictionary = m.load_slot(2)
+	_remove_if_exists(v5_path)
+	_check(failures, "save v5 carrega (não é tratado como corrompido)",
+			not loaded.is_empty())
+	if loaded.is_empty():
+		m.free()
+		return
+	var world: Dictionary = loaded.get("world", {})
+	var objectives: Dictionary = world.get("objectives", {})
+	_check(failures, "migração cria objectives.completed vazio",
+			typeof(objectives.get("completed", null)) == TYPE_ARRAY
+			and (objectives.get("completed", []) as Array).is_empty())
+	_check(failures, "migração concede apenas Kirigakure",
+			objectives.get("maps_owned", []) == ["kirigakure"])
+	_check(failures, "campos v5 anteriores preservados",
+			int(world.get("enemies_defeated", -1)) == 2
+			and (world.get("rest_points", []) as Array) == ["camp"])
+	m.free()
 
 
 static func _test_roundtrip_fields(failures: Array[String]) -> void:

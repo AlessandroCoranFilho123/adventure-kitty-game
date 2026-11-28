@@ -43,6 +43,7 @@ var _event_sfx: EventSfx
 var _mouse_captured: bool = true
 ## Fase de abertura ativa: sem inimigos, espada bloqueada até o baú da mata
 ## com banner + tutorial (G11). Consumida ao pegar a espada.
+var kingdom_objectives := KingdomObjectives.new()   # G59: objetivos + mapas
 var _intro_phase: bool = false
 var _rest_hint_active: bool = false
 var _bench_map_unlocked: bool = false
@@ -77,6 +78,13 @@ func _ready() -> void:
 	sanctuary.name = "Sanctuary"
 	add_child(sanctuary)
 	sanctuary.setup(player, hud)
+	# G59: baús do santuário (Chave/Chave Especial) e miniboss entram no
+	# registro via sinais — o santuário não conhece ids de objetivo.
+	sanctuary.chest_opened.connect(_on_sanctuary_objective_chest)
+	sanctuary.miniboss_died.connect(func() -> void:
+		kingdom_objectives.mark_completed("miniboss_kirigakure_02")
+		kingdom_objectives.set_objective_position(
+				"miniboss_kirigakure_02", sanctuary.miniboss_position()))
 	player.player_died.connect(func() -> void: sanctuary.reset())
 	# Overlay de debug de combate (G57) — só com AK_DEBUG=1 no ambiente;
 	# nunca aparece no jogo normal (TOOLBOX §3).
@@ -84,11 +92,25 @@ func _ready() -> void:
 		add_child(CombatDebugHud.new(player))
 	# Baús estáticos do mundo (G38): banner de Crunchies e o desbloqueio
 	# do baú oeste quando o miniboss cai.
+	# G59: baús estáticos do mundo → registro de objetivos (ids estáveis;
+	# posições REAIS dos nós — nada digitado à mão).
+	const WORLD_CHEST_OBJECTIVE_IDS := {
+		"Environment/ChestParkour": "chest_kirigakure_01",
+		"Environment/ChestHouse": "chest_kirigakure_02",
+		"Environment/ChestWest": "chest_kirigakure_03",
+	}
 	for chest_path in ["Environment/ChestParkour", "Environment/ChestHouse",
 			"Environment/ChestWest"]:
 		var world_chest := get_node_or_null(NodePath(chest_path)) as Chest
 		if world_chest != null:
 			world_chest.opened.connect(_on_world_chest_opened.bind(world_chest))
+			var objective_id: String = WORLD_CHEST_OBJECTIVE_IDS.get(
+					chest_path, "")
+			world_chest.objective_id = objective_id
+			kingdom_objectives.set_objective_position(objective_id,
+					world_chest.global_position)
+			world_chest.opened.connect(func(_n: String) -> void:
+				kingdom_objectives.mark_completed(objective_id))
 	_intro_phase = SaveManager.pending_intro_phase
 	SaveManager.pending_intro_phase = false
 	if _intro_phase:
@@ -137,6 +159,13 @@ func _ready() -> void:
 		chest.reward_desc = "Uma espada simples encontrada na mata de Kirigakure."
 		chest.reward_color = Color(0.75, 0.72, 0.68)
 		chest.opened.connect(_on_sword_chest_opened)
+		# G59: o baú da espada é objetivo persistente (estado no registro —
+		# sobrevive à recriação do nó enquanto Neko não tem espada, G48).
+		chest.objective_id = "chest_kirigakure_04"
+		kingdom_objectives.set_objective_position("chest_kirigakure_04",
+				chest.position)
+		chest.opened.connect(func(_n: String) -> void:
+			kingdom_objectives.mark_completed("chest_kirigakure_04"))
 		# Objetivo reaparece também no load sem espada (G46 item 1) e os
 		# inimigos seguem escondidos até o pós-tutorial.
 		hud.show_objective("Encontre uma espada")
@@ -275,6 +304,12 @@ func _spawn_rest_guards() -> void:
 	chest.locked_prompt = "Trancado — os monstros guardam este baú"
 	add_child(chest)
 	chest.opened.connect(_on_rest_chest_opened.bind(chest))
+	# G59: desespawna 3 s após aberto (G38) — a conclusão vive no registro.
+	chest.objective_id = "chest_kirigakure_05"
+	kingdom_objectives.set_objective_position("chest_kirigakure_05",
+			chest.position)
+	chest.opened.connect(func(_n: String) -> void:
+		kingdom_objectives.mark_completed("chest_kirigakure_05"))
 	_chest_rest = chest
 	hud.show_message("Monstros surgiram no acampamento!")
 
@@ -306,6 +341,21 @@ func _spawn_west_miniboss() -> void:
 	miniboss.set_player(player)
 	miniboss.combat_message.connect(hud.show_message)
 	miniboss.enemy_died.connect(_on_west_miniboss_died.bind(miniboss))
+	kingdom_objectives.set_objective_position("miniboss_kirigakure_01",
+			WEST_MINIBOSS_POSITION)
+	miniboss.enemy_died.connect(func() -> void:
+		kingdom_objectives.mark_completed("miniboss_kirigakure_01"))
+
+
+## G59: baú do santuário → objetivo via reward_id estável do código.
+func _on_sanctuary_objective_chest(chest: Chest) -> void:
+	var objective_id: String = KingdomObjectives.REWARD_ID_TO_OBJECTIVE.get(
+			chest.reward_id, "")
+	if objective_id.is_empty():
+		return
+	kingdom_objectives.set_objective_position(objective_id,
+			chest.global_position)
+	kingdom_objectives.mark_completed(objective_id)
 
 
 func _on_world_chest_opened(_reward_name: String, chest: Chest) -> void:
@@ -452,6 +502,7 @@ func collect_save_data() -> Dictionary:
 			"enemies_defeated": enemies_defeated,
 			"map_unlocked": _bench_map_unlocked,       # v3 (G36)
 			"rest_points": _unlocked_rest_points,      # v3 (G36)
+			"objectives": kingdom_objectives.to_save_data(),  # v6 (G59)
 		},
 	}
 
@@ -470,6 +521,10 @@ func _apply_pending_load() -> void:
 		for point_id: Variant in world.get("rest_points", []):
 			if not (str(point_id) in _unlocked_rest_points):
 				_unlocked_rest_points.append(str(point_id))
+		# v6 (G59): objetivos concluídos e mapas possuídos.
+		var objectives_data: Variant = world.get("objectives", {})
+		if typeof(objectives_data) == TYPE_DICTIONARY:
+			kingdom_objectives.from_save_data(objectives_data)
 	# Mantém a posição dentro da área jogável e acopla a câmera sem a
 	# varrida do lerp (AK-035).
 	player.global_position = Vector3(

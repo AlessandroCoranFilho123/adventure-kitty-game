@@ -840,9 +840,9 @@ A posse do mapa não será necessária para explorar.
 
 1. O jogador pode explorar sem possuir mapa.
 2. Áreas sem mapa não serão exibidas na interface cartográfica.
-3. A compra libera a visualização da área correspondente.
-4. O mapa terá opção de exibir porcentagem de exploração.
-5. A exploração não poderá ser bloqueada artificialmente pela ausência de mapa.
+3. A compra libera a visualização da área correspondente. **EMENDA (G59, 28/11/2026):** a EXCEÇÃO ÚNICA é Kirigakure — mapa liberado desde o início; os demais reinos nascem SEM mapa (sob névoa na interface) até a compra (loja ainda não existe — PD-25; hoje só o ESTADO `maps_owned` existe, SAVE v6).
+4. O mapa terá opção de exibir porcentagem de exploração — **emenda G59: por reino, conforme 11.5**.
+5. A exploração não poderá ser bloqueada artificialmente pela ausência de mapa. **EMENDA (G59):** o mapa de um reino SEM posse NEM abre (névoa impede leitura de detalhes; zoom/seleção/teclado/gamepad não contornam; a textura do reino bloqueado nem é carregada)
 
 ### Interface do mapa
 
@@ -864,7 +864,7 @@ A apresentação visual deverá ser definida na documentação de UI/UX.
 
 O mapa deverá possuir uma opção para mostrar a porcentagem de exploração.
 
-**Confirmado (G28):** o cálculo considera **categorias separadas** — área do mapa descoberta, chefes derrotados, inimigos especiais derrotados e áreas secretas descobertas (obrigatórias); as categorias são exibidas ao jogador.
+**EMENDA (G59, 28/11/2026 — decisão do criador):** o cálculo é **POR REINO**: (baús abertos + minibosses derrotados + chefes derrotados) / total de objetivos do reino × 100. NÃO é porcentagem de área percorrida; **não existe descoberta de terreno nem áreas secretas contando** (emenda à formulação original de G28, que previa categorias separadas). Guarda de divisão por zero e clamp 0–100; recálculo imediato ao abrir baú/derrotar alvo, derivável dos estados persistidos (SAVE v6).
 
 A métrica deverá ser consistente e não incentivar exploração artificial de espaços sem conteúdo.
 

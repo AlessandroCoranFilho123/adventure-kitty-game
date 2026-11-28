@@ -11,6 +11,7 @@ signal opened(reward_name: String)
 ## Recompensa configurável por cena (criador, 15/11/2026): o baú da mata de
 ## Kirigakure guarda a Espada Comum; os defaults preservam o comportamento
 ## anterior ("chest_reward") usado pelas suítes.
+@export var objective_id: String = ""   # G59: id no registro de objetivos
 @export var reward_id: String = "chest_reward"
 @export var reward_name: String = "Recompensa do Baú"
 @export var reward_desc: String = "Item obtido de um baú antigo."

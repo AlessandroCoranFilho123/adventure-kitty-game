@@ -167,11 +167,5 @@
                                 <path d="M730 475 q16 -10 32 0 t32 0"/>
                             </g>
 
-                            <!-- Marcador ilustrativo sem posição canônica -->
-                            <g transform="translate(604 350)">
-                                <circle r="17" fill="#fff0c5" stroke="#3c5140" stroke-width="4"/>
-                                <circle r="7" fill="#e97828" stroke="#713f2a" stroke-width="2"/>
-                                <path d="M0 -29 L0 -20" stroke="#3c5140" stroke-width="4" stroke-linecap="round"/>
-                            </g>
 
                                                     </svg>

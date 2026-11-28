@@ -4,7 +4,7 @@ extends Node
 ## Slots em user://saves/slot_N.json, validação e versionamento.
 ## Autoload registrado em project.godot (primeiro autoload — ADR-009).
 
-const SAVE_VERSION: int = 5
+const SAVE_VERSION: int = 6
 const SLOT_COUNT: int = 3
 const DEFAULT_SAVE_DIR: String = "user://saves"
 
@@ -153,7 +153,20 @@ func load_slot(slot: int) -> Dictionary:
 		player_v5["level"] = 1
 		player_v5["skill_points"] = 0
 		data["player"] = player_v5
-	if version >= 2 and version < SAVE_VERSION:
+	# v5 → v6 (G59 — sistema de mapas, criador 28/11/2026): registro de
+	# objetivos de exploração (nada concluído em saves antigos — estados
+	# nascem com os nós) e mapas possuídos (apenas Kirigakure, decisão
+	# §1.3: reinos sem mapa comprado ficam sob névoa).
+	if version >= 5 and version < SAVE_VERSION:
+		var world_v6: Dictionary = data.get("world", {})
+		if not world_v6.has("objectives"):
+			world_v6["objectives"] = {"completed": [], "maps_owned": ["kirigakure"]}
+		data["world"] = world_v6
+	# v2 → v3 (G36): defaults da era v2 — SÓ para saves da v2 (o bug de
+	# rodar para toda versão >= 2 recolocava map_unlocked/rest_points
+	# falsos sobre saves reais v4/v5 — exposto pelo teste de migração do
+	# G59 e corrigido em 28/11/2026).
+	if version >= 2 and version < 3:
 		var player_v3: Dictionary = data.get("player", {})
 		if not player_v3.has("has_sword"):
 			player_v3["has_sword"] = true

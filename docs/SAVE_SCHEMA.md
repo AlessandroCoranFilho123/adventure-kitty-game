@@ -13,7 +13,7 @@
 
 - **Formato:** JSON (`JSON.stringify` com indentação), um arquivo por slot.
 - **Localização:** `user://saves/slot_N.json` (N = 0..2 — três slots; `SLOT_COUNT = 3`).
-- **Versão do schema:** `SAVE_VERSION = 5` (`"save_version"` no payload — confirmado em `scripts/save/save_manager.gd`). Save de versão
+- **Versão do schema:** `SAVE_VERSION = 6` (G59, 28/11/2026 — `save_version` no payload; fonte: `scripts/save/save_manager.gd`). Save de versão
   **mais nova** que a do jogo é recusado com aviso (`push_warning`) e tratado como não carregável.
 - **Escrita atômica (AK-030/L4):** grava em `slot_N.json.tmp`, valida relendo o `.tmp`
   (JSON parseável + `save_version` presente) e só então promove com rename; o slot anterior
@@ -33,7 +33,7 @@
 
 ```json
 {
-  "save_version": 5,
+  "save_version": 6,
   "saved_at": "<data/hora UTC do sistema>",
   "meta": {
     "character": "Neko",
@@ -58,7 +58,11 @@
   "world": {
     "enemies_defeated": 0,
     "map_unlocked": false,
-    "rest_points": ["kirigakure_forest"]
+    "rest_points": ["kirigakure_forest"],
+    "objectives": {
+      "completed": ["chest_kirigakure_01"],
+      "maps_owned": ["kirigakure"]
+    }
   }
 }
 ```
@@ -70,6 +74,18 @@ Notas:
 - **`world.map_unlocked` / `world.rest_points` (v3, G36):** desbloqueio do minimapa
   (vista 2D) e da rede de fast travel (ids de pontos desbloqueados, ex. `kirigakure_forest`).
   A primeira interação com um banco de descanso desbloqueia ambos.
+- **`world.objectives` (v6, G59 — 28/11/2026):** registro de objetivos de exploração e
+  mapas possuídos, INDEPENDENTE dos nós (baú 15C desespawna — G38; baú da espada é
+  recriado — G48; a conclusão vive no registro). `completed`: ids estáveis
+  (`chest_kirigakure_01..07`, `miniboss_kirigakure_01..02`, `boss_kirigakure_01` —
+  Ignis pendente da resposta 1B-d); ids desconhecidos no load são descartados.
+  `maps_owned`: reinos com mapa comprado (G28/GDD 11.4) — Kirigakure SEMPRE possuído
+  (decisão §1.3; coerção no load mesmo com array vazio/ausente). % de exploração =
+  concluídos/total × 100 por reino (emenda G28/GDD 11.5) — derivável destes estados.
+  Migração v5→v6: objectives vazio + Kirigakure.
+  **Correção de migração pré-existente (28/11/2026):** o bloco v2→v3 rodava para toda
+  versão ≥ 2 e recolocava `map_unlocked=false`/`rest_points=[]` sobre saves reais
+  v4/v5 — agora só para saves v2 (`version < 3`); exposto pelo teste de migração do G59.
 - **`player.inventory`:** dicionário `id → {count}`; ids desconhecidos no load são
   preservados com id e contagem (não descartados silenciosamente).
 - **`meta`/`player` com tipo inválido** no nível principal → slot tratado como corrompido (AK-138).
@@ -125,7 +141,7 @@ Lista comparativa entre G30 ("Persistir: ...") e o schema atual (v5):
 - Chefes derrotados (`world.enemies_defeated` conta apenas inimigos comuns da arena).
 - **Já persistidos desde a v5 (Fase 3):** `level`, `skill_points`, `cure_charges` — a tabela de XP/níveis está em GAME_BALANCE §5 (P4/G48).
 - Habilidades desbloqueadas e pontos de habilidade (só XP acumulado).
-- Progresso de exploração (categorias G28) e mapas comprados.
+- ~~Progresso de exploração (categorias G28) e mapas comprados~~ — **PERSISTIDO desde a v6 (G59):** `world.objectives` (ids estáveis por reino + `maps_owned`); a fórmula de exploração é a emenda G28/GDD 11.5 (sem categorias separadas).
 - Missões (ativas/concluídas).
 
 Cada item entra no schema conforme o sistema correspondente for implementado — o schema
