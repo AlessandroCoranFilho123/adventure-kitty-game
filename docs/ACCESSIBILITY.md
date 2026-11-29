@@ -61,7 +61,7 @@ Este documento define os requisitos de acessibilidade de Adventure Kitty. O púb
 
 **Status: CONFIRMED — teclado/mouse CONFIRMED (G29); gamepad CONFIRMED (D6)**
 
-- Mapeamento aprovado: teclado/mouse por G29 (+D5: roda alterna alvos) e gamepad integral por D6 (tabela completa em DECISIONS.md). Tabela ação × dispositivo em `docs/CONTROLS.md` — linhas sem tecla decidida estão marcadas `OPEN` (PD-21: teclas de cura, arco e troca de equipamento).
+- Mapeamento aprovado: teclado/mouse por G29 (+D5: roda alterna alvos) e gamepad integral por D6 (tabela completa em DECISIONS.md). Tabela ação × dispositivo em `docs/CONTROLS.md` — linhas sem tecla decidida estão marcadas `OPEN` (**PD-21 RESOLVIDA em G46, 21/11/2026: cura = R; arco/troca de equipamento sem default, mas REMAPEÁVEIS em Configurações → Controle**).
 - O sistema de entrada deve usar o Input Map da Godot, com remapeamento avaliado no escopo de acessibilidade (TECHNICAL_DESIGN.md, seção 15).
 - Movimentação 3D relativa à câmera deve ser acessível tanto no stick analógico quanto no teclado.
 - Ações previstas: mover, ataque básico, ataque carregado, ataque à distância, bloqueio/parry, esquiva, interagir, inventário, mapa, pausa, controle de câmera e lock-on/troca de alvo.

@@ -71,9 +71,11 @@ Notas:
 - **`player.crunchies` é a chave da moeda desde a v4 (rename SEM migração — saves todos novos; decisão do criador registrada no CHANGELOG 16/11/2026 e REFORÇADA em P3/G48: a D14/D18 ficam revogadas NESTE PONTO)**
 - **`player.has_sword` (v3, G36):** posse da espada — o ataque fica bloqueado enquanto
   `false` (fase de abertura). Saves antigos sem o campo: migrado para `true`.
-- **`world.map_unlocked` / `world.rest_points` (v3, G36):** desbloqueio do minimapa
-  (vista 2D) e da rede de fast travel (ids de pontos desbloqueados, ex. `kirigakure_forest`).
-  A primeira interação com um banco de descanso desbloqueia ambos.
+- **`world.map_unlocked` / `world.rest_points` (v3, G36):** rede de fast travel (ids de
+  pontos desbloqueados, ex. `kirigakure_forest`). A primeira interação com um banco de
+  descanso desbloqueia. **`map_unlocked` é LEGADO do minimapa removido (G47/G59) — mantido
+  por compatibilidade de schema, SEM efeito atual; o mapa de reinos vive em
+  `world.objectives.maps_owned` (v6, G59).**
 - **`world.objectives` (v6, G59 — 28/11/2026):** registro de objetivos de exploração e
   mapas possuídos, INDEPENDENTE dos nós (baú 15C desespawna — G38; baú da espada é
   recriado — G48; a conclusão vive no registro). `completed`: ids estáveis

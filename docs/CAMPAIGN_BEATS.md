@@ -38,7 +38,7 @@ reino) → backtracking → reinos 9–10.
 |---|---|---|---|
 | Sachês | 7 (Neko: 1 de Sabu + 6 de reinos) + 3 (Ryco: 2 chefes + Ryco) = **10** | N25/N22 | CONFIRMED (7+3=10 fecha) |
 | Minibosses | 10 (reinos 1–5) + 5 (reinos 6–10) = **15** | G6/Q18 | CONFIRMED |
-| Sábios futuros | **9** (um por reino, exceto Kirigakure — só Ourobor tem identidade de conceito: espadachim) | N23 | CONFIRMED (contagem); identidades OPEN |
+| Sábios futuros | **9** (um por reino, exceto Kirigakure — só Ourobor tem identidade de conceito: espadachim) | N23 | **DERIVADA — dedução, não canon (G61: N23 não declara a distribuição; PD-20 aberta)**; identidades OPEN |
 | Chefes de reino | **8** (reinos 1–8, com Ignis no 1º) | — | **DERIVADO — NÃO CONFIRMADO**: Q18/G6 declara a faixa "8–10 chefes de reino + 2 de terror"; não existe decisão explícita de que cada reino 1–8 tenha um chefe próprio (ou se 9–10 também contam). Aguarda decisão (PD-24) |
 | Chefes dos reinos do terror | **2** (Phra-Siam e Skalheim) | N7/N25/N27 | CONFIRMED |
 | Corações por miniboss | +1 coração completo por miniboss (15 ao chegar ao 5º reino; 20 no final) | G13/GDD 6.1 | CONFIRMED — leitura "ao chegar × ao concluir" questionada em PD-28 |

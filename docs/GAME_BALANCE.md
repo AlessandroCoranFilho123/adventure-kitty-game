@@ -116,7 +116,7 @@ Os valores abaixo existem apenas para tornar o protótipo jogável e testável. 
 |---|---|---|
 | Vida do miniboss | 90 | 3× o inimigo comum (30). Constante `MINIBOSS_HEALTH` (combat_defaults) |
 | Escala visual do miniboss | 1,35× | `MINIBOSS_SCALE` |
-| Dano do ataque do miniboss | dano inimigo ×1,5 (6 meios-corações) | `MINIBOSS_DAMAGE_MULTIPLIER` sobre `ENEMY_ATTACK_DAMAGE` (4). Ataques próprios: **PROPOSTA pendente (PD-33)** — hoje é um inimigo comum reforçado |
+| Dano do ataque do miniboss | dano inimigo ×1,5 (6 meios-corações) | `MINIBOSS_DAMAGE_MULTIPLIER` sobre `ENEMY_ATTACK_DAMAGE` (4). Ataques próprios: **PD-33 RESOLVIDO (21/11) — em Kirigakure é um inimigo comum reforçado, EXCEÇÃO formal à Q18 (G61); ataques próprios ficam para os reinos futuros** |
 | Recompensas dos baús (G38) | 5 / 10 / 15 / 50 Crunchies; Espada Comum; 1 Chave; 1 Chave Especial | Dados de cena (.tscn), fonte: `kirigakure_environment.tscn`. Crunchies entram DIRETO na moeda (Q7) |
 | Corrida (G37) | multiplicador 1,45×; limiar de segurar 0,25 s | Registrado em §9/CONTROLS — repetido aqui por completude da revisão |
 

@@ -1,5 +1,20 @@
 # Adventure Kitty — Items
 
+## 0.1. GANCHO — equipamento do chefe de Zuleida (G60 — PD-11 RESOLVIDA, 28/11/2026)
+
+**Status: CONFIRMED (spec funcional) — implementação futura (reino 4 não existe).**
+
+| Aspecto | Definição |
+|---|---|
+| Aquisição | O gancho já pertence ao chefe de Zuleida (reino 4); Neko o obtém ao derrotá-lo; recompensa apresentada diretamente pela interface; SEM melhorias (funciona integralmente desde a aquisição) |
+| Função | EXCLUSIVAMENTE exploração: puxa Neko até pontos de ancoragem do cenário; ao chegar, termina EM PÉ |
+| Mira | Assistida: o jogo identifica pontos próximos e o jogador ESCOLHE qual usar |
+| Alcance | CURTO — só pontos relativamente próximos (valor numérico por testes de gameplay — PROPOSTO) |
+| Restrições | Só com Neko NO CHÃO (nada em saltos/quedas/ar); inimigos podem ser atingidos tecnicamente SEM efeito — 0 dano, não puxa inimigos nem Neko |
+| Reinos | Usável em TODOS os reinos posteriores à aquisição |
+| Progressão | NECESSÁRIO para a campanha (dungeons de chefes posteriores com caminhos exclusivos do gancho) e para 100% de exploração — ferramenta PERMANENTE |
+| Parâmetros PROPOSTO (por testes) | alcance numérico · velocidade do deslocamento · duração da animação · distância mínima de seleção · comportamento se o ponto ficar indisponível durante a mira (não definido) |
+
 > **Projeto:** Adventure Kitty
 > **Documento:** Items
 > **Versão:** 1.2

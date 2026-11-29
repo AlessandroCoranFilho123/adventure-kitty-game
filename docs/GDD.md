@@ -1335,7 +1335,7 @@ A dificuldade será única.
 
 Não implementar opções de dificuldade como substituição de soluções de acessibilidade.
 
-O mapeamento de controles está confirmado (G29/D5/D6); teclas ainda não decididas (cura, arco, troca de equipamento) estão registradas em `docs/CONTROLS.md` como OPEN (PD-21).
+O mapeamento de controles está confirmado (G29/D5/D6/G46); **PD-21 RESOLVIDA (21/11/2026): cura = R; arco e troca de equipamento sem default, mas remapeáveis em Configurações → Controle (tabela em `docs/CONTROLS.md`)**.
 
 ---
 
