@@ -80,7 +80,7 @@
 | Ferramenta | Estado | Gate | Licença/termos | Observação |
 |---|---|---|---|---|
 | DialogueSequence atual | **CONFIRMED** — manter | — | própria | PD-01/PR20 BLOCKED seguem valendo |
-| Ink (inkle) | PROPOSED | SOMENTE se ramificação virar necessidade (PD-01a) | **MIT [verificado 27/11/2026]** (inkle/ink) | **Cuidado:** godot-ink (paulloz) usa runtime C# → MESMO bloqueio do Yarn (build .NET); via viável GDScript-only = **inkgd** (ephread), sem release oficial — reavaliar então |
+| Ink (inkle) | PROPOSED | SOMENTE se ramificação virar necessidade (PD-01 — gatilhos, merge G61) | **MIT [verificado 27/11/2026]** (inkle/ink) | **Cuidado:** godot-ink (paulloz) usa runtime C# → MESMO bloqueio do Yarn (build .NET); via viável GDScript-only = **inkgd** (ephread), sem release oficial — reavaliar então |
 | LanguageTool | PROPOSED | Revisão de diálogos/narração | gratuito, pt-BR | Uso pontual, não integração |
 | Obsidian | PROPOSED | Visualizador dos docs (busca/backlinks) | gratuito para uso pessoal | Navegar o corpus de IDs sem gastar tokens de agente |
 

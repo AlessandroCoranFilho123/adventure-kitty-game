@@ -104,6 +104,6 @@
 
 ### WS-014 · Página de controles/acessibilidade derivada de CONTROLS.md
 - **Status:** Ideia registrada · **Prioridade:** média · **Complexidade:** baixa
-- **Descrição:** `docs/CONTROLS.md` (criado em 15/11/2026 — tabela ação × teclado/mouse × gamepad × estado) e ACCESSIBILITY.md são fontes prontas para uma página de controles/acessibilidade do site, omitindo os itens OPEN até decisão (PD-21).
-- **Dependências:** WS-000 (site existir); PD-21 (teclas de cura/arco/troca).
+- **Descrição:** `docs/CONTROLS.md` (criado em 15/11/2026 — tabela ação × teclado/mouse × gamepad × estado) e ACCESSIBILITY.md são fontes prontas para uma página de controles/acessibilidade do site, omitindo os itens OPEN até decisão (**PD-21 RESOLVIDA em G46 — cura = R, arco/troca remapeáveis**).
+- **Dependências:** WS-000 (site existir); ~~PD-21~~ resolvida (G46 — a página pode usar os defaults + remapeamento).
 - **Origem:** GLM, 15/11/2026 (lote documental).

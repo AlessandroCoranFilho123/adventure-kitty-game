@@ -864,7 +864,7 @@ futuras**, não requisitos atuais.
 | Manutenção/dependência | Zero dependências | Dependência externa ativa |
 | Disponibilidade | — | **C#: MIT ✓ mas exige build .NET; GDScript: fonte/licença não localizáveis (bloqueio)** |
 
-**Conclusão:** permanecer no sistema atual; reavaliar por PD-01a.
+**Conclusão:** permanecer no sistema atual; reavaliar por PD-01 (gatilhos, merge G61).
 
 
 # Automações de produção (avaliação — 11/11/2026, §7)
