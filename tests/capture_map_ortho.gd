@@ -51,8 +51,8 @@ func _run() -> void:
 	var player: Node3D = arena.find_child("Player", true, false)
 	if player != null:
 		player.visible = false
-	for chest in ["Environment/ChestParkour", "Environment/ChestHouse",
-			"Environment/ChestWest"]:
+	for chest in ["Environment/PropsMisc/Parkour/ParkEnd/ChestParkour",
+			"Environment/PropsMisc/ChestHouse", "Environment/PropsMisc/ChestWest"]:
 		var chest_node: Node3D = arena.get_node_or_null(NodePath(chest))
 		if chest_node != null:
 			chest_node.visible = false

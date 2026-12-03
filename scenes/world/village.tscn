@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="5204856850150281159"]
+
+[ext_resource type="PackedScene" uid="uid://housegrande01" path="res://scenes/world/props/house_grande.tscn" id="res1"]
+[ext_resource type="PackedScene" uid="uid://houseworker01" path="res://scenes/world/props/house_worker.tscn" id="res2"]
+[ext_resource type="PackedScene" uid="uid://houseshop01" path="res://scenes/world/props/house_shop.tscn" id="res3"]
+
+[node name="Village" type="Node3D" unique_id=3785993051686518845]
+
+[node name="SabuHouse" type="Node3D" parent="Village" unique_id=49342467 instance=ExtResource("res1")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 41)
+
+[node name="WorkerHouse" type="Node3D" parent="Village" unique_id=1093140397 instance=ExtResource("res2")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.8, 33)
+
+[node name="Shop" type="Node3D" parent="Village" unique_id=1988244791 instance=ExtResource("res3")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.8, 30)
+
+[node name="House4" type="Node3D" parent="Village" unique_id=935694204 instance=ExtResource("res2")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0.8, 8)
+
+[node name="House5" type="Node3D" parent="Village" unique_id=1316496000 instance=ExtResource("res3")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0.8, 20)
+
+[node name="House6" type="Node3D" parent="Village" unique_id=1815472482 instance=ExtResource("res1")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 0.8, 12)
+
+[node name="House7" type="Node3D" parent="Village" unique_id=1327163580 instance=ExtResource("res2")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 0.8, 45)
+
+[node name="House8" type="Node3D" parent="Village" unique_id=1443941201 instance=ExtResource("res3")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62, 0.8, -48)
+
+[node name="House9" type="Node3D" parent="Village" unique_id=222202370 instance=ExtResource("res2")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0.8, -55)
+
+[node name="House10" type="Node3D" parent="Village" unique_id=594409626 instance=ExtResource("res1")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.8, -60)
