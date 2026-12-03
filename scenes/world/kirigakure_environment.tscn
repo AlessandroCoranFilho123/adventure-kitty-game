@@ -23,9 +23,6 @@
 [ext_resource type="Texture2D" uid="uid://d0pfn1bvckw3f" path="res://assets/environment/kirigakure/grass_kirigakure_ground.png" id="res30"]
 [ext_resource type="PackedScene" uid="uid://upsske2m4cbx" path="res://assets/environment/props/fallen_woodland_oak_log.glb" id="res31"]
 [ext_resource type="PackedScene" uid="uid://cbqcp05w16g1g" path="res://assets/environment/props/hollow_veteran_oak_stump.glb" id="res32"]
-[ext_resource type="ArrayMesh" uid="uid://bf1mncn04qq6l" path="res://assets/environment/props/house_grande.obj" id="res40"]
-[ext_resource type="ArrayMesh" uid="uid://ynveolqujwnf" path="res://assets/environment/props/house_worker.obj" id="res41"]
-[ext_resource type="ArrayMesh" uid="uid://c7pn80wvkfoq6" path="res://assets/environment/props/house_shop.obj" id="res42"]
 [ext_resource type="PackedScene" uid="uid://chest0000001" path="res://scenes/prototype3d/chest.tscn" id="res43"]
 [ext_resource type="PackedScene" uid="uid://wq2ttovid4yg" path="res://assets/environment/nature/RockPath_Round_Small_1.gltf" id="res44"]
 [ext_resource type="PackedScene" uid="uid://b3c6s1xn6ayvu" path="res://assets/environment/nature/RockPath_Round_Small_2.gltf" id="res45"]
@@ -36,6 +33,9 @@
 [ext_resource type="ArrayMesh" uid="uid://dtv4a5h2yopcp" path="res://assets/environment/props/mountain_c.obj" id="res52"]
 [ext_resource type="Shader" uid="uid://cci3gpb1ntwae" path="res://assets/shaders/toon.gdshader" id="res53"]
 [ext_resource type="Shader" uid="uid://h18xuhc47ulg" path="res://assets/shaders/outline.gdshader" id="res54"]
+[ext_resource type="PackedScene" uid="uid://houseworker01" path="res://scenes/world/props/house_worker.tscn" id="res55"]
+[ext_resource type="PackedScene" uid="uid://houseshop01" path="res://scenes/world/props/house_shop.tscn" id="res56"]
+[ext_resource type="PackedScene" uid="uid://housegrande01" path="res://scenes/world/props/house_grande.tscn" id="res57"]
 
 [sub_resource type="BoxShape3D" id="floorshape"]
 size = Vector3(220, 1, 220)
@@ -338,15 +338,6 @@ radius = 16.3
 [sub_resource type="CylinderShape3D" id="mountshape60"]
 height = 16.7
 radius = 16.3
-
-[sub_resource type="BoxShape3D" id="house_shape_a"]
-size = Vector3(4.6, 2.5, 3.2)
-
-[sub_resource type="BoxShape3D" id="house_shape_b"]
-size = Vector3(3.6, 2.35, 2.8)
-
-[sub_resource type="BoxShape3D" id="house_shape_c"]
-size = Vector3(4.2, 2.5, 3)
 
 [sub_resource type="StandardMaterial3D" id="watermat"]
 transparency = 1
@@ -1858,125 +1849,35 @@ shape = SubResource("mountshape60")
 
 [node name="Village" type="Node3D" parent="." unique_id=1296609970]
 
-[node name="SabuHouse" type="Node3D" parent="Village" unique_id=49342467]
+[node name="SabuHouse" type="Node3D" parent="Village" unique_id=49342467 instance=ExtResource("res57")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 41)
 
-[node name="Model" type="MeshInstance3D" parent="Village/SabuHouse" unique_id=1537203791]
-mesh = ExtResource("res40")
-
-[node name="Collider" type="StaticBody3D" parent="Village/SabuHouse" unique_id=93383433]
-
-[node name="Shape" type="CollisionShape3D" parent="Village/SabuHouse/Collider" unique_id=947118249]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
-shape = SubResource("house_shape_a")
-
-[node name="WorkerHouse" type="Node3D" parent="Village" unique_id=1093140397]
+[node name="WorkerHouse" type="Node3D" parent="Village" unique_id=1093140397 instance=ExtResource("res55")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.8, 33)
 
-[node name="Model" type="MeshInstance3D" parent="Village/WorkerHouse" unique_id=1261174580]
-mesh = ExtResource("res41")
-
-[node name="Collider" type="StaticBody3D" parent="Village/WorkerHouse" unique_id=1123196595]
-
-[node name="Shape" type="CollisionShape3D" parent="Village/WorkerHouse/Collider" unique_id=1703160477]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.175, 0)
-shape = SubResource("house_shape_b")
-
-[node name="Shop" type="Node3D" parent="Village" unique_id=1988244791]
+[node name="Shop" type="Node3D" parent="Village" unique_id=1988244791 instance=ExtResource("res56")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.8, 30)
 
-[node name="Model" type="MeshInstance3D" parent="Village/Shop" unique_id=1247107502]
-mesh = ExtResource("res42")
-
-[node name="Collider" type="StaticBody3D" parent="Village/Shop" unique_id=858404585]
-
-[node name="Shape" type="CollisionShape3D" parent="Village/Shop/Collider" unique_id=1430623082]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
-shape = SubResource("house_shape_c")
-
-[node name="House4" type="Node3D" parent="Village" unique_id=935694204]
+[node name="House4" type="Node3D" parent="Village" unique_id=935694204 instance=ExtResource("res55")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0.8, 8)
 
-[node name="Model" type="MeshInstance3D" parent="Village/House4" unique_id=1446015472]
-mesh = ExtResource("res41")
-
-[node name="Collider" type="StaticBody3D" parent="Village/House4" unique_id=1793961588]
-
-[node name="Shape" type="CollisionShape3D" parent="Village/House4/Collider" unique_id=1179361674]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.175, 0)
-shape = SubResource("house_shape_b")
-
-[node name="House5" type="Node3D" parent="Village" unique_id=1316496000]
+[node name="House5" type="Node3D" parent="Village" unique_id=1316496000 instance=ExtResource("res56")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 0.8, 20)
 
-[node name="Model" type="MeshInstance3D" parent="Village/House5" unique_id=306936138]
-mesh = ExtResource("res42")
-
-[node name="Collider" type="StaticBody3D" parent="Village/House5" unique_id=101690252]
-
-[node name="Shape" type="CollisionShape3D" parent="Village/House5/Collider" unique_id=2025777889]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
-shape = SubResource("house_shape_c")
-
-[node name="House6" type="Node3D" parent="Village" unique_id=1815472482]
+[node name="House6" type="Node3D" parent="Village" unique_id=1815472482 instance=ExtResource("res57")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58, 0.8, 12)
 
-[node name="Model" type="MeshInstance3D" parent="Village/House6" unique_id=282577048]
-mesh = ExtResource("res40")
-
-[node name="Collider" type="StaticBody3D" parent="Village/House6" unique_id=972817811]
-
-[node name="Shape" type="CollisionShape3D" parent="Village/House6/Collider" unique_id=917624920]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
-shape = SubResource("house_shape_a")
-
-[node name="House7" type="Node3D" parent="Village" unique_id=1327163580]
+[node name="House7" type="Node3D" parent="Village" unique_id=1327163580 instance=ExtResource("res55")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 0.8, 45)
 
-[node name="Model" type="MeshInstance3D" parent="Village/House7" unique_id=753778379]
-mesh = ExtResource("res41")
-
-[node name="Collider" type="StaticBody3D" parent="Village/House7" unique_id=416009333]
-
-[node name="Shape" type="CollisionShape3D" parent="Village/House7/Collider" unique_id=1527062855]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.175, 0)
-shape = SubResource("house_shape_b")
-
-[node name="House8" type="Node3D" parent="Village" unique_id=1443941201]
+[node name="House8" type="Node3D" parent="Village" unique_id=1443941201 instance=ExtResource("res56")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62, 0.8, -48)
 
-[node name="Model" type="MeshInstance3D" parent="Village/House8" unique_id=122687330]
-mesh = ExtResource("res42")
-
-[node name="Collider" type="StaticBody3D" parent="Village/House8" unique_id=710553652]
-
-[node name="Shape" type="CollisionShape3D" parent="Village/House8/Collider" unique_id=798152395]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
-shape = SubResource("house_shape_c")
-
-[node name="House9" type="Node3D" parent="Village" unique_id=222202370]
+[node name="House9" type="Node3D" parent="Village" unique_id=222202370 instance=ExtResource("res55")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0.8, -55)
 
-[node name="Model" type="MeshInstance3D" parent="Village/House9" unique_id=305880335]
-mesh = ExtResource("res41")
-
-[node name="Collider" type="StaticBody3D" parent="Village/House9" unique_id=1013510253]
-
-[node name="Shape" type="CollisionShape3D" parent="Village/House9/Collider" unique_id=1447100345]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.175, 0)
-shape = SubResource("house_shape_b")
-
-[node name="House10" type="Node3D" parent="Village" unique_id=594409626]
+[node name="House10" type="Node3D" parent="Village" unique_id=594409626 instance=ExtResource("res57")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.8, -60)
-
-[node name="Model" type="MeshInstance3D" parent="Village/House10" unique_id=738747575]
-mesh = ExtResource("res40")
-
-[node name="Collider" type="StaticBody3D" parent="Village/House10" unique_id=450139021]
-
-[node name="Shape" type="CollisionShape3D" parent="Village/House10/Collider" unique_id=437576251]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
-shape = SubResource("house_shape_a")
 
 [node name="Forest" type="Node3D" parent="." unique_id=682403627]
 

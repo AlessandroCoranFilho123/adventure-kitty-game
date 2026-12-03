@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://houseshop01"]
+
+[ext_resource type="ArrayMesh" uid="uid://c7pn80wvkfoq6" path="res://assets/environment/props/house_shop.obj" id="res1"]
+[ext_resource type="Shader" uid="uid://cci3gpb1ntwae" path="res://assets/shaders/toon.gdshader" id="res2"]
+[ext_resource type="Shader" uid="uid://h18xuhc47ulg" path="res://assets/shaders/outline.gdshader" id="res3"]
+
+[sub_resource type="BoxShape3D" id="collision_shape"]
+size = Vector3(4.2, 2.5, 3.0)
+
+[sub_resource type="ShaderMaterial" id="outline_mat"]
+render_priority = 0
+shader = ExtResource("res3")
+shader_parameter/outline_width = 0.09
+shader_parameter/outline_color = Color(0.275, 0.329, 0.282, 1)
+
+[sub_resource type="ShaderMaterial" id="toon_mat"]
+render_priority = 0
+next_pass = SubResource("outline_mat")
+shader = ExtResource("res2")
+shader_parameter/albedo_color = Color(0.569, 0.667, 0.431, 1)
+shader_parameter/shade_color = Color(0.62, 0.6, 0.58, 1)
+shader_parameter/band_split = 0.12
+shader_parameter/shadow_mix = 0.55
+
+[node name="HouseShop" type="Node3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("res1")
+surface_material_override/0 = SubResource("toon_mat")
+
+[node name="Collider" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Collider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+shape = SubResource("collision_shape")
