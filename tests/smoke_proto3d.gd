@@ -240,6 +240,14 @@ func _run() -> void:
 	await physics_frame
 	await physics_frame
 
+	# Reposiciona o inimigo sobre o chão (não embutido no Floor) para que
+	# o knockback do AK-009 seja aplicado por move_and_slide sem ser
+	# bloqueado por sobreposição com o colisor do chão. Mantém _player nulo
+	# para o inimigo ficar parado (necessário ao AK-008).
+	foe.global_position = Vector3(0, 2.0, 0)
+	await physics_frame
+	await physics_frame
+
 	# D1: o ataque inimigo não carrega pressão de postura (golpes diretos
 	# em Neko causam exclusivamente dano de vida).
 	if foe._build_attack().posture_damage != 0.0:
