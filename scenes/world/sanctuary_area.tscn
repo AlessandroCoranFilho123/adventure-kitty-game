@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="5906694518262244920"]
+
+[ext_resource type="ArrayMesh" uid="uid://fmrqo6i10mye" path="res://assets/environment/props/sabu_sanctuary.obj" id="res1"]
+
+[sub_resource type="BoxShape3D" id="rampcol"]
+size = Vector3(2.2, 0.3, 3.1)
+
+[sub_resource type="BoxShape3D" id="terracecol"]
+size = Vector3(20, 0.7, 24)
+
+[sub_resource type="BoxShape3D" id="wallback"]
+size = Vector3(20, 4.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallfrontL"]
+size = Vector3(8, 4.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallfrontR"]
+size = Vector3(8, 4.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallfronttop"]
+size = Vector3(4, 1.7, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallin1L"]
+size = Vector3(8.9, 4.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallin1R"]
+size = Vector3(8.9, 4.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallin1top"]
+size = Vector3(2.2, 2.1, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallin2L"]
+size = Vector3(8.9, 4.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallin2R"]
+size = Vector3(8.9, 4.9, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallin2top"]
+size = Vector3(2.2, 2.1, 0.4)
+
+[sub_resource type="BoxShape3D" id="wallsidese"]
+size = Vector3(0.4, 4.9, 24)
+
+[sub_resource type="BoxShape3D" id="wallsidew"]
+size = Vector3(0.4, 4.9, 24)
+
+[node name="SanctuaryArea" type="Node3D" unique_id=5839710499629437177]
+
+[node name="SanctuaryMesh" type="MeshInstance3D" parent="SanctuaryArea" unique_id=1122831674]
+
+mesh = ExtResource("res1")
+
+[node name="SanctuaryColliders" type="Node3D" parent="SanctuaryArea" unique_id=1620161146]
+
+
+[node name="TerraceCollider" type="StaticBody3D" parent="SanctuaryArea" unique_id=89560342]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -98)
+
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryArea/TerraceCollider" unique_id=1999994223]
+
+shape = SubResource("terracecol")
+
+[node name="RampCollider" type="StaticBody3D" parent="SanctuaryArea" unique_id=1846218198]
+
+transform = Transform3D(1, 0, 0, 0, 0.9806582, -0.19572824, 0, 0.19572824, 0.9806582, 0, 0.26, -85.1)
+
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryArea/RampCollider" unique_id=1922763917]
+
+shape = SubResource("rampcol")
+
+[node name="WallBack" type="StaticBody3D" parent="SanctuaryArea" unique_id=106044723]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, -109.8)
+
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryArea/WallBack" unique_id=1021047804]
+
+shape = SubResource("wallback")
+
+[node name="WallSideW" type="StaticBody3D" parent="SanctuaryArea" unique_id=451680892]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 3.05, -98)
+
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryArea/WallSideW" unique_id=633837601]
+
+shape = SubResource("wallsidew")
+
+[node name="WallSideE" type="StaticBody3D" parent="SanctuaryArea" unique_id=231542993]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 3.05, -98)
+
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryArea/WallSideE" unique_id=366755648]
+
+shape = SubResource("wallsidese")
+
+[node name="WallFrontL" type="StaticBody3D" parent="SanctuaryArea" unique_id=1022929976]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.05, -86.2)
+
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryArea/WallFrontL" unique_id=600120058]
+
+shape = SubResource("wallfrontL")
+
+[node name="WallFrontR" type="StaticBody3D" parent="SanctuaryArea" unique_id=813949644]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.05, -86.2)
+
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryArea/WallFrontR" unique_id=1970304030]
+
+shape = SubResource("wallfrontR")
+
+[node name="WallFrontTop" type="StaticBody3D" parent="SanctuaryArea" unique_id=2059434151]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.65, -86.2)
+
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryArea/WallFrontTop" unique_id=19046028]
+
+shape = SubResource("wallfronttop")
+
+[node name="WallIn1L" type="StaticBody3D" parent="SanctuaryArea" unique_id=1475087237]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, 3.05, -96)
+
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryArea/WallIn1L" unique_id=1592072722]
+
+shape = SubResource("wallin1L")
+
+[node name="WallIn1R" type="StaticBody3D" parent="SanctuaryArea" unique_id=408671834]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 3.05, -96)
+
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryArea/WallIn1R" unique_id=86530219]
+
+shape = SubResource("wallin1R")
+
+[node name="WallIn1Top" type="StaticBody3D" parent="SanctuaryArea" unique_id=600319646]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.45, -96)
+
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryArea/WallIn1Top" unique_id=1810892876]
+
+shape = SubResource("wallin1top")
+
+[node name="WallIn2L" type="StaticBody3D" parent="SanctuaryArea" unique_id=15501166]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.55, 3.05, -104)
+
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryArea/WallIn2L" unique_id=1567080797]
+
+shape = SubResource("wallin2L")
+
+[node name="WallIn2R" type="StaticBody3D" parent="SanctuaryArea" unique_id=1516422993]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.55, 3.05, -104)
+
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryArea/WallIn2R" unique_id=706254222]
+
+shape = SubResource("wallin2R")
+
+[node name="WallIn2Top" type="StaticBody3D" parent="SanctuaryArea" unique_id=1233942593]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.45, -104)
+
+[node name="Shape" type="CollisionShape3D" parent="SanctuaryArea/WallIn2Top" unique_id=1244961036]
+
+shape = SubResource("wallin2top")

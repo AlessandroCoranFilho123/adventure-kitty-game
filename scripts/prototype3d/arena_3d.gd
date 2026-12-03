@@ -100,12 +100,12 @@ func _ready() -> void:
 	# G59: baús estáticos do mundo → registro de objetivos (ids estáveis;
 	# posições REAIS dos nós — nada digitado à mão).
 	const WORLD_CHEST_OBJECTIVE_IDS := {
-		"Environment/ChestParkour": "chest_kirigakure_01",
-		"Environment/ChestHouse": "chest_kirigakure_02",
-		"Environment/ChestWest": "chest_kirigakure_03",
+		"Environment/PropsMisc/Parkour/ParkEnd/ChestParkour": "chest_kirigakure_01",
+		"Environment/PropsMisc/ChestHouse": "chest_kirigakure_02",
+		"Environment/PropsMisc/ChestWest": "chest_kirigakure_03",
 	}
-	for chest_path in ["Environment/ChestParkour", "Environment/ChestHouse",
-			"Environment/ChestWest"]:
+	for chest_path in ["Environment/PropsMisc/Parkour/ParkEnd/ChestParkour",
+			"Environment/PropsMisc/ChestHouse", "Environment/PropsMisc/ChestWest"]:
 		var world_chest := get_node_or_null(NodePath(chest_path)) as Chest
 		if world_chest != null:
 			world_chest.opened.connect(_on_world_chest_opened.bind(world_chest))
@@ -375,7 +375,7 @@ func _on_world_chest_opened(_reward_name: String, chest: Chest) -> void:
 
 
 func _on_west_miniboss_died(miniboss: Node) -> void:
-	var west_chest := get_node_or_null("Environment/ChestWest") as Chest
+	var west_chest := get_node_or_null("Environment/PropsMisc/ChestWest") as Chest
 	if west_chest != null and is_instance_valid(west_chest):
 		west_chest.unlock()
 		hud.show_message("Um baú foi destrancado a oeste!")

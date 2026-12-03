@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="3956377299298243925"]
+
+[ext_resource type="PackedScene" uid="uid://upsske2m4cbx" path="res://assets/environment/props/fallen_woodland_oak_log.glb" id="res1"]
+[ext_resource type="PackedScene" uid="uid://cbqcp05w16g1g" path="res://assets/environment/props/hollow_veteran_oak_stump.glb" id="res2"]
+[ext_resource type="PackedScene" uid="uid://wq2ttovid4yg" path="res://assets/environment/nature/RockPath_Round_Small_1.gltf" id="res3"]
+[ext_resource type="PackedScene" uid="uid://b3c6s1xn6ayvu" path="res://assets/environment/nature/RockPath_Round_Small_2.gltf" id="res4"]
+[ext_resource type="PackedScene" uid="uid://cwc8iw4fay2bg" path="res://assets/environment/nature/RockPath_Round_Small_3.gltf" id="res5"]
+[ext_resource type="PackedScene" uid="uid://chest0000001" path="res://scenes/prototype3d/chest.tscn" id="res6"]
+
+[sub_resource type="CylinderShape3D" id="platformshape"]
+height = 0.5
+radius = 1.7
+
+[sub_resource type="StandardMaterial3D" id="watermat"]
+transparency = 1
+albedo_color = Color(0.18, 0.42, 0.62, 0.78)
+roughness = 0.15
+
+[sub_resource type="BoxMesh" id="watermesh"]
+material = SubResource("watermat")
+size = Vector3(30, 0.5, 46)
+
+[node name="PropsMisc" type="Node3D" unique_id=401927520046419337]
+
+[node name="Props" type="Node3D" parent="PropsMisc" unique_id=3577270]
+
+
+[node name="FallenLog" type="Node3D" parent="PropsMisc" unique_id=1470625589 instance=ExtResource("res1")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0.02, -14.5)
+
+[node name="FallenLog2" type="Node3D" parent="PropsMisc" unique_id=725523054 instance=ExtResource("res1")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.02, 12.5)
+
+[node name="OakStump" type="Node3D" parent="PropsMisc" unique_id=1300444437 instance=ExtResource("res2")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0.02, -17.5)
+
+[node name="OakStump2" type="Node3D" parent="PropsMisc" unique_id=1784235790 instance=ExtResource("res2")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0.02, -22.5)
+
+[node name="Water" type="MeshInstance3D" parent="PropsMisc" unique_id=1327930243]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -1.4, 72)
+mesh = SubResource("watermesh")
+
+[node name="Parkour" type="Node3D" parent="PropsMisc" unique_id=98546897]
+
+
+[node name="ParkStart" type="Node3D" parent="PropsMisc" unique_id=1954708349]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 50.5)
+
+[node name="Model" type="Node3D" parent="PropsMisc/ParkStart" unique_id=980124986 instance=ExtResource("res3")]
+
+transform = Transform3D(7, 0, 0, 0, 4, 0, 0, 0, 7, 0, 0, 0)
+
+[node name="Collider" type="StaticBody3D" parent="PropsMisc/ParkStart" unique_id=589272711]
+
+
+[node name="Shape" type="CollisionShape3D" parent="PropsMisc/ParkStart/Collider" unique_id=132021534]
+
+shape = SubResource("platformshape")
+
+[node name="ParkRock1" type="Node3D" parent="PropsMisc" unique_id=1282219378]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.8, 55.5)
+
+[node name="Model" type="Node3D" parent="PropsMisc/ParkRock1" unique_id=1878009487 instance=ExtResource("res4")]
+
+transform = Transform3D(7, 0, 0, 0, 4, 0, 0, 0, 7, 0, 0, 0)
+
+[node name="Collider" type="StaticBody3D" parent="PropsMisc/ParkRock1" unique_id=134396198]
+
+
+[node name="Shape" type="CollisionShape3D" parent="PropsMisc/ParkRock1/Collider" unique_id=1814975468]
+
+shape = SubResource("platformshape")
+
+[node name="ParkRock2" type="Node3D" parent="PropsMisc" unique_id=293447108]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.3, 60.5)
+
+[node name="Model" type="Node3D" parent="PropsMisc/ParkRock2" unique_id=1048815813 instance=ExtResource("res3")]
+
+transform = Transform3D(7, 0, 0, 0, 4, 0, 0, 0, 7, 0, 0, 0)
+
+[node name="Collider" type="StaticBody3D" parent="PropsMisc/ParkRock2" unique_id=487380477]
+
+
+[node name="Shape" type="CollisionShape3D" parent="PropsMisc/ParkRock2/Collider" unique_id=448572983]
+
+shape = SubResource("platformshape")
+
+[node name="ParkRock3" type="Node3D" parent="PropsMisc" unique_id=880361627]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.9, 65.5)
+
+[node name="Model" type="Node3D" parent="PropsMisc/ParkRock3" unique_id=1274354812 instance=ExtResource("res5")]
+
+transform = Transform3D(7, 0, 0, 0, 4, 0, 0, 0, 7, 0, 0, 0)
+
+[node name="Collider" type="StaticBody3D" parent="PropsMisc/ParkRock3" unique_id=783916472]
+
+
+[node name="Shape" type="CollisionShape3D" parent="PropsMisc/ParkRock3/Collider" unique_id=1662489180]
+
+shape = SubResource("platformshape")
+
+[node name="ParkRock4" type="Node3D" parent="PropsMisc" unique_id=2080883389]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1.5, 70.5)
+
+[node name="Model" type="Node3D" parent="PropsMisc/ParkRock4" unique_id=576910128 instance=ExtResource("res4")]
+
+transform = Transform3D(7, 0, 0, 0, 4, 0, 0, 0, 7, 0, 0, 0)
+
+[node name="Collider" type="StaticBody3D" parent="PropsMisc/ParkRock4" unique_id=1140274660]
+
+
+[node name="Shape" type="CollisionShape3D" parent="PropsMisc/ParkRock4/Collider" unique_id=750834240]
+
+shape = SubResource("platformshape")
+
+[node name="ParkEnd" type="Node3D" parent="PropsMisc" unique_id=1947684729]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.1, 75.5)
+
+[node name="Model" type="Node3D" parent="PropsMisc/ParkEnd" unique_id=673763670 instance=ExtResource("res3")]
+
+transform = Transform3D(7, 0, 0, 0, 4, 0, 0, 0, 7, 0, 0, 0)
+
+[node name="Collider" type="StaticBody3D" parent="PropsMisc/ParkEnd" unique_id=684684760]
+
+
+[node name="Shape" type="CollisionShape3D" parent="PropsMisc/ParkEnd/Collider" unique_id=1190914685]
+
+shape = SubResource("platformshape")
+
+[node name="ChestParkour" type="Node3D" parent="PropsMisc/ParkEnd" unique_id=1373099633 instance=ExtResource("res6")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.4, -0.3)
+reward_crunchies = 5
+banner_text = "5 Crunchies Encontrados"
+
+[node name="ChestHouse" type="Node3D" parent="PropsMisc" unique_id=1093750672 instance=ExtResource("res6")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.02, 50.5)
+reward_crunchies = 10
+banner_text = "10 Crunchies Encontrados"
+
+[node name="ChestWest" type="Node3D" parent="PropsMisc" unique_id=1690079782 instance=ExtResource("res6")]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0.02, -25)
+reward_crunchies = 50
+locked = true
+locked_prompt = "Trancado — algo poderoso guarda este baú"
+banner_text = "50 Crunchies Encontrados"

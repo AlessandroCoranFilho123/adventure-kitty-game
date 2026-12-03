@@ -1,0 +1,1265 @@
+[gd_scene format=3 uid="6555773189483927822"]
+
+[ext_resource type="PackedScene" uid="uid://degf73ps71dxd" path="res://assets/environment/nature/Pine_4.gltf" id="res1"]
+[ext_resource type="PackedScene" uid="uid://ybhlplbqskuj" path="res://assets/environment/nature/Pine_2.gltf" id="res2"]
+[ext_resource type="PackedScene" uid="uid://bhnw8rk80qsqd" path="res://assets/environment/nature/Pine_1.gltf" id="res3"]
+[ext_resource type="PackedScene" uid="uid://ks8x3dhi2l2m" path="res://assets/environment/nature/CommonTree_2.gltf" id="res4"]
+[ext_resource type="PackedScene" uid="uid://bey8n056dxbb7" path="res://assets/environment/nature/CommonTree_1.gltf" id="res5"]
+[ext_resource type="PackedScene" uid="uid://dclra21atr5g2" path="res://assets/environment/nature/CommonTree_4.gltf" id="res6"]
+[ext_resource type="PackedScene" uid="uid://gwqmsav1m41j" path="res://assets/environment/nature/DeadTree_4.gltf" id="res7"]
+[ext_resource type="PackedScene" uid="uid://c1nj8knlpkqg3" path="res://assets/environment/nature/Bush_Common.gltf" id="res8"]
+[ext_resource type="PackedScene" uid="uid://t25sr6py4mpv" path="res://assets/environment/nature/Bush_Common_Flowers.gltf" id="res9"]
+[ext_resource type="PackedScene" uid="uid://dg271exxu8o83" path="res://assets/environment/nature/Grass_Wispy_Tall.gltf" id="res10"]
+[ext_resource type="PackedScene" uid="uid://b62nttklnkfsu" path="res://assets/environment/nature/Grass_Common_Tall.gltf" id="res11"]
+[ext_resource type="PackedScene" uid="uid://dwraodq5ry4x2" path="res://assets/environment/nature/Grass_Common_Short.gltf" id="res12"]
+[ext_resource type="PackedScene" uid="uid://vu4iwb8uphus" path="res://assets/environment/nature/Pebble_Round_1.gltf" id="res13"]
+[ext_resource type="PackedScene" uid="uid://bc7kbot4gv75h" path="res://assets/environment/nature/Pebble_Round_3.gltf" id="res14"]
+[ext_resource type="PackedScene" uid="uid://dkc5ebb3ryc7b" path="res://assets/environment/nature/Pebble_Square_2.gltf" id="res15"]
+[ext_resource type="PackedScene" uid="uid://egxq0qyhuxh" path="res://assets/environment/nature/Mushroom_Common.gltf" id="res16"]
+[ext_resource type="PackedScene" uid="uid://b7bop5uilrn3w" path="res://assets/environment/nature/Mushroom_Laetiporus.gltf" id="res17"]
+[ext_resource type="PackedScene" uid="uid://bsowi4h1hphfs" path="res://assets/environment/nature/Flower_4_Group.gltf" id="res18"]
+[ext_resource type="PackedScene" uid="uid://cj0epw3srx27h" path="res://assets/environment/nature/Flower_3_Group.gltf" id="res19"]
+[ext_resource type="PackedScene" uid="uid://b0o3b1mi3mbd1" path="res://assets/environment/nature/Fern_1.gltf" id="res20"]
+
+[sub_resource type="CapsuleShape3D" id="trunkshape"]
+radius = 0.4
+height = 5.0
+
+[node name="Vegetation" type="Node3D" unique_id=7130604956280860192]
+
+[node name="Trees" type="Node3D" parent="Vegetation" unique_id=1728350669]
+
+
+[node name="Tree1" type="Node3D" parent="Vegetation" unique_id=1875063613]
+
+transform = Transform3D(1.21, 0, 0, 0, 1.21, 0, 0, 0, 1.21, 4.66, 0, 18.48)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree1" unique_id=1178633575 instance=ExtResource("res1")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree1" unique_id=302766140]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree1/TrunkBody" unique_id=30614344]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree2" type="Node3D" parent="Vegetation" unique_id=43928687]
+
+transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 22.92, 0, -6.31)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree2" unique_id=1959818419 instance=ExtResource("res2")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree2" unique_id=956901676]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree2/TrunkBody" unique_id=1768014657]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree3" type="Node3D" parent="Vegetation" unique_id=504098392]
+
+transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, -15.87, 0, 2.59)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree3" unique_id=1732187582 instance=ExtResource("res2")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree3" unique_id=47122981]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree3/TrunkBody" unique_id=1136009309]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree4" type="Node3D" parent="Vegetation" unique_id=1784174244]
+
+transform = Transform3D(1.02, 0, 0, 0, 1.02, 0, 0, 0, 1.02, -23.39, 0, -2.91)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree4" unique_id=78636134 instance=ExtResource("res2")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree4" unique_id=35372271]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree4/TrunkBody" unique_id=1199979124]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree5" type="Node3D" parent="Vegetation" unique_id=1030671589]
+
+transform = Transform3D(1.24, 0, 0, 0, 1.24, 0, 0, 0, 1.24, 12.48, 0, -19.8)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree5" unique_id=1446757955 instance=ExtResource("res3")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree5" unique_id=924181141]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree5/TrunkBody" unique_id=100742653]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree6" type="Node3D" parent="Vegetation" unique_id=914193171]
+
+transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 15.53, 0, -3.36)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree6" unique_id=1721564467 instance=ExtResource("res1")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree6" unique_id=1160665960]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree6/TrunkBody" unique_id=1088085818]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree7" type="Node3D" parent="Vegetation" unique_id=2070237390]
+
+transform = Transform3D(1.13, 0, 0, 0, 1.13, 0, 0, 0, 1.13, -8.61, 0, -13.14)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree7" unique_id=2144794321 instance=ExtResource("res3")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree7" unique_id=2104374191]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree7/TrunkBody" unique_id=107499552]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree8" type="Node3D" parent="Vegetation" unique_id=1677360802]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.62, 0, -12.01)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree8" unique_id=1647251481 instance=ExtResource("res1")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree8" unique_id=1138985230]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree8/TrunkBody" unique_id=1990285630]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree9" type="Node3D" parent="Vegetation" unique_id=1196251498]
+
+transform = Transform3D(1.09, 0, 0, 0, 1.09, 0, 0, 0, 1.09, -4.18, 0, -20.07)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree9" unique_id=2040336931 instance=ExtResource("res3")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree9" unique_id=891989119]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree9/TrunkBody" unique_id=1898242298]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree10" type="Node3D" parent="Vegetation" unique_id=1972074516]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.73, 0, -8.39)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree10" unique_id=168756254 instance=ExtResource("res2")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree10" unique_id=515842939]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree10/TrunkBody" unique_id=1231212967]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree11" type="Node3D" parent="Vegetation" unique_id=123860643]
+
+transform = Transform3D(0.98, 0, 0, 0, 0.98, 0, 0, 0, 0.98, 8.87, 0, 7.25)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree11" unique_id=1992991765 instance=ExtResource("res4")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree11" unique_id=403629200]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree11/TrunkBody" unique_id=1981029730]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree12" type="Node3D" parent="Vegetation" unique_id=851972368]
+
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -6.26, 0, -12.9)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree12" unique_id=776741868 instance=ExtResource("res4")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree12" unique_id=944250463]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree12/TrunkBody" unique_id=102310068]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree13" type="Node3D" parent="Vegetation" unique_id=1629292827]
+
+transform = Transform3D(0.99, 0, 0, 0, 0.99, 0, 0, 0, 0.99, 11.95, 0, 8.74)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree13" unique_id=1533940216 instance=ExtResource("res4")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree13" unique_id=1832448268]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree13/TrunkBody" unique_id=808087469]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree14" type="Node3D" parent="Vegetation" unique_id=667799596]
+
+transform = Transform3D(1.09, 0, 0, 0, 1.09, 0, 0, 0, 1.09, 2.73, 0, 16.93)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree14" unique_id=1228447922 instance=ExtResource("res5")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree14" unique_id=250859257]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree14/TrunkBody" unique_id=95332828]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree15" type="Node3D" parent="Vegetation" unique_id=1227301785]
+
+transform = Transform3D(1.13, 0, 0, 0, 1.13, 0, 0, 0, 1.13, 6.15, 0, -12.51)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree15" unique_id=1425262326 instance=ExtResource("res6")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree15" unique_id=797144789]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree15/TrunkBody" unique_id=1061086199]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree16" type="Node3D" parent="Vegetation" unique_id=1337487908]
+
+transform = Transform3D(1.14, 0, 0, 0, 1.14, 0, 0, 0, 1.14, -10.78, 0, 3.47)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree16" unique_id=423017454 instance=ExtResource("res5")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree16" unique_id=1734652865]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree16/TrunkBody" unique_id=2020897875]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree17" type="Node3D" parent="Vegetation" unique_id=374481990]
+
+transform = Transform3D(1.12, 0, 0, 0, 1.12, 0, 0, 0, 1.12, 12.05, 0, 1.48)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree17" unique_id=1430877686 instance=ExtResource("res7")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree17" unique_id=1793270133]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree17/TrunkBody" unique_id=1990105490]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree18" type="Node3D" parent="Vegetation" unique_id=1393181293]
+
+transform = Transform3D(0.91, 0, 0, 0, 0.91, 0, 0, 0, 0.91, -8.23, 0, -10.7)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree18" unique_id=405886408 instance=ExtResource("res7")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree18" unique_id=195929468]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree18/TrunkBody" unique_id=1256354920]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Tree19" type="Node3D" parent="Vegetation" unique_id=2121088513]
+
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 3.85, 0, -19.4)
+
+[node name="Model" type="Node3D" parent="Vegetation/Tree19" unique_id=1795914432 instance=ExtResource("res7")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/Tree19" unique_id=213780142]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/Tree19/TrunkBody" unique_id=1146966272]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="Smalls" type="Node3D" parent="Vegetation" unique_id=1359735395]
+
+
+[node name="Small1" type="Node3D" parent="Vegetation" unique_id=1890022221]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.66, 0, 13.71)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small1" unique_id=105508559 instance=ExtResource("res8")]
+
+
+[node name="Small2" type="Node3D" parent="Vegetation" unique_id=598382852]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.49, 0, 9.98)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small2" unique_id=405178821 instance=ExtResource("res9")]
+
+
+[node name="Small3" type="Node3D" parent="Vegetation" unique_id=711694831]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.63, 0, -22.41)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small3" unique_id=1261452593 instance=ExtResource("res9")]
+
+
+[node name="Small4" type="Node3D" parent="Vegetation" unique_id=2136468086]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 0, -0.06)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small4" unique_id=1458780960 instance=ExtResource("res9")]
+
+
+[node name="Small5" type="Node3D" parent="Vegetation" unique_id=711528784]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.09, 0, -18.56)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small5" unique_id=328500660 instance=ExtResource("res9")]
+
+
+[node name="Small6" type="Node3D" parent="Vegetation" unique_id=2020656691]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.86, 0, 7.79)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small6" unique_id=1737430700 instance=ExtResource("res8")]
+
+
+[node name="Small7" type="Node3D" parent="Vegetation" unique_id=333030582]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.39, 0, 20.76)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small7" unique_id=1409948430 instance=ExtResource("res9")]
+
+
+[node name="Small8" type="Node3D" parent="Vegetation" unique_id=1545176092]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.33, 0, 5.75)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small8" unique_id=104454571 instance=ExtResource("res8")]
+
+
+[node name="Small9" type="Node3D" parent="Vegetation" unique_id=667680071]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.49, 0, 10.34)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small9" unique_id=570572858 instance=ExtResource("res8")]
+
+
+[node name="Small10" type="Node3D" parent="Vegetation" unique_id=96118781]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.79, 0, 17.69)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small10" unique_id=1135977977 instance=ExtResource("res9")]
+
+
+[node name="Small11" type="Node3D" parent="Vegetation" unique_id=692549776]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.68, 0, -11.12)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small11" unique_id=683524550 instance=ExtResource("res8")]
+
+
+[node name="Small12" type="Node3D" parent="Vegetation" unique_id=2123409879]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.28, 0, -14.55)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small12" unique_id=836567847 instance=ExtResource("res9")]
+
+
+[node name="Small13" type="Node3D" parent="Vegetation" unique_id=1204744185]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.37, 0, 13.16)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small13" unique_id=1115911363 instance=ExtResource("res10")]
+
+
+[node name="Small14" type="Node3D" parent="Vegetation" unique_id=695197059]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 0, -8.93)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small14" unique_id=1948013494 instance=ExtResource("res11")]
+
+
+[node name="Small15" type="Node3D" parent="Vegetation" unique_id=1143530966]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.75, 0, 6.68)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small15" unique_id=1557737857 instance=ExtResource("res11")]
+
+
+[node name="Small16" type="Node3D" parent="Vegetation" unique_id=647518136]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.1, 0, -9.13)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small16" unique_id=1477794954 instance=ExtResource("res12")]
+
+
+[node name="Small17" type="Node3D" parent="Vegetation" unique_id=2128387417]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.64, 0, -10.07)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small17" unique_id=1890823780 instance=ExtResource("res10")]
+
+
+[node name="Small18" type="Node3D" parent="Vegetation" unique_id=337278286]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.95, 0, 15.84)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small18" unique_id=2085659699 instance=ExtResource("res10")]
+
+
+[node name="Small19" type="Node3D" parent="Vegetation" unique_id=741047653]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.09, 0, -13.83)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small19" unique_id=2036159877 instance=ExtResource("res11")]
+
+
+[node name="Small20" type="Node3D" parent="Vegetation" unique_id=1794272918]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.54, 0, -1.29)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small20" unique_id=1407317575 instance=ExtResource("res12")]
+
+
+[node name="Small21" type="Node3D" parent="Vegetation" unique_id=1036005313]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.99, 0, -21.54)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small21" unique_id=535582303 instance=ExtResource("res11")]
+
+
+[node name="Small22" type="Node3D" parent="Vegetation" unique_id=685761684]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.75, 0, 11.74)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small22" unique_id=429001819 instance=ExtResource("res11")]
+
+
+[node name="Small23" type="Node3D" parent="Vegetation" unique_id=1631284257]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 23.48)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small23" unique_id=873786438 instance=ExtResource("res10")]
+
+
+[node name="Small24" type="Node3D" parent="Vegetation" unique_id=2117439688]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.84, 0, -8.25)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small24" unique_id=1868153094 instance=ExtResource("res11")]
+
+
+[node name="Small25" type="Node3D" parent="Vegetation" unique_id=1466410155]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.56, 0, 6.37)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small25" unique_id=951095780 instance=ExtResource("res11")]
+
+
+[node name="Small26" type="Node3D" parent="Vegetation" unique_id=1226148610]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.9, 0, -7.01)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small26" unique_id=632847463 instance=ExtResource("res10")]
+
+
+[node name="Small27" type="Node3D" parent="Vegetation" unique_id=454550576]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.68, 0, 0.46)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small27" unique_id=553017449 instance=ExtResource("res13")]
+
+
+[node name="Small28" type="Node3D" parent="Vegetation" unique_id=2079610836]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.07, 0, 4.34)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small28" unique_id=179403541 instance=ExtResource("res14")]
+
+
+[node name="Small29" type="Node3D" parent="Vegetation" unique_id=2052102613]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.32, 0, 0.66)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small29" unique_id=1285260136 instance=ExtResource("res15")]
+
+
+[node name="Small30" type="Node3D" parent="Vegetation" unique_id=1693910222]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.97, 0, 15.57)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small30" unique_id=1652089612 instance=ExtResource("res14")]
+
+
+[node name="Small31" type="Node3D" parent="Vegetation" unique_id=588065842]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.69, 0, 7.69)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small31" unique_id=53037810 instance=ExtResource("res15")]
+
+
+[node name="Small32" type="Node3D" parent="Vegetation" unique_id=1367281041]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.24, 0, -9.13)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small32" unique_id=697559363 instance=ExtResource("res15")]
+
+
+[node name="Small33" type="Node3D" parent="Vegetation" unique_id=1765340547]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.03, 0, 10.42)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small33" unique_id=173263726 instance=ExtResource("res15")]
+
+
+[node name="Small34" type="Node3D" parent="Vegetation" unique_id=1532597615]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.18, 0, 9.6)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small34" unique_id=587277343 instance=ExtResource("res13")]
+
+
+[node name="Small35" type="Node3D" parent="Vegetation" unique_id=793280783]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.95, 0, 13.35)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small35" unique_id=1766014441 instance=ExtResource("res16")]
+
+
+[node name="Small36" type="Node3D" parent="Vegetation" unique_id=913197317]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.41, 0, 16.13)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small36" unique_id=1127713352 instance=ExtResource("res17")]
+
+
+[node name="Small37" type="Node3D" parent="Vegetation" unique_id=666071055]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.34, 0, 6.97)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small37" unique_id=1347729794 instance=ExtResource("res17")]
+
+
+[node name="Small38" type="Node3D" parent="Vegetation" unique_id=1409124089]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.72, 0, 3.93)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small38" unique_id=95506804 instance=ExtResource("res17")]
+
+
+[node name="Small39" type="Node3D" parent="Vegetation" unique_id=2051950148]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.06, 0, 1.32)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small39" unique_id=1717624617 instance=ExtResource("res18")]
+
+
+[node name="Small40" type="Node3D" parent="Vegetation" unique_id=274677989]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.19, 0, 2)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small40" unique_id=677066997 instance=ExtResource("res18")]
+
+
+[node name="Small41" type="Node3D" parent="Vegetation" unique_id=1025216400]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1, 0, -9.47)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small41" unique_id=650592427 instance=ExtResource("res19")]
+
+
+[node name="Small42" type="Node3D" parent="Vegetation" unique_id=146022251]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.77, 0, 6.72)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small42" unique_id=132300946 instance=ExtResource("res18")]
+
+
+[node name="Small43" type="Node3D" parent="Vegetation" unique_id=184271131]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.48, 0, -14.37)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small43" unique_id=267018224 instance=ExtResource("res18")]
+
+
+[node name="Small44" type="Node3D" parent="Vegetation" unique_id=395197871]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.46, 0, 18.19)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small44" unique_id=1060870000 instance=ExtResource("res18")]
+
+
+[node name="Small45" type="Node3D" parent="Vegetation" unique_id=814408341]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.14, 0, -7.1)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small45" unique_id=726848746 instance=ExtResource("res20")]
+
+
+[node name="Small46" type="Node3D" parent="Vegetation" unique_id=1601824204]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.17, 0, -7.13)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small46" unique_id=2041696459 instance=ExtResource("res20")]
+
+
+[node name="Small47" type="Node3D" parent="Vegetation" unique_id=489850489]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.27, 0, 5.08)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small47" unique_id=185919397 instance=ExtResource("res20")]
+
+
+[node name="Small48" type="Node3D" parent="Vegetation" unique_id=2125628234]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.11, 0, -8.81)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small48" unique_id=1680673533 instance=ExtResource("res20")]
+
+
+[node name="Small49" type="Node3D" parent="Vegetation" unique_id=1051448385]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.32, 0, -8.72)
+
+[node name="Model" type="Node3D" parent="Vegetation/Small49" unique_id=871950538 instance=ExtResource("res20")]
+
+
+[node name="Forest" type="Node3D" parent="Vegetation" unique_id=682403627]
+
+
+[node name="ForestTree21" type="Node3D" parent="Vegetation" unique_id=2110134960]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, 50.93)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree21" unique_id=1230515795 instance=ExtResource("res2")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree21" unique_id=563782558]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree21/TrunkBody" unique_id=1221994351]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree22" type="Node3D" parent="Vegetation" unique_id=1052168506]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.82, 0, -89.7)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree22" unique_id=88516197 instance=ExtResource("res3")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree22" unique_id=1468933871]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree22/TrunkBody" unique_id=468170126]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree23" type="Node3D" parent="Vegetation" unique_id=2132606237]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.37, 0, -82.32)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree23" unique_id=196018225 instance=ExtResource("res4")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree23" unique_id=388329401]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree23/TrunkBody" unique_id=1459122325]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree24" type="Node3D" parent="Vegetation" unique_id=818464764]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 77.65, 0, -40.48)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree24" unique_id=272232740 instance=ExtResource("res5")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree24" unique_id=1001987679]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree24/TrunkBody" unique_id=851672022]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree25" type="Node3D" parent="Vegetation" unique_id=255070430]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.27, 0, 75.77)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree25" unique_id=1747340937 instance=ExtResource("res6")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree25" unique_id=855616361]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree25/TrunkBody" unique_id=1838022502]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree26" type="Node3D" parent="Vegetation" unique_id=2109383562]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.94, 0, -56.37)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree26" unique_id=1312366594 instance=ExtResource("res7")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree26" unique_id=1571992483]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree26/TrunkBody" unique_id=1727861794]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree27" type="Node3D" parent="Vegetation" unique_id=613831957]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.42, 0, 8.52)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree27" unique_id=51875943 instance=ExtResource("res8")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree27" unique_id=1918529296]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree27/TrunkBody" unique_id=994527668]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree28" type="Node3D" parent="Vegetation" unique_id=267950248]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.68, 0, -31.37)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree28" unique_id=1018248105 instance=ExtResource("res9")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree28" unique_id=1969154712]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree28/TrunkBody" unique_id=2012597479]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree29" type="Node3D" parent="Vegetation" unique_id=1411274535]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.45, 0, 46.04)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree29" unique_id=419465825 instance=ExtResource("res10")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree29" unique_id=1618247111]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree29/TrunkBody" unique_id=337838998]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree30" type="Node3D" parent="Vegetation" unique_id=51820401]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.67, 0, 40.99)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree30" unique_id=1690965748 instance=ExtResource("res11")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree30" unique_id=1240460589]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree30/TrunkBody" unique_id=984550566]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree31" type="Node3D" parent="Vegetation" unique_id=1157041844]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.26, 0, 65.87)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree31" unique_id=544378429 instance=ExtResource("res12")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree31" unique_id=1271484452]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree31/TrunkBody" unique_id=427652743]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree32" type="Node3D" parent="Vegetation" unique_id=726556149]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.56, 0, 45.83)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree32" unique_id=1827278554 instance=ExtResource("res13")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree32" unique_id=1190077686]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree32/TrunkBody" unique_id=1424527671]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree33" type="Node3D" parent="Vegetation" unique_id=1675734353]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.72, 0, 83.98)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree33" unique_id=1401841530 instance=ExtResource("res14")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree33" unique_id=1070314577]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree33/TrunkBody" unique_id=1540471504]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree34" type="Node3D" parent="Vegetation" unique_id=645098708]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.62, 0, 57.58)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree34" unique_id=963270914 instance=ExtResource("res15")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree34" unique_id=1704051359]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree34/TrunkBody" unique_id=684366621]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree35" type="Node3D" parent="Vegetation" unique_id=577092403]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.13, 0, -66.12)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree35" unique_id=1274480784 instance=ExtResource("res16")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree35" unique_id=1501139309]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree35/TrunkBody" unique_id=2074833481]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree36" type="Node3D" parent="Vegetation" unique_id=781110363]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.57, 0, -92)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree36" unique_id=1847348160 instance=ExtResource("res17")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree36" unique_id=1868791831]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree36/TrunkBody" unique_id=1378117165]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree37" type="Node3D" parent="Vegetation" unique_id=1171543108]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.92, 0, 48.51)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree37" unique_id=329321311 instance=ExtResource("res18")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree37" unique_id=1737139227]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree37/TrunkBody" unique_id=1601381409]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree38" type="Node3D" parent="Vegetation" unique_id=1524146910]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.36, 0, 82.36)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree38" unique_id=808094097 instance=ExtResource("res19")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree38" unique_id=1909143000]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree38/TrunkBody" unique_id=1302704625]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree39" type="Node3D" parent="Vegetation" unique_id=1112905202]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.6, 0, 23.73)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree39" unique_id=718801973 instance=ExtResource("res20")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree39" unique_id=1527835604]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree39/TrunkBody" unique_id=194258122]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree40" type="Node3D" parent="Vegetation" unique_id=139625495]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.25, 0, -46.3)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree40" unique_id=631402444 instance=ExtResource("res1")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree40" unique_id=450723535]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree40/TrunkBody" unique_id=427888037]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree41" type="Node3D" parent="Vegetation" unique_id=340389736]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.66, 0, -25.29)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree41" unique_id=1979549016 instance=ExtResource("res2")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree41" unique_id=1314643808]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree41/TrunkBody" unique_id=1126875405]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree42" type="Node3D" parent="Vegetation" unique_id=1474141015]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.22, 0, -74.4)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree42" unique_id=2037312689 instance=ExtResource("res3")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree42" unique_id=359836179]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree42/TrunkBody" unique_id=1396932749]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree43" type="Node3D" parent="Vegetation" unique_id=997547761]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.48, 0, 82.74)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree43" unique_id=1580059685 instance=ExtResource("res4")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree43" unique_id=1850162987]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree43/TrunkBody" unique_id=2002964851]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree44" type="Node3D" parent="Vegetation" unique_id=1564523227]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.53, 0, 86.77)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree44" unique_id=448308742 instance=ExtResource("res5")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree44" unique_id=1727238155]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree44/TrunkBody" unique_id=1382544659]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree45" type="Node3D" parent="Vegetation" unique_id=977290610]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.42, 0, -78.07)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree45" unique_id=91808465 instance=ExtResource("res6")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree45" unique_id=77218600]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree45/TrunkBody" unique_id=209512829]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree46" type="Node3D" parent="Vegetation" unique_id=1539986443]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.29, 0, -10.73)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree46" unique_id=344280973 instance=ExtResource("res7")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree46" unique_id=232386270]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree46/TrunkBody" unique_id=475825457]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree47" type="Node3D" parent="Vegetation" unique_id=2099799532]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.33, 0, 70.89)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree47" unique_id=1245614581 instance=ExtResource("res8")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree47" unique_id=344568544]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree47/TrunkBody" unique_id=382236737]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree48" type="Node3D" parent="Vegetation" unique_id=1606904604]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 99.27, 0, -15.39)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree48" unique_id=230751107 instance=ExtResource("res9")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree48" unique_id=289463734]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree48/TrunkBody" unique_id=376414256]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree49" type="Node3D" parent="Vegetation" unique_id=983738882]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.49, 0, 19.99)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree49" unique_id=119995165 instance=ExtResource("res10")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree49" unique_id=1562374646]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree49/TrunkBody" unique_id=2087676]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree50" type="Node3D" parent="Vegetation" unique_id=264762470]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.45, 0, 3.57)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree50" unique_id=961397809 instance=ExtResource("res11")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree50" unique_id=924450265]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree50/TrunkBody" unique_id=1187270074]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree51" type="Node3D" parent="Vegetation" unique_id=149954511]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.65, 0, 64.33)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree51" unique_id=1551575247 instance=ExtResource("res12")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree51" unique_id=251361309]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree51/TrunkBody" unique_id=2022853207]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree52" type="Node3D" parent="Vegetation" unique_id=1187177446]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -85.19, 0, 34.57)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree52" unique_id=1319437010 instance=ExtResource("res13")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree52" unique_id=759641795]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree52/TrunkBody" unique_id=1853192990]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree53" type="Node3D" parent="Vegetation" unique_id=1665405511]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.94, 0, 32.54)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree53" unique_id=1857380339 instance=ExtResource("res14")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree53" unique_id=712029981]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree53/TrunkBody" unique_id=461511886]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree54" type="Node3D" parent="Vegetation" unique_id=1340859784]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.15, 0, 41.88)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree54" unique_id=2070803535 instance=ExtResource("res15")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree54" unique_id=520860173]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree54/TrunkBody" unique_id=831245383]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree55" type="Node3D" parent="Vegetation" unique_id=87381480]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.34, 0, 62.87)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree55" unique_id=927006557 instance=ExtResource("res16")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree55" unique_id=447376379]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree55/TrunkBody" unique_id=1093778138]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree56" type="Node3D" parent="Vegetation" unique_id=556024680]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0, 70.59)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree56" unique_id=814570816 instance=ExtResource("res17")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree56" unique_id=175146549]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree56/TrunkBody" unique_id=1624186666]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree57" type="Node3D" parent="Vegetation" unique_id=1330414977]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.13, 0, -9.88)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree57" unique_id=862164590 instance=ExtResource("res18")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree57" unique_id=2120155883]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree57/TrunkBody" unique_id=19633308]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree58" type="Node3D" parent="Vegetation" unique_id=1906863796]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.54, 0, 36.91)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree58" unique_id=1528459959 instance=ExtResource("res19")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree58" unique_id=1701993479]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree58/TrunkBody" unique_id=1504091321]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree59" type="Node3D" parent="Vegetation" unique_id=980639355]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.5, 0, -74.08)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree59" unique_id=537929067 instance=ExtResource("res20")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree59" unique_id=424336335]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree59/TrunkBody" unique_id=1398559530]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")
+
+[node name="ForestTree60" type="Node3D" parent="Vegetation" unique_id=1955274558]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.68, 0, 48.71)
+
+[node name="Model" type="Node3D" parent="Vegetation/ForestTree60" unique_id=11827008 instance=ExtResource("res1")]
+
+
+[node name="TrunkBody" type="StaticBody3D" parent="Vegetation/ForestTree60" unique_id=1939067127]
+
+
+[node name="Shape" type="CollisionShape3D" parent="Vegetation/ForestTree60/TrunkBody" unique_id=1733137273]
+
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("trunkshape")

@@ -408,7 +408,7 @@ func _run() -> void:
 
 	# 9c. Colisão de tronco: caminhar contra uma árvore não atravessa.
 	var trunk: Node3D = null
-	for node in arena.get_node("Environment/Trees").get_children():
+	for node in arena.get_node("Environment/Vegetation/Trees").get_children():
 		var tb: Node = node.get_node_or_null("TrunkBody")
 		if tb != null:
 			trunk = tb
