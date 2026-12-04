@@ -24,7 +24,7 @@
 | Documento | Ler quando |
 |---|---|
 | `NARRATIVE.md` | Trabalhando história, arco, revelações, cutscenes |
-| `CHARACTERS.md` | Trabalhando personagens (Neko, Sabu, Ryco, sábios) |
+| `CHARACTERS.md` | Trabalhando personagens (Neko, Sabu, Ryco, sábios) + glossário canônico (§8) |
 | `KINGDOMS.md` | Trabalhando os 10 reinos (nomes oficiais O25) |
 | `CAMPAIGN_BEATS.md` | Trabalhando a sequência de eventos da campanha |
 | `GAME_BALANCE.md` | Qualquer valor numérico — provisórios só em `scripts/core/combat_defaults.gd` |
@@ -35,7 +35,6 @@
 | `SKILL_TREE_DESIGN.md` | Trabalhando a árvore de habilidades (G51; §8 conflitos pendentes) |
 | `UI_UX.md` | Trabalhando telas/interface (réplicas dos HTMLs do criador) |
 | `CONTROLS_AND_ACCESSIBILITY.md` | Trabalhando controles/remapeamento (PD-21 resolvida, D6 gamepad) e acessibilidade (Q25) |
-| `GLOSSARY.md` | Termos canônicos (Crunchies, sachê, postura...) |
 
 ## Técnico
 
