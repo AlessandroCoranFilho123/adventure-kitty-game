@@ -134,7 +134,7 @@ O jogador precisa conseguir:
 - Conversar com NPCs.
 - Utilizar ferramentas de exploração.
 
-**Status:** mapeamento CONFIRMED — teclado/mouse (G29, atualizado por D5) e gamepad (D6); tabela completa em `docs/CONTROLS.md`.
+**Status:** mapeamento CONFIRMED — teclado/mouse (G29, atualizado por D5) e gamepad (D6); tabela completa em `docs/CONTROLS_AND_ACCESSIBILITY.md` (Parte I).
 
 ### Direções de movimento
 
@@ -1319,7 +1319,7 @@ As regras específicas de salvamento automático e manual estão **confirmadas (
 
 **Status: CONFIRMED — teclado/mouse (G29, atualizado por D5) e gamepad (D6)**
 
-**Mapeamento confirmado (teclado/mouse):** WASD mover · Mouse câmera · Botão esquerdo atacar · Botão direito defender · Q lock-on · Shift esquiva/dash · Espaço pular · E interagir · R inventário · M mapa · Tab resumo · Roda do mouse alternar alvos (D5/Q11: baixo = próximo, cima = anterior) · Esc pausa. O **resumo não usa Esc** — Esc abre o menu de pausa, que possui **Salvar e Sair**. **Gamepad: mapeamento integral aprovado (D6)** — tabela completa em DECISIONS.md e em `docs/CONTROLS.md`.
+**Mapeamento confirmado (teclado/mouse):** WASD mover · Mouse câmera · Botão esquerdo atacar · Botão direito defender · Q lock-on · Shift esquiva/dash · Espaço pular · E interagir · R inventário · M mapa · Tab resumo · Roda do mouse alternar alvos (D5/Q11: baixo = próximo, cima = anterior) · Esc pausa. O **resumo não usa Esc** — Esc abre o menu de pausa, que possui **Salvar e Sair**. **Gamepad: mapeamento integral aprovado (D6)** — tabela completa em DECISIONS.md e em `docs/CONTROLS_AND_ACCESSIBILITY.md` (Parte I).
 
 O jogo deverá considerar:
 - Remapeamento de controles, se viável.
@@ -1335,7 +1335,7 @@ A dificuldade será única.
 
 Não implementar opções de dificuldade como substituição de soluções de acessibilidade.
 
-O mapeamento de controles está confirmado (G29/D5/D6/G46); **PD-21 RESOLVIDA (21/11/2026): cura = R; arco e troca de equipamento sem default, mas remapeáveis em Configurações → Controle (tabela em `docs/CONTROLS.md`)**.
+O mapeamento de controles está confirmado (G29/D5/D6/G46); **PD-21 RESOLVIDA (21/11/2026): cura = R; arco e troca de equipamento sem default, mas remapeáveis em Configurações → Controle (tabela em `docs/CONTROLS_AND_ACCESSIBILITY.md`, Parte I)**.
 
 ---
 

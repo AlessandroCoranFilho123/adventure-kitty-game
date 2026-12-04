@@ -34,8 +34,7 @@
 | `QUESTS.md` | Trabalhando missões/objetivos (HUD e aba Missões) |
 | `SKILL_TREE_DESIGN.md` | Trabalhando a árvore de habilidades (G51; §8 conflitos pendentes) |
 | `UI_UX.md` | Trabalhando telas/interface (réplicas dos HTMLs do criador) |
-| `ACCESSIBILITY.md` | Trabalhando acessibilidade (Q25, aba Acessibilidade) |
-| `CONTROLS.md` | Trabalhando controles/remapeamento (PD-21 resolvida, D6 gamepad) |
+| `CONTROLS_AND_ACCESSIBILITY.md` | Trabalhando controles/remapeamento (PD-21 resolvida, D6 gamepad) e acessibilidade (Q25) |
 | `GLOSSARY.md` | Termos canônicos (Crunchies, sachê, postura...) |
 
 ## Técnico

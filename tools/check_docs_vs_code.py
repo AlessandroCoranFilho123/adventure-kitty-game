@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
 """GLM SESSÃO B (1B.7) — verificação automática doc × código.
 Compara: combat_defaults.gd × GAME_BALANCE §4/§7 (valores citados);
-Input Map (project.godot) × CONTROLS.md; SAVE_VERSION do código ×
-SAVE_SCHEMA.md. Saída: divergências A/B/C. Somente leitura."""
+Input Map (project.godot) × CONTROLS_AND_ACCESSIBILITY.md (Parte I);
+SAVE_VERSION do código × SAVE_SCHEMA.md. Saída: divergências A/B/C.
+Somente leitura. (Caminho atualizado na Fusão 3 do plano de docs,
+04/12/2026; open_map saiu da lista — REMOVIDA por G46 e documentada
+como removida na Parte I.)"""
 import io
 import re
 import sys
@@ -38,15 +41,15 @@ for name, value, desc in pairs:
     if not ok:
         issues.append(f"{name}: código={code_val}, doc não menciona {doc_val}")
 
-# 2. project.godot Input Map × CONTROLS.md
+# 2. project.godot Input Map × CONTROLS_AND_ACCESSIBILITY.md (Parte I)
 pg = io.open("project.godot", encoding="utf-8").read()
 actions = re.findall(r"^([a-z_]+)=\{", pg.split("[input]")[1], re.M)
-controls = io.open("docs/CONTROLS.md", encoding="utf-8").read()
-print("=== Input Map × CONTROLS.md ===")
+controls = io.open("docs/CONTROLS_AND_ACCESSIBILITY.md", encoding="utf-8").read()
+print("=== Input Map × CONTROLS_AND_ACCESSIBILITY.md ===")
 documented = ["move_up", "move_down", "move_left", "move_right", "attack",
               "block", "dodge", "lock_on", "target_next", "target_prev",
               "interact", "open_inventory", "open_summary", "pause",
-              "jump", "open_map"]
+              "jump"]
 for a in documented:
     if a not in actions:
         issues.append(f"ação '{a}' documentada na CONTROLS mas ausente no Input Map")
@@ -54,7 +57,7 @@ for a in documented:
 for a in actions:
     if a not in documented and a.startswith(("move_", "attack", "block",
             "dodge", "lock_", "target_", "interact", "open_", "pause", "jump")):
-        issues.append(f"ação '{a}' no Input Map sem linha na CONTROLS.md")
+        issues.append(f"ação '{a}' no Input Map sem linha na CONTROLS_AND_ACCESSIBILITY.md")
         print(f"  [ATENÇÃO] {a} no Input Map sem documentação na CONTROLS")
 print(f"  ações verificadas: {len(documented)}")
 

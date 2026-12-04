@@ -5,7 +5,7 @@
 > **Versão:** 1.4
 > **Última atualização:** 16/11/2026
 > **Status:** Requisitos confirmados + layouts indefinidos
-> **Referências:** GDD.md, LEVEL_DESIGN.md, ACCESSIBILITY.md, ART_BIBLE.md, DECISIONS.md (D1–D13)
+> **Referências:** GDD.md, LEVEL_DESIGN.md, CONTROLS_AND_ACCESSIBILITY.md, ART_BIBLE.md, DECISIONS.md (D1–D13)
 
 ---
 
@@ -121,7 +121,7 @@ Regras confirmadas (LEVEL_DESIGN.md):
 
 - Apresentação clara de falantes e texto.
 - Avanço controlado pelo jogador; opção de acelerar/saltar onde apropriado.
-- Legendas conforme ACCESSIBILITY.md.
+- Legendas conforme CONTROLS_AND_ACCESSIBILITY.md (Parte II).
 - Não interromper o controle de Neko além do necessário para a cena.
 
 # 9. Configurações
@@ -133,8 +133,8 @@ Regras confirmadas (LEVEL_DESIGN.md):
 - **Áudio:** Volume Principal / Música / Efeitos Sonoros — sliders com acento laranja + rótulo "100%"; "Configuração Padrão" restaura 100% nos três (bus Ambience aguarda conteúdo — AK-080 parcial).
 - **Controle:** cartões **Teclado / Mouse** e **Controle** ("Configurar →") abrem páginas de ligações por dispositivo — **cada ligação é um chip CLICÁVEL** (G46 — PD-21 resolvida): clicar e pressionar a nova tecla/botão remapeia em tempo real (persistem em `settings.cfg`; as dicas do jogo, tipo "F para interagir", acompanham; mouse conta na página de teclado; Esc cancela a captura); "Configuração Padrão" da página restaura os defaults; conflitos não são tratados. "← Voltar para Controle" retorna.
 - Aplicação e persistência imediatas (`settings.cfg` via GameSettings), sem aviso de salvamento.
-- Remapeamento de controles, quando viável (ACCESSIBILITY.md).
-- Opções de acessibilidade listadas em ACCESSIBILITY.md.
+- Remapeamento de controles, quando viável (CONTROLS_AND_ACCESSIBILITY.md, Parte II).
+- Opções de acessibilidade listadas em CONTROLS_AND_ACCESSIBILITY.md (Parte II).
 
 # 10. Em aberto
 

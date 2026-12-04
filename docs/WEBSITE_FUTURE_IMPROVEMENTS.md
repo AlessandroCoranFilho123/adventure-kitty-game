@@ -69,7 +69,7 @@
 ### WS-007 · Acessibilidade do site
 - **Status:** Ideia registrada · **Prioridade:** importante · **Complexidade:** baixa
 - **Descrição:** contraste ≥4,5:1 (mesma régua aplicada na UI do jogo — AK-115), navegação por teclado, `prefers-reduced-motion` (eco do requisito de reduzir shake/flash do jogo), textos alternativos.
-- **Referências:** `docs/ACCESSIBILITY.md` (direção alinhada).
+- **Referências:** `docs/CONTROLS_AND_ACCESSIBILITY.md` (direção alinhada).
 - **Origem:** GLM, 11/11/2026.
 
 ### WS-008 · Desempenho e SEO básicos
@@ -102,8 +102,8 @@
 - **Descrição:** microinterações inspiradas nos sistemas do jogo (ex.: contador de Crunchies animado, corações de carregamento da página) — só após identidade e stack definidos (WS-000/WS-001).
 - **Origem:** GLM, 11/11/2026.
 
-### WS-014 · Página de controles/acessibilidade derivada de CONTROLS.md
+### WS-014 · Página de controles/acessibilidade derivada de CONTROLS_AND_ACCESSIBILITY.md
 - **Status:** Ideia registrada · **Prioridade:** média · **Complexidade:** baixa
-- **Descrição:** `docs/CONTROLS.md` (criado em 15/11/2026 — tabela ação × teclado/mouse × gamepad × estado) e ACCESSIBILITY.md são fontes prontas para uma página de controles/acessibilidade do site, omitindo os itens OPEN até decisão (**PD-21 RESOLVIDA em G46 — cura = R, arco/troca remapeáveis**).
+- **Descrição:** `docs/CONTROLS_AND_ACCESSIBILITY.md` (tabela ação × teclado/mouse × gamepad × estado na Parte I; requisitos de acessibilidade na Parte II) são fontes prontas para uma página de controles/acessibilidade do site, omitindo os itens OPEN até decisão (**PD-21 RESOLVIDA em G46 — cura = R, arco/troca remapeáveis**).
 - **Dependências:** WS-000 (site existir); ~~PD-21~~ resolvida (G46 — a página pode usar os defaults + remapeamento).
 - **Origem:** GLM, 15/11/2026 (lote documental).
