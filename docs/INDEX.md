@@ -25,8 +25,7 @@
 |---|---|
 | `NARRATIVE.md` | Trabalhando história, arco, revelações, cutscenes |
 | `CHARACTERS.md` | Trabalhando personagens (Neko, Sabu, Ryco, sábios) + glossário canônico (§8) |
-| `KINGDOMS.md` | Trabalhando os 10 reinos (nomes oficiais O25) |
-| `CAMPAIGN_BEATS.md` | Trabalhando a sequência de eventos da campanha |
+| `KINGDOMS.md` | Trabalhando os 10 reinos (nomes oficiais O25) + matriz de eventos da campanha (§8) |
 | `GAME_BALANCE.md` | Qualquer valor numérico — provisórios só em `scripts/core/combat_defaults.gd` |
 | `LEVEL_DESIGN.md` | Trabalhando áreas, parkour, pontos de descanso |
 | `ENEMIES_AND_BOSSES.md` | Trabalhando inimigos comuns/minibosses e chefes (Ignis D21, caninos N27) |
