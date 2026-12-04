@@ -5,7 +5,7 @@
 > **Versão:** 1.2
 > **Última atualização:** 15/11/2026
 > **Status:** Restrições confirmadas + valores indefinidos
-> **Referências:** GDD.md, SCOPE.md, ENEMIES.md, BOSSES.md, DECISIONS.md (D1–D13)
+> **Referências:** GDD.md, SCOPE.md, ENEMIES_AND_BOSSES.md, DECISIONS.md (D1–D13)
 
 ---
 

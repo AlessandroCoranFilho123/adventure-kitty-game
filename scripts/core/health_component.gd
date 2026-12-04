@@ -2,7 +2,7 @@ class_name HealthComponent
 extends Node
 
 ## Vida reutilizável de qualquer entidade combatente.
-## Emite died exatamente uma vez (ENEMIES.md seção 4).
+## Emite died exatamente uma vez (ENEMIES_AND_BOSSES.md, Parte I §4).
 
 signal health_changed(current: float, maximum: float)
 signal died

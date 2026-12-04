@@ -153,7 +153,7 @@ Câmera third-person mantém os assets a ~2–15 m — densidade média, silhuet
 
 | id | Nome | Onde é usado | Estado atual | Fonte de canon | O que falta definir |
 |---|---|---|---|---|---|
-| B-01 | Inimigos do catálogo | `enemy_3d.tscn` (cápsula) | placeholder primitivo | O5 (inimigo fraco 30 HP); catálogo/visuais OPEN (ENEMIES.md) | espécies/design do catálogo — perguntar |
+| B-01 | Inimigos do catálogo | `enemy_3d.tscn` (cápsula) | placeholder primitivo | O5 (inimigo fraco 30 HP); catálogo/visuais OPEN (ENEMIES_AND_BOSSES.md) | espécies/design do catálogo — perguntar |
 | B-02 | **Ignis, a Chama Profanada** (chefe de Kirigakure) | sala do boss pronta (`sanctuary.gd`/G38) | sem representação | A6/D21 (nome + protege habilidade); resto OPEN | aparência/ataques — perguntar |
 | B-03 | Chefes caninos (pitbull preto — Phra-Siam; pinscher marrom-claro — Skalheim) | nenhuma | sem representação | N27 (espécies/cores CONFIRMED); specs OPEN | proporções/armor/silhueta |
 | B-04 | Nove sábios futuros | nenhuma | sem representação | N23 (um por reino, conceito coletivo); identidades OPEN | tudo — NÃO inventar |

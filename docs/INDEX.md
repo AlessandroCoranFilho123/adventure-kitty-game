@@ -29,8 +29,7 @@
 | `CAMPAIGN_BEATS.md` | Trabalhando a sequência de eventos da campanha |
 | `GAME_BALANCE.md` | Qualquer valor numérico — provisórios só em `scripts/core/combat_defaults.gd` |
 | `LEVEL_DESIGN.md` | Trabalhando áreas, parkour, pontos de descanso |
-| `ENEMIES.md` | Trabalhando inimigos comuns/minibosses |
-| `BOSSES.md` | Trabalhando chefes (Ignis D21, caninos N27) |
+| `ENEMIES_AND_BOSSES.md` | Trabalhando inimigos comuns/minibosses e chefes (Ignis D21, caninos N27) |
 | `ITEMS.md` | Trabalhando itens, baús, Crunchies (D14) |
 | `QUESTS.md` | Trabalhando missões/objetivos (HUD e aba Missões) |
 | `SKILL_TREE_DESIGN.md` | Trabalhando a árvore de habilidades (G51; §8 conflitos pendentes) |

@@ -657,8 +657,7 @@ Adventure Kitty estará pronto para a versão final (R3) quando:
 | NARRATIVE.md | Define a narrativa |
 | CHARACTERS.md | Define personagens |
 | KINGDOMS.md | Define os dez reinos |
-| ENEMIES.md | Define inimigos |
-| BOSSES.md | Define chefes |
+| ENEMIES_AND_BOSSES.md | Define inimigos e chefes |
 | ITEMS.md | Define itens |
 | QUESTS.md | Define missões |
 | LEVEL_DESIGN.md | Define estrutura das fases |

@@ -4,7 +4,7 @@ extends Area3D
 ## Área de ataque 3D — port direto de hitbox.gd (ADR-012). O dono controla
 ## via begin_attack()/end_attack() e posiciona o nó conforme a orientação.
 ## Detecta hurtboxes (Area3D) cujo pai implementa receive_hit(attack, hitbox).
-## Cada ativação atinge cada alvo uma única vez (ENEMIES.md seção 4).
+## Cada ativação atinge cada alvo uma única vez (ENEMIES_AND_BOSSES.md, Parte I §4).
 
 signal hit_landed(target: Node, attack: AttackData)
 
