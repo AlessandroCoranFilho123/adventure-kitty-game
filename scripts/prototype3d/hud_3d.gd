@@ -1,8 +1,10 @@
 extends CanvasLayer
 
-## HUD do protótipo 3D. Vida em corações com sprites (O5): cheio, meio
-## (metade esquerda preenchida) e vazio — uma instância por estado, em
-## escala uniforme 0,5 (32→16 px) para caber até 20 corações.
+## HUD do protótipo 3D. Vida em corações com sprites (O5) do criador
+## (revisão pixel art 04/12/2026 + sprite de rachadura): cheio, meio
+## (metade esquerda preenchida) e vazio — HeartSlot/HeartsRow
+## (scripts/ui3d/), com transição animada de dano no coração afetado;
+## máximo dinâmico 5→20 corações (Q5).
 ## Hotbars (spec de integração 10/11/2026): moldura e ícone do item são
 ## elementos independentes, canto superior direito. Contador de Crunchies
 ## (nomenclatura oficial — D14) no canto inferior direito, ícone + número
@@ -10,8 +12,9 @@ extends CanvasLayer
 ## fornecido (dependência registrada na especificação de integração).
 
 const MESSAGE_DURATION: float = 0.9
-const HEART_SIZE := Vector2(16, 16)  # sprite 32 px em escala 0,5 (pixel art)
-const HEART_GAP: float = 2.0
+## Layout dos corações (HeartsRow.HEART_SIZE/HEART_GAP) e do display de cura.
+const HEARTS_ORIGIN := Vector2(8, 8)
+const CURE_GAP := 8.0
 
 ## G41 — paleta das barras de postura (spec do criador, 21/11/2026).
 const POSTURE_NEKO_TRACK := Color("1a1513")
@@ -34,7 +37,7 @@ var _message_tween: Tween
 ## G46 item 1 — banner de OBJETIVO (topo da tela, some após 2 s).
 var _objective_panel: PanelContainer
 var _objective_tween: Tween
-var _hearts_root: Control
+var _hearts_row: HeartsRow
 var _posture_frame: Panel
 var _posture_fill: TextureProgressBar
 var _posture_alert: ColorRect
@@ -50,17 +53,17 @@ var _event_sfx: EventSfx
 var _game_over_active: bool = false
 var _banner_label: Label
 var _banner_tween: Tween
+var _cure_display: Control
 var _cure_charges_label: Label
 
 
 func _ready() -> void:
-	_hearts_root = Control.new()
-	_hearts_root.name = "Hearts"
-	_hearts_root.position = Vector2(8, 8)
-	_hearts_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hearts_row = HeartsRow.new()
+	_hearts_row.name = "Hearts"
+	_hearts_row.position = HEARTS_ORIGIN
 	_event_sfx = EventSfx.new()
 	add_child(_event_sfx)
-	add_child(_hearts_root)
+	add_child(_hearts_row)
 	_build_posture_bar()
 	_build_cure_display()
 	_build_enemy_posture_bar()
@@ -448,29 +451,22 @@ func _build_crunchies_counter() -> void:
 	root.add_child(_crunchies_label)
 
 
-## Reconstrói a fileira de corações (O5): current/max em meios-corações;
-## cheio (2 meios), meio (sprite próprio — metade esquerda preenchida) e
-## vazio. Sem lógica de saúde aqui — apenas a leitura dos valores reais.
+## Distribui current/max em meios-corações pela fileira (HeartsRow): no
+## dano, o coração afetado anima (tremor + rachadura). Sem lógica de
+## saúde aqui - apenas a leitura dos valores reais.
 func _on_health_changed(current: float, maximum: float) -> void:
-	for child in _hearts_root.get_children():
-		child.queue_free()
 	var total_hearts := int(round(maximum / 2.0))
-	for i in total_hearts:
-		var tex: String = UiTheme.TEX_HEART_EMPTY
-		if current >= i * 2 + 2.0:
-			tex = UiTheme.TEX_HEART_FULL
-		elif current >= i * 2 + 1.0:
-			tex = UiTheme.TEX_HEART_HALF
-		var heart := TextureRect.new()
-		heart.name = "Heart%d" % i
-		heart.texture = load(tex)
-		heart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		heart.stretch_mode = TextureRect.STRETCH_SCALE
-		heart.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		heart.size = HEART_SIZE
-		heart.position = Vector2(i * (HEART_SIZE.x + HEART_GAP), 0)
-		heart.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_hearts_root.add_child(heart)
+	_hearts_row.update_units(int(floor(current)), total_hearts)
+	_update_cure_display_position(total_hearts)
+
+
+## Posiciona o display de cura logo após a fileira de corações (a posição
+## fixa antiga assumia 3 corações e sobrepunha a fileira com 5).
+func _update_cure_display_position(total_hearts: int) -> void:
+	if _cure_display == null:
+		return
+	var width := total_hearts * HeartsRow.HEART_SIZE.x + (total_hearts - 1) * HeartsRow.HEART_GAP
+	_cure_display.position = Vector2(HEARTS_ORIGIN.x + width + CURE_GAP, 4.0)
 
 
 func _on_crunchies_changed(amount: float) -> void:
@@ -482,10 +478,12 @@ func _on_crunchies_changed(amount: float) -> void:
 func _build_cure_display() -> void:
 	var root := Control.new()
 	root.name = "CureDisplay"
-	root.position = Vector2(8 + 3 * (16 + 2) + 8, 4)
 	root.size = Vector2(74, 20)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
+	_cure_display = root
+	_update_cure_display_position(
+			int(round(CombatDefaults.PLAYER_MAX_HEALTH / 2.0)))
 	var icon := TextureRect.new()
 	icon.name = "PillIcon"
 	icon.texture = load("res://assets/ui/hud/pill_placeholder.png")
