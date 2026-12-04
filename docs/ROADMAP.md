@@ -595,3 +595,21 @@ O roadmap representa uma ordem de desenvolvimento, não uma obrigação de imple
 O projeto deverá avançar conforme a qualidade e a estabilidade dos sistemas.
 
 **A prioridade é validar antes de escalar, integrar antes de expandir e estabilizar antes de lançar.**
+
+# 19. Apêndice — pendências da auditoria técnica (AK-###) — movido de TECHNICAL_AUDIT.md (04/12/2026)
+
+Rastreador original: `TECHNICAL_AUDIT.md` (excluído — conteúdo integral na tag
+`docs-pre-cleanup` e no git log; fichas completas em
+`docs/archive/TECHNICAL_AUDIT_partes_arquivadas.md`). Linhas CORRIGIDO/REFUTADO/
+INTEGRADO do rastreador ficam no git log; as PENDENTES seguem abaixo.
+
+| Grupo | IDs | Nota |
+|---|---|---|
+| L0 — proveniência | AK-090, AK-091 | Varredura de histórico Git e registro de licenças — coberto pela auditoria de prontidão para repositório público (plano de docs 04/12, Fase 6) |
+| L3 — combate (refinamento) | AK-121, AK-122, AK-124, AK-125, AK-126, AK-127, AK-128, AK-129, AK-130, AK-131, AK-136 | Lock-on (LOS/ângulo), spawns (AK-128), navegação (AK-127 — bloqueia cenário real), contratos de parry imperfeito (AK-130) — segundo bloco de combate |
+| L5 — UI (polimento) | AK-108, AK-109, AK-144, AK-146, AK-185, AK-186 | Polimento fino e acessibilidade — segundo bloco de UI (AK-104 retratado — sem correção) |
+| L6 — cenário/arena | AK-050, AK-051, AK-052, AK-053, AK-128, AK-151, AK-176, AK-177, AK-116 | Inclui rampa invertida (confirmada por cálculo) e spawns |
+| L7 — cutscene | AK-060…AK-064, AK-147…AK-152 | Corrigir na REFEIÇÃO da cutscene (N32; o design de UI é o `cutscene_dialog.html` implementado na G50) |
+| L8 — áudio/acessibilidade | AK-080 (parcial), AK-170, AK-171, AK-172, AK-173, AK-174, AK-175, AK-187 | AK-080: bus Ambience aguarda existir conteúdo de ambiência; demais pendentes |
+| L10 — desempenho | AK-072, AK-081, AK-180, AK-181 | Após profiler |
+| Sem linha no rastreador | AK-207 | Sonda de fuzz (`tests/save_fuzz.gd`) trava em headless — diagnosticar (AK-208, bug do writer OBJ, foi consumido pelas rodadas G43–G51; a re-ancoragem da live_validation com trava do carrossel em janela real segue registrada no GLM_HANDOFF, Sessão C 2.7) |
