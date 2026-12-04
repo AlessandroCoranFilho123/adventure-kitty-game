@@ -79,7 +79,7 @@ Regras:
 - Todo ataque deve apresentar preparação legível (animação de windup, efeito visual, sinal sonoro ou combinação).
 - Ataques não bloqueáveis devem ser distinguíveis visualmente dos bloqueáveis.
 - O tempo de windup deve permitir reação coerente com a dificuldade e velocidade do ataque.
-- **Alerta vermelho (R2 — caso 4 do COMBAT_GATE, 12/11/2026):** reservado a **ataques fortes de chefes/minibosses**. Ataques de inimigos comuns **não** usam alerta especial e **não há som por ataque** — o telegraph atual do protótipo (windup em 2 fases + "!") permanece inalterado.
+- **Alerta vermelho (R2 — caso 4 do gate de combate, TEST_PLAN §4.1, 12/11/2026):** reservado a **ataques fortes de chefes/minibosses**. Ataques de inimigos comuns **não** usam alerta especial e **não há som por ataque** — o telegraph atual do protótipo (windup em 2 fases + "!") permanece inalterado.
 
 ## 6. Interação com o combate de Neko
 
@@ -217,7 +217,7 @@ Todo chefe deve definir:
 - Parry perfeito contra chefes segue a regra confirmada: sem consumo de postura de Neko; dano de postura ao chefe.
 - Quebra de postura de chefe não pode permitir derrota por sequência única injusta (regras específicas de chefe a definir).
 - Ataques não bloqueáveis e não parryáveis, quando existirem, devem ser telegraphados de forma inequívoca.
-- **Alerta vermelho (R2 — caso 4 do COMBAT_GATE, 12/11/2026):** regra única em Parte I §5 (aplica-se a inimigos e chefes).
+- **Alerta vermelho (R2 — caso 4 do gate de combate, TEST_PLAN §4.1, 12/11/2026):** regra única em Parte I §5 (aplica-se a inimigos e chefes).
 
 ## 6. Portão de produção
 

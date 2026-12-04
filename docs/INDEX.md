@@ -41,9 +41,8 @@
 
 | Documento | Ler quando |
 |---|---|
-| `ARCHITECTURE_DECISIONS.md` | Mudanças de arquitetura — ADRs numerados |
-| `COMBAT_GATE.md` | Antes de mexer em combate — gate formal do protótipo (PASS integral) |
-| `TEST_PLAN.md` | Antes de validar — as 7 suítes e critérios |
+| `ARCHITECTURE_DECISIONS.md` | Mudanças de arquitetura - ADRs numerados |
+| `TEST_PLAN.md` | Antes de validar - as 7 suítes, critérios e o gate de combate (§4.1) |
 | `SAVE_SCHEMA.md` | Trabalhando saves (v5; slots, .bak, corrupção) |
 | `ENGINE_API.md` | Antes de usar API nativa não coberta pelos docs - dump/sonda da engine (verificado em 4.7.2) |
 | `SPRITE_INTEGRATION_SPEC.md` | Contexto dos sprites de UI do criador (procedência PD-12) |

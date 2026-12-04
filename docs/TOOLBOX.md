@@ -89,7 +89,7 @@
 | Ferramenta | Estado | Gate | Licença/termos | Observação |
 |---|---|---|---|---|
 | OBS Studio (gravar playtest) | **CONFIRMED** (prática do criador) | — | GPL-2 | Rever leitura de telegraph |
-| Formulário de playtest por caso do COMBAT_GATE (nota 1–5 por sensação) | **AÇÃO DO CRIADOR** | Próximo playtest | própria | O agente pode gerar o formulário quando pedido |
+| Formulário de playtest por caso do gate de combate (TEST_PLAN §4.1 — nota 1–5 por sensação) | **AÇÃO DO CRIADOR** | Próximo playtest | própria | O agente pode gerar o formulário quando pedido |
 | Golden image (regressão visual com Pillow) | PROPOSED | Depois do input replay | MIT (Pillow) | Comparar capturas do live_validation |
 
 ## 9. Economia de tokens de agente
