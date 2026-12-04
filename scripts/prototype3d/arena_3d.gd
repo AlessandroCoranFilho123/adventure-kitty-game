@@ -192,6 +192,15 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	print("[arena3d] Protótipo 3D carregado. Neko em ", player.global_position)
 
+	# Vegetação decorativa em massa (MultiMesh): converte os 49 Smalls em 13
+	# MultiMeshInstance3D (um por tipo de mesh), preservando densidade e
+	# distribuição visual (posições determinísticas do tscn original).
+	var vegetation = get_node("Environment/Vegetation")
+	if vegetation != null:
+		var bake = load("res://scripts/world/vegetation_bake.gd")
+		vegetation.set_script(bake)
+		vegetation.bake(vegetation)
+
 
 ## G48 item 5: fase de abertura — remove os inimigos do mundo (guardando
 ## as posições para o pós-tutorial, G36) enquanto Neko não tem espada.
