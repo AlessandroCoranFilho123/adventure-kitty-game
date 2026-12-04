@@ -24,7 +24,7 @@ out_dir = os.path.abspath(argv[1]) if len(argv) > 1 else os.path.dirname(out_bas
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import lib_ak as ak  # noqa: E402
 
-# Paleta do guia (STYLE_GUIDE.md — pedra, WW: tons quentes dessaturados).
+# Paleta do guia (ASSET_PIPELINE.md Parte I — pedra, WW: tons quentes dessaturados).
 STONE_BASE = "#A8B0B2"   # corpo
 STONE_DARK = "#6E777A"   # pedestal/coluna
 STONE_ROOF = "#596266"   # telhado

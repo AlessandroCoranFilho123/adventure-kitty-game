@@ -198,7 +198,7 @@ Transformar o protótipo de combate em uma base de gameplay mais completa.
 - [ ] Definir estratégia de dados de inimigos.
 
 ### Ferramentas de criação de assets 3D (~~bloqueio para conteúdo — PR19~~ RESOLVIDO)
-~~Estado atual: fluxo de modelagem inexistente~~ **RESOLVIDO (Q23/PR19 — Blender CONFIRMADO, 16/11/2026):** modelagem por script Blender 5.3 (`tools/blender/` — lib comum + assets reprodutíveis), export OBJ/glTF para `assets/environment/props/`, fotos de revisão e validador automático; **pipeline documentado em `docs/BLENDER_PIPELINE.md` + `docs/BLOCKBENCH_PIPELINE.md`** (Blockbench CONFIRMADO como complemento de texturização); estilo oficial cel shading Wind Waker (G39; STYLE_GUIDE aprovado). **Assets já produzidos pelo pipeline:** Espada Comum, lanterna de pedra, torii, cajado/cinta de Sabu, 10 casas de Kirigakure (Fase 4 concluída).
+~~Estado atual: fluxo de modelagem inexistente~~ **RESOLVIDO (Q23/PR19 — Blender CONFIRMADO, 16/11/2026):** modelagem por script Blender 5.3 (`tools/blender/` — lib comum + assets reprodutíveis), export OBJ/glTF para `assets/environment/props/`, fotos de revisão e validador automático; **pipeline documentado em `docs/asset_production/ASSET_PIPELINE.md`** (Blockbench CONFIRMADO como complemento de texturização); estilo oficial cel shading Wind Waker (G39; guia de estilo aprovado — Parte I). **Assets já produzidos pelo pipeline:** Espada Comum, lanterna de pedra, torii, cajado/cinta de Sabu, 10 casas de Kirigakure (Fase 4 concluída).
 - [x] Ferramenta decidida (Blender) e fluxo documentado.
 - [x] Protótipo ponta a ponta (Espada Comum — PR19; lanterna — Fase 2).
 - [x] Documentação do fluxo (BLENDER_PIPELINE.md + ASSET_REGISTRY).

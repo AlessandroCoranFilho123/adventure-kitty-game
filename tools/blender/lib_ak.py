@@ -13,7 +13,7 @@ Uso pelos scripts em tools/blender/assets/<id>.py:
     ak.export_glb(out_path)
     ak.render_review(out_dir, subject_objects, scale_ref=True)
 
-Gotchas Blender 5.3 (ver docs/BLENDER_PIPELINE.md):
+Gotchas Blender 5.3 (ver docs/asset_production/ASSET_PIPELINE.md, Parte III):
   - bpy.context.object/active_object NÃO existem → view_layer.objects.active.
   - read_factory_settings(use_empty=True) remove TODO o bpy.data → chamar
     ANTES de criar materiais (reset_scene faz isso).

@@ -48,8 +48,6 @@
 | `TEST_PLAN.md` | Antes de validar — as 7 suítes e critérios |
 | `SAVE_SCHEMA.md` | Trabalhando saves (v5; slots, .bak, corrupção) |
 | `ENGINE_API.md` | Antes de usar API nativa não coberta pelos docs - dump/sonda da engine (verificado em 4.7.2) |
-| `BLENDER_PIPELINE.md` | Gerando assets 3D via Blender (`tools/blender/lib_ak.py`) |
-| `BLOCKBENCH_PIPELINE.md` | Gerando assets via Blockbench |
 | `SPRITE_INTEGRATION_SPEC.md` | Contexto dos sprites de UI do criador (procedência PD-12) |
 
 ## Assets e licenças
@@ -61,7 +59,7 @@
 | `ASSET_REGISTRY.md` | Antes de criar/usar/remover assets — registro e procedência (PD-30) |
 | `THIRD_PARTY_LICENSES.md` | Antes de redistribuir ou integrar packs de terceiros |
 | `TOOLBOX.md` | Antes de adotar QUALQUER ferramenta nova — estado/gate/licença por área (G55) |
-| `asset_production/STYLE_GUIDE.md` | Produzindo arte nova (paletas, formas) + backlog de assets (§11) |
+| `asset_production/ASSET_PIPELINE.md` | Produzindo assets 3D — guia de estilo (Parte I), backlog (Parte II), Blender (Parte III), Blockbench (Parte IV) |
 | `docs/licenses/assets-3d-pack/` | Licenças preservadas do pack 3D (PD-08) |
 
 ## Processo

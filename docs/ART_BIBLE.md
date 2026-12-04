@@ -38,7 +38,7 @@ Este documento define a direção de arte de Adventure Kitty. As decisões de di
 
 **Status: OPEN — parâmetros técnicos (3D)**
 
-- Parâmetros finos do guia de estilo (paleta em hex, orçamento de triângulos, outline) — PROPOSTO no `docs/asset_production/STYLE_GUIDE.md` (Fase 2 do pipeline), aguardando aprovação do criador.
+- Parâmetros finos do guia de estilo (paleta em hex, orçamento de triângulos, outline) — PROPOSTO no `docs/asset_production/ASSET_PIPELINE.md` (Parte I), aguardando aprovação do criador.
 - Proporções e escala dos personagens 3D.
 - Rig e conjunto de animações por personagem.
 - Paletas e materiais definitivos.
@@ -96,8 +96,8 @@ O protótipo 3D utiliza **primitivas legíveis** (cápsulas com orelhas cone par
 
 **Status: CONFIRMED — preferência por gratuitas; pipeline 3D definitivo depende de O26**
 
-- **Blender (CONFIRMED — PR19): modelagem por script** (`tools/blender/`, `docs/BLENDER_PIPELINE.md`).
-- **Blockbench (CONFIRMED — 17/11/2026): texturização pixel/low-poly e acabamento 2D** sobre os modelos (GPL-3.0; fluxo em `docs/BLOCKBENCH_PIPELINE.md`). Divisão: Blender forma, Blockbench pinta, Godot ilumina (toon/outline — G39).
+- **Blender (CONFIRMED — PR19): modelagem por script** (`tools/blender/`, `docs/asset_production/ASSET_PIPELINE.md`, Parte III).
+- **Blockbench (CONFIRMED — 17/11/2026): texturização pixel/low-poly e acabamento 2D** sobre os modelos (GPL-3.0; fluxo em `docs/asset_production/ASSET_PIPELINE.md`, Parte IV). Divisão: Blender forma, Blockbench pinta, Godot ilumina (toon/outline — G39).
 - ~~Ferramentas de geração de imagem para concept art.~~ (Q20/G31: fluxo deprecado; assets 3D = fontes CC0/CC-BY verificadas + modelagem própria para personagens — ver ASSET_REGISTRY §2.6)
 - Orçamento é R$ 0,00: nenhuma ferramenta paga é dependência obrigatória; ferramentas pagas podem ser citadas como alternativa opcional.
 
