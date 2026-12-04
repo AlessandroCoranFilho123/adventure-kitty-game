@@ -113,5 +113,5 @@ preservado** (15/11/2026):
 
 Observações: (1) a pasta original misturava arquivos de autores distintos; as cópias em
 `docs/licenses/assets-3d-pack/` identificam cada atribuição; (2) os três primeiros são CC0
-(sem restrições de uso mesmo no escopo pessoal — D15); (3) a origem/licença do Medieval
+(sem restrições de uso mesmo no escopo público — N34); (3) a origem/licença do Medieval
 Village MegaKit deve ser confirmada pelo criador antes de qualquer redistribuição (PD-14).

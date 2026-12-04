@@ -1609,7 +1609,7 @@ A vertical slice deverá demonstrar a qualidade pretendida para o jogo final.
 
 ## Fase 7 — Release Candidate
 
-**[SUPERSEDED por D15/A4 — sem lançamento; fonte da numeração de fases: ROADMAP.md (C8)]**
+**[SUPERSEDED por N34 (03/12/2026) — jogo público e gratuito, já publicado; fonte da numeração de fases: ROADMAP.md (C8)]**
 
 - Build candidata.
 - Testes finais.
@@ -1620,7 +1620,7 @@ A vertical slice deverá demonstrar a qualidade pretendida para o jogo final.
 
 ## Fase 8 — Lançamento
 
-**[SUPERSEDED por D15/A4 — sem lançamento; fonte da numeração: ROADMAP.md (C8)]**
+**[SUPERSEDED por N34 (03/12/2026) — jogo público e gratuito, já publicado; fonte da numeração: ROADMAP.md (C8)]**
 
 - Publicação.
 - Monitoramento de problemas.

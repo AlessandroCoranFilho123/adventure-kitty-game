@@ -349,7 +349,7 @@ godot --headless --path . --import
   branch mesclado.
 
 `Git LFS` NÃO é usado: exigiria reescrever histórico (§9.2) e o repositório
-é de uso pessoal (D15). `.gitattributes` na raiz marca os binários para
+é público (N34, 03/12/2026). `.gitattributes` na raiz marca os binários para
 evitar diffs poluídos; revisitar apenas se o repositório passar de ~500 MB.
 
 # 10. Dependências

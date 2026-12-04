@@ -11,7 +11,7 @@
 | Documento | Ler quando |
 |---|---|
 | `PROJECT_RULES.md` | Sempre, antes da primeira mudança — regras de comportamento, código, testes e Git |
-| `PRODUCT_DEFINITION.md` | Para lembrar O QUE o produto é (escopo pessoal D15, visão) |
+| `PRODUCT_DEFINITION.md` | Para lembrar O QUE o produto é (visão — N34, 03/12/2026: jogo público e gratuito) |
 | `SCOPE.md` | Antes de propor qualquer feature — limites, prioridades P0–P3, out of scope |
 | `GDD.md` | Antes de mexer em gameplay/sistemas — funcionamento do jogo |
 | `TECHNICAL_DESIGN.md` | Antes de mexer em arquitetura/código — decisões técnicas e estrutura |

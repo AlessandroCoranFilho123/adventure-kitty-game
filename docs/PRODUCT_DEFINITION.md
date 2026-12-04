@@ -60,9 +60,9 @@ O jogador deve sentir que está aprendendo a dominar Neko e suas habilidades, de
 | Modo de jogo | Single-player |
 | Conectividade | Offline |
 | Plataforma inicial | Windows |
-| Distribuição pretendida | ~~Steam~~ Nenhuma — uso pessoal do criador (D15) |
-| ~~Distribuição alternativa — itch.io~~ | Nenhuma (A4/D15 — uso pessoal) |
-| Modelo comercial | ~~Premium~~ Nenhum (D15) |
+| Distribuição pretendida | ~~Steam~~ Pública — site próprio (vercel) e repositório GitHub público (N34) |
+| ~~Distribuição alternativa — itch.io~~ | Nenhuma (N34 — gratuito) |
+| Modelo comercial | ~~Premium~~ Gratuito (N34) |
 | Microtransações | Não haverá |
 | Idioma inicial | Português brasileiro |
 | Sistema operacional mínimo | Windows 10 22H2 ou superior |
@@ -75,7 +75,7 @@ O jogador deve sentir que está aprendendo a dominar Neko e suas habilidades, de
 
 ## 2.1. Modelo comercial
 
-~~Adventure Kitty será um produto premium, vendido como um jogo completo.~~ **A4/D15 (12/11/2026): sem venda — jogo de uso pessoal do criador.**
+~~Adventure Kitty será um produto premium, vendido como um jogo completo.~~ **A4/D15 (12/11/2026): SUPERSEDED POR N34 (03/12/2026) — o jogo será público e gratuito, distribuído no site próprio (vercel) e repositório GitHub público.**
 
 Não haverá:
 - Microtransações.
@@ -83,9 +83,9 @@ Não haverá:
 - Sistemas de monetização baseados em gacha.
 - ~~Conteúdo obrigatório vendido separadamente.~~ (A4/D15 — sem venda)
 
-~~O preço inicial desejado é aproximadamente R$ 10,00, mas esse valor ainda não está definido oficialmente.~~ **[SUPERSEDED POR D15/A4 (10–12/11/2026): sem venda — o jogo é de uso pessoal do criador.]**
+~~O preço inicial desejado é aproximadamente R$ 10,00, mas esse valor ainda não está definido oficialmente.~~ **[SUPERSEDED POR N34 (03/12/2026): jogo público e gratuito, já publicado no site próprio e GitHub.]**
 
-~~A estratégia de publicação... taxa de publicação da Steam.~~ **Superseded por D15 (10/11/2026): sem publicação — o jogo é de uso pessoal.**
+~~A estratégia de publicação... taxa de publicação da Steam.~~ **Superseded por N34 (03/12/2026): jogo público e gratuito, já publicado no site próprio e GitHub.**
 
 O orçamento de produção disponível é zero. Portanto, o desenvolvimento deverá priorizar ferramentas gratuitas, recursos próprios e serviços sem custos obrigatórios.
 

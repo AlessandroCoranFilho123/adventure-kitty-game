@@ -18,7 +18,7 @@
    (ROADMAP.md) nem vira requisito sem decisão do criador.
 6. A existência e o propósito do site oficial seguem em aberto (WS-000) — tudo aqui é
    futuro, relativo a um site que venha a existir; nada é requisito implementado nem decisão
-   confirmada. Escopo de distribuição: uso pessoal (D15) — **sem presumir que o site será
+   confirmada. Escopo de distribuição: **público e gratuito (N34, 03/12/2026) — site já existente na Vercel e repositório GitHub público.** **sem presumir que o site será
    mantido, removido ou criado;** nota reforçada por B8 (12/11/2026).
 
 ## Backlog
@@ -56,7 +56,7 @@
 
 ### WS-005 · Política de spoilers para história
 - **Status:** Aguardando análise · **Prioridade:** importante · **Complexidade:** baixa
-- **Oportunidade:** a história completa (N1–N30, final oficial N18, morte de Sabu N29) é material sensível a spoiler; seção "Organização da história" precisa de uma política (o que é público antes do lançamento — que agora é uso pessoal, D15).
+- **Oportunidade:** a história completa (N1–N30, final oficial N18, morte de Sabu N29) é material sensível a spoiler; seção "Organização da história" precisa de uma política (o que é público antes do lançamento — que agora é **público e gratuito, N34**).
 - **Dependências:** decisão do criador.
 - **Origem:** GLM, 11/11/2026.
 
@@ -90,7 +90,7 @@
 ### WS-013 · Corrigir requisitos públicos (Q19 — prioritário quando o site existir)
 - **Status:** Aguardando análise · **Prioridade:** importante · **Complexidade:** baixa
 - **Oportunidade:** segundo o registro anterior, o site anunciava Intel HD 4000 e Windows 7 — incompatível com o jogo 3D e o ADR-011 (Win10 22H2+); existência/estado atual do site: WS-000. Se vier a existir, publicar: requisitos **definidos** (Win10 22H2+), **estimados** (GPU compatível com GL 3.3) e **testados** (vazio até validação real). Diferenciar as três categorias.
-- **Origem:** Q19/GLM, 12/11/2026. **Nota B8: a correção só se aplica se o site vier a existir (uso pessoal, D15).**
+- **Origem:** Q19/GLM, 12/11/2026. **Nota B8: a correção só se aplica se o site vier a existir (já é público, N34).**
 
 ### WS-011 · Compatibilidade entre navegadores
 - **Status:** Aguardando análise · **Prioridade:** média · **Complexidade:** pendente de análise

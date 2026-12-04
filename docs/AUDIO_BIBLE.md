@@ -22,7 +22,7 @@ Este documento define a direção sonora de Adventure Kitty. A identidade musica
 - Os efeitos de **parry** e **parry perfeito** são especialmente importantes: devem transmitir precisão e satisfação, e o parry perfeito deve possuir identidade sonora facilmente reconhecível.
 - O combate deve possuir efeitos distintos para: ataque, impacto, bloqueio, parry, parry perfeito, quebra de postura, dano recebido e morte.
 - O sistema de áudio deve suportar canais separados de volume: **Master, Music, SFX e Ambience**.
-- O orçamento de áudio é R$ 0,00: priorizar ferramentas gratuitas e recursos com licença compatível com o escopo (D15: uso pessoal — sem exigência comercial).
+- O orçamento de áudio é R$ 0,00: priorizar ferramentas gratuitas e recursos com licença compatível com o escopo (N34, 03/12/2026: jogo público e gratuito — sem exigência comercial).
 - Não utilizar músicas ou efeitos protegidos como assets de produção.
 - Manter registro de origem e licença de todo áudio de terceiros em ASSET_REGISTRY.md e THIRD_PARTY_LICENSES.md.
 
@@ -98,7 +98,7 @@ BBC Symphony Orchestra Discover, Spitfire LABS, VSCO Community Edition) +
 plugins/formatos de exportação compatíveis com a Godot (WAV/OGG).
 **Critério de licença mantido conservador (Q21): licença comercial verificada
 por biblioteca — a verificação oficial dos termos de cada candidato está
-PENDENTE (próxima rodada); não relaxar por ser jogo de uso pessoal (D15).**
+PENDENTE (próxima rodada); não relaxar (N34, 03/12/2026: jogo público e gratuito, sem exigência comercial).**
 G33 não proíbe bibliotecas — a decisão atual é incorporá-las ao pipeline.
 
 **Eventos integrados (arquivos em `assets/audio/sfx/events/`, tocados via

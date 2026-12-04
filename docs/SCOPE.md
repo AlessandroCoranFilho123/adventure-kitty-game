@@ -38,8 +38,8 @@ Por isso, controlar o escopo é fundamental para garantir que o projeto possa se
 | Plataforma inicial | Windows 10 22H2 ou superior (validação pendente) |
 | Modo | Single-player |
 | Conectividade | Offline |
-| Distribuição | ~~Steam/itch.io~~ Uso pessoal (D15) — sem distribuição pública |
-| Modelo comercial | ~~Premium~~ Nenhum — jogo de uso pessoal (D15) |
+| Distribuição | ~~Steam/itch.io~~ Pública — site próprio (vercel) e repositório GitHub público (https://github.com/AlessandroCoranFilho123/adventure-kitty) (N34) — gratuito |
+| Modelo comercial | ~~Premium~~ Gratuito (N34) — sem venda, sem preço, sem microtransações |
 | Microtransações | Não haverá |
 | Campanha | Menos de 30 horas como objetivo |
 | Idioma inicial | Português brasileiro |
@@ -68,7 +68,7 @@ O projeto será dividido em quatro níveis de escopo.
 | Prototype | Validação das mecânicas fundamentais |
 | Vertical Slice | Pequena experiência representativa do produto |
 | ~~Initial Release — Jogo comercial completo~~ | Versão final = campanha principal (R3, 12/11/2026 — A4/D15) |
-| ~~Post-launch~~ | Sem distribuição pública (A4/D15) — correções para uso pessoal |
+| ~~Post-launch~~ | Sem distribuição pública (N34) — correções para uso pessoal |
 
 Cada nível deverá possuir critérios próprios de conclusão.
 
@@ -426,7 +426,7 @@ Os detalhes visuais deverão ser documentados em `UI_UX.md`.
 - Ambiência.
 - Efeitos de interação.
 
-Todos os recursos deverão possuir **licença verificada e registrada, critério conservador (Q21)** — uso pessoal (D15) não elimina o registro.
+Todos os recursos deverão possuir **licença verificada e registrada, critério conservador (Q21)** — uso público (N34) não elimina o registro.
 
 # 7. Funcionalidades opcionais
 
@@ -442,7 +442,7 @@ As seguintes funcionalidades não são obrigatórias, mesmo que possam ser inter
 | Conteúdo adicional após a campanha | FUTURE |
 | Novas missões secundárias pós-campanha | FUTURE |
 | Novos modos de jogo | FUTURE |
-| ~~Port para outras plataformas~~ | OUT OF SCOPE (A4/D15 — sem distribuição) |
+| ~~Port para outras plataformas~~ | OUT OF SCOPE (N34 — jogo gratuito, sem distribuição comercial paga) |
 | ~~Conquistas Steam~~ | OUT OF SCOPE (A4/D15) |
 | ~~Suporte a outros idiomas~~ | OUT OF SCOPE (D16/A1 — apenas pt-BR) |
 | Estatísticas avançadas de campanha | FUTURE |
@@ -459,11 +459,11 @@ As funcionalidades abaixo não fazem parte da proposta atual.
 | Co-op | Não faz parte do escopo |
 | PvP | Não faz parte da proposta |
 | Microtransações | Modelo premium sem microtransações |
-| ~~Anúncios~~ | OUT OF SCOPE (A4/D15 — sem distribuição pública) |
+| ~~Anúncios~~ | OUT OF SCOPE (N34 — jogo gratuito, sem anúncios) |
 | Gacha | Não faz parte do design |
 | Crafting | Explicitamente descartado |
 | Serviços online obrigatórios | Jogo offline |
-| ~~Economia com dinheiro real~~ | OUT OF SCOPE (A4/D15 — já definido: sem monetização) |
+| ~~Economia com dinheiro real~~ | OUT OF SCOPE (N34 — jogo gratuito, sem monetização) |
 | Conteúdo competitivo online | Fora da proposta |
 | Ranking global obrigatório | Sem necessidade no produto atual |
 
@@ -636,12 +636,12 @@ Adventure Kitty estará pronto para a versão final (R3) quando:
 - Interface estiver funcional.
 - Licenças de recursos externos estiverem verificadas.
 
-## Comercial — **SUPERSEDED POR D15/A4 (12/11/2026): sem comercialização.** Critério de versão final (R3): campanha principal completa e jogável (modo história, chefes obrigatórios, diálogos completos) — opcionais não obrigatórios
-- ~~Página de distribuição preparada.~~ (D15 — sem distribuição)
-- ~~Materiais promocionais disponíveis.~~ (D15)
-- ~~Preço definido.~~ (D15 — sem venda)
-- ~~Classificação indicativa avaliada.~~ (D15)
-- Licenças e avisos necessários incluídos. *(permanece como item de qualidade — R4/Q21: proveniência registrada mesmo em uso pessoal)*
+## Comercial — **SUPERSEDED POR N34 (03/12/2026): jogo público e gratuito.** Critério de versão final (R3): campanha principal completa e jogável (modo história, chefes obrigatórios, diálogos completos) — opcionais não obrigatórios
+- ~~Página de distribuição preparada.~~ (N34 — já publicada no site próprio e GitHub)
+- ~~Materiais promocionais disponíveis.~~ (N34 — jogo gratuito, sem materiais comerciais)
+- ~~Preço definido.~~ (N34 — gratuito)
+- ~~Classificação indicativa avaliada.~~ (N34 — jogo gratuito, sem classificação obrigatória)
+- Licenças e avisos necessários incluídos. *(permanece como item de qualidade — R4/Q21: proveniência registrada)*
 - Build final validada.
 
 # 13. Relação com outros documentos

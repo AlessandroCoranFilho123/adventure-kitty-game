@@ -37,7 +37,7 @@ A estratégia será:
 4. Consolidar os sistemas.
 5. Produzir o conteúdo da campanha.
 6. Integrar e testar o jogo completo.
-7. ~~Preparar a distribuição comercial.~~ (superseded por D15 — uso pessoal)
+7. ~~Preparar a distribuição comercial.~~ (superseded por N34 — jogo público e gratuito, já publicado)
 
 A produção de conteúdo em larga escala não deverá começar antes da validação dos sistemas fundamentais.
 
@@ -55,7 +55,7 @@ A produção de conteúdo em larga escala não deverá começar antes da valida�
 | 7 | Alpha | Jogo completo, ainda em refinamento |
 | 8 | Beta | Conteúdo congelado e estabilização |
 | 9 | Release Candidate | Versão candidata ao lançamento |
-| 10 | Launch | ~~Distribuição comercial~~ (superseded por D15 — build de uso pessoal) |
+| 10 | Launch | ~~Distribuição comercial~~ (superseded por N34 — jogo público e gratuito, já publicado) |
 
 # 4. Fase 0 — Foundation
 
@@ -454,7 +454,7 @@ Estabilizar o produto e impedir expansão desnecessária.
 - Revisão de áudio.
 - Revisão de assets.
 - Revisão de licenças.
-- ~~Revisão de localização.~~ **SUPERSEDED POR D16/A4 (sem lançamento público — uso pessoal; traduções fora de escopo, nota 12/11)**
+- ~~Revisão de localização.~~ **SUPERSEDED POR N34 (03/12/2026) — jogo público e gratuito; traduções fora de escopo (D16 mantido: só pt-BR)**
 - Correção de bugs.
 
 ## Critério de conclusão
@@ -479,8 +479,8 @@ Preparar uma build candidata ao lançamento.
 - [ ] Validar desempenho.
 - [ ] Validar créditos.
 - [ ] Validar licenças.
-- [ ] ~~Preparar materiais comerciais.~~ (superseded por D15/A4 — uso pessoal)
-- [ ] ~~Preparar página de distribuição.~~ (superseded por D15/A4)
+- [ ] ~~Preparar materiais comerciais.~~ (superseded por N34 — jogo gratuito, já publicado)
+- [ ] ~~Preparar página de distribuição.~~ (superseded por N34 — jogo gratuito, já publicado)
 
 ## Critério de conclusão
 
@@ -490,24 +490,24 @@ A build deve estar pronta para distribuição, sem problemas críticos conhecido
 
 ## Objetivo
 
-~~Disponibilizar Adventure Kitty comercialmente.~~ **Superseded por D15 (10/11/2026): o jogo é de uso pessoal do criador — não há lançamento comercial.**
+~~Disponibilizar Adventure Kitty comercialmente.~~ **Superseded por N34 (03/12/2026): o jogo é público e gratuito, já publicado no site próprio e GitHub.**
 
 ## Tarefas
 
-- ~~Publicar a build.~~ (superseded por D15/A4 — uso pessoal)
-- ~~Disponibilizar os materiais de apresentação.~~ (superseded por D15/A4)
+- ~~Publicar a build.~~ (superseded por N34 — jogo gratuito, já publicado)
+- ~~Disponibilizar os materiais de apresentação.~~ (superseded por N34 — jogo gratuito, já publicado)
 - Verificar instalação.
 - Verificar execução.
-- ~~Monitorar problemas reportados.~~ (sem distribuição — D15; validação na máquina do criador, R8)
-- Preparar processo de correção *(correções para uso pessoal — D15)*.
+- ~~Monitorar problemas reportados.~~ (sem distribuição comercial — N34; validação na máquina do criador, R8)
+- Preparar processo de correção *(correções para uso pessoal — N34)*.
 
 A distribuição será inicialmente direcionada ao Windows.
 
-~~Steam é a plataforma desejada~~ (superseded por D15).
+~~Steam é a plataforma desejada~~ (superseded por N34 — jogo gratuito, já publicado no GitHub).
 
 # 15. Pós-lançamento
 
-**Nota (A4/D15/D16, 12/11/2026): sem lançamento público** — pós-lançamento comercial/traduções/conquistas de plataforma fora de escopo; correções e melhorias permanecem para uso pessoal.
+**Nota (N34, 03/12/2026): jogo público e gratuito** — pós-lançamento comercial/traduções/conquistas de plataforma fora de escopo; correções e melhorias permanecem para o jogo público.
 
 Possíveis atividades:
 
