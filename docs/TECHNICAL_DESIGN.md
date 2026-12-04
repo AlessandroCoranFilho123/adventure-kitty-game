@@ -877,7 +877,7 @@ custo de manutenção, benefício mensurável, uso por IAs, validação.
 | Testes de regressão | Já existem 7 suítes (TEST_PLAN) cobrindo regras, fluxo, aceitação e UI ao vivo | **Já existente — usar** |
 | Referências quebradas/ausentes | O import da Godot já reporta referências inválidas e a suíte headless captura SCRIPT ERROR | **Já coberto pela Godot — não duplicar** |
 | Padronização de sprites (dimensões/margens) | Sonda temporária já usada na integração; casos futuros viram checks pontuais em testes | Sob demanda |
-| Licenças pendentes | Checagem via TECHNICAL_AUDIT/PENDING_DECISIONS durante revisões | Manual, documentado |
+| Licenças pendentes | Checagem via THIRD_PARTY_LICENSES/ASSET_REGISTRY/PENDING_DECISIONS durante revisões (histórico da auditoria técnica na tag `docs-pre-cleanup` e em `docs/archive/`) | Manual, documentado |
 | Áudio fora dos padrões | Regras em AUDIO_BIBLE; validação pontual por probe quando integrar novos arquivos | Sob demanda |
 
 Conclusão: nenhuma automação nova neste momento — as existentes cobrem o
