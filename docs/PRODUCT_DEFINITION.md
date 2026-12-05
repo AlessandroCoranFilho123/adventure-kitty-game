@@ -620,7 +620,7 @@ O orçamento de áudio é R$ 0,00. Priorizar ferramentas gratuitas e recursos co
 - ~~Windows é a primeira plataforma de lançamento.~~ (A4/D15 — sem lançamento; plataforma de desenvolvimento: Windows 10 22H2+)
 - **Sistema operacional mínimo: Windows 10 22H2 ou superior** — decisão do criador (04/11/2026, ADR-011). Windows 7, 8 e 8.1 não são suportados oficialmente.
 - Windows 11 e versões posteriores compatíveis com a engine fazem parte do alvo.
-- O requisito é **pretendido, não comprovado**: a versão da engine, o renderizador e a build exportada ainda devem ser validados em hardware real (RELEASE_PLAN.md).
+- O requisito é **pretendido, não comprovado**: a versão da engine, o renderizador e a build exportada ainda devem ser validados em hardware real (`release/DISTRIBUTION.md` §3).
 - Suporte geral do Windows 10 foi encerrado pela Microsoft em 14/10/2025. Isso não impede a distribuição, mas não se deve confundir compatibilidade do jogo com suporte de segurança do sistema operacional.
 - O jogo será single-player e funcionará offline.
 - Outras plataformas poderão ser avaliadas futuramente, mas não fazem parte do escopo inicial confirmado.

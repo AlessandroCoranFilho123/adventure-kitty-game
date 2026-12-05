@@ -62,7 +62,8 @@
 |---|---|
 | `CHANGELOG.md` | Registrando alterações documentais/build por data |
 | `GLM_HANDOFF.md` | Iniciando/encerrando sessão multi-sessão do protocolo GLM |
-| `WEBSITE_FUTURE_IMPROVEMENTS.md` | Trabalhando no site oficial (backlog separado do jogo) |
+| `release/DISTRIBUTION.md` | Distribuindo/publicando o jogo (canais N34, build, requisitos WS-013) |
+| `release/WEBSITE.md` | Trabalhando no site oficial (backlog separado do jogo) |
 
 ## Narrativa e decisões (subpastas)
 

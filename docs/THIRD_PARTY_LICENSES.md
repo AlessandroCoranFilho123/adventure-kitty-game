@@ -5,7 +5,7 @@
 > **Versão:** 1.2
 > **Última atualização:** 16/11/2026
 > **Status:** Registro vivo
-> **Referências:** ASSET_REGISTRY.md, RELEASE_PLAN.md
+> **Referências:** ASSET_REGISTRY.md, release/DISTRIBUTION.md
 
 ---
 
@@ -68,7 +68,7 @@ Packs baixados pelo criador e usados **apenas como base** para versões derivada
 | **Cute Fantasy Free** (casa, árvore, cerca, baú) | Base dos derivados recoloridos da vila | Sem arquivo de licença no pack; tratada como **não-redistributiva** conforme orientação do criador |
 | Pixel Crawler Free / Tiny RPG Character Pack (Soldier&Orc) / SuperRetroWorld / packs de UI (FreeUI, UiCozyFree, PastelUIFree, MediavelFree, FreeHorrorUi, FreeDemo, freefantasy) e breakable pots | Avaliados; **não utilizados** nesta rodada | Sem arquivo de licença; tratados como **não-redistributivos** |
 
-**Regra:** antes do lançamento comercial, rever cada base derivada (RELEASE_PLAN.md) — se a licença proibir derivados distribuídos, refazer o asset de forma independente. Nenhum pack original entra no repositório.
+**Regra:** antes de distribuir publicamente (N34 — `release/DISTRIBUTION.md`), rever cada base derivada — se a licença proibir derivados distribuídos, refazer o asset de forma independente. Nenhum pack original entra no repositório.
 
 ## 4.3. Registro para assets futuros
 
@@ -92,7 +92,7 @@ Registro:         data e responsável
 3. Não utilizar assets de proveniência desconhecida.
 4. Plugins da Godot exigem avaliação de licença, manutenção e compatibilidade (PROJECT_RULES.md 10).
 5. Materiais gerados por IA exigem verificação dos termos de uso comercial da ferramenta.
-6. Antes de cada release, rever esta lista integralmente (RELEASE_PLAN.md).
+6. Antes de cada release, rever esta lista integralmente (`release/DISTRIBUTION.md` §4).
 
 
 # Assets 3D — pacotes preservados (atualizado 15/11/2026 — C-23)

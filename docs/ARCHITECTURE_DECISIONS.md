@@ -138,7 +138,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 
 **Decisão:** plataforma mínima oficial: **Windows 10 22H2 ou superior (x64)**. Windows 7, 8 e 8.1 fora do escopo. Windows 11 e versões posteriores compatíveis com a engine incluídos. Nenhuma compatibilidade adicional sem aprovação (PROJECT_RULES.md, seção 5).
 
-**Consequências:** o requisito é pretendido, não comprovado — engine, renderizador e build exportada devem ser validados em hardware real. O ADR-003 perde a motivação ligada ao Windows 7, mas o renderizador Compatibility segue recomendado (provisoriamente): cobre GPUs antigas ainda presentes em máquinas com Windows 10 e é suficiente para 2D pixel art. A página do site deve ser atualizada (inconsistência registrada em RELEASE_PLAN.md §4). Compatibilidade do jogo não equivale ao suporte de segurança da Microsoft (fim do suporte geral do Windows 10: 14/10/2025).
+**Consequências:** o requisito é pretendido, não comprovado — engine, renderizador e build exportada devem ser validados em hardware real. O ADR-003 perde a motivação ligada ao Windows 7, mas o renderizador Compatibility segue recomendado (provisoriamente): cobre GPUs antigas ainda presentes em máquinas com Windows 10 e é suficiente para 2D pixel art. A página do site deve ser atualizada (inconsistência registrada em `release/WEBSITE.md` — WS-013). Compatibilidade do jogo não equivale ao suporte de segurança da Microsoft (fim do suporte geral do Windows 10: 14/10/2025).
 
 ## ADR-012 — Migração para jogo 3D de ação-aventura em terceira pessoa
 
