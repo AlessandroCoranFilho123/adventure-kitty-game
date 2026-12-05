@@ -44,11 +44,11 @@
 
 | Onde | O que |
 |---|---|
-| `docs/ENGINE_API.md:4,12,23` | `C:/Users/Alessandro/Desktop/Godot_v4.7.2-stable_win64.exe` (binário da engine no Desktop) |
-| `docs/asset_production/ASSET_PIPELINE.md:331,349` | `C:\Users\Alessandro\AppData\Local\Programs\Blockbench` (instalação) |
-| `docs/ARCHITECTURE_DECISIONS.md:126` | "repositório inicializado no diretório pessoal do usuário (`C:/Users/A…`)" |
+| `docs/ENGINE_API.md:4,12,23` | `C:/Users/<usuário>/Desktop/Godot_v4.7.2-stable_win64.exe` (binário da engine no Desktop) — *neutralizado em 05/12/2026* |
+| `docs/asset_production/ASSET_PIPELINE.md:331,349` | `C:\Users\<usuário>\AppData\Local\Programs\Blockbench` (instalação) — *neutralizado em 05/12/2026* |
+| `docs/ARCHITECTURE_DECISIONS.md:126` | "repositório inicializado no diretório pessoal do usuário (`C:/Users/<usuário>`)" — *neutralizado em 05/12/2026* |
 
-**Autor do Git em todo o histórico:** `Alessandro Coran Filho <alessandrocoran90@gmail.com>` (`git log --all --format="%an <%ae>" | sort -u`). O nome também está no URL público do GitHub (`AlessandroCoranFilho123`).
+**Autor do Git em todo o histórico:** nome real + **e-mail pessoal** (`git log --all --format="%an <%ae>" | sort -u` — e-mail omitido deste relatório). O nome também está no URL público do GitHub. **Decisão 6.2:** caminhos neutralizados; e-mail será limpo pelo filter-repo com mailmap (§6.5).
 
 **Decisão do criador (6.2):** (a) os 5 caminhos de documentação podem ser neutralizados (ex.: `C:/Users/<usuário>/…`) — CORRIGIR ANTES barato; (b) nome/e-mail no histórico: **escolha do criador** — o nome já é público no URL do GitHub; o e-mail pessoal só desapareceria com a opção B do 6.5 (repo novo).
 
