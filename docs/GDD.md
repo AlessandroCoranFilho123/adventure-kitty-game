@@ -518,7 +518,7 @@ A cura utiliza um **item principal com cargas limitadas**, seguindo como referê
 - Pode ser **utilizado durante o combate**.
 - A utilização possui **animação**; Neko fica **vulnerável** durante o uso.
 
-**CONFIRMED — Q5/G18 (12/11/2026): nome oficial = Pílula Curativa** (ícone: pílula de medicamento — asset a produzir); **4 cargas fixas**; cada carga cura **~40% da vida máxima**; obtida no reino 1, no tutorial, via Sabu. Usável em combate, com vulnerabilidade durante o uso; cargas restauradas nos pontos de descanso.
+**CONFIRMED — Q5/G18 (12/11/2026): nome oficial = Pílula Curativa** (ícone: pílula de medicamento — asset a produzir); **4 cargas fixas**; cada carga cura **~40% da vida máxima**; obtida no reino 1, no tutorial, via Sabu. Usável em combate, com vulnerabilidade durante o uso; cargas restauradas nos pontos de descanso. **Nota (N35/PD-49):** lojas poderão vender **melhorias de cura** — a interação com as 4 cargas fixas segue em aberto (PD-49).
 
 ---
 
@@ -684,10 +684,12 @@ As quantidades deverão ser balanceadas de acordo com o custo dos itens.
 
 Existirão lojas nos reinos e vendedores ambulantes.
 
-As lojas poderão comercializar:
+As lojas poderão comercializar (**N35, 04/12/2026 — resposta do criador à Fusão Fase 4**):
 - Itens.
 - Equipamentos.
-- Mapas.
+- Mapas (para desbloquear a visualização — §11.4; Kirigakure é a exceção única — G59).
+- **Melhorias de cura** (estilo semente de cabaça de Sekiro / cachimbo de Nine Sols — interação com as 4 cargas fixas da Pílula: **PD-49**).
+- **Materiais colecionáveis** (ex.: flor específica para side quest — a lista pode crescer com decisão do criador).
 
 *(A vida máxima só aumenta pelos itens de +1 coração de minibosses — G13/6.1; "melhorias de vida" não são produto de loja. O catálogo completo das lojas aguarda a spec do criador — PENDING_DECISIONS.md §6.)*
 
@@ -892,7 +894,7 @@ O jogador poderá viajar rapidamente entre os reinos.
 
 O sistema deverá respeitar a progressão da campanha.
 
-**Confirmado (G27):** desbloqueio pela primeira interação com a **tecla de interação** (regra G46/B-06: sempre por nome de ação) no ponto de descanso; viagem livre entre todos os reinos já visitados. **OPEN:** quantidades de pontos por reino (G26) e eventuais restrições durante dungeons.
+**Confirmado (G27):** desbloqueio pela primeira interação com a **tecla de interação** (regra G46/B-06: sempre por nome de ação) no ponto de descanso; viagem livre entre todos os reinos já visitados. **Custo: zero (N35, 04/12/2026)** — o teleporte é liberado após o primeiro descanso em um banco novo. **OPEN:** quantidades de pontos por reino (G26) e eventuais restrições durante dungeons.
 
 ---
 
@@ -1319,7 +1321,7 @@ As regras específicas de salvamento automático e manual estão **confirmadas (
 
 **Status: CONFIRMED — teclado/mouse (G29, atualizado por D5) e gamepad (D6)**
 
-**Mapeamento confirmado (teclado/mouse):** WASD mover · Mouse câmera · Botão esquerdo atacar · Botão direito defender · Q lock-on · Shift esquiva/dash · Espaço pular · E interagir · R inventário · M mapa · Tab resumo · Roda do mouse alternar alvos (D5/Q11: baixo = próximo, cima = anterior) · Esc pausa. O **resumo não usa Esc** — Esc abre o menu de pausa, que possui **Salvar e Sair**. **Gamepad: mapeamento integral aprovado (D6)** — tabela completa em DECISIONS.md e em `docs/CONTROLS_AND_ACCESSIBILITY.md` (Parte I).
+Tabela única ação × dispositivo: **`CONTROLS_AND_ACCESSIBILITY.md`, Parte I** (G29/D5/Q11; remapeável — G46). Fonte única — a tabela que existia aqui foi removida na Fusão Fase 4 por estar desatualizada (pré-G46/G47). O **resumo não usa Esc** — Esc abre o menu de pausa, que possui **Salvar e Sair**. **Gamepad: mapeamento integral aprovado (D6)**.
 
 O jogo deverá considerar:
 - Remapeamento de controles, se viável.
@@ -1661,7 +1663,7 @@ As seguintes decisões ainda precisam ser tomadas:
 
 ## Exploração
 - Ferramentas especiais.
-- ~~Critério da porcentagem de exploração.~~ **CONFIRMED (G28)** — categorias separadas (11.5).
+- ~~Critério da porcentagem de exploração.~~ **CONFIRMED (G28; EMENDA G59)** — por reino, fórmula por objetivos (11.5).
 - ~~Regras de desbloqueio de mapas.~~ **CONFIRMED (G28)** — compra desbloqueia a visualização; exploração sem mapa permanece possível.
 - ~~Regras de desbloqueio do fast travel.~~ **CONFIRMED (G27)** — E no ponto de descanso; livre entre reinos visitados.
 - ~~Distribuição de checkpoints.~~ **Sistema CONFIRMED (G25/G26)** — frequentes em áreas comuns, espaçados em dungeons; quantidades por reino OPEN.
@@ -1704,3 +1706,1585 @@ Essas questões não precisam ser resolvidas simultaneamente. Priorize as que af
 8. Atualizar as questões pendentes conforme novas decisões forem tomadas.
 
 **Princípio de design:** cada mecânica precisa contribuir para a experiência central de Adventure Kitty. Complexidade sem função clara não deve ser adicionada ao jogo.
+
+---
+
+# Absorção de PRODUCT_DEFINITION e SCOPE.md (Fase 4 do plano de docs, 04/12/2026)
+
+`PRODUCT_DEFINITION.md` e `SCOPE.md` foram fundidos neste GDD (§28-§37), com as
+decisões do criador sobre as divergências (Lista A integral + Lista B itens 10-12 — DECISIONS N35).
+Seções duplicadas de conteúdo que já tinha dono foram descartadas com destino registrado:
+
+| Seção absorvida | Destino |
+|---|---|
+| PD §6 (universo/narrativa) | CHARACTERS.md, NARRATIVE.md, KINGDOMS.md §8 |
+| PD §8 (gameplay e sistemas) | GDD §4-§11 (exceções: lojas → §9.3 N35; fast travel custo zero → §11.7) |
+| PD §9 (direção artística) | GDD §22 + ART_BIBLE.md |
+| PD §10 (áudio) | GDD §18 + AUDIO_BIBLE.md (status G33/D15/G51) |
+| PD §12 (escopo) | §36 (SCOPE §6/§8 consolidados) |
+| PD §13.1-13.2 | §36.2 (restrições) |
+| PD §16 (decisões pendentes) | PENDING_DECISIONS.md / DECISIONS.md (fonte única de estado) |
+| SCOPE §4 (protótipo) | GDD §24 + TEST_PLAN §4.1 (gate) |
+| SCOPE §13 (relação entre documentos) | INDEX.md |
+
+Originais na tag `docs-pre-cleanup` e no git log.
+
+
+# 28. Visão, premissa e conceito do produto (ex-PD §1)
+
+#### 1.1. Identidade
+
+**Adventure Kitty** é um jogo single-player de ação e aventura em 3D, com câmera em terceira pessoa atrás de Neko e combate técnico com foco em postura e parry perfeito (migração definida pelo criador em 05/11/2026 — ADR-012).
+
+O jogador controla Neko, um gato antropomórfico laranja que precisa atravessar dez reinos desconhecidos para encontrar dez sachês místicos capazes de conceder um desejo.
+
+O jogo combina:
+
+- Combate de ação com espada.
+- Sistema de postura e parry.
+- Exploração de cenários interconectados.
+- Puzzles ambientais.
+- Progressão de personagem.
+- Equipamentos e melhorias.
+- Chefes obrigatórios e opcionais.
+- Narrativa de fantasia, mistério e aventura.
+
+A principal característica de gameplay é o combate baseado em precisão, especialmente o sistema de parry e gerenciamento de postura, combinado com exploração e progressão inspiradas em jogos clássicos de ação e aventura.
+
+#### 1.2. Premissa oficial
+
+Neko, o gato protagonista dessa história, estava em seu quintal brincando quando, de repente, é teletransportado para um mundo desconhecido.
+
+Após conhecer Sabu, um gato ancião, Neko descobre que precisará se aventurar por dez reinos atrás de dez sachês de gato místicos que, quando combinados, podem conceder um pedido.
+
+Querendo voltar para casa, Neko embarca nessa jornada com Sabu, mas ele não sabe que tem bem menos tempo do que imagina.
+
+#### 1.3. Conceito central
+
+A experiência de Adventure Kitty deve transmitir a sensação de uma grande aventura em um mundo fantástico, com exploração recompensadora, combate técnico e uma narrativa que se desenvolve gradualmente.
+
+O jogador deve sentir que está aprendendo a dominar Neko e suas habilidades, descobrindo novos lugares, enfrentando adversários cada vez mais perigosos e compreendendo aos poucos a verdadeira dimensão da ameaça.
+
+---
+
+---
+
+# 29. Definição do produto (ex-PD §2)
+
+| Característica | Definição |
+|---|---|
+| Nome | Adventure Kitty |
+| Gênero principal | Action-adventure |
+| Gêneros secundários | RPG, exploração e puzzle |
+| Perspectiva | 3D, terceira pessoa (câmera atrás de Neko, com lock-on em combate) |
+| Estilo visual | 3D — **cel shading inspirado em Wind Waker (G39 — encerra O26)** |
+| Estrutura | Dez reinos |
+| Modo de jogo | Single-player |
+| Conectividade | Offline |
+| Plataforma inicial | Windows |
+| Distribuição pretendida | ~~Steam~~ Pública — site próprio (vercel) e repositório GitHub público (N34) |
+| ~~Distribuição alternativa — itch.io~~ | Nenhuma (N34 — gratuito) |
+| Modelo comercial | ~~Premium~~ Gratuito (N34) |
+| Microtransações | Não haverá |
+| Idioma inicial | Português brasileiro |
+| Sistema operacional mínimo | Windows 10 22H2 ou superior |
+| Dificuldade | Única |
+| Duração desejada | Menos de 30 horas |
+| Orçamento disponível | R$ 0,00 |
+| Prazo de desenvolvimento | Sem prazo definido |
+
+**Status:** CONFIRMED, exceto os elementos explicitamente indicados como aproximados ou pendentes neste documento.
+
+#### 2.1. Modelo comercial
+
+~~Adventure Kitty será um produto premium, vendido como um jogo completo.~~ **A4/D15 (12/11/2026): SUPERSEDED POR N34 (03/12/2026) — o jogo será público e gratuito, distribuído no site próprio (vercel) e repositório GitHub público.**
+
+Não haverá:
+- Microtransações.
+- Compras de moedas com dinheiro real.
+- Sistemas de monetização baseados em gacha.
+- ~~Conteúdo obrigatório vendido separadamente.~~ (A4/D15 — sem venda)
+
+~~O preço inicial desejado é aproximadamente R$ 10,00, mas esse valor ainda não está definido oficialmente.~~ **[SUPERSEDED POR N34 (03/12/2026): jogo público e gratuito, já publicado no site próprio e GitHub.]**
+
+~~A estratégia de publicação... taxa de publicação da Steam.~~ **Superseded por N34 (03/12/2026): jogo público e gratuito, já publicado no site próprio e GitHub.**
+
+O orçamento de produção disponível é zero. Portanto, o desenvolvimento deverá priorizar ferramentas gratuitas, recursos próprios e serviços sem custos obrigatórios.
+
+---
+
+---
+
+# 30. Público-alvo e posicionamento (ex-PD §3 — HISTÓRICO R5)
+
+**Status: HISTÓRICO (R5, 12/11/2026) — razão atualizada por N34 (03/12/2026): o jogo será **público e gratuito** (antes: uso pessoal — D15/A4); este público-alvo não é reescrito nem atualizado criativamente.**
+
+#### 3.1. Público principal
+
+O público pretendido inclui:
+
+- Jogadores jovens e adultos.
+- Jogadores casuais interessados em jogos de aventura.
+- Fãs de jogos de ação e exploração.
+- Jogadores que apreciam combate baseado em precisão.
+- Fãs de jogos de ação-aventura em 3D com combate técnico.
+- Jogadores que gostam de descobrir segredos e explorar cenários.
+
+#### 3.2. Referências de público
+
+O posicionamento pretende alcançar jogadores que apreciam experiências encontradas em jogos como:
+
+- The Legend of Zelda: A Link to the Past.
+- Sekiro: Shadows Die Twice.
+- Nine Sols.
+- Eastward.
+
+Essas referências representam diferentes aspectos do produto:
+
+| Referência | Aspecto de inspiração |
+|---|---|
+| The Legend of Zelda: A Link to the Past | Exploração, puzzles, estrutura de aventura e progressão |
+| Sekiro: Shadows Die Twice | Combate baseado em postura, defesa e parry |
+| Nine Sols | Combate técnico, precisão e confrontos contra chefes |
+| Eastward | Densidade de detalhes, composição de cenários e riqueza visual (referência conceitual) |
+
+As referências devem orientar decisões de design, não resultar em cópia de personagens, mapas, modelos, sistemas proprietários ou identidade visual.
+
+#### 3.3. Posicionamento
+
+Adventure Kitty busca combinar a acessibilidade visual e narrativa de uma aventura protagonizada por um gato com um sistema de combate que exige atenção, precisão e aprendizado.
+
+O jogo não deve ser apresentado como um Soulslike apenas por possuir combate desafiador ou parry.
+
+Seu gênero principal permanece Action-adventure.
+
+---
+
+---
+
+# 31. Pilares e diferenciais (ex-PD §4-5)
+
+Os pilares abaixo representam os elementos que devem orientar as decisões de desenvolvimento.
+
+### 4.1. Combate técnico e satisfatório
+
+<badge color="success">Pilar principal</badge>
+
+O combate é um dos principais diferenciais de Adventure Kitty.
+
+O jogador deverá dominar:
+- Ataques direcionais.
+- Ataques carregados.
+- Ataques à distância.
+- Bloqueio.
+- Parry.
+- Parry perfeito.
+- Esquiva.
+- Gerenciamento de postura.
+- Leitura dos movimentos inimigos.
+
+A vitória não deve depender apenas de acumular atributos ou pressionar continuamente o botão de ataque.
+
+O domínio das mecânicas de combate deve ter impacto direto no desempenho do jogador.
+
+### 4.2. Exploração recompensadora
+
+Os dez reinos devem oferecer ambientes interessantes para explorar.
+
+A exploração deverá incluir:
+- Caminhos alternativos.
+- Áreas secretas.
+- Baús.
+- Puzzles.
+- NPCs.
+- Lojas.
+- Chefes opcionais.
+- Equipamentos.
+- Melhorias permanentes.
+- Recompensas escondidas.
+
+O jogador deve encontrar motivos para explorar além do caminho obrigatório.
+
+### 4.3. Progressão significativa
+
+A progressão deverá permitir que Neko se torne mais preparado para enfrentar os desafios.
+
+Novas armas, habilidades, equipamentos e ferramentas deverão alterar as possibilidades de combate e exploração.
+
+Melhorias permanentes também deverão permitir evolução dos atributos.
+
+### 4.4. Identidade visual marcante
+
+A direção artística será 3D, com identidade própria e densidade de detalhes como objetivo de qualidade (**cel shading Wind Waker — G39, encerra O26**).
+
+O mundo deverá possuir identidade visual própria, com cenários expressivos, personagens reconhecíveis, animações consistentes e efeitos visuais que reforcem o combate.
+
+A riqueza visual não deverá comprometer a leitura dos elementos importantes durante a ação.
+
+### 4.5. Narrativa progressiva
+
+A história deverá apresentar informações gradualmente.
+
+O jogador começará acreditando que a missão consiste em reunir os dez sachês para voltar para casa.
+
+Com o avanço da campanha, descobrirá que existe uma ameaça muito maior e que Sabu esconde informações importantes.
+
+A narrativa deverá equilibrar aventura, humor, mistério, fantasia e momentos emocionais.
+
+---
+
+---
+
+### 5.1. Protagonista e identidade
+
+Neko é um gato antropomórfico laranja que utiliza uma espada como arma principal.
+
+A identidade do protagonista deve ser reconhecível e consistente em todas as representações visuais.
+
+O nome Adventure Kitty faz referência ao fato de o protagonista ser um gato. A palavra *Neko* também significa gato em japonês.
+
+### 5.2. Sistema de combate baseado em postura
+
+Adventure Kitty terá um sistema de postura para impedir que a defesa passiva seja sempre a estratégia mais eficiente.
+
+O parry perfeito terá uma propriedade específica:
+
+- Não consome a postura de Neko.
+- Reduz a postura do adversário.
+
+Essa mecânica deverá recompensar jogadores que conseguem identificar e responder corretamente aos ataques inimigos.
+
+### 5.3. Dez reinos com identidades próprias
+
+A campanha será estruturada em dez reinos.
+
+Cada reino deverá possuir:
+- Identidade visual.
+- Ambientação.
+- Referências culturais e geográficas.
+- Inimigos.
+- Desafios.
+- Puzzles.
+- Personagens.
+- Sachês distribuídos por N25/Q13/R6 — Kirigakure (1º) e Zuleida (4º) sem sachê; Skalheim com dois; demais reinos com um (protegido pelo chefe).
+
+Os reinos poderão utilizar referências de diferentes países e culturas, mas não serão representações literais desses países.
+
+A pesquisa cultural deverá ser feita com cuidado, evitando estereótipos e o uso descontextualizado de elementos culturais ou religiosos.
+
+### 5.4. Mistério narrativo
+
+A jornada deverá revelar progressivamente:
+- A verdadeira situação do reino de Neko.
+- A razão pela qual Sabu não pode ajudá-lo diretamente.
+- A história dos dez anciões.
+- A origem dos sachês.
+- Os objetivos do antagonista.
+- A ameaça representada pela reunião dos dez sachês.
+
+---
+
+---
+
+# 32. Duração da campanha (ex-PD §7; §7.1-7.2 → KINGDOMS §8/NARRATIVE/GDD §12)
+
+### 7.1. Dez reinos
+
+**Status:** CONFIRMED
+
+A campanha será composta por dez reinos.
+
+Os dez sachês distribuem-se conforme a estrutura narrativa (N25 — Skalheim abriga dois).
+
+Os reinos deverão apresentar diferenças relevantes de ambientação, desafios, personagens e identidade visual.
+
+Não devem ser apenas variações estéticas de um mesmo cenário.
+
+### 7.2. Progressão da campanha
+
+A campanha deverá permitir uma progressão gradual de dificuldade e complexidade.
+
+A estrutura geral deverá considerar:
+
+1. Apresentação de Neko e Sabu.
+2. Introdução ao mundo e às regras dos sachês.
+3. Aprendizado das mecânicas de exploração e combate.
+4. Apresentação dos reinos e de suas características.
+5. Crescimento da ameaça do antagonista.
+6. Descoberta de informações escondidas por Sabu.
+7. Confrontos mais difíceis nos reinos dominados pelo terror.
+8. Recuperação dos sachês em posse do antagonista.
+9. Confronto final no último reino.
+10. Conclusão da jornada.
+
+Essa sequência representa uma estrutura de alto nível. A distribuição exata dos acontecimentos entre os dez reinos ainda é uma decisão de design em aberto.
+
+#### 7.3. Duração
+
+**Status:** CONFIRMED — objetivo aproximado.
+
+A campanha não deverá ultrapassar 30 horas.
+
+O objetivo é oferecer uma experiência concentrada, sem prolongar artificialmente a duração por meio de atividades repetitivas.
+
+A duração real deverá ser validada por testes de jogo.
+
+---
+
+---
+
+# 33. Plataforma e tecnologia (ex-PD §11)
+
+#### 11.1. Plataforma inicial
+
+**Status:** CONFIRMED — requisito pretendido (validação em hardware pendente).
+
+- ~~Windows é a primeira plataforma de lançamento.~~ **(N34: distribuição pública no site próprio e GitHub — sem lojas; plataforma de desenvolvimento: Windows 10 22H2+)**
+- **Sistema operacional mínimo: Windows 10 22H2 ou superior** — decisão do criador (04/11/2026, ADR-011). Windows 7, 8 e 8.1 não são suportados oficialmente.
+- Windows 11 e versões posteriores compatíveis com a engine fazem parte do alvo.
+- O requisito é **pretendido, não comprovado**: a versão da engine, o renderizador e a build exportada ainda devem ser validados em hardware real (`release/DISTRIBUTION.md` §3).
+- Suporte geral do Windows 10 foi encerrado pela Microsoft em 14/10/2025. Isso não impede a distribuição, mas não se deve confundir compatibilidade do jogo com suporte de segurança do sistema operacional.
+- O jogo será single-player e funcionará offline.
+- Outras plataformas poderão ser avaliadas futuramente, mas não fazem parte do escopo inicial confirmado.
+
+#### 11.2. Engine e linguagem
+
+**Status:** CONFIRMED — decidido pelo criador e verificado no ambiente.
+
+- Engine: Godot 4.7.2 Stable (binário `4.7.2.stable.official` confirmado no ambiente em 04/11/2026).
+- Linguagem: GDScript.
+- Tipagem: estática sempre que apropriado.
+- Renderização: 3D (interface em camadas 2D). Migração definida em 05/11/2026 (ADR-012).
+- Plataforma de build inicial: Windows x64.
+
+A configuração real do projeto deve ser mantida nessa versão. Versões beta não deverão ser utilizadas como base de produção.
+
+A escolha técnica prioriza estabilidade, simplicidade de manutenção e ausência de custos de licenciamento.
+
+#### 11.3. Requisitos de desempenho
+
+**Status:** PROPOSED
+
+Meta inicial de desempenho: 60 FPS.
+
+O projeto deverá considerar:
+- Consistência de câmera (terceira pessoa, colisão, lock-on).
+- Otimização de partículas.
+- Gerenciamento eficiente de cenas e draw calls.
+- Controle de memória.
+- Carregamento de recursos.
+- Desempenho do renderizador em GPUs compatíveis (Compatibility).
+
+Os requisitos definitivos de resolução e desempenho deverão ser validados em hardware real.
+
+---
+
+---
+
+# 34. Critérios de qualidade do produto (ex-PD §14)
+
+Adventure Kitty deverá atender aos seguintes princípios de qualidade:
+
+#### 14.1. Gameplay
+
+- Controles responsivos.
+- Combate legível.
+- Parry satisfatório.
+- Animações coerentes com as hitboxes.
+- Inimigos com comportamentos compreensíveis.
+- Progressão equilibrada.
+- Puzzles que não sejam repetitivos ou excessivamente artificiais.
+
+#### 14.2. Narrativa
+
+- Coerência entre os dez reinos.
+- Desenvolvimento gradual da história.
+- Personagens com identidades próprias.
+- Revelações bem posicionadas.
+- Diálogos consistentes.
+- Ausência de contradições narrativas.
+
+#### 14.3. Visual
+
+- Identidade visual consistente.
+- Animações fluidas e legíveis.
+- Boa legibilidade de combate a partir da câmera third-person.
+- Cenários detalhados sem excesso de ruído visual.
+- Interface integrada à direção artística.
+
+#### 14.4. Técnico
+
+- Código organizado e sustentável.
+- Ausência de dependências desnecessárias.
+- Sistema de salvamento confiável.
+- Boa estabilidade.
+- Desempenho consistente.
+- Testes das mecânicas fundamentais.
+- Compatibilidade com Windows.
+
+---
+
+---
+
+# 35. Critérios de sucesso (ex-PD §15)
+
+O produto será considerado bem-sucedido em relação à sua proposta quando:
+
+1. O combate for satisfatório e recompensar domínio do parry.
+2. A postura criar decisões reais entre atacar e defender.
+3. A exploração dos reinos for interessante e recompensadora.
+4. Os dez reinos apresentarem identidades distintas.
+5. A progressão de Neko for perceptível.
+6. Os chefes apresentarem desafios interessantes.
+7. A narrativa mantiver coerência e despertar interesse.
+8. A direção visual apresentar identidade própria.
+9. O jogo puder ser concluído sem depender de chefes opcionais.
+10. A campanha oferecer uma experiência completa sem prolongamento artificial.
+11. O produto funcionar de maneira estável e confiável.
+
+Esses critérios são qualitativos. Métricas quantitativas de desempenho, duração, testes e aceitação poderão ser definidas durante a produção.
+
+---
+
+---
+
+# 36. Escopo e prioridades (ex-SCOPE.md)
+
+Este documento define os limites de desenvolvimento de Adventure Kitty.
+
+Seu propósito é estabelecer:
+- O que faz parte do produto.
+- O que é obrigatório para a versão inicial.
+- O que é opcional.
+- O que está fora do escopo.
+- O que depende de aprovação.
+- Quais funcionalidades devem ser priorizadas.
+- Como controlar o crescimento do projeto.
+
+Adventure Kitty possui uma proposta relativamente ampla, envolvendo dez reinos, combate técnico, exploração, narrativa, progressão, chefes e diversos sistemas.
+
+Por isso, controlar o escopo é fundamental para garantir que o projeto possa ser concluído com os recursos disponíveis.
+
+| Restrição | Definição |
+|---|---|
+| Orçamento | R$ 0,00 |
+| Prazo | Sem prazo definido |
+| Desenvolvedor | Desenvolvimento independente assistido por IA |
+| Engine | Godot 4.7.2 Stable (baseline CONFIRMED — ADR-001) |
+| Linguagem | GDScript |
+| Plataforma inicial | Windows 10 22H2 ou superior (validação pendente) |
+| Modo | Single-player |
+| Conectividade | Offline |
+| Distribuição | ~~Steam/itch.io~~ Pública — site próprio (vercel) e repositório GitHub público (https://github.com/AlessandroCoranFilho123/adventure-kitty) (N34) — gratuito |
+| Modelo comercial | ~~Premium~~ Gratuito (N34) — sem venda, sem preço, sem microtransações |
+| Microtransações | Não haverá |
+| Campanha | Menos de 30 horas como objetivo |
+| Idioma inicial | Português brasileiro |
+
+### 2.1. Consequências das restrições
+
+O desenvolvimento deverá priorizar:
+- Ferramentas gratuitas.
+- Sistemas reutilizáveis.
+- Arquitetura simples e sustentável.
+- Produção gradual de conteúdo.
+- Reaproveitamento inteligente de recursos.
+- Testes frequentes.
+- Controle rigoroso de funcionalidades adicionais.
+
+Não existe prazo obrigatório, mas isso não significa que o projeto deva crescer indefinidamente.
+
+A ausência de prazo permite priorizar qualidade, não abandonar o controle de escopo.
+
+O projeto será dividido em quatro níveis de escopo.
+
+| Nível | Descrição |
+|---|---|
+| Prototype | Validação das mecânicas fundamentais |
+| Vertical Slice | Pequena experiência representativa do produto |
+| ~~Initial Release — Jogo comercial completo~~ | Versão final = campanha principal (R3, 12/11/2026 — A4/D15) |
+| ~~Post-launch~~ | Sem ciclo comercial pós-lançamento (N34 — jogo público e gratuito); correções e melhorias continuam no jogo público |
+
+Cada nível deverá possuir critérios próprios de conclusão.
+
+Não considerar uma funcionalidade do jogo completo como obrigatória no primeiro protótipo.
+
+> **§4 (escopo do protótipo) foi descartado na fusão — duplicado de GDD §24 + TEST_PLAN §4.1 (gate).**
+
+### 5.1. Objetivo
+
+A Vertical Slice deverá demonstrar uma pequena parte de Adventure Kitty com qualidade próxima à pretendida para o produto final.
+
+Ela deverá validar não apenas o combate, mas também a integração entre narrativa, exploração, arte, áudio e sistemas.
+
+### 5.2. Conteúdo obrigatório
+
+#### Personagens
+- Neko.
+- Sabu.
+- Pelo menos um NPC adicional.
+
+#### Combate
+- Sistema de combate funcional.
+- Postura.
+- Parry.
+- Parry perfeito.
+- Esquiva.
+- Dois ou três tipos de inimigos.
+- Um mini-chefe ou chefe.
+
+#### Exploração
+- Uma pequena região explorável.
+- Caminhos alternativos.
+- Pelo menos um segredo.
+- Um puzzle ambiental.
+- Uma pequena dungeon ou área de desafio.
+
+#### Progressão
+- Um equipamento.
+- Uma melhoria permanente.
+- Crunchies.
+- Uma loja ou vendedor.
+
+#### Narrativa
+- Apresentação de Neko.
+- Apresentação de Sabu.
+- Introdução ao mundo.
+- Uma sequência narrativa ou cutscene.
+- Diálogos funcionais.
+
+#### Interface
+- HUD.
+- Vida em corações com metades (O5).
+- Barra de postura.
+- Inventário básico.
+- Interface de interação.
+- Interface de loja.
+
+#### Áudio
+- Música ambiente.
+- Efeitos de combate.
+- Efeitos de parry.
+- Efeitos de interface.
+
+#### Técnico
+- Save/load funcional.
+- Configurações básicas.
+- Build executável para Windows.
+
+### 5.3. Critérios de aprovação
+
+A Vertical Slice deverá demonstrar:
+
+- Qualidade visual consistente.
+- Combate satisfatório.
+- Exploração interessante.
+- Integração dos sistemas.
+- Interface compreensível.
+- Ausência de bugs críticos.
+- Desempenho adequado.
+- Identidade própria.
+
+A Vertical Slice deverá ser avaliada antes de iniciar a produção em larga escala dos dez reinos.
+
+~~A versão comercial inicial deverá conter...~~ (A4/D15: sem versão comercial — o escopo abaixo descreve a experiência-alvo da **versão final**: campanha principal completa, R3).
+
+### 6.1. Personagem
+
+**Status: IN SCOPE**
+
+- Neko como personagem jogável.
+- Movimento 3D relativo à câmera.
+- Animações 3D por esqueleto (quando o pipeline de modelos entrar).
+- Espada como arma principal.
+- Ataques básicos.
+- Ataques carregados.
+- Ataques à distância.
+- Bloqueio.
+- Parry.
+- Parry perfeito.
+- Esquiva.
+- Sistema de vida.
+- Sistema de postura.
+- Progressão de atributos.
+- Equipamentos.
+
+O machado é uma possibilidade futura e não é obrigatório para a versão final (R3).
+
+### 6.2. Combate
+
+**Status: IN SCOPE**
+
+- Hitboxes e hurtboxes.
+- Ataques direcionais.
+- Tipos de dano.
+- Comportamento de inimigos.
+- Telegraphs.
+- Postura.
+- Quebra de postura.
+- Feedback visual.
+- Feedback sonoro.
+- Combates contra chefes.
+
+As regras definitivas deverão ser estabelecidas durante o protótipo e a Vertical Slice.
+
+### 6.3. Mundo
+
+**Status: IN SCOPE**
+
+- Dez reinos.
+- Dez sachês místicos, distribuídos conforme a estrutura narrativa (N25/DECISIONS.md): 1 com Sabu + 6 encontrados nos reinos + 3 com o grupo de Ryco — não existe correspondência de um sachê por reino (o reino final, Skalheim, possui dois). **Q13 (12/11/2026): Kirigakure (1º) e Oásis de Zuleida (4º) ficam sem sachê — seus chefes protegem, **um uma habilidade e o outro um equipamento**; A6/D21 (12/11/2026): Ignis protege a habilidade, Zuleida o equipamento: o GANCHO (D21 emendada por G60, 28/11/2026 — PD-11 RESOLVIDA).**
+- NPCs.
+- Lojas.
+- Vendedores ambulantes.
+- Áreas secretas.
+- Puzzles.
+- Dungeons ou áreas de desafio.
+- Caminhos alternativos.
+- Pontos de descanso ou checkpoints, conforme sistema definitivo.
+
+Os dez reinos devem ser produzidos de forma gradual, utilizando sistemas reutilizáveis.
+
+### 6.4. Narrativa
+
+**Status: IN SCOPE**
+
+- Neko.
+- Sabu.
+- Os dez anciões, conforme a narrativa estabelecida.
+- Os dez sachês.
+- O antagonista.
+- Os dois reinos dominados pelo terror.
+- Os dois chefes responsáveis por proteger sachês recuperáveis.
+- O confronto final.
+- A história principal.
+- Diálogos.
+- Cutscenes.
+- Missões secundárias.
+
+A identidade detalhada dos personagens e a distribuição completa dos acontecimentos ainda precisam ser definidas.
+
+### 6.5. Progressão
+
+**Status: IN SCOPE**
+
+Progressão horizontal:
+- Novas armas, se aprovadas.
+- Novas habilidades.
+- Novos equipamentos.
+- Ferramentas de exploração.
+- Acesso a novas áreas.
+
+Progressão vertical:
+- Aumento de vida (corações — O5).
+- Aumento de dano.
+
+*(Sem atributo de defesa nem progressão de postura — O5.)*
+
+### 6.6. Economia
+
+**Status: IN SCOPE**
+
+- Crunchies.
+- Coleta de recursos.
+- Baús.
+- Recompensas de puzzles.
+- Recompensas de missões.
+- Lojas.
+- Vendedores ambulantes.
+- Compra de equipamentos.
+- Compra de **melhorias de cura** (estilo semente de cabaça — N35; melhorias de **vida** NÃO são de loja — G13).
+- Compra de **materiais colecionáveis** (N35).
+- Compra de mapas.
+- Venda de determinados itens.
+
+### 6.7. Inventário
+
+**Status: IN SCOPE**
+
+- Inventário sem limite fixo de slots.
+- Uma entrada por tipo de item.
+- Quantidades acumuláveis.
+- Organização por categorias, conforme necessidade.
+- Gerenciamento de equipamentos.
+
+Não haverá crafting (fora do escopo confirmado).
+
+Consumíveis também não fazem parte do escopo confirmado.
+
+### 6.8. Exploração e mapas
+
+**Status: IN SCOPE**
+
+- Exploração sem necessidade de possuir mapas.
+- Compra de mapas para desbloquear sua visualização — **Kirigakure é exceção única** (liberado desde o início — G59).
+- Registro das áreas exploradas.
+- Porcentagem de exploração.
+- Caminhos alternativos.
+- Segredos.
+- Ferramentas de exploração.
+- Fast travel entre reinos.
+
+### 6.9. Chefes
+
+**Status: IN SCOPE**
+
+- Chefes obrigatórios.
+- Chefes opcionais.
+- Chefes dos dois reinos dominados pelo terror.
+- Antagonista como confronto final.
+
+Chefes opcionais concederão melhorias permanentes de vida (corações — O5). Sem atributo de defesa.
+
+A campanha deverá ser concluível sem derrotar todos os chefes opcionais.
+
+### 6.10. Salvamento
+
+**Status: IN SCOPE**
+
+- Save/load local.
+- Persistência de progresso.
+- Persistência de inventário.
+- Persistência de equipamentos.
+- Persistência de melhorias.
+- Persistência de mapas.
+- Persistência de exploração.
+- Persistência de missões.
+- Persistência dos sachês.
+- Persistência dos desbloqueios de viagem rápida.
+
+A implementação deverá contemplar integridade e compatibilidade entre versões do jogo.
+
+### 6.11. Interface e configurações
+
+**Status: IN SCOPE**
+
+- Menu principal.
+- HUD.
+- Inventário.
+- Mapa.
+- Lojas.
+- Diálogos.
+- Missões.
+- Configurações.
+- Menu de pausa.
+- Tela de morte.
+- Tela de conclusão.
+
+Os detalhes visuais deverão ser documentados em `UI_UX.md`.
+
+### 6.12. Áudio
+
+**Status: IN SCOPE**
+
+- Trilha sonora.
+- Música dos reinos.
+- Música de chefes.
+- Efeitos de combate.
+- Efeitos de interface.
+- Ambiência.
+- Efeitos de interação.
+
+Todos os recursos deverão possuir **licença verificada e registrada, critério conservador (Q21)** — uso público (N34) não elimina o registro.
+
+As seguintes funcionalidades não são obrigatórias, mesmo que possam ser interessantes.
+
+| Funcionalidade | Status |
+|---|---|
+| Machado como arma jogável | FUTURE |
+| Novas armas além da espada | FUTURE |
+| Consumíveis temporários | FUTURE |
+| Sistema avançado de equipamentos | FUTURE |
+| New Game Plus | FUTURE |
+| Conteúdo adicional após a campanha | FUTURE |
+| Novas missões secundárias pós-campanha | FUTURE |
+| Novos modos de jogo | FUTURE |
+| ~~Port para outras plataformas~~ | OUT OF SCOPE (N34 — jogo gratuito, sem distribuição comercial paga) |
+| ~~Conquistas Steam~~ | OUT OF SCOPE (A4/D15) |
+| ~~Suporte a outros idiomas~~ | OUT OF SCOPE (D16/A1 — apenas pt-BR) |
+| Estatísticas avançadas de campanha | FUTURE |
+
+Esses itens só deverão entrar no escopo após avaliação de impacto e aprovação.
+
+As funcionalidades abaixo não fazem parte da proposta atual.
+
+| Funcionalidade | Motivo |
+|---|---|
+| Multiplayer | Não faz parte da visão single-player |
+| Co-op | Não faz parte do escopo |
+| PvP | Não faz parte da proposta |
+| Microtransações | Modelo premium sem microtransações |
+| ~~Anúncios~~ | OUT OF SCOPE (N34 — jogo gratuito, sem anúncios) |
+| Gacha | Não faz parte do design |
+| Crafting | Explicitamente descartado |
+| Serviços online obrigatórios | Jogo offline |
+| ~~Economia com dinheiro real~~ | OUT OF SCOPE (N34 — jogo gratuito, sem monetização) |
+| Conteúdo competitivo online | Fora da proposta |
+| Ranking global obrigatório | Sem necessidade no produto atual |
+
+Uma mudança nessas decisões exige revisão formal do escopo e aprovação do criador.
+
+O jogo completo deverá possuir:
+
+| Categoria | Quantidade ou requisito |
+|---|---|
+| Reinos | 10 |
+| Sachês místicos | 10 |
+| Sachês por reino | Distribuição por N25/Q13/R6 — Kirigakure e Zuleida sem sachê; Skalheim com dois; chefes dos demais reinos com sachê guardam um cada |
+| Protagonistas jogáveis | 1 |
+| Modo de jogo | Single-player |
+| Idioma inicial | Português brasileiro |
+| Arma principal | Espada |
+| Chefes opcionais | Sim |
+| Chefes obrigatórios | Conforme estrutura da campanha |
+| Reinos dominados pelo terror | 2 |
+| Chefes que protegem sachês do antagonista | 2 |
+| Sachê com o antagonista | 1 |
+| Dificuldade | Única |
+| Fast travel | Sim |
+| Mapas compráveis | Sim |
+| Crafting | Não |
+
+A quantidade total de inimigos, NPCs, dungeons, puzzles, chefes e missões ainda não está definida.
+
+Não inventar metas quantitativas sem análise de produção.
+
+Toda nova funcionalidade deverá ser avaliada considerando:
+
+1. Impacto sobre a experiência central.
+2. Necessidade para a campanha.
+3. Complexidade de implementação.
+4. Custo de produção de assets.
+5. Quantidade de animações necessárias.
+6. Necessidade de balanceamento.
+7. Impacto sobre a manutenção.
+8. Compatibilidade com o orçamento.
+9. Risco de atrasar sistemas fundamentais.
+
+### 10.1. Classificação
+
+| Prioridade | Significado |
+|---|---|
+| P0 | Essencial para o próximo marco de desenvolvimento |
+| P1 | Necessária para o produto completo |
+| P2 | Melhoria relevante, mas não bloqueante |
+| P3 | Opcional ou futura |
+
+### 10.2. Prioridades atuais
+
+| Funcionalidade | Prioridade |
+|---|---|
+| Movimento de Neko | P0 |
+| Combate básico | P0 |
+| Postura | P0 |
+| Parry perfeito | P0 |
+| Esquiva | P0 |
+| Inimigo de teste | P0 |
+| Câmera e enquadramento | P0 |
+| Vertical Slice | P0 após protótipo |
+| Inventário | P1 |
+| Economia | P1 |
+| Progressão | P1 |
+| Mapas | P1 |
+| Salvamento | P1 |
+| Fast travel | P1 |
+| Dez reinos | P1 |
+| Campanha narrativa | P1 |
+| Chefes opcionais | P1 |
+| Esquiva/dash (Shift) | Implementada no protótipo (G19) |
+| Item de cura com cargas | P0 — sistema confirmado (G18) |
+| Pontos de descanso e fast travel | P0 — sistema confirmado (G25–G27) |
+| XP, níveis e árvore de habilidades | P0 — sistema confirmado (G22/G24); **D20: três ramificações, 30 habilidades; A6: Espada via Ignis (1º reino)**; spec em SKILL_TREE_DESIGN.md; efeitos/custos finais e lojas aguardam o criador |
+| Traversal (pulo/escalada/natação) | P1 — confirmado (G32), não implementado |
+| Machado | P3 |
+| New Game Plus | P3 |
+| Multiplayer | OUT OF SCOPE |
+
+### 10.3. Riscos da migração 3D (ADR-012)
+
+Registrados em 05/11/2026 — a migração para 3D amplia riscos de produção sem ampliar o escopo de conteúdo:
+
+| Risco | Impacto | Mitigação |
+|---|---|---|
+| Produção de modelos/ambientes 3D com orçamento zero | Alto | ~~Estilo definitivo em aberto (O26)~~ **G39: cel shading WW (encerra O26)**; placeholders legíveis; ferramentas gratuitas (Blender CONFIRMADO — PR19); ~~IA assistindo concept~~ (P1/Q20 deprecado) |
+| Animação 3D (rigging + conjunto de animações) | Alto | Foco em animações essenciais de combate primeiro; AnimationTree só com modelos reais |
+| Câmera third-person com qualidade (colisão, legibilidade, conforto) | Médio | SpringArm3D nativo; playtest obrigatório; parâmetros configuráveis |
+| Leitura de telegraphs a partir da câmera 3D | Médio | Validar em playtest com múltiplos ângulos e lock-on |
+| Desempenho 3D em GPUs antigas (Compatibility) | Médio | ADR-003 CONFIRMED (Q19 — sem migração preventiva); gate de medição em hardware = O24 |
+| Reaprendizado de ferramentas (desenvolvedor individual) | Médio | Sem prazo; fases com entregáveis verificáveis |
+
+A quantidade de conteúdo planejada (dez reinos, duração, chefes) **não muda** com a migração — apenas o custo unitário por asset aumenta.
+
+### 11.1. Regra geral
+
+Nenhuma funcionalidade nova deverá ser adicionada automaticamente ao escopo.
+
+Antes de incluir uma nova ideia, avaliar:
+
+- Qual problema ela resolve?
+- Ela melhora a experiência central?
+- É necessária para a campanha?
+- Existe uma solução mais simples?
+- Qual o custo técnico?
+- Qual o custo de produção de arte e áudio?
+- Quais sistemas existentes serão afetados?
+- Qual o impacto sobre o balanceamento?
+- O que deverá ser adiado para acomodá-la?
+
+### 11.2. Processo de aprovação
+
+Uma nova funcionalidade deverá seguir este processo:
+
+1. Registrar a ideia.
+2. Classificar como `PROPOSED`.
+3. Avaliar impacto.
+4. Estimar complexidade.
+5. Identificar dependências.
+6. Avaliar riscos.
+7. Apresentar recomendação.
+8. Aguardar aprovação.
+9. Atualizar documentação.
+10. Implementar somente após aprovação.
+
+### 11.3. Proibição de expansão silenciosa
+
+A IA não deverá adicionar funcionalidades ao projeto apenas porque parecem interessantes.
+
+Não transformar:
+- Ideias de conversa em requisitos.
+- Exemplos em funcionalidades obrigatórias.
+- Sugestões em decisões aprovadas.
+- Possibilidades futuras em sistemas atuais.
+
+Adventure Kitty estará pronto para a versão final (R3) quando:
+
+### Gameplay
+- Combate estiver funcional e balanceado.
+- Todas as mecânicas fundamentais estiverem implementadas.
+- Inimigos apresentarem comportamentos coerentes.
+- Chefes forem desafiadores e justos.
+- Progressão funcionar corretamente.
+- Exploração estiver integrada aos sistemas.
+
+### Conteúdo
+- Os dez reinos estiverem concluídos.
+- Os dez sachês estiverem integrados à campanha.
+- A narrativa principal estiver completa.
+- Os chefes obrigatórios e opcionais estiverem implementados.
+- Missões e puzzles estiverem revisados.
+- O jogo puder ser concluído.
+
+### Técnico
+- Save/load estiver confiável.
+- Não existirem bugs críticos conhecidos.
+- Desempenho estiver adequado.
+- Requisito mínimo Windows 10 22H2+ roda na máquina do criador (R8/O24) (build exportada).
+- Build Windows estiver validada.
+- Interface estiver funcional.
+- Licenças de recursos externos estiverem verificadas.
+
+### Comercial — **SUPERSEDED POR N34 (03/12/2026): jogo público e gratuito.** Critério de versão final (R3): campanha principal completa e jogável (modo história, chefes obrigatórios, diálogos completos) — opcionais não obrigatórios
+- ~~Página de distribuição preparada.~~ (N34 — já publicada no site próprio e GitHub)
+- ~~Materiais promocionais disponíveis.~~ (N34 — jogo gratuito, sem materiais comerciais)
+- ~~Preço definido.~~ (N34 — gratuito)
+- ~~Classificação indicativa avaliada.~~ (N34 — jogo gratuito, sem classificação obrigatória)
+- Licenças e avisos necessários incluídos. *(permanece como item de qualidade — R4/Q21: proveniência registrada)*
+- Build final validada.Este documento define os limites de desenvolvimento de Adventure Kitty.
+
+Seu propósito é estabelecer:
+- O que faz parte do produto.
+- O que é obrigatório para a versão inicial.
+- O que é opcional.
+- O que está fora do escopo.
+- O que depende de aprovação.
+- Quais funcionalidades devem ser priorizadas.
+- Como controlar o crescimento do projeto.
+
+Adventure Kitty possui uma proposta relativamente ampla, envolvendo dez reinos, combate técnico, exploração, narrativa, progressão, chefes e diversos sistemas.
+
+Por isso, controlar o escopo é fundamental para garantir que o projeto possa ser concluído com os recursos disponíveis.
+
+| Restrição | Definição |
+|---|---|
+| Orçamento | R$ 0,00 |
+| Prazo | Sem prazo definido |
+| Desenvolvedor | Desenvolvimento independente assistido por IA |
+| Engine | Godot 4.7.2 Stable (baseline CONFIRMED — ADR-001) |
+| Linguagem | GDScript |
+| Plataforma inicial | Windows 10 22H2 ou superior (validação pendente) |
+| Modo | Single-player |
+| Conectividade | Offline |
+| Distribuição | ~~Steam/itch.io~~ Pública — site próprio (vercel) e repositório GitHub público (https://github.com/AlessandroCoranFilho123/adventure-kitty) (N34) — gratuito |
+| Modelo comercial | ~~Premium~~ Gratuito (N34) — sem venda, sem preço, sem microtransações |
+| Microtransações | Não haverá |
+| Campanha | Menos de 30 horas como objetivo |
+| Idioma inicial | Português brasileiro |
+
+### 2.1. Consequências das restrições
+
+O desenvolvimento deverá priorizar:
+- Ferramentas gratuitas.
+- Sistemas reutilizáveis.
+- Arquitetura simples e sustentável.
+- Produção gradual de conteúdo.
+- Reaproveitamento inteligente de recursos.
+- Testes frequentes.
+- Controle rigoroso de funcionalidades adicionais.
+
+Não existe prazo obrigatório, mas isso não significa que o projeto deva crescer indefinidamente.
+
+A ausência de prazo permite priorizar qualidade, não abandonar o controle de escopo.
+
+O projeto será dividido em quatro níveis de escopo.
+
+| Nível | Descrição |
+|---|---|
+| Prototype | Validação das mecânicas fundamentais |
+| Vertical Slice | Pequena experiência representativa do produto |
+| ~~Initial Release — Jogo comercial completo~~ | Versão final = campanha principal (R3, 12/11/2026 — A4/D15) |
+| ~~Post-launch~~ | Sem ciclo comercial pós-lançamento (N34 — jogo público e gratuito); correções e melhorias continuam no jogo público |
+
+Cada nível deverá possuir critérios próprios de conclusão.
+
+Não considerar uma funcionalidade do jogo completo como obrigatória no primeiro protótipo.
+
+> **§4 (escopo do protótipo) foi descartado na fusão — duplicado de GDD §24 + TEST_PLAN §4.1 (gate).**
+
+### 5.1. Objetivo
+
+A Vertical Slice deverá demonstrar uma pequena parte de Adventure Kitty com qualidade próxima à pretendida para o produto final.
+
+Ela deverá validar não apenas o combate, mas também a integração entre narrativa, exploração, arte, áudio e sistemas.
+
+### 5.2. Conteúdo obrigatório
+
+#### Personagens
+- Neko.
+- Sabu.
+- Pelo menos um NPC adicional.
+
+#### Combate
+- Sistema de combate funcional.
+- Postura.
+- Parry.
+- Parry perfeito.
+- Esquiva.
+- Dois ou três tipos de inimigos.
+- Um mini-chefe ou chefe.
+
+#### Exploração
+- Uma pequena região explorável.
+- Caminhos alternativos.
+- Pelo menos um segredo.
+- Um puzzle ambiental.
+- Uma pequena dungeon ou área de desafio.
+
+#### Progressão
+- Um equipamento.
+- Uma melhoria permanente.
+- Crunchies.
+- Uma loja ou vendedor.
+
+#### Narrativa
+- Apresentação de Neko.
+- Apresentação de Sabu.
+- Introdução ao mundo.
+- Uma sequência narrativa ou cutscene.
+- Diálogos funcionais.
+
+#### Interface
+- HUD.
+- Vida em corações com metades (O5).
+- Barra de postura.
+- Inventário básico.
+- Interface de interação.
+- Interface de loja.
+
+#### Áudio
+- Música ambiente.
+- Efeitos de combate.
+- Efeitos de parry.
+- Efeitos de interface.
+
+#### Técnico
+- Save/load funcional.
+- Configurações básicas.
+- Build executável para Windows.
+
+### 5.3. Critérios de aprovação
+
+A Vertical Slice deverá demonstrar:
+
+- Qualidade visual consistente.
+- Combate satisfatório.
+- Exploração interessante.
+- Integração dos sistemas.
+- Interface compreensível.
+- Ausência de bugs críticos.
+- Desempenho adequado.
+- Identidade própria.
+
+A Vertical Slice deverá ser avaliada antes de iniciar a produção em larga escala dos dez reinos.
+
+~~A versão comercial inicial deverá conter...~~ (A4/D15: sem versão comercial — o escopo abaixo descreve a experiência-alvo da **versão final**: campanha principal completa, R3).
+
+### 6.1. Personagem
+
+**Status: IN SCOPE**
+
+- Neko como personagem jogável.
+- Movimento 3D relativo à câmera.
+- Animações 3D por esqueleto (quando o pipeline de modelos entrar).
+- Espada como arma principal.
+- Ataques básicos.
+- Ataques carregados.
+- Ataques à distância.
+- Bloqueio.
+- Parry.
+- Parry perfeito.
+- Esquiva.
+- Sistema de vida.
+- Sistema de postura.
+- Progressão de atributos.
+- Equipamentos.
+
+O machado é uma possibilidade futura e não é obrigatório para a versão final (R3).
+
+### 6.2. Combate
+
+**Status: IN SCOPE**
+
+- Hitboxes e hurtboxes.
+- Ataques direcionais.
+- Tipos de dano.
+- Comportamento de inimigos.
+- Telegraphs.
+- Postura.
+- Quebra de postura.
+- Feedback visual.
+- Feedback sonoro.
+- Combates contra chefes.
+
+As regras definitivas deverão ser estabelecidas durante o protótipo e a Vertical Slice.
+
+### 6.3. Mundo
+
+**Status: IN SCOPE**
+
+- Dez reinos.
+- Dez sachês místicos, distribuídos conforme a estrutura narrativa (N25/DECISIONS.md): 1 com Sabu + 6 encontrados nos reinos + 3 com o grupo de Ryco — não existe correspondência de um sachê por reino (o reino final, Skalheim, possui dois). **Q13 (12/11/2026): Kirigakure (1º) e Oásis de Zuleida (4º) ficam sem sachê — seus chefes protegem, **um uma habilidade e o outro um equipamento**; A6/D21 (12/11/2026): Ignis protege a habilidade, Zuleida o equipamento: o GANCHO (D21 emendada por G60, 28/11/2026 — PD-11 RESOLVIDA).**
+- NPCs.
+- Lojas.
+- Vendedores ambulantes.
+- Áreas secretas.
+- Puzzles.
+- Dungeons ou áreas de desafio.
+- Caminhos alternativos.
+- Pontos de descanso ou checkpoints, conforme sistema definitivo.
+
+Os dez reinos devem ser produzidos de forma gradual, utilizando sistemas reutilizáveis.
+
+### 6.4. Narrativa
+
+**Status: IN SCOPE**
+
+- Neko.
+- Sabu.
+- Os dez anciões, conforme a narrativa estabelecida.
+- Os dez sachês.
+- O antagonista.
+- Os dois reinos dominados pelo terror.
+- Os dois chefes responsáveis por proteger sachês recuperáveis.
+- O confronto final.
+- A história principal.
+- Diálogos.
+- Cutscenes.
+- Missões secundárias.
+
+A identidade detalhada dos personagens e a distribuição completa dos acontecimentos ainda precisam ser definidas.
+
+### 6.5. Progressão
+
+**Status: IN SCOPE**
+
+Progressão horizontal:
+- Novas armas, se aprovadas.
+- Novas habilidades.
+- Novos equipamentos.
+- Ferramentas de exploração.
+- Acesso a novas áreas.
+
+Progressão vertical:
+- Aumento de vida (corações — O5).
+- Aumento de dano.
+
+*(Sem atributo de defesa nem progressão de postura — O5.)*
+
+### 6.6. Economia
+
+**Status: IN SCOPE**
+
+- Crunchies.
+- Coleta de recursos.
+- Baús.
+- Recompensas de puzzles.
+- Recompensas de missões.
+- Lojas.
+- Vendedores ambulantes.
+- Compra de equipamentos.
+- Compra de **melhorias de cura** (estilo semente de cabaça — N35; melhorias de **vida** NÃO são de loja — G13).
+- Compra de **materiais colecionáveis** (N35).
+- Compra de mapas.
+- Venda de determinados itens.
+
+### 6.7. Inventário
+
+**Status: IN SCOPE**
+
+- Inventário sem limite fixo de slots.
+- Uma entrada por tipo de item.
+- Quantidades acumuláveis.
+- Organização por categorias, conforme necessidade.
+- Gerenciamento de equipamentos.
+
+Não haverá crafting (fora do escopo confirmado).
+
+Consumíveis também não fazem parte do escopo confirmado.
+
+### 6.8. Exploração e mapas
+
+**Status: IN SCOPE**
+
+- Exploração sem necessidade de possuir mapas.
+- Compra de mapas para desbloquear sua visualização — **Kirigakure é exceção única** (liberado desde o início — G59).
+- Registro das áreas exploradas.
+- Porcentagem de exploração.
+- Caminhos alternativos.
+- Segredos.
+- Ferramentas de exploração.
+- Fast travel entre reinos.
+
+### 6.9. Chefes
+
+**Status: IN SCOPE**
+
+- Chefes obrigatórios.
+- Chefes opcionais.
+- Chefes dos dois reinos dominados pelo terror.
+- Antagonista como confronto final.
+
+Chefes opcionais concederão melhorias permanentes de vida (corações — O5). Sem atributo de defesa.
+
+A campanha deverá ser concluível sem derrotar todos os chefes opcionais.
+
+### 6.10. Salvamento
+
+**Status: IN SCOPE**
+
+- Save/load local.
+- Persistência de progresso.
+- Persistência de inventário.
+- Persistência de equipamentos.
+- Persistência de melhorias.
+- Persistência de mapas.
+- Persistência de exploração.
+- Persistência de missões.
+- Persistência dos sachês.
+- Persistência dos desbloqueios de viagem rápida.
+
+A implementação deverá contemplar integridade e compatibilidade entre versões do jogo.
+
+### 6.11. Interface e configurações
+
+**Status: IN SCOPE**
+
+- Menu principal.
+- HUD.
+- Inventário.
+- Mapa.
+- Lojas.
+- Diálogos.
+- Missões.
+- Configurações.
+- Menu de pausa.
+- Tela de morte.
+- Tela de conclusão.
+
+Os detalhes visuais deverão ser documentados em `UI_UX.md`.
+
+### 6.12. Áudio
+
+**Status: IN SCOPE**
+
+- Trilha sonora.
+- Música dos reinos.
+- Música de chefes.
+- Efeitos de combate.
+- Efeitos de interface.
+- Ambiência.
+- Efeitos de interação.
+
+Todos os recursos deverão possuir **licença verificada e registrada, critério conservador (Q21)** — uso público (N34) não elimina o registro.
+
+As seguintes funcionalidades não são obrigatórias, mesmo que possam ser interessantes.
+
+| Funcionalidade | Status |
+|---|---|
+| Machado como arma jogável | FUTURE |
+| Novas armas além da espada | FUTURE |
+| Consumíveis temporários | FUTURE |
+| Sistema avançado de equipamentos | FUTURE |
+| New Game Plus | FUTURE |
+| Conteúdo adicional após a campanha | FUTURE |
+| Novas missões secundárias pós-campanha | FUTURE |
+| Novos modos de jogo | FUTURE |
+| ~~Port para outras plataformas~~ | OUT OF SCOPE (N34 — jogo gratuito, sem distribuição comercial paga) |
+| ~~Conquistas Steam~~ | OUT OF SCOPE (A4/D15) |
+| ~~Suporte a outros idiomas~~ | OUT OF SCOPE (D16/A1 — apenas pt-BR) |
+| Estatísticas avançadas de campanha | FUTURE |
+
+Esses itens só deverão entrar no escopo após avaliação de impacto e aprovação.
+
+As funcionalidades abaixo não fazem parte da proposta atual.
+
+| Funcionalidade | Motivo |
+|---|---|
+| Multiplayer | Não faz parte da visão single-player |
+| Co-op | Não faz parte do escopo |
+| PvP | Não faz parte da proposta |
+| Microtransações | Modelo premium sem microtransações |
+| ~~Anúncios~~ | OUT OF SCOPE (N34 — jogo gratuito, sem anúncios) |
+| Gacha | Não faz parte do design |
+| Crafting | Explicitamente descartado |
+| Serviços online obrigatórios | Jogo offline |
+| ~~Economia com dinheiro real~~ | OUT OF SCOPE (N34 — jogo gratuito, sem monetização) |
+| Conteúdo competitivo online | Fora da proposta |
+| Ranking global obrigatório | Sem necessidade no produto atual |
+
+Uma mudança nessas decisões exige revisão formal do escopo e aprovação do criador.
+
+O jogo completo deverá possuir:
+
+| Categoria | Quantidade ou requisito |
+|---|---|
+| Reinos | 10 |
+| Sachês místicos | 10 |
+| Sachês por reino | Distribuição por N25/Q13/R6 — Kirigakure e Zuleida sem sachê; Skalheim com dois; chefes dos demais reinos com sachê guardam um cada |
+| Protagonistas jogáveis | 1 |
+| Modo de jogo | Single-player |
+| Idioma inicial | Português brasileiro |
+| Arma principal | Espada |
+| Chefes opcionais | Sim |
+| Chefes obrigatórios | Conforme estrutura da campanha |
+| Reinos dominados pelo terror | 2 |
+| Chefes que protegem sachês do antagonista | 2 |
+| Sachê com o antagonista | 1 |
+| Dificuldade | Única |
+| Fast travel | Sim |
+| Mapas compráveis | Sim |
+| Crafting | Não |
+
+A quantidade total de inimigos, NPCs, dungeons, puzzles, chefes e missões ainda não está definida.
+
+Não inventar metas quantitativas sem análise de produção.
+
+Toda nova funcionalidade deverá ser avaliada considerando:
+
+1. Impacto sobre a experiência central.
+2. Necessidade para a campanha.
+3. Complexidade de implementação.
+4. Custo de produção de assets.
+5. Quantidade de animações necessárias.
+6. Necessidade de balanceamento.
+7. Impacto sobre a manutenção.
+8. Compatibilidade com o orçamento.
+9. Risco de atrasar sistemas fundamentais.
+
+### 10.1. Classificação
+
+| Prioridade | Significado |
+|---|---|
+| P0 | Essencial para o próximo marco de desenvolvimento |
+| P1 | Necessária para o produto completo |
+| P2 | Melhoria relevante, mas não bloqueante |
+| P3 | Opcional ou futura |
+
+### 10.2. Prioridades atuais
+
+| Funcionalidade | Prioridade |
+|---|---|
+| Movimento de Neko | P0 |
+| Combate básico | P0 |
+| Postura | P0 |
+| Parry perfeito | P0 |
+| Esquiva | P0 |
+| Inimigo de teste | P0 |
+| Câmera e enquadramento | P0 |
+| Vertical Slice | P0 após protótipo |
+| Inventário | P1 |
+| Economia | P1 |
+| Progressão | P1 |
+| Mapas | P1 |
+| Salvamento | P1 |
+| Fast travel | P1 |
+| Dez reinos | P1 |
+| Campanha narrativa | P1 |
+| Chefes opcionais | P1 |
+| Esquiva/dash (Shift) | Implementada no protótipo (G19) |
+| Item de cura com cargas | P0 — sistema confirmado (G18) |
+| Pontos de descanso e fast travel | P0 — sistema confirmado (G25–G27) |
+| XP, níveis e árvore de habilidades | P0 — sistema confirmado (G22/G24); **D20: três ramificações, 30 habilidades; A6: Espada via Ignis (1º reino)**; spec em SKILL_TREE_DESIGN.md; efeitos/custos finais e lojas aguardam o criador |
+| Traversal (pulo/escalada/natação) | P1 — confirmado (G32), não implementado |
+| Machado | P3 |
+| New Game Plus | P3 |
+| Multiplayer | OUT OF SCOPE |
+
+### 10.3. Riscos da migração 3D (ADR-012)
+
+Registrados em 05/11/2026 — a migração para 3D amplia riscos de produção sem ampliar o escopo de conteúdo:
+
+| Risco | Impacto | Mitigação |
+|---|---|---|
+| Produção de modelos/ambientes 3D com orçamento zero | Alto | ~~Estilo definitivo em aberto (O26)~~ **G39: cel shading WW (encerra O26)**; placeholders legíveis; ferramentas gratuitas (Blender CONFIRMADO — PR19); ~~IA assistindo concept~~ (P1/Q20 deprecado) |
+| Animação 3D (rigging + conjunto de animações) | Alto | Foco em animações essenciais de combate primeiro; AnimationTree só com modelos reais |
+| Câmera third-person com qualidade (colisão, legibilidade, conforto) | Médio | SpringArm3D nativo; playtest obrigatório; parâmetros configuráveis |
+| Leitura de telegraphs a partir da câmera 3D | Médio | Validar em playtest com múltiplos ângulos e lock-on |
+| Desempenho 3D em GPUs antigas (Compatibility) | Médio | ADR-003 CONFIRMED (Q19 — sem migração preventiva); gate de medição em hardware = O24 |
+| Reaprendizado de ferramentas (desenvolvedor individual) | Médio | Sem prazo; fases com entregáveis verificáveis |
+
+A quantidade de conteúdo planejada (dez reinos, duração, chefes) **não muda** com a migração — apenas o custo unitário por asset aumenta.
+
+### 11.1. Regra geral
+
+Nenhuma funcionalidade nova deverá ser adicionada automaticamente ao escopo.
+
+Antes de incluir uma nova ideia, avaliar:
+
+- Qual problema ela resolve?
+- Ela melhora a experiência central?
+- É necessária para a campanha?
+- Existe uma solução mais simples?
+- Qual o custo técnico?
+- Qual o custo de produção de arte e áudio?
+- Quais sistemas existentes serão afetados?
+- Qual o impacto sobre o balanceamento?
+- O que deverá ser adiado para acomodá-la?
+
+### 11.2. Processo de aprovação
+
+Uma nova funcionalidade deverá seguir este processo:
+
+1. Registrar a ideia.
+2. Classificar como `PROPOSED`.
+3. Avaliar impacto.
+4. Estimar complexidade.
+5. Identificar dependências.
+6. Avaliar riscos.
+7. Apresentar recomendação.
+8. Aguardar aprovação.
+9. Atualizar documentação.
+10. Implementar somente após aprovação.
+
+### 11.3. Proibição de expansão silenciosa
+
+A IA não deverá adicionar funcionalidades ao projeto apenas porque parecem interessantes.
+
+Não transformar:
+- Ideias de conversa em requisitos.
+- Exemplos em funcionalidades obrigatórias.
+- Sugestões em decisões aprovadas.
+- Possibilidades futuras em sistemas atuais.
+
+Adventure Kitty estará pronto para a versão final (R3) quando:
+
+### Gameplay
+- Combate estiver funcional e balanceado.
+- Todas as mecânicas fundamentais estiverem implementadas.
+- Inimigos apresentarem comportamentos coerentes.
+- Chefes forem desafiadores e justos.
+- Progressão funcionar corretamente.
+- Exploração estiver integrada aos sistemas.
+
+### Conteúdo
+- Os dez reinos estiverem concluídos.
+- Os dez sachês estiverem integrados à campanha.
+- A narrativa principal estiver completa.
+- Os chefes obrigatórios e opcionais estiverem implementados.
+- Missões e puzzles estiverem revisados.
+- O jogo puder ser concluído.
+
+### Técnico
+- Save/load estiver confiável.
+- Não existirem bugs críticos conhecidos.
+- Desempenho estiver adequado.
+- Requisito mínimo Windows 10 22H2+ roda na máquina do criador (R8/O24) (build exportada).
+- Build Windows estiver validada.
+- Interface estiver funcional.
+- Licenças de recursos externos estiverem verificadas.
+
+### Comercial — **SUPERSEDED POR N34 (03/12/2026): jogo público e gratuito.** Critério de versão final (R3): campanha principal completa e jogável (modo história, chefes obrigatórios, diálogos completos) — opcionais não obrigatórios
+- ~~Página de distribuição preparada.~~ (N34 — já publicada no site próprio e GitHub)
+- ~~Materiais promocionais disponíveis.~~ (N34 — jogo gratuito, sem materiais comerciais)
+- ~~Preço definido.~~ (N34 — gratuito)
+- ~~Classificação indicativa avaliada.~~ (N34 — jogo gratuito, sem classificação obrigatória)
+- Licenças e avisos necessários incluídos. *(permanece como item de qualidade — R4/Q21: proveniência registrada)*
+- Build final validada.
+
+## 13. Produção assistida por IA e propriedade intelectual (ex-PD §13)
+
+## 13.3. Produção individual assistida por IA
+
+O fluxo prevê utilização de IA para:
+- Apoio à programação.
+- Organização de documentação.
+- Pesquisa.
+- Planejamento.
+- Revisão técnica.
+- Apoio ao game design.
+
+A IA não deve tomar decisões criativas definitivas sem aprovação do criador.
+
+Todo código gerado deverá ser revisado, testado e integrado de forma controlada.
+
+### 13.4. Propriedade intelectual
+
+As referências de jogos comerciais devem ser utilizadas como inspiração conceitual.
+
+Não utilizar:
+- Sprites extraídos de outros jogos.
+- Trilhas sonoras protegidas.
+- Personagens copiados.
+- Cenários reproduzidos.
+- Logos de terceiros.
+- Assets sem licença compatível.
+
+Todos os recursos externos devem ser registrados em um inventário de assets e licenças.
+
+---
+
+
+---
+
+# 37. Diretriz final do produto (ex-PD §17 + SCOPE §14)
+
+Adventure Kitty deverá ser desenvolvido como um jogo de ação e aventura com identidade própria.
+
+O combate técnico, a exploração dos dez reinos, a progressão e a narrativa devem funcionar como partes integradas da mesma experiência.
+
+O projeto não deve crescer artificialmente em complexidade. Cada sistema precisa ter uma função clara dentro do produto.
+
+A prioridade é construir uma experiência jogável, coesa, visualmente consistente e tecnicamente sustentável, respeitando as limitações de orçamento e produção.
+
+**Princípio central: qualidade e consistência antes de quantidade de conteúdo.**
+
+**(ex-SCOPE.md §14):**
+
+Adventure Kitty deverá ser desenvolvido em etapas.
+
+O objetivo não é produzir a maior quantidade possível de funcionalidades, mas construir um jogo completo, consistente e de qualidade.
+
+A produção dos dez reinos só deverá avançar em escala depois que o protótipo e a Vertical Slice demonstrarem que os sistemas fundamentais funcionam.
+
+A ausência de prazo não justifica expansão ilimitada.
+
+**Regra central: qualquer funcionalidade que não fortaleça diretamente a experiência principal deverá justificar seu custo antes de entrar no escopo.**
