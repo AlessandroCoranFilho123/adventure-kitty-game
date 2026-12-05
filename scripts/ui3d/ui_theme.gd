@@ -26,13 +26,12 @@ const FONT_TITLE := "res://assets/fontes/Cinzel/static/Cinzel-Bold.ttf"
 const BODY_WEIGHT: int = 500
 const BUTTON_WEIGHT: int = 600
 const TEX_MENU_BUTTON := "res://assets/ui/generated/menu_button_488.png"
-const TEX_MENU_BUTTON2 := "res://assets/ui/generated/menu_button2_244.png"
 const TEX_MENU_BUTTON_SRC := "res://assets/sprites/MenuButton.png"
 ## AK-105/106: painéis e slots usam as versões derivadas em 50% com o
 ## entalhe do topo preenchido (geradas por tools/generate_ui_derivatives.gd).
+## (TEX_MENU_BUTTON2/TEX_SLOT/TEX_SELECTED removidas em 04/12/2026 — os
+## arquivos foram excluídos pelo criador: sem uso desde as réplicas flat G44-G46.)
 const TEX_CONTAINER := "res://assets/ui/generated/container1_half.png"
-const TEX_SLOT := "res://assets/ui/generated/hotbar_slot.png"
-const TEX_SELECTED := "res://assets/sprites/Selected.png"
 ## Sprites de interface do criador (spec de integração 10/11/2026) —
 ## pixel art LibreSprite; exibir com filtro NEAREST e escala uniforme.
 const TEX_CRUNCHIES := "res://assets/sprites/ui_crunchies_icon.png"
