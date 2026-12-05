@@ -107,6 +107,22 @@
 
 **A escolha é do criador (PD-48/6.10). Nada foi executado.**
 
+**DECIDIDO (05/12/2026, checklist 6.10): opção A — filter-repo no repositório atual, executado PELO CRIADOR** (regra do plano: agentes não reescrevem histórico). Receita para o criador:
+
+```bash
+pip install git-filter-repo
+# 1) remover do histórico os 18 arquivos classe C (lista do §6.4):
+git filter-repo --invert-paths --path assets/audio/music/cutscene.mp3 --path assets/audio/music/japanese.mp3 --path assets/audio/music/main_menu_theme.mp3 --path assets/audio/sfx/ui/ui_hover.mp3 --path assets/environment/kirigakure/grass_kirigakure_ground.png --path assets/environment/kirigakure/sabu_house_floor.jpg --path assets/environment/props/fallen_woodland_oak_log.glb --path assets/environment/props/fallen_woodland_oak_log_FGA-119-albedo-256.png --path assets/environment/props/hollow_veteran_oak_stump.glb --path assets/environment/props/hollow_veteran_oak_stump_FGA-117-albedo-128.png --path assets/environment/props/treasure_chest.glb --path assets/environment/props/treasure_chest_Fresh_pixel_basecolor.png --path assets/environment/props/treasure_chest_Fresh_pixel_normal.png --path assets/environment/props/treasure_chest_Fresh_pixel_orm.png --path assets/sprites/ui_dialog_background.png --path assets/ui/main_screen.png --path assets/sprites/sabu_portrait.png --path assets/sprites/SquareMenuButton.png
+# 2) remover do histórico os ~2.1k órfãos removidos em db660f1 (gerar a lista e aplicar):
+git diff-tree --no-commit-id --name-only -r db660f1 > %TEMP%\orphans.txt
+git filter-repo --invert-paths --paths-from-file %TEMP%\orphans.txt
+# 3) re-adicionar o remote e force-push (o filter-repo remove o origin):
+git remote add origin https://github.com/AlessandroCoranFilho123/adventure-kitty.git
+git push --force --all origin && git push --force --tags origin
+```
+
+**Atenção (responsabilidade do criador):** filter-repo reescreve TODOS os hashes; refs/tags/branches precisam de force-push; clones locais ficam inválidos; o espelho do site (G56/Context7) deve ser republicado depois. Fazer backup do `.git` antes (`xcopy /E /I .git %TEMP%\git-backup`).
+
 ## 6.6. Licenças do repo — CORRIGIR ANTES
 
 - **LICENSE na raiz: NÃO EXISTE** (`Get-ChildItem LICENSE*` → nada). **PD-41** respondeu "MIT" — registrar o texto (CORRIGIR ANTES: criar `LICENSE`).
@@ -127,6 +143,8 @@
 - **Design com menções de bastidor (podem ficar com pequenos ajustes):** `GDD.md` (§37 regras citam "agente"), `CANON_SUMMARY.md` (gerado; linhas citam auditorias), `DECISIONS.md` (fontes citam "auditoria externa"/"Solicitação do criador"), `UI_UX.md`/`ASSET_PIPELINE.md`/`release/WEBSITE.md`/`ENGINE_API.md`/`INDEX.md`/`archive/TECHNICAL_AUDIT_partes_arquivadas.md`/`archive/README.md` (menções pontuais).
 
 **Sem decidir:** o criador escolhe o que fica visível (portfólio costuma expor README + design; bastidores de IA são escolha dele). Opções típicas: (i) publicar tudo, (ii) excluir docs de processo no repo novo (opção B do 6.5), (iii) mover para pasta privada.
+
+**DECIDIDO (05/12/2026, checklist 6.10): PUBLICAR TUDO** — os 16 arquivos com menções de bastidor ficam visíveis no repo público; nenhuma exclusão de conteúdo interno.
 
 ## 6.9. Jogo público — CORRIGIR ANTES (lacunas)
 
