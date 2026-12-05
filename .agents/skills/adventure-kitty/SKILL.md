@@ -68,7 +68,7 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 
 ### 6.1. Ferramentas oficiais
 - **Godot 4.7.2**: engine, integração, validação (import + suites de teste).
-- **LibreSprite**: produção/edição de sprites 2D. Regras de integração em `docs/SPRITE_INTEGRATION_SPEC.md`: escala uniforme (0,5/0,25), filtro NEAREST, molduras e ícones como elementos independentes, número/texto sempre renderizado pela Godot (nunca na imagem).
+- **LibreSprite**: produção/edição de sprites 2D. Regras de integração em `docs/UI_UX.md` §12 (ex-SPRITE_INTEGRATION_SPEC): escala uniforme (0,5/0,25), filtro NEAREST, molduras e ícones como elementos independentes, número/texto sempre renderizado pela Godot (nunca na imagem).
 - **Bfxr** (bfxr.net): SFX simples por síntese (pulo, coleta, feedbacks curtos). Exportar WAV, inspecionar (duração/mono), nomear em snake_case e colocar em `assets/audio/sfx/<categoria>/`.
 - **Pixabay** e **FreeGameAssets**: bibliotecas de consulta/obtenção de áudio. **Registrar origem e condições de cada arquivo efetivamente usado** (D15: licença comercial não é requisito, mas proveniência é obrigatória).
 - **Modelagem 3D**: **Blender CONFIRMED (PR19/Q23)** — scripts Python versionados em `tools/blender/` executados COM janela (o criador acompanha); pipeline documentado em `docs/asset_production/ASSET_PIPELINE.md` (Parte III). Blockbench (GPL-3.0) CONFIRMADO (17/11/2026) para texturização pixel/low-poly — fluxo em `docs/asset_production/ASSET_PIPELINE.md` (Parte IV); divisão: Blender forma, Blockbench pinta, Godot ilumina.

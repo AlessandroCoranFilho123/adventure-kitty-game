@@ -4,7 +4,7 @@
 > **Documento:** controles (tabela única ação × dispositivo) + acessibilidade
 > **Fusão (Fase 3 do plano de docs, 04/12/2026):** `CONTROLS.md` v1.1 (21/11/2026) + `ACCESSIBILITY.md` v1.1 (15/11/2026) — originais na tag `docs-pre-cleanup` e no git log
 > **Status:** teclado/mouse CONFIRMED (G29, atualizado por D5 e **G46**); gamepad CONFIRMED integralmente (D6, ajustado por G44/G46); **REMAPEÁVEL em jogo (G46 — PD-21 resolvida)**; acessibilidade: requisitos confirmados + implementação gradual; linhas sem decisão ficam `OPEN`
-> **Referências:** DECISIONS.md (G29/D5/D6/Q11/G19/G46/Q25/R3), GDD.md §20, GAME_BALANCE.md, UI_UX.md, SPRITE_INTEGRATION_SPEC.md
+> **Referências:** DECISIONS.md (G29/D5/D6/Q11/G19/G46/Q25/R3), GDD.md §20, GAME_BALANCE.md, UI_UX.md (sprites — §12)
 
 ---
 
