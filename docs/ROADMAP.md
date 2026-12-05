@@ -37,7 +37,7 @@ A estratégia será:
 4. Consolidar os sistemas.
 5. Produzir o conteúdo da campanha.
 6. Integrar e testar o jogo completo.
-7. ~~Preparar a distribuição comercial.~~ (superseded por N34 — jogo público e gratuito, já publicado)
+7. Distribuir no site próprio e no GitHub público (N34 — gratuito).
 
 A produção de conteúdo em larga escala não deverá começar antes da validação dos sistemas fundamentais.
 
@@ -55,7 +55,7 @@ A produção de conteúdo em larga escala não deverá começar antes da valida�
 | 7 | Alpha | Jogo completo, ainda em refinamento |
 | 8 | Beta | Conteúdo congelado e estabilização |
 | 9 | Release Candidate | Versão candidata ao lançamento |
-| 10 | Launch | ~~Distribuição comercial~~ (superseded por N34 — jogo público e gratuito, já publicado) |
+| 10 | Launch | Distribuição pública no site próprio e GitHub (N34 — gratuito) |
 
 # 4. Fase 0 — Foundation
 
@@ -197,8 +197,8 @@ Transformar o protótipo de combate em uma base de gameplay mais completa.
 - [ ] Criar sistema de feedback.
 - [ ] Definir estratégia de dados de inimigos.
 
-### Ferramentas de criação de assets 3D (~~bloqueio para conteúdo — PR19~~ RESOLVIDO)
-~~Estado atual: fluxo de modelagem inexistente~~ **RESOLVIDO (Q23/PR19 — Blender CONFIRMADO, 16/11/2026):** modelagem por script Blender 5.3 (`tools/blender/` — lib comum + assets reprodutíveis), export OBJ/glTF para `assets/environment/props/`, fotos de revisão e validador automático; **pipeline documentado em `docs/asset_production/ASSET_PIPELINE.md`** (Blockbench CONFIRMADO como complemento de texturização); estilo oficial cel shading Wind Waker (G39; guia de estilo aprovado — Parte I). **Assets já produzidos pelo pipeline:** Espada Comum, lanterna de pedra, torii, cajado/cinta de Sabu, 10 casas de Kirigakure (Fase 4 concluída).
+### Ferramentas de criação de assets 3D (PR19 RESOLVIDO)
+**RESOLVIDO (Q23/PR19 — Blender CONFIRMADO, 16/11/2026):** modelagem por script Blender 5.3 (`tools/blender/` — lib comum + assets reprodutíveis), export OBJ/glTF para `assets/environment/props/`, fotos de revisão e validador automático; **pipeline documentado em `docs/asset_production/ASSET_PIPELINE.md`** (Blockbench CONFIRMADO como complemento de texturização); estilo oficial cel shading Wind Waker (G39; guia de estilo aprovado — Parte I). **Assets já produzidos pelo pipeline:** Espada Comum, lanterna de pedra, torii, cajado/cinta de Sabu, 10 casas de Kirigakure (Fase 4 concluída).
 - [x] Ferramenta decidida (Blender) e fluxo documentado.
 - [x] Protótipo ponta a ponta (Espada Comum — PR19; lanterna — Fase 2).
 - [x] Documentação do fluxo (BLENDER_PIPELINE.md + ASSET_REGISTRY).
@@ -219,7 +219,7 @@ Transformar o protótipo de combate em uma base de gameplay mais completa.
 
 Construir uma pequena experiência que represente a qualidade pretendida para o jogo completo.
 
-**Ordem de produção (criador, 12/11/2026 — D.4):** a **primeira área a produzir é Kirigakure** (tutorial; Pílula Curativa via Sabu — Q5; casa de Sabu; arena temática já reformulada). **Bloqueios válidos para iniciar a Vertical Slice:** ~~PD-09~~ resolvido (A6); ~~playtest dos 3 casos do gate~~ **EXECUTADO E APROVADO (21/11/2026 — 'pd10 certo'; COMBAT_GATE fechado: PASS INTEGRAL)**; ~~PR19~~ **RESOLVIDO (Blender CONFIRMADO — pipeline ativo, Fase 4 concluída)**; ~~ferramenta de texturização~~ Blockbench CONFIRMADO (18/11/2026).
+**Ordem de produção (criador, 12/11/2026 — D.4):** a **primeira área a produzir é Kirigakure** (tutorial; Pílula Curativa via Sabu — Q5; casa de Sabu; arena temática já reformulada). **Bloqueios válidos para iniciar a Vertical Slice:** PD-09 resolvido (A6); playtest dos 3 casos do gate EXECUTADO E APROVADO (21/11/2026 — 'pd10 certo'; gate fechado: PASS INTEGRAL); PR19 resolvido (Blender CONFIRMADO — pipeline ativo, Fase 4 concluída); ferramenta de texturização: Blockbench CONFIRMADO (18/11/2026).
 
 ## Conteúdo
 
@@ -454,7 +454,6 @@ Estabilizar o produto e impedir expansão desnecessária.
 - Revisão de áudio.
 - Revisão de assets.
 - Revisão de licenças.
-- ~~Revisão de localização.~~ **SUPERSEDED POR N34 (03/12/2026) — jogo público e gratuito; traduções fora de escopo (D16 mantido: só pt-BR)**
 - Correção de bugs.
 
 ## Critério de conclusão
@@ -479,8 +478,6 @@ Preparar uma build candidata ao lançamento.
 - [ ] Validar desempenho.
 - [ ] Validar créditos.
 - [ ] Validar licenças.
-- [ ] ~~Preparar materiais comerciais.~~ (superseded por N34 — jogo gratuito, já publicado)
-- [ ] ~~Preparar página de distribuição.~~ (superseded por N34 — jogo gratuito, já publicado)
 
 ## Critério de conclusão
 
@@ -490,20 +487,20 @@ A build deve estar pronta para distribuição, sem problemas críticos conhecido
 
 ## Objetivo
 
-~~Disponibilizar Adventure Kitty comercialmente.~~ **Superseded por N34 (03/12/2026): o jogo é público e gratuito, já publicado no site próprio e GitHub.**
+**N34 (03/12/2026): o jogo é público e gratuito — distribuído no site próprio e no GitHub público.**
 
 ## Tarefas
 
-- ~~Publicar a build.~~ (superseded por N34 — jogo gratuito, já publicado)
-- ~~Disponibilizar os materiais de apresentação.~~ (superseded por N34 — jogo gratuito, já publicado)
+- Publicar a build (export_presets — AK-083).
+- Disponibilizar os materiais de apresentação.
 - Verificar instalação.
 - Verificar execução.
-- ~~Monitorar problemas reportados.~~ (sem distribuição comercial — N34; validação na máquina do criador, R8)
+- Monitorar problemas reportados (N34 — jogo público; validação na máquina do criador, R8).
 - Preparar processo de correção *(correções para uso pessoal — N34)*.
 
 A distribuição será inicialmente direcionada ao Windows.
 
-~~Steam é a plataforma desejada~~ (superseded por N34 — jogo gratuito, já publicado no GitHub).
+Distribuição no site próprio e GitHub público (N34) — sem Steam.
 
 # 15. Pós-lançamento
 
@@ -516,8 +513,6 @@ Possíveis atividades:
 - Melhorias de acessibilidade.
 - Ajustes de balanceamento.
 - Compatibilidade.
-- ~~Traduções.~~ (D16/A1 — apenas pt-BR)
-- ~~Conquistas.~~ (A4/D15 — sem plataforma)
 - Conteúdo adicional.
 
 New Game Plus, novas armas e expansões continuam opcionais.

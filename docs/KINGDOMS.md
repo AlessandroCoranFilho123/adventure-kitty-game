@@ -11,7 +11,7 @@
 
 # 1. Objetivo
 
-Este documento define a estrutura dos dez reinos de Adventure Kitty. ~~Nenhum reino foi nomeado ainda~~ **M6/Q17 (12/11/2026): os dez reinos têm nomes e ordem oficiais** (tabela §2.1); caracterização detalhada permanece gradual.
+Este documento define a estrutura dos dez reinos de Adventure Kitty. **M6/Q17 (12/11/2026): os dez reinos têm nomes e ordem oficiais** (tabela §2.1); caracterização detalhada permanece gradual.
 
 # 2. Estrutura confirmada
 

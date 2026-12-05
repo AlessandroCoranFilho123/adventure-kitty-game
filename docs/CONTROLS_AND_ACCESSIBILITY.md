@@ -41,7 +41,8 @@ Ações do Input Map da Godot (implementadas no `project.godot`): `move_up/down/
 | **Usar cura (Pílula Curativa)** | **R** (G46) | — (atribuível via Configurações) | CONFIRMED (G46) |
 | **Disparar arco** | — (atribuível via Configurações — G46) | — (idem) | **OPEN** — sem default definido; remapeamento permite atribuir |
 | **Trocar de equipamento** | — (atribuível via Configurações — G46) | — (idem) | **OPEN** — sem default definido; remapeamento permite atribuir |
-| ~~Mapa / minimapa~~ | ~~M~~ **REMOVIDO (G46 item 4)** | ~~Direcional ↑~~ | **REMOVIDO** — o mapa fica SEMPRE visível na aba Mapa do inventário |
+| Mapa (abrir) | — (sem tecla — G46) | — | O mapa vive na aba Mapa do inventário (G46/G59) |
+| Alternar escopo do mapa (reino ↔ Zephyros) | **C** | dpad↑ (button 11) | CONFIRMED (G59) |
 
 ## 3. Notas
 

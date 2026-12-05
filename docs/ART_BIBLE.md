@@ -18,10 +18,10 @@ Este documento define a direção de arte de Adventure Kitty. As decisões de di
 **Status: CONFIRMED — migração 3D (ADR-012, 05/11/2026), estilo/pipeline (G31, 07/11/2026) e **técnica de estilo (G39, 17/11/2026)**; OPEN — parâmetros finos do guia (Fase 2 do pipeline de assets)**
 
 - Jogo **3D** com câmera em terceira pessoa atrás de Neko.
-- ~~O estilo 3D definitivo não foi decidido~~ **CONFIRMED (G31, 07/11/2026): estilizado, geometria simples e legível, escala humana, assets gratuitos adaptados com padronização; sem realismo excessivo.**
+- **CONFIRMED (G31, 07/11/2026): estilizado, geometria simples e legível, escala humana, assets gratuitos adaptados com padronização; sem realismo excessivo.**
 - **CONFIRMED (G39, 17/11/2026): a técnica de estilo oficial é CEL SHADING inspirado em The Legend of Zelda: The Wind Waker** — toon shading em bandas + outline (contorno de tinta), cores saturadas e quentes, silhuetas legíveis; **proporções estilizadas sem chibi** (escala humana — G14). Referência de leitura de combate e exploração a partir da câmera third-person. Implementação via shader toon próprio no renderizador Compatibility (sem migração — Q19). O26 (estilo) ENCERRADO.
 - Referência de experiência de câmera e combate: **Sekiro: Shadows Die Twice** — terceira pessoa com lock-on, preservando identidade própria.
-- ~~Referência conceitual de densidade: Eastward~~ **V3 DEPRECATED (G31)** — Eastward era referência do 2D; identidade visual 3D própria.
+- Eastward: **V3 DEPRECATED (G31)** — era referência do 2D; identidade visual 3D própria.
 - Referência de estrutura e linguagem de aventura: The Legend of Zelda: A Link to the Past.
 - O criador pretende investir fortemente em detalhes visuais: cenários ricos, elementos decorativos, variações de iluminação, efeitos ambientais, animações expressivas e boa composição.
 - A quantidade de detalhes **não pode** prejudicar a leitura do cenário, a identificação dos inimigos ou a visibilidade dos ataques a partir da câmera third-person.
@@ -58,7 +58,7 @@ As regras de pixel art (nearest-neighbor, pixel grid, escalonamento inteiro) era
 
 **Status: CONFIRMED**
 
-1. ~~Gerar concept art com IA.~~ **Q20 (12/11/2026): pipeline de assets 3D atual = fontes CC0/CC-BY verificadas (ver ASSET_REGISTRY §2.6) + modelagem própria para personagens; o fluxo de concept por IA está deprecado pelo G31.**
+1. **Q20 (12/11/2026): pipeline de assets 3D atual = fontes CC0/CC-BY verificadas (ver ASSET_REGISTRY §2.6) + modelagem própria para personagens; o fluxo de concept por IA está deprecado pelo G31.**
 2. Avaliar e selecionar os conceitos.
 3. Adaptar os conceitos à direção artística do jogo (modelos 3D, materiais, animação).
 4. Edição manual somente quando necessário, especialmente para correção de detalhes.
@@ -98,7 +98,6 @@ O protótipo 3D utiliza **primitivas legíveis** (cápsulas com orelhas cone par
 
 - **Blender (CONFIRMED — PR19): modelagem por script** (`tools/blender/`, `docs/asset_production/ASSET_PIPELINE.md`, Parte III).
 - **Blockbench (CONFIRMED — 17/11/2026): texturização pixel/low-poly e acabamento 2D** sobre os modelos (GPL-3.0; fluxo em `docs/asset_production/ASSET_PIPELINE.md`, Parte IV). Divisão: Blender forma, Blockbench pinta, Godot ilumina (toon/outline — G39).
-- ~~Ferramentas de geração de imagem para concept art.~~ (Q20/G31: fluxo deprecado; assets 3D = fontes CC0/CC-BY verificadas + modelagem própria para personagens — ver ASSET_REGISTRY §2.6)
 - Orçamento é R$ 0,00: nenhuma ferramenta paga é dependência obrigatória; ferramentas pagas podem ser citadas como alternativa opcional.
 
 # 8. Regras de manutenção

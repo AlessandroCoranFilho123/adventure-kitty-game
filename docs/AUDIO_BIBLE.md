@@ -37,7 +37,7 @@ Este documento define a direção sonora de Adventure Kitty. A identidade musica
 | SFX de combate | Ataques, impactos, bloqueio, parry, parry perfeito, quebra de postura, dano, morte |
 | SFX de mundo | Inimigos, NPCs, ambiente interativo, coleta |
 | SFX de interface | Menus, confirmação, erro, notificações |
-| Áudio de chefes | ~~Vocais/assinaturas próprias~~ **NÃO haverá vocais (PD-39 resolvida 21/11/2026 — o criador: 'por enquanto não quero nada'; D17 reforçado: vocalizações não verbais = SFX, sem fala)** |
+| Áudio de chefes | **NÃO haverá vocais (PD-39 resolvida 21/11/2026 — o criador: 'por enquanto não quero nada'; D17 reforçado: vocalizações não verbais = SFX, sem fala)** |
 
 # 4. Em aberto
 
@@ -72,7 +72,6 @@ O protótipo técnico utiliza efeitos sonoros sintéticos gerados programaticame
 **Status: PROPOSED — todas gratuitas**
 
 - Audacity: edição e conversão de áudio.
-- ~~FamiStudio: trilhas em estilo chiptune~~ (incompatível com a direção G33 — orquestral; registrado como histórico)
 - Ferramentas nativas da Godot para buses e mixagem.
 
 # 8. Regras de manutenção

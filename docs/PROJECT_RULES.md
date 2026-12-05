@@ -28,16 +28,24 @@ Em caso de divergência entre documentos, utilizar a seguinte ordem:
 
 1. Decisões explícitas e recentes do responsável pelo projeto.
 2. `docs/decisions/DECISIONS.md`.
-3. `GDD.md` — o que o produto é, limites/prioridades (§36) e funcionamento (absorve PRODUCT_DEFINITION e SCOPE — Fase 4 do plano de docs, 04/12/2026).
-5. `GDD.md`.
-6. `PROJECT_RULES.md`.
-7. `TECHNICAL_DESIGN.md`.
-8. Documentos específicos de sistemas e conteúdos (mapa completo com "ler quando": `docs/INDEX.md`).
-9. Implementação atual do código.
+3. `GDD.md` — o que o produto é, limites/prioridades (§36) e funcionamento do jogo (absorve PRODUCT_DEFINITION e SCOPE — Fase 4 do plano de docs, 04/12/2026).
+4. `PROJECT_RULES.md`.
+5. `TECHNICAL_DESIGN.md`.
+6. Documentos específicos de sistemas e conteúdos (mapa completo com "ler quando": `docs/INDEX.md`).
+7. Implementação atual do código.
 
 Conteúdo morto e referência histórica vivem em `docs/archive/` (não reanimar) e não são lidos por agentes por padrão (`.agentignore` na raiz). O registro de decisões tem espelho estruturado gerado: `docs/decisions/decisions.json` + `docs/decisions/CANON_SUMMARY.md` — edita-se SEMPRE o markdown; o JSON/canon regeneram com `python tools/generate_decisions.py` + `python tools/generate_canon_summary.py`, e `python tools/validate_decisions.py` valida integridade.
 
-Uma decisão só é considerada propagada quando todos os documentos que a mencionam foram atualizados ou receberam banner `SUPERSEDED POR <ID>`.
+Uma decisão só é considerada propagada quando todos os documentos que a mencionam foram atualizados. Banners de supersession (`SUPERSEDED POR <ID>`) NÃO são mais usados em documentos de design (Fase 5): o antes/depois vive exclusivamente em DECISIONS e no git log.
+
+## 2.1. Regras permanentes de documentação (Fase 5 do plano de docs, 04/12/2026)
+
+1. **Um fato, um dono.** Cada fato canônico tem um único documento responsável; os demais apontam para ele e não o repetem.
+2. **Documentos de estado descrevem só o presente.** Nada de texto riscado, banners de supersession ou notas de versão no meio de documentos de design; o que foi deprecado sai do documento (o histórico fica em DECISIONS e no git log).
+3. **DECISIONS é append-only** e é o único lugar com "antes/depois" — nunca reescrever decisões antigas; emendas entram como novas linhas com data.
+4. **Não documentar o que não existe.** Nada de requisitos, specs ou valores de sistemas não aprovados pelo criador.
+5. **Gerar o que der para gerar.** Tabelas de controles, saves e valores podem ser PROPOR geradas a partir do código (ferramentas); geração só entra com aprovação — nunca implementar por conta própria.
+
 
 A implementação existente não é automaticamente considerada correta apenas porque já existe.
 

@@ -61,8 +61,8 @@ O projeto deve documentar e testar:
 - Duração de ataques (startup, active, recovery).
 - Knockback e stun.
 - Ataques não bloqueáveis e não parryáveis.
-- ~~Dano residual (se houver) em bloqueios imperfeitos~~ — **definido (Q2): 0% global; `chip_damage_ratio` opcional por ataque**.
-- ~~Cura: quantidade de cargas e vida restaurada~~ — **definido (Q5/G18): Pílula Curativa, 4 cargas, ~40% da vida máxima**.
+- Dano residual em bloqueios imperfeitos: **definido (Q2): 0% global; `chip_damage_ratio` opcional por ataque**.
+- Cura: cargas e vida restaurada: **definido (Q5/G18): Pílula Curativa, 4 cargas, ~40% da vida máxima**.
 
 **Progressão**
 - XP por fonte (inimigos, chefes, desafios, segredos): inimigo fraco **10 XP — valor atual de referência (Q8, faixa adotada 8–15)**; fórmula de nível e custos de habilidade — **aguardando a especificação do criador (árvore de habilidades, custos, ordem de desbloqueio, lojas)**.
@@ -185,8 +185,8 @@ Registrados a pedido do criador (P4): a Fase 3 implementou sistemas sem ID de de
 
 - Fórmula de XP, níveis, custos e quantidade de habilidades (O32).
 - Valores definitivos de todas as variáveis da seção 3.
-- ~~Quantidade de cargas da cura e vida restaurada (G18).~~ **Definido (Q5): Pílula Curativa, 4 cargas, ~40% da vida máxima.**
-- ~~Duração do cooldown de reabertura da janela de parry e semântica de nova tentativa (D3 — O33).~~ **Definido (Q1): 0,5 s do início da tentativa; ajuste fino por playtest (PD-07).**
+- Quantidade de cargas da cura e vida restaurada: **Definido (Q5): Pílula Curativa, 4 cargas, ~40% da vida máxima.**
+- Duração do cooldown de reabertura da janela de parry e semântica de nova tentativa: **Definido (Q1): 0,5 s do início da tentativa; ajuste fino por playtest (PD-07).**
 - Recompensas numéricas dos chefes opcionais.
 - Diferenças numéricas entre armas (espada agora; machado futuro).
 

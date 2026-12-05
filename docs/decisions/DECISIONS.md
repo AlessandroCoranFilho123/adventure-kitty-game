@@ -287,6 +287,17 @@ exceto Q26 (linha acima, complementando D11). Remissões conferidas em 15/11/202
 |---|---|---|
 | N35 | **Lojas e fast travel (respostas à Fusão Fase 4, 04/12/2026).** (1) **As lojas vendem:** mapas para desbloquear local, **itens de melhoria de cura** (referências do criador: semente de cabaça em Sekiro; cachimbo em Nine Sols) e **materiais colecionáveis** (ex.: flor específica para side quest) — "podem ter mais futuramente"; **melhorias de vida continuam fora das lojas** (G13). (2) **Fast travel: custo zero** — liberado após o primeiro descanso em um banco novo (confirma G27; PRODUCT §8.8 estava desatualizado). (3) **Exceção de mapa de Kirigakure confirmada** (G59) e propagada a PRODUCT/SCOPE. (4) PRODUCT_DEFINITION e SCOPE foram **fundidos no GDD (§28-§37)** com as divergências decididas pelo criador (Listas A/B da Fase 4); originais na tag `docs-pre-cleanup` | Criador, 04/12/2026 |
 
+## 2.10. Registro de IDs preservados na limpeza de documentos (Fase 2/5 do plano de docs, 04-05/12/2026)
+
+IDs de achados de auditoria que existiam apenas em conteúdo removido nas limpezas
+(TECHNICAL_AUDIT na Fase 2; CHANGELOG antigo e riscados na Fase 5) — preservados aqui
+por regra (o histórico completo vive no git log e na tag `docs-pre-cleanup`):
+
+- **C-12** — re-verificação por grep dos itens de defesa do ITEMS (concluída 13/11/2026; A-11).
+- **C-19, C-27** — "OPENs vencidos" do lote documental F (concluído 15/11/2026, commits cd99d01..f0dc5af).
+- **C-26** — achado da auditoria Parte 5 (21/11/2026): "Menu Principal sai sem salvar/confirmação — **relatado, não corrigido à época**". **Reavaliar** contra as réplicas G40/G45 (pode ter mudado de comportamento).
+- **C13** — último item da série de sincronização documental C1–C13 (concluída 13/11/2026, commit 6e73cae).
+
 # 3. Propostas aguardando aprovação (PROPOSED)
 
 | # | Proposta | Documento |

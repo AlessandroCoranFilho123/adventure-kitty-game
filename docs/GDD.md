@@ -207,7 +207,6 @@ O sistema deverá considerar:
 | Vida | Quantidade de dano que Neko pode receber |
 | Postura | Resistência de Neko à pressão defensiva |
 | Dano | Dano causado pelos ataques |
-| ~~Defesa~~ | Removido — sem atributo de defesa (O5) |
 | Dano de postura | Quantidade de postura removida do adversário |
 | Recuperação de postura | Velocidade de recuperação da postura |
 | Velocidade de ataque | Tempo necessário para executar ataques |
@@ -919,7 +918,7 @@ Cada reino deverá possuir:
 - Puzzles.
 - NPCs.
 - Desafios.
-- ~~Um sachê místico.~~ Sachê conforme N25/Q13 — nem todo reino possui (Kirigakure e Zuleida sem sachê; Skalheim com dois; demais reinos com um).
+- Sachê conforme N25/Q13 — nem todo reino possui (Kirigakure e Zuleida sem sachê; Skalheim com dois; demais reinos com um).
 
 Os reinos terão referências culturais e geográficas de países reais, mas não serão representações literais desses países.
 
@@ -1359,7 +1358,6 @@ O balanceamento deverá priorizar:
 O projeto deverá documentar e testar:
 - Vida de Neko.
 - Dano de Neko.
-- ~~Defesa de Neko.~~ (removido — O5: sem atributo de defesa)
 - Vida dos inimigos.
 - Dano dos inimigos.
 - Postura dos inimigos.
@@ -1611,8 +1609,6 @@ A vertical slice deverá demonstrar a qualidade pretendida para o jogo final.
 
 ## Fase 7 — Release Candidate
 
-**[SUPERSEDED por N34 (03/12/2026) — jogo público e gratuito, já publicado; fonte da numeração de fases: ROADMAP.md (C8)]**
-
 - Build candidata.
 - Testes finais.
 - Verificação de saves.
@@ -1621,8 +1617,6 @@ A vertical slice deverá demonstrar a qualidade pretendida para o jogo final.
 - Materiais de lançamento.
 
 ## Fase 8 — Lançamento
-
-**[SUPERSEDED por N34 (03/12/2026) — jogo público e gratuito, já publicado; fonte da numeração: ROADMAP.md (C8)]**
 
 - Publicação.
 - Monitoramento de problemas.
@@ -1640,18 +1634,8 @@ As seguintes decisões ainda precisam ser tomadas:
 ## Combate
 - Janela de parry perfeito (valores provisórios em `combat_defaults.gd`).
 - Valores de dano e postura — base confirmada (O5: espada 10, inimigos fracos 30 HP, postura de Neko 60 fixa, parry imperfeito 3/bloqueio 4 — P2/G48); demais valores em aberto.
-- ~~Recuperação de postura.~~ **Regras CONFIRMED (G16)** — recuperação automática, também segurando defesa, −50% do acumulado por abate; taxas provisórias em `combat_defaults.gd`.
-- ~~Condições de quebra de postura.~~ **CONFIRMED (G17)** — postura cheia quebra.
-- ~~Efeitos da quebra de postura.~~ **CONFIRMED (G17)** — Neko cai de joelhos, vulnerável, levantamento acelerável por botão.
-- ~~Tipos de dano definitivos.~~ **CONFIRMED (Q9)** — enum mínimo FÍSICO/PROJÉTIL/ESPECIAL, só feedback/VFX (4.12).
-- ~~Funcionamento dos ataques à distância.~~ **CONFIRMED (G20/Q10)** — arco, ~50% do dano da espada, recarga 4–6 s (4.5); implementação futura.
-- ~~Sistema de cura.~~ **CONFIRMED (G18/Q5)** — Pílula Curativa (6.2).
-- ~~Dano residual em bloqueios imperfeitos (OPEN — O5).~~ **CONFIRMED (Q2)** — 0% global + `chip_damage_ratio` por ataque.
 
 ## Personagem
-- ~~Velocidade de movimento.~~ / ~~Velocidade de ataque.~~ / ~~Duração da esquiva.~~ — valores provisórios centralizados em `combat_defaults.gd` (G19); ajuste por decisão do criador.
-- ~~Quantidade de vida inicial.~~ **CONFIRMED (O5)** — 5 corações (10 meios).
-- ~~Quantidade de postura inicial.~~ **CONFIRMED (O5)** — 60, fixa.
 - Sistema de habilidades — existência, gatilho de desbloqueio e acúmulo de XP confirmados (8.4); fórmulas, custos, níveis, categorias e interface permanecem em aberto.
 
 ## Equipamentos
@@ -1663,20 +1647,13 @@ As seguintes decisões ainda precisam ser tomadas:
 
 ## Exploração
 - Ferramentas especiais.
-- ~~Critério da porcentagem de exploração.~~ **CONFIRMED (G28; EMENDA G59)** — por reino, fórmula por objetivos (11.5).
-- ~~Regras de desbloqueio de mapas.~~ **CONFIRMED (G28)** — compra desbloqueia a visualização; exploração sem mapa permanece possível.
-- ~~Regras de desbloqueio do fast travel.~~ **CONFIRMED (G27)** — E no ponto de descanso; livre entre reinos visitados.
-- ~~Distribuição de checkpoints.~~ **Sistema CONFIRMED (G25/G26)** — frequentes em áreas comuns, espaçados em dungeons; quantidades por reino OPEN.
 
 ## Mundo
-- ~~Identidade dos dez reinos.~~ **Nomes e ordem CONFIRMED (M6/O25)**; ambientação/detalhes internos permanecem OPEN.
-- ~~Ordem da campanha.~~ **CONFIRMED (M6/O25; revelações por Q16/N26)**.
 - Dungeons.
 - Chefes.
 - Inimigos.
 - NPCs.
 - Puzzles.
-- ~~Localização dos sachês.~~ **CONFIRMED (N25/Q13/R6)** — Kirigakure e Zuleida sem sachê; Skalheim com dois.
 
 ## Interface
 - Layout da HUD.
@@ -1686,7 +1663,6 @@ As seguintes decisões ainda precisam ser tomadas:
 - Indicadores de combate.
 
 ## Técnica
-- ~~Resolução interna.~~ / ~~Tile size.~~ / ~~Escala dos sprites.~~ / ~~Zoom.~~ — itens da direção 2D, **DEPRECATED** (resolução nativa do monitor — G14/D7/ADR-013).
 - Estrutura definitiva de cenas.
 - Arquitetura de sistemas.
 
@@ -1782,9 +1758,9 @@ O jogador deve sentir que está aprendendo a dominar Neko e suas habilidades, de
 | Modo de jogo | Single-player |
 | Conectividade | Offline |
 | Plataforma inicial | Windows |
-| Distribuição pretendida | ~~Steam~~ Pública — site próprio (vercel) e repositório GitHub público (N34) |
-| ~~Distribuição alternativa — itch.io~~ | Nenhuma (N34 — gratuito) |
-| Modelo comercial | ~~Premium~~ Gratuito (N34) |
+| Distribuição pretendida | Pública — site próprio (vercel) e repositório GitHub público (N34) |
+| Distribuição alternativa (itch.io) | Nenhuma (N34 — gratuito) |
+| Modelo comercial | Gratuito (N34) |
 | Microtransações | Não haverá |
 | Idioma inicial | Português brasileiro |
 | Sistema operacional mínimo | Windows 10 22H2 ou superior |
@@ -1797,17 +1773,16 @@ O jogador deve sentir que está aprendendo a dominar Neko e suas habilidades, de
 
 #### 2.1. Modelo comercial
 
-~~Adventure Kitty será um produto premium, vendido como um jogo completo.~~ **A4/D15 (12/11/2026): SUPERSEDED POR N34 (03/12/2026) — o jogo será público e gratuito, distribuído no site próprio (vercel) e repositório GitHub público.**
+O jogo será **público e gratuito** (N34, 03/12/2026) — distribuído no site próprio (Vercel) e no repositório GitHub público.
 
 Não haverá:
 - Microtransações.
 - Compras de moedas com dinheiro real.
 - Sistemas de monetização baseados em gacha.
-- ~~Conteúdo obrigatório vendido separadamente.~~ (A4/D15 — sem venda)
 
-~~O preço inicial desejado é aproximadamente R$ 10,00, mas esse valor ainda não está definido oficialmente.~~ **[SUPERSEDED POR N34 (03/12/2026): jogo público e gratuito, já publicado no site próprio e GitHub.]**
+O jogo é **gratuito** (N34) — sem preço.
 
-~~A estratégia de publicação... taxa de publicação da Steam.~~ **Superseded por N34 (03/12/2026): jogo público e gratuito, já publicado no site próprio e GitHub.**
+Distribuição no site próprio e GitHub (N34) — sem taxas de publicação.
 
 O orçamento de produção disponível é zero. Portanto, o desenvolvimento deverá priorizar ferramentas gratuitas, recursos próprios e serviços sem custos obrigatórios.
 
@@ -2039,7 +2014,7 @@ A duração real deverá ser validada por testes de jogo.
 
 **Status:** CONFIRMED — requisito pretendido (validação em hardware pendente).
 
-- ~~Windows é a primeira plataforma de lançamento.~~ **(N34: distribuição pública no site próprio e GitHub — sem lojas; plataforma de desenvolvimento: Windows 10 22H2+)**
+- Distribuição pública no site próprio e GitHub (N34 — sem lojas); plataforma de desenvolvimento: Windows 10 22H2+.
 - **Sistema operacional mínimo: Windows 10 22H2 ou superior** — decisão do criador (04/11/2026, ADR-011). Windows 7, 8 e 8.1 não são suportados oficialmente.
 - Windows 11 e versões posteriores compatíveis com a engine fazem parte do alvo.
 - O requisito é **pretendido, não comprovado**: a versão da engine, o renderizador e a build exportada ainda devem ser validados em hardware real (`release/DISTRIBUTION.md` §3).
@@ -2175,8 +2150,8 @@ Por isso, controlar o escopo é fundamental para garantir que o projeto possa se
 | Plataforma inicial | Windows 10 22H2 ou superior (validação pendente) |
 | Modo | Single-player |
 | Conectividade | Offline |
-| Distribuição | ~~Steam/itch.io~~ Pública — site próprio (vercel) e repositório GitHub público (https://github.com/AlessandroCoranFilho123/adventure-kitty) (N34) — gratuito |
-| Modelo comercial | ~~Premium~~ Gratuito (N34) — sem venda, sem preço, sem microtransações |
+| Distribuição | Pública — site próprio (vercel) e repositório GitHub público (https://github.com/AlessandroCoranFilho123/adventure-kitty) (N34) — gratuito |
+| Modelo comercial | Gratuito (N34) - sem venda, sem preço, sem microtransações |
 | Microtransações | Não haverá |
 | Campanha | Menos de 30 horas como objetivo |
 | Idioma inicial | Português brasileiro |
@@ -2202,8 +2177,8 @@ O projeto será dividido em quatro níveis de escopo.
 |---|---|
 | Prototype | Validação das mecânicas fundamentais |
 | Vertical Slice | Pequena experiência representativa do produto |
-| ~~Initial Release — Jogo comercial completo~~ | Versão final = campanha principal (R3, 12/11/2026 — A4/D15) |
-| ~~Post-launch~~ | Sem ciclo comercial pós-lançamento (N34 — jogo público e gratuito); correções e melhorias continuam no jogo público |
+| Versão final (R3) | Campanha principal completa - não comercial (N34: gratuito) |
+| Post-launch | Sem ciclo comercial (N34) - correções e melhorias no jogo público |
 
 Cada nível deverá possuir critérios próprios de conclusão.
 
@@ -2287,7 +2262,7 @@ A Vertical Slice deverá demonstrar:
 
 A Vertical Slice deverá ser avaliada antes de iniciar a produção em larga escala dos dez reinos.
 
-~~A versão comercial inicial deverá conter...~~ (A4/D15: sem versão comercial — o escopo abaixo descreve a experiência-alvo da **versão final**: campanha principal completa, R3).
+O escopo abaixo descreve a experiência-alvo da **versão final** (R3): campanha principal completa (N34 — jogo público e gratuito).
 
 ### 6.1. Personagem
 
@@ -2499,9 +2474,9 @@ As seguintes funcionalidades não são obrigatórias, mesmo que possam ser inter
 | Conteúdo adicional após a campanha | FUTURE |
 | Novas missões secundárias pós-campanha | FUTURE |
 | Novos modos de jogo | FUTURE |
-| ~~Port para outras plataformas~~ | OUT OF SCOPE (N34 — jogo gratuito, sem distribuição comercial paga) |
-| ~~Conquistas Steam~~ | OUT OF SCOPE (A4/D15) |
-| ~~Suporte a outros idiomas~~ | OUT OF SCOPE (D16/A1 — apenas pt-BR) |
+| Port para outras plataformas | OUT OF SCOPE (N34 — jogo gratuito, sem distribuição comercial paga) |
+| Conquistas de plataforma | OUT OF SCOPE (A4/D15) |
+| Suporte a outros idiomas | OUT OF SCOPE (D16/A1 — apenas pt-BR) |
 | Estatísticas avançadas de campanha | FUTURE |
 
 Esses itens só deverão entrar no escopo após avaliação de impacto e aprovação.
@@ -2514,11 +2489,11 @@ As funcionalidades abaixo não fazem parte da proposta atual.
 | Co-op | Não faz parte do escopo |
 | PvP | Não faz parte da proposta |
 | Microtransações | Modelo premium sem microtransações |
-| ~~Anúncios~~ | OUT OF SCOPE (N34 — jogo gratuito, sem anúncios) |
+| Anúncios | OUT OF SCOPE (N34 — jogo gratuito, sem anúncios) |
 | Gacha | Não faz parte do design |
 | Crafting | Explicitamente descartado |
 | Serviços online obrigatórios | Jogo offline |
-| ~~Economia com dinheiro real~~ | OUT OF SCOPE (N34 — jogo gratuito, sem monetização) |
+| Economia com dinheiro real | OUT OF SCOPE (N34 — jogo gratuito, sem monetização) |
 | Conteúdo competitivo online | Fora da proposta |
 | Ranking global obrigatório | Sem necessidade no produto atual |
 
@@ -2606,7 +2581,7 @@ Registrados em 05/11/2026 — a migração para 3D amplia riscos de produção s
 
 | Risco | Impacto | Mitigação |
 |---|---|---|
-| Produção de modelos/ambientes 3D com orçamento zero | Alto | ~~Estilo definitivo em aberto (O26)~~ **G39: cel shading WW (encerra O26)**; placeholders legíveis; ferramentas gratuitas (Blender CONFIRMADO — PR19); ~~IA assistindo concept~~ (P1/Q20 deprecado) |
+| Produção de modelos/ambientes 3D com orçamento zero | Alto | Estilo definitivo: G39 cel shading WW; placeholders legíveis; ferramentas gratuitas (Blender CONFIRMADO — PR19) |
 | Animação 3D (rigging + conjunto de animações) | Alto | Foco em animações essenciais de combate primeiro; AnimationTree só com modelos reais |
 | Câmera third-person com qualidade (colisão, legibilidade, conforto) | Médio | SpringArm3D nativo; playtest obrigatório; parâmetros configuráveis |
 | Leitura de telegraphs a partir da câmera 3D | Médio | Validar em playtest com múltiplos ângulos e lock-on |
@@ -2683,11 +2658,7 @@ Adventure Kitty estará pronto para a versão final (R3) quando:
 - Interface estiver funcional.
 - Licenças de recursos externos estiverem verificadas.
 
-### Comercial — **SUPERSEDED POR N34 (03/12/2026): jogo público e gratuito.** Critério de versão final (R3): campanha principal completa e jogável (modo história, chefes obrigatórios, diálogos completos) — opcionais não obrigatórios
-- ~~Página de distribuição preparada.~~ (N34 — já publicada no site próprio e GitHub)
-- ~~Materiais promocionais disponíveis.~~ (N34 — jogo gratuito, sem materiais comerciais)
-- ~~Preço definido.~~ (N34 — gratuito)
-- ~~Classificação indicativa avaliada.~~ (N34 — jogo gratuito, sem classificação obrigatória)
+### Comercial (N34 — jogo público e gratuito): critério de versão final (R3) — campanha principal completa e jogável (modo história, chefes obrigatórios, diálogos completos), opcionais não obrigatórios
 - Licenças e avisos necessários incluídos. *(permanece como item de qualidade — R4/Q21: proveniência registrada)*
 - Build final validada.Este documento define os limites de desenvolvimento de Adventure Kitty.
 
@@ -2714,8 +2685,8 @@ Por isso, controlar o escopo é fundamental para garantir que o projeto possa se
 | Plataforma inicial | Windows 10 22H2 ou superior (validação pendente) |
 | Modo | Single-player |
 | Conectividade | Offline |
-| Distribuição | ~~Steam/itch.io~~ Pública — site próprio (vercel) e repositório GitHub público (https://github.com/AlessandroCoranFilho123/adventure-kitty) (N34) — gratuito |
-| Modelo comercial | ~~Premium~~ Gratuito (N34) — sem venda, sem preço, sem microtransações |
+| Distribuição | Pública — site próprio (vercel) e repositório GitHub público (https://github.com/AlessandroCoranFilho123/adventure-kitty) (N34) — gratuito |
+| Modelo comercial | Gratuito (N34) — sem venda, sem preço, sem microtransações |
 | Microtransações | Não haverá |
 | Campanha | Menos de 30 horas como objetivo |
 | Idioma inicial | Português brasileiro |
@@ -2741,8 +2712,8 @@ O projeto será dividido em quatro níveis de escopo.
 |---|---|
 | Prototype | Validação das mecânicas fundamentais |
 | Vertical Slice | Pequena experiência representativa do produto |
-| ~~Initial Release — Jogo comercial completo~~ | Versão final = campanha principal (R3, 12/11/2026 — A4/D15) |
-| ~~Post-launch~~ | Sem ciclo comercial pós-lançamento (N34 — jogo público e gratuito); correções e melhorias continuam no jogo público |
+| Versão final (R3) | Campanha principal completa - não comercial (N34: gratuito) |
+| Post-launch | Sem ciclo comercial (N34) - correções e melhorias no jogo público |
 
 Cada nível deverá possuir critérios próprios de conclusão.
 
@@ -2826,7 +2797,7 @@ A Vertical Slice deverá demonstrar:
 
 A Vertical Slice deverá ser avaliada antes de iniciar a produção em larga escala dos dez reinos.
 
-~~A versão comercial inicial deverá conter...~~ (A4/D15: sem versão comercial — o escopo abaixo descreve a experiência-alvo da **versão final**: campanha principal completa, R3).
+O escopo abaixo descreve a experiência-alvo da **versão final**: campanha principal completa, R3).
 
 ### 6.1. Personagem
 
@@ -3038,9 +3009,9 @@ As seguintes funcionalidades não são obrigatórias, mesmo que possam ser inter
 | Conteúdo adicional após a campanha | FUTURE |
 | Novas missões secundárias pós-campanha | FUTURE |
 | Novos modos de jogo | FUTURE |
-| ~~Port para outras plataformas~~ | OUT OF SCOPE (N34 — jogo gratuito, sem distribuição comercial paga) |
-| ~~Conquistas Steam~~ | OUT OF SCOPE (A4/D15) |
-| ~~Suporte a outros idiomas~~ | OUT OF SCOPE (D16/A1 — apenas pt-BR) |
+| Port para outras plataformas | OUT OF SCOPE (N34 — jogo gratuito, sem distribuição comercial paga) |
+| Conquistas de plataforma | OUT OF SCOPE (A4/D15) |
+| Suporte a outros idiomas | OUT OF SCOPE (D16/A1 — apenas pt-BR) |
 | Estatísticas avançadas de campanha | FUTURE |
 
 Esses itens só deverão entrar no escopo após avaliação de impacto e aprovação.
@@ -3053,11 +3024,11 @@ As funcionalidades abaixo não fazem parte da proposta atual.
 | Co-op | Não faz parte do escopo |
 | PvP | Não faz parte da proposta |
 | Microtransações | Modelo premium sem microtransações |
-| ~~Anúncios~~ | OUT OF SCOPE (N34 — jogo gratuito, sem anúncios) |
+| Anúncios | OUT OF SCOPE (N34 — jogo gratuito, sem anúncios) |
 | Gacha | Não faz parte do design |
 | Crafting | Explicitamente descartado |
 | Serviços online obrigatórios | Jogo offline |
-| ~~Economia com dinheiro real~~ | OUT OF SCOPE (N34 — jogo gratuito, sem monetização) |
+| Economia com dinheiro real | OUT OF SCOPE (N34 — jogo gratuito, sem monetização) |
 | Conteúdo competitivo online | Fora da proposta |
 | Ranking global obrigatório | Sem necessidade no produto atual |
 
@@ -3145,7 +3116,7 @@ Registrados em 05/11/2026 — a migração para 3D amplia riscos de produção s
 
 | Risco | Impacto | Mitigação |
 |---|---|---|
-| Produção de modelos/ambientes 3D com orçamento zero | Alto | ~~Estilo definitivo em aberto (O26)~~ **G39: cel shading WW (encerra O26)**; placeholders legíveis; ferramentas gratuitas (Blender CONFIRMADO — PR19); ~~IA assistindo concept~~ (P1/Q20 deprecado) |
+| Produção de modelos/ambientes 3D com orçamento zero | Alto | Estilo definitivo: G39 cel shading WW; placeholders legíveis; ferramentas gratuitas (Blender CONFIRMADO — PR19) |
 | Animação 3D (rigging + conjunto de animações) | Alto | Foco em animações essenciais de combate primeiro; AnimationTree só com modelos reais |
 | Câmera third-person com qualidade (colisão, legibilidade, conforto) | Médio | SpringArm3D nativo; playtest obrigatório; parâmetros configuráveis |
 | Leitura de telegraphs a partir da câmera 3D | Médio | Validar em playtest com múltiplos ângulos e lock-on |
@@ -3222,11 +3193,7 @@ Adventure Kitty estará pronto para a versão final (R3) quando:
 - Interface estiver funcional.
 - Licenças de recursos externos estiverem verificadas.
 
-### Comercial — **SUPERSEDED POR N34 (03/12/2026): jogo público e gratuito.** Critério de versão final (R3): campanha principal completa e jogável (modo história, chefes obrigatórios, diálogos completos) — opcionais não obrigatórios
-- ~~Página de distribuição preparada.~~ (N34 — já publicada no site próprio e GitHub)
-- ~~Materiais promocionais disponíveis.~~ (N34 — jogo gratuito, sem materiais comerciais)
-- ~~Preço definido.~~ (N34 — gratuito)
-- ~~Classificação indicativa avaliada.~~ (N34 — jogo gratuito, sem classificação obrigatória)
+### Comercial (N34 — jogo público e gratuito): critério de versão final (R3) — campanha principal completa e jogável (modo história, chefes obrigatórios, diálogos completos), opcionais não obrigatórios
 - Licenças e avisos necessários incluídos. *(permanece como item de qualidade — R4/Q21: proveniência registrada)*
 - Build final validada.
 

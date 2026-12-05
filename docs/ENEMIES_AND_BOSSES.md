@@ -179,7 +179,7 @@ Todo chefe deve definir:
 
 **Status: CONFIRMED — conceito; identidades OPEN**
 
-- ~~Cada reino terá um chefe principal associado à obtenção do sachê.~~ **Q13 (12/11/2026): Kirigakure (1º) e Zuleida (4º) NÃO têm sachê** — seus chefes protegem, um uma habilidade e o outro um equipamento. **A6 (12/11/2026): o chefe de Kirigakure é Ignis, a Chama Profanada — protege uma habilidade (a da árvore de Espada); demais atributos OPEN. Zuleida: o equipamento protegido é o GANCHO (emenda D21 por G60, 28/11/2026 — PD-11 RESOLVIDA)** Os sachês recuperáveis de chefes ficam nos demais reinos e nos 2 subordinados de Ryco.
+- **Q13 (12/11/2026): Kirigakure (1º) e Zuleida (4º) NÃO têm sachê** — seus chefes protegem, um uma habilidade e o outro um equipamento. **A6 (12/11/2026): o chefe de Kirigakure é Ignis, a Chama Profanada — protege uma habilidade (a da árvore de Espada); demais atributos OPEN. Zuleida: o equipamento protegido é o GANCHO (emenda D21 por G60, 28/11/2026 — PD-11 RESOLVIDA)** Os sachês recuperáveis de chefes ficam nos demais reinos e nos 2 subordinados de Ryco.
 - Dificuldade compatível com a progressão esperada do jogador naquele ponto da campanha.
 
 ### 4.2. Chefes dos reinos dominados pelo terror

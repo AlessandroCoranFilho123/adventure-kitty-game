@@ -26,6 +26,12 @@ Ler antes de modificar qualquer coisa, na ordem:
 7. Context7 (MCP em `.zcode/config.json`): docs de bibliotecas externas via `query-docs`. **Docs do projeto no Context7 (G56):** libraryId `/llmstxt/adventure-kitty_vercel_app_llms_txt` - 43 documentos publicados em https://adventure-kitty.vercel.app/llms.txt (espelho público de `docs/`, commit `2e0ceb1` do site). Após editar documentação no jogo: publicar o espelho (copiar `docs/` para o repo do site + push → Vercel) e refrescar a fonte no Context7. O caminho Docs7 (site `6fc573dde9684532`) foi DESCARTADO - exigia Docs7 Pro pago para repositório privado; o repo do jogo segue privado (gate PD-12/PD-30).
 
 Divergência entre documentos: registrar, não resolver silenciosamente (PROJECT_RULES.md 2).
+
+**5 regras permanentes de documentação (PROJECT_RULES §2.1):** (1) um fato, um dono;
+(2) docs de estado descrevem só o presente — sem riscados/banners/supersession;
+(3) DECISIONS é append-only e é o único lugar de "antes/depois";
+(4) não documentar o que não existe;
+(5) gerar o que der para gerar a partir do código — apenas PROPOR, nunca implementar sem aprovação.
 - **Regra permanente:** toda instrução do criador vira atualização documental na MESMA rodada.
 
 ## Regras de decisão

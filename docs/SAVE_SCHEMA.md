@@ -134,16 +134,16 @@ A aplicação dos campos acontece no consumo (`player.load_save_data` / arena).
 
 Lista comparativa entre G30 ("Persistir: ...") e o schema atual (v5):
 
-- ~~Equipamentos~~ — **a Espada Comum persiste desde a v3 (G36)**; equipamentos futuros
+- Equipamentos: **a Espada Comum persiste desde a v3 (G36)**; equipamentos futuros
   entram conforme implementados.
-- ~~Pontos de descanso descobertos / rede de fast travel~~ — **persistidos desde a v3**
+- Pontos de descanso descobertos / rede de fast travel: **persistidos desde a v3**
   (`world.rest_points`), junto com o desbloqueio do minimapa (`world.map_unlocked`).
 - Progresso dos reinos (o protótipo tem apenas Kirigakure — `meta.location` fixa do protótipo; G50: o resumo mostra só o reino).
 - Sachês recuperados.
 - Chefes derrotados (`world.enemies_defeated` conta apenas inimigos comuns da arena).
 - **Já persistidos desde a v5 (Fase 3):** `level`, `skill_points`, `cure_charges` — a tabela de XP/níveis está em GAME_BALANCE §5 (P4/G48).
 - Habilidades desbloqueadas e pontos de habilidade (só XP acumulado).
-- ~~Progresso de exploração (categorias G28) e mapas comprados~~ — **PERSISTIDO desde a v6 (G59):** `world.objectives` (ids estáveis por reino + `maps_owned`); a fórmula de exploração é a emenda G28/GDD 11.5 (sem categorias separadas).
+- Progresso de exploração e mapas comprados: **PERSISTIDO desde a v6 (G59):** `world.objectives` (ids estáveis por reino + `maps_owned`); a fórmula de exploração é a emenda G28/GDD 11.5 (sem categorias separadas).
 - Missões (ativas/concluídas).
 
 Cada item entra no schema conforme o sistema correspondente for implementado — o schema

@@ -208,8 +208,7 @@ o pergaminho quando o sistema de mapa existir.
   (cheio/meio/vazio por coração), sem quantidade fixa.
 - Crunchies: número dinâmico (Nunito Sans/Theme), nunca incorporado à
   imagem; economia inalterada (moeda = XP × 2, −5% na morte — D14/G23).
-- ~~Barra de postura permanece em retângulo~~ — **SUPERSEDED (G41): barras implementadas com sprites gerados pelo agente (PD-04)**
-  fornecido** (dependência registrada — §9 da especificação).
+- Barras de postura: **implementadas na G41 com sprites gerados pelo agente (PD-04)**
 
 ## 12.4. Limitações e pendências
 
