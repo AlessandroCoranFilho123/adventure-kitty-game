@@ -113,9 +113,11 @@
 
 ```bash
 pip install git-filter-repo
-# 0) mailmap (DECIDIDO 05/12/2026: limpar o e-mail pessoal do histórico) — criar mailmap antes:
-#    alessandrocoran90@gmail.com <alessandrocoran90@gmail.com> Adventure Kitty <criador@adventure-kitty.vercel.app>
-git filter-repo --mailmap mailmap.txt
+# 0) mailmap (DECIDIDO 05/12/2026: limpar o e-mail pessoal do histórico) — descobrir o e-mail e criar o
+#    arquivo FORA do repositório (não commitar; descubra com: git log --format="%ae" | sort -u):
+#    conteúdo do arquivo (uma linha): Novo Nome <novo@email> Nome Antigo <e-mail-antigo>
+git log --format="%ae" | sort -u
+git filter-repo --mailmap %TEMP%\mailmap.txt
 # 1) remover do histórico os 18 arquivos classe C (lista do §6.4):
 git filter-repo --invert-paths --path assets/audio/music/cutscene.mp3 --path assets/audio/music/japanese.mp3 --path assets/audio/music/main_menu_theme.mp3 --path assets/audio/sfx/ui/ui_hover.mp3 --path assets/environment/kirigakure/grass_kirigakure_ground.png --path assets/environment/kirigakure/sabu_house_floor.jpg --path assets/environment/props/fallen_woodland_oak_log.glb --path assets/environment/props/fallen_woodland_oak_log_FGA-119-albedo-256.png --path assets/environment/props/hollow_veteran_oak_stump.glb --path assets/environment/props/hollow_veteran_oak_stump_FGA-117-albedo-128.png --path assets/environment/props/treasure_chest.glb --path assets/environment/props/treasure_chest_Fresh_pixel_basecolor.png --path assets/environment/props/treasure_chest_Fresh_pixel_normal.png --path assets/environment/props/treasure_chest_Fresh_pixel_orm.png --path assets/sprites/ui_dialog_background.png --path assets/ui/main_screen.png --path assets/sprites/sabu_portrait.png --path assets/sprites/SquareMenuButton.png
 # 2) remover do histórico os ~2.1k órfãos removidos em db660f1 (gerar a lista e aplicar):
