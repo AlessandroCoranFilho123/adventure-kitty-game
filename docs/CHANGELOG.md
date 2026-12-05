@@ -1,0 +1,33 @@
+# Adventure Kitty - Changelog
+
+> **Projeto:** Adventure Kitty
+> **Formato:** resumo por marco (parágrafos curtos). O registro completo e hash a hash vive no **git log**; decisões vivem em `docs/decisions/DECISIONS.md`.
+> **Versões de jogo:** semantic versioning (release/DISTRIBUTION.md — PR17/Q23)
+
+## 2026-11-04 — Fundação do projeto (v1.0)
+
+Documentos fundamentais criados e engine confirmada: Godot 4.7.2 Stable (ADR-001), Windows 10 22H2+ (ADR-011), orçamento R$ 0. O protótipo 2D validou as regras de combate (ordem de resolução, postura, parry perfeito, telegraphs) antes de qualquer conteúdo.
+
+## 2026-11-05 — Migração definitiva para 3D (ADR-012)
+
+O protótipo 2D foi aposentado (histórico no Git) e a fundação 3D construída: Neko controlável, câmera third-person com lock-on, combate espacial, inimigo de teste. Renderizador Compatibility (ADR-003/Q19) e resolução nativa do monitor (D7/ADR-013).
+
+## 2026-11-06 a 12 — Decisões de base da campanha e do combate
+
+Mundo e narrativa estruturados (N1–N25, M4–M6, dez reinos nomeados), combate consolidado (D1–D13, Bloco A/B Q1–Q17, Bloco C Q18–Q26, G1–G13), Kirigakure reformulada em 3D (D9), save com três slots (G30), gate de combate formal (Q24) com playtest do criador.
+
+## 2026-11-14 a 18 — Parte E, pipeline visual e Fase 4 do conteúdo
+
+Ajustes defensivos aprovados (D22: parry 3 / bloqueio 4) e alerta vermelho (R2); direção visual oficial cel shading Wind Waker (G31/G39–G40); tela/menu réplica do HTML do criador (G40); abertura, banco de descanso, santuário e 7 baús (G35/G36/G38); Blender por script + Blockbench (PR19); Fase 4 concluída (Espada Comum, torii, cajado/cinta, 10 casas de Kirigakure); varredura de órfãos (−305 MB); save v3/v4.
+
+## 2026-11-21 — Sessões A/B/C e rodada G41–G47
+
+Live validation 57/57 re-ancorada; matriz de combate 144/144 + soak 10k; barras de postura (G41); menu, configurações, pausa, inventário e slots como réplicas flat dos HTMLs do criador (G43–G47); remapeamento em jogo (G46/PD-21); gate de combate fechado com PASS INTEGRAL 11/11 ("pd10 certo").
+
+## 2026-11-27 a 28 — G48–G61: mapas, replays e gancho
+
+SAVE v6 com mapas por reino e % de exploração (G59, captura ortográfica real); input replay determinístico + modelo de economia (G57/G58); gancho como equipamento do chefe de Zuleida (G60/PD-11); PENDING reestruturado e decisions.json/validador (G54/G61).
+
+## 2026-12-03 a 05 — N34 (público e gratuito) e reorganização da documentação
+
+**N34:** o jogo será público e gratuito — distribuído no site próprio (Vercel) e no GitHub público. Corações em pixel art do criador com transição de dano animada (HeartSlot/HeartsRow). Plano de reorganização de docs executado (Fases 0–4): TECHNICAL_AUDIT e ASSET_BACKLOG excluídos (pendências AK preservadas no ROADMAP §19; backlog no ASSET_PIPELINE Parte II); fusões ENEMIES_AND_BOSSES, CONTROLS_AND_ACCESSIBILITY e ASSET_PIPELINE; gate → TEST_PLAN §4.1; glossário → CHARACTERS, matriz → KINGDOMS, spec de sprites → UI_UX; PRODUCT_DEFINITION + SCOPE → GDD §28–§37 (N35); `release/DISTRIBUTION.md` e `release/WEBSITE.md` criados; limpeza de riscados/banners e sprites de UI sem uso.

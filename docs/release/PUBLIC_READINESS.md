@@ -13,11 +13,11 @@
 | # | Item | Veredito |
 |---|---|---|
 | 6.1 | Segredos (árvore + histórico) | **ACEITÁVEL** |
-| 6.2 | Dados pessoais (caminhos, e-mail, nome) | **CORRIGIR ANTES** + decisão do criador |
+| 6.2 | Dados pessoais (caminhos, e-mail, nome) | **RESOLVIDO (05/12/2026)** — caminhos neutralizados nos docs; e-mail pessoal removido do histórico via mailmap (autor = Adventure Kitty <criador@…>); nome do autor segue escolha do criador (URL do GitHub já o expõe) |
 | 6.3 | Arquivos que não devem ir / binários | **ACEITÁVEL** |
-| 6.4 | Proveniência de assets (disco) | **BLOQUEIA** — 18 arquivos classe C no disco |
-| 6.5 | Histórico Git (classe C/D + órfãos) | **BLOQUEIA** — ~2,1k blobs sem proveniência + classe C em todo o histórico; opções A/B sem executar |
-| 6.6 | Licenças do repo | **CORRIGIR ANTES** — LICENSE ausente (PD-41/42) |
+| 6.4 | Proveniência de assets (disco) | **RESOLVIDO (05/12/2026)** — os 18 classe C substituídos por equivalentes IA/procedurais (commit `213f5c6`-era, agora reescrito); gate do projeto VERDE |
+| 6.5 | Histórico Git (classe C/D + órfãos) | **RESOLVIDO (05/12/2026)** — opção A executada com autorização do criador: filter-repo (mailmap + 18 classe C + 2.017 órfãos) + force-push; classe C/órfãos/e-mail = 0 no histórico público; `.git` 797→91 MB |
+| 6.6 | Licenças do repo | **PARCIALMENTE RESOLVIDO (05/12/2026)** — LICENSE MIT criada (PD-41) + CC0 dos assets (PD-42); resta: aviso de créditos dos packs no README/site e AK-091 (textos no export) |
 | 6.7 | Marcas e terceiros no conteúdo | **ACEITÁVEL** |
 | 6.8 | Conteúdo interno (IA/bastidores) | **DECISÃO DO CRIADOR** — 16 arquivos listados |
 | 6.9 | Jogo público (build/ícone/README) | **CORRIGIR ANTES** — lacunas listadas |
