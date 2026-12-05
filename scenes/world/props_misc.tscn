@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="3956377299298243925"]
 
-[ext_resource type="PackedScene" uid="uid://upsske2m4cbx" path="res://assets/environment/props/fallen_woodland_oak_log.glb" id="res1"]
-[ext_resource type="PackedScene" uid="uid://cbqcp05w16g1g" path="res://assets/environment/props/hollow_veteran_oak_stump.glb" id="res2"]
+[ext_resource type="PackedScene" path="res://scenes/world/log_new.tscn" id="res1"]
+[ext_resource type="PackedScene" path="res://scenes/world/stump_new.tscn" id="res2"]
 [ext_resource type="PackedScene" uid="uid://wq2ttovid4yg" path="res://assets/environment/nature/RockPath_Round_Small_1.gltf" id="res3"]
 [ext_resource type="PackedScene" uid="uid://b3c6s1xn6ayvu" path="res://assets/environment/nature/RockPath_Round_Small_2.gltf" id="res4"]
 [ext_resource type="PackedScene" uid="uid://cwc8iw4fay2bg" path="res://assets/environment/nature/RockPath_Round_Small_3.gltf" id="res5"]

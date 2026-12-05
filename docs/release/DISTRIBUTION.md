@@ -11,7 +11,7 @@
 - **Público e gratuito** — sem venda, sem preço, sem microtransações, sem anúncios (N34/PD-44).
 - **Canais (já existentes e públicos):**
   - Site próprio **Adventure Kitty** — hospedado na Vercel (URL/stack/domínio: **PD-43**).
-  - Repositório GitHub público — https://github.com/AlessandroCoranFilho123/adventure-kitty
+  - Repositório GitHub público — https://github.com/AlessandroCoranFilho123/Adventure_Kitty_Game
 - **Idioma:** apenas pt-BR (D16).
 - **Modo:** single-player, offline.
 - **Licenças do produto:** código e assets ainda em definição (**PD-41** — código: resposta MIT a registrar; **PD-42** — assets: resposta CC0 a registrar).

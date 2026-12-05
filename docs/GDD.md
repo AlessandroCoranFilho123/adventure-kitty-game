@@ -2150,7 +2150,7 @@ Por isso, controlar o escopo é fundamental para garantir que o projeto possa se
 | Plataforma inicial | Windows 10 22H2 ou superior (validação pendente) |
 | Modo | Single-player |
 | Conectividade | Offline |
-| Distribuição | Pública — site próprio (vercel) e repositório GitHub público (https://github.com/AlessandroCoranFilho123/adventure-kitty) (N34) — gratuito |
+| Distribuição | Pública — site próprio (vercel) e repositório GitHub público (https://github.com/AlessandroCoranFilho123/Adventure_Kitty_Game) (N34) — gratuito |
 | Modelo comercial | Gratuito (N34) - sem venda, sem preço, sem microtransações |
 | Microtransações | Não haverá |
 | Campanha | Menos de 30 horas como objetivo |
@@ -2685,7 +2685,7 @@ Por isso, controlar o escopo é fundamental para garantir que o projeto possa se
 | Plataforma inicial | Windows 10 22H2 ou superior (validação pendente) |
 | Modo | Single-player |
 | Conectividade | Offline |
-| Distribuição | Pública — site próprio (vercel) e repositório GitHub público (https://github.com/AlessandroCoranFilho123/adventure-kitty) (N34) — gratuito |
+| Distribuição | Pública — site próprio (vercel) e repositório GitHub público (https://github.com/AlessandroCoranFilho123/Adventure_Kitty_Game) (N34) — gratuito |
 | Modelo comercial | Gratuito (N34) — sem venda, sem preço, sem microtransações |
 | Microtransações | Não haverá |
 | Campanha | Menos de 30 horas como objetivo |

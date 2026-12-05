@@ -126,7 +126,7 @@ git filter-repo --invert-paths --path assets/audio/music/cutscene.mp3 --path ass
 git diff-tree --no-commit-id --name-only -r db660f1 > %TEMP%\orphans.txt
 git filter-repo --invert-paths --paths-from-file %TEMP%\orphans.txt
 # 3) re-adicionar o remote e force-push (o filter-repo remove o origin):
-git remote add origin https://github.com/AlessandroCoranFilho123/adventure-kitty.git
+git remote add origin https://github.com/AlessandroCoranFilho123/Adventure_Kitty_Game.git
 git push --force --all origin && git push --force --tags origin
 ```
 

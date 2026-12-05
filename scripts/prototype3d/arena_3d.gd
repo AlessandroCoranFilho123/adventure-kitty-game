@@ -222,7 +222,7 @@ func _setup_region_theme() -> void:
 	region_music = RegionMusic.new()
 	region_music.name = "RegionTheme"
 	add_child(region_music)
-	region_music.play("res://assets/audio/music/japanese.mp3", -12.0)
+	region_music.play("res://assets/audio/music/japanese.wav", -12.0)
 	# G51 item 6: nova música de Kirigakure (japanese.mp3) em -12 dB
 	# (volume normalizado — a anterior "estava muito alta").
 

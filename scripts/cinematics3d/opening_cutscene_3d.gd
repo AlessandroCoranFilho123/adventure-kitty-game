@@ -60,7 +60,7 @@ func _ready() -> void:
 	_bg_music = RegionMusic.new()
 	_bg_music.name = "CutsceneMusic"
 	add_child(_bg_music)
-	_bg_music.play("res://assets/audio/music/cutscene.mp3", -8.0)
+	_bg_music.play("res://assets/audio/music/cutscene.wav", -8.0)
 	_run()
 
 

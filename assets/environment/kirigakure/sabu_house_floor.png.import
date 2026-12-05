@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1mw3mptdhryf"
-path="res://.godot/imported/sabu_house_floor.jpg-839904fa67dc8be04036cd88157e3a36.ctex"
+uid="uid://3p5qde1j13j8"
+path="res://.godot/imported/sabu_house_floor.png-be0469106510c40640def180ef4140f6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/kirigakure/sabu_house_floor.jpg"
-dest_files=["res://.godot/imported/sabu_house_floor.jpg-839904fa67dc8be04036cd88157e3a36.ctex"]
+source_file="res://assets/environment/kirigakure/sabu_house_floor.png"
+dest_files=["res://.godot/imported/sabu_house_floor.png-be0469106510c40640def180ef4140f6.ctex"]
 
 [params]
 

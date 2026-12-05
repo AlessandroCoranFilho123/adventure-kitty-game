@@ -1,0 +1,9 @@
+# Adventure Kitty — export fallback OBJ (lib_ak)
+newmtl StumpBark
+Kd 0.800 0.800 0.800
+newmtl StumpCut
+Kd 0.800 0.800 0.800
+newmtl StumpHollow
+Kd 0.800 0.800 0.800
+newmtl StumpBarkLight
+Kd 0.800 0.800 0.800

@@ -209,7 +209,7 @@ static func make_title(text: String, size: int = 34, on_wood: bool = false) -> L
 
 ## G52: sons de hover/press em todos os botões (igual na tela inicial).
 ## Chamar após criar qualquer Button para conectar os sons automaticamente.
-const HOVER_SFX := "res://assets/audio/sfx/ui/ui_hover.mp3"
+const HOVER_SFX := "res://assets/audio/sfx/ui/ui_hover.wav"
 static var _hover_stream: AudioStream
 static var _press_stream: AudioStream
 

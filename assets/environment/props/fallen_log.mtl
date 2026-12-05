@@ -1,0 +1,7 @@
+# Adventure Kitty — export fallback OBJ (lib_ak)
+newmtl LogBark
+Kd 0.800 0.800 0.800
+newmtl LogCut
+Kd 0.800 0.800 0.800
+newmtl LogBarkLight
+Kd 0.800 0.800 0.800

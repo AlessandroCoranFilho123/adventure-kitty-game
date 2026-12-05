@@ -41,11 +41,12 @@ func play(stream_path: String, volume_db: float = 0.0) -> void:
 func _start_track() -> void:
 	if _stream_path.is_empty():
 		return
-	var stream: AudioStreamMP3 = load(_stream_path)
+	var stream: AudioStream = load(_stream_path)
 	if stream == null:
 		push_warning("RegionMusic: stream ausente (%s)" % _stream_path)
 		return
-	stream.loop = false
+	if stream is AudioStreamMP3:
+		stream.loop = false
 	GameSettings.ensure_audio_buses()
 	if _player != null and is_instance_valid(_player):
 		_player.queue_free()

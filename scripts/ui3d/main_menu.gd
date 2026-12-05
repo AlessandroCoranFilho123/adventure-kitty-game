@@ -11,7 +11,7 @@ const SAVE_SLOTS_SCENE := "res://scenes/ui3d/save_slots.tscn"
 const SETTINGS_SCENE := "res://scenes/ui3d/settings_menu.tscn"
 const CUTSCENE_SCENE := "res://scenes/cinematics3d/opening_cutscene_3d.tscn"
 const ARENA_SCENE := "res://scenes/prototype3d/arena_3d.tscn"
-const MENU_THEME := "res://assets/audio/music/main_menu_theme.mp3"
+const MENU_THEME := "res://assets/audio/music/main_menu_theme.wav"
 const BACKGROUND_IMAGE := "res://assets/ui/main_screen.png"
 const BACKGROUND_SHADER := "res://assets/shaders/menu_background.gdshader"
 const HOVER_SFX := "res://assets/audio/sfx/ui/ui_hover.mp3"
@@ -68,11 +68,15 @@ func _build_background() -> void:
 ## Tema do menu (novo tema do criador, 18/11/2026): começa ZERADO e sobe
 ## até o volume alvo em ~1,8 s (G40); loop toca a faixa POR INTEIRO.
 func _setup_menu_theme() -> void:
-	var stream: AudioStreamMP3 = load(MENU_THEME)
+	var stream: AudioStream = load(MENU_THEME)
 	if stream == null:
 		push_warning("main_menu: tema do menu ausente (%s)" % MENU_THEME)
 		return
-	stream.loop = true
+	if stream is AudioStreamMP3:
+		stream.loop = true
+	elif stream is AudioStreamWAV:
+		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		stream.loop_end = stream.data.size() >> 1  # mono 16-bit: amostras = bytes/2
 	var player := AudioStreamPlayer.new()
 	player.name = "MenuTheme"
 	player.stream = stream

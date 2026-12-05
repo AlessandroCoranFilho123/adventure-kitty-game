@@ -24,8 +24,8 @@ const FURNITURE_POTION := "res://assets/environment/furniture/Potion_1.gltf"
 const FURNITURE_POTION2 := "res://assets/environment/furniture/Potion_2.gltf"
 const FURNITURE_CANDLESTICK := "res://assets/environment/furniture/CandleStick.gltf"
 const FURNITURE_VASE := "res://assets/environment/furniture/Vase_2.gltf"
-const HOUSE_FLOOR_TEXTURE := "res://assets/environment/kirigakure/sabu_house_floor.jpg"
-const REGION_THEME := "res://assets/audio/music/japanese.mp3"
+const HOUSE_FLOOR_TEXTURE := "res://assets/environment/kirigakure/sabu_house_floor.png"
+const REGION_THEME := "res://assets/audio/music/japanese.wav"
 ## Porta de saída (vão REAL da casca, ao lado da estante) — colisor com gap.
 const DOOR_POSITION := Vector3(-3.5, 1.05, -3.95)
 const DOOR_GAP_MIN_X := -3.9

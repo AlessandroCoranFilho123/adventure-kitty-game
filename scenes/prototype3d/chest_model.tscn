@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Mesh" path="res://assets/environment/props/treasure_chest_base.obj" id="1"]
+[ext_resource type="Mesh" path="res://assets/environment/props/treasure_chest_lid.obj" id="2"]
+
+[node name="ChestModel" type="Node3D"]
+
+[node name="BaseMesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1")
+
+[node name="ChestLid" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0.42)
+
+[node name="LidMesh" type="MeshInstance3D" parent="ChestLid"]
+mesh = ExtResource("2")
