@@ -3,6 +3,8 @@
 > **Fase 6 do plano de reorganização de docs (05/12/2026).** SOMENTE LEITURA — nenhum arquivo foi corrigido, removido ou reescrito nesta fase; nenhuma opção de histórico foi executada; nenhuma visibilidade foi alterada.
 > Cada achado está classificado: **BLOQUEIA** (impede publicar), **CORRIGIR ANTES** (barato/obrigatório antes de publicar), **ACEITÁVEL** (pode ir assim).
 > Evidências reproduzíveis: os comandos estão indicados em cada seção.
+>
+> **⚠️ ATUALIZAÇÃO (05/12/2026, criador): o repositório JÁ ESTÁ PÚBLICO.** Os achados BLOQUEIA (classe C no disco e no histórico) estão expostos AGORA — priorizar a substituição dos assets classe C e o filter-repo (na ordem do §6.5).
 
 ---
 
@@ -129,6 +131,13 @@ git push --force --all origin && git push --force --tags origin
 ```
 
 **Atenção (responsabilidade do criador):** filter-repo reescreve TODOS os hashes; refs/tags/branches precisam de force-push; clones locais ficam inválidos; o espelho do site (G56/Context7) deve ser republicado depois. Fazer backup do `.git` antes (`xcopy /E /I .git %TEMP%\git-backup`).
+
+**⚠️ ORDEM CORRETA (o filter-repo remove os arquivos também da PASTA atual):** os 18 classe C incluem assets **em uso** (pergaminho, main_screen, MenuButton/Container1, MP3s, baú). Rodar o filter-repo ANTES de substituí-los quebraria o jogo. Sequência recomendada:
+1. **Substituir** os 18 assets classe C por novos (IA + assets do criador) na pasta, com commit;
+2. **Então** rodar o filter-repo (só sobrará no histórico o que é para sumir de fato);
+3. Force-push + republicar o espelho (G56).
+
+*(Alternativa: rodar o filter-repo primeiro e re-adicionar os arquivos em uso a partir de um backup num commit novo — mas a substituição primeiro é mais limpa e evita histórico novo com classe C.)*
 
 ## 6.6. Licenças do repo — CORRIGIR ANTES
 
