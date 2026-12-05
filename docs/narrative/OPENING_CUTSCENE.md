@@ -5,7 +5,7 @@
 > **Versão:** 1.3 — narração OFICIAL v2 definida pelo criador em 17/11/2026 (N32); cenas aguardam redesenho do zero
 > **Última atualização:** 15/11/2026
 > **Status:** DOCUMENTAÇÃO NARRATIVA E CINEMATOGRÁFICA — **a narração oficial agora é a v2 do criador (5 blocos, `data/dialogue/opening_narration.tres` — N32)**; as descrições de cena abaixo (v1.1/v1.2) ficaram HISTÓRICAS e TODAS as cenas serão redesenhadas do zero contra a narração oficial (decisão do criador, 17/11/2026)
-> **Referências:** NARRATIVE.md, CHARACTERS.md, KINGDOMS.md, PRODUCT_DEFINITION.md, GDD.md, ART_BIBLE.md, AUDIO_BIBLE.md, decisions/DECISIONS.md
+> **Referências:** NARRATIVE.md, CHARACTERS.md, KINGDOMS.md, GDD.md, ART_BIBLE.md, AUDIO_BIBLE.md, decisions/DECISIONS.md
 
 **Nota de canon:** o criador forneceu nesta solicitação informações novas e definitivas que ainda não constavam dos documentos: o mundo **Zephyros**, o mundo natal de Neko (**Sorypez**), o antagonista **Ryco** (aparência parcial), a **aparência de Sabu** e a **mitologia dos sábios** (sucessão por gerações) com os **nomes dos dez anciões**. Esses fatos são canon e estão registrados em `decisions/DECISIONS.md` (N9–N14). Tudo o que foi além deles está marcado como **SUGESTÃO NARRATIVA — AGUARDANDO APROVAÇÃO** (Parte IV). As três contradições apontadas na v1.0 foram **resolvidas pelo criador** (Parte V).
 

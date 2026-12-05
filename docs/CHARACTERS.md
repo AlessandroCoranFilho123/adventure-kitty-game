@@ -5,7 +5,7 @@
 > **Versão:** 1.3 (glossário incorporado — Fusão 5a do plano de docs, 04/12/2026; ex-GLOSSARY.md na tag `docs-pre-cleanup` e no git log)
 > **Última atualização:** 04/12/2026
 > **Status:** Fichas de personagens
-> **Referências:** NARRATIVE.md, PRODUCT_DEFINITION.md, ART_BIBLE.md
+> **Referências:** NARRATIVE.md, GDD.md, ART_BIBLE.md
 
 ---
 

@@ -28,8 +28,7 @@ Em caso de divergência entre documentos, utilizar a seguinte ordem:
 
 1. Decisões explícitas e recentes do responsável pelo projeto.
 2. `docs/decisions/DECISIONS.md`.
-3. `PRODUCT_DEFINITION.md`.
-4. `SCOPE.md`.
+3. `GDD.md` — o que o produto é, limites/prioridades (§36) e funcionamento (absorve PRODUCT_DEFINITION e SCOPE — Fase 4 do plano de docs, 04/12/2026).
 5. `GDD.md`.
 6. `PROJECT_RULES.md`.
 7. `TECHNICAL_DESIGN.md`.

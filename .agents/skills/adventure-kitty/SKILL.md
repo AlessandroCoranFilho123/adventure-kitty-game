@@ -115,4 +115,4 @@ Conhecimento especializado para desenvolvimento do Adventure Kitty. Este documen
 
 ## 10. Definition of Done (padrão do projeto)
 
-Uma funcionalidade está concluída quando: critérios de aceitação atendidos (SCOPE.md/GDD.md), testes passaram (executados de fato), sem regressão crítica conhecida, código revisado e legível, documentação atualizada e comportamento verificado em execução real. Existir código não significa concluído.
+Uma funcionalidade está concluída quando: critérios de aceitação atendidos (GDD.md — escopo §36), testes passaram (executados de fato), sem regressão crítica conhecida, código revisado e legível, documentação atualizada e comportamento verificado em execução real. Existir código não significa concluído.

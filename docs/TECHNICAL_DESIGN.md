@@ -5,7 +5,7 @@
 > **Versão:** 2.1 (migração 3D — ADR-012)  
 > **Última atualização:** 15/11/2026  
 > **Status:** Baseline técnica proposta  
-> **Referências:** PRODUCT_DEFINITION.md, GDD.md, SCOPE.md, PROJECT_RULES.md
+> **Referências:** GDD.md, PROJECT_RULES.md
 
 ---
 

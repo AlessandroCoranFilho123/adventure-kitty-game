@@ -5,7 +5,7 @@
 > **Versão:** 1.1
 > **Última atualização:** 04/12/2026 (gate de combate incorporado como §4.1 — Fusão 4 do plano de docs; ex-COMBAT_GATE.md na tag `docs-pre-cleanup` e no git log)
 > **Status:** Estratégia definida + casos em expansão
-> **Referências:** PROJECT_RULES.md, TECHNICAL_DESIGN.md, GDD.md, SCOPE.md
+> **Referências:** PROJECT_RULES.md, TECHNICAL_DESIGN.md, GDD.md
 
 ---
 
@@ -92,7 +92,7 @@ As suítes usam `user://test_saves` (`SaveManager.save_dir` injetável) — o sa
 
 **Status: CONFIRMED — critérios manuais**
 
-Checklist manual do protótipo técnico (SCOPE.md 4.4) — **caixas manuais permanecem NÃO
+Checklist manual do protótipo técnico (GDD §24 — ex-SCOPE 4.4) — **caixas manuais permanecem NÃO
 marcadas** (o playtest do criador é irredutível); ao lado de cada item, a classificação
 formal do gate (§4.1, ex-COMBAT_GATE.md) (Q24 — **PASS INTEGRAL 11/11 desde 21/11/2026**; os checks abaixo são de REGRESSÃO)
 playtest do criador):

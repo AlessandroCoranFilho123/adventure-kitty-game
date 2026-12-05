@@ -5,7 +5,7 @@
 > **Versão:** 1.1
 > **Última atualização:** 15/11/2026
 > **Status:** Direção confirmada + parâmetros técnicos em aberto
-> **Referências:** PRODUCT_DEFINITION.md, GDD.md, TECHNICAL_DESIGN.md
+> **Referências:** GDD.md, TECHNICAL_DESIGN.md
 
 ---
 

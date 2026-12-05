@@ -5,7 +5,7 @@
 > **Versão:** 1.2 (matriz da campanha incorporada — Fusão 5b do plano de docs, 04/12/2026; ex-CAMPAIGN_BEATS.md na tag `docs-pre-cleanup` e no git log)
 > **Última atualização:** 04/12/2026
 > **Status:** Estrutura confirmada + conteúdo indefinido
-> **Referências:** GDD.md, NARRATIVE.md, LEVEL_DESIGN.md, SCOPE.md
+> **Referências:** GDD.md, NARRATIVE.md, LEVEL_DESIGN.md
 
 ---
 

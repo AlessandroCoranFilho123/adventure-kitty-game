@@ -5,7 +5,7 @@
 > **Versão:** 1.1 (final oficial, ciclo dos sábios, transferência dos sachês, nove futuros sábios — N16–N24)
 > **Última atualização:** 15/11/2026
 > **Status:** Narrativa estabelecida + questões em aberto
-> **Referências:** PRODUCT_DEFINITION.md, GDD.md, decisions/DECISIONS.md
+> **Referências:** GDD.md, decisions/DECISIONS.md
 
 ---
 

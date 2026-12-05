@@ -5,7 +5,7 @@
 > **Versão:** 2.1 (migração 3D — ADR-012)  
 > **Última atualização:** 15/11/2026  
 > **Status:** Planejamento  
-> **Referências:** PRODUCT_DEFINITION.md, GDD.md, SCOPE.md, PROJECT_RULES.md
+> **Referências:** GDD.md (escopo e prioridades — §36), PROJECT_RULES.md
 
 ---
 

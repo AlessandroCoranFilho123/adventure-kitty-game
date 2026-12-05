@@ -281,6 +281,12 @@ exceto Q26 (linha acima, complementando D11). Remissões conferidas em 15/11/202
 |---|---|---|
 | N34 | **Escopo de distribuição e modelo de negócio (03/12/2026).** O jogo será **público**, distribuído no site próprio (Vercel) e no repositório GitHub público (https://github.com/AlessandroCoranFilho123/adventure-kitty) — ambos já existentes e públicos. Será **gratuito** (sem venda, sem preço, sem microtransações). Idioma inicial: **só pt-BR** (D16 mantido). Todos os assets serão criados do zero pelo criador; músicas e áudios mantidos por enquanto; assets de proveniência desconhecida (PD-12/13/14/30) serão removidos/substituídos com auxílio de IA. Supersede **D15** (escopo de uso pessoal), **D19** (sem comercialização), **A4** (distribuição pública), **G34** (distribuição: jogo pago — DEPRECATED) e **R8** (quanto à distribuição: validar apenas na máquina do criador). Revoga explicitamente a permissão de **D15/G33** de usar músicas/materiais de jogos antigos como referência sem origem registrada. | Criador, 03/12/2026 |
 
+## 2.9. Lojas, fast travel e fusão de produto (04/12/2026)
+
+| # | Decisão | Fonte |
+|---|---|---|
+| N35 | **Lojas e fast travel (respostas à Fusão Fase 4, 04/12/2026).** (1) **As lojas vendem:** mapas para desbloquear local, **itens de melhoria de cura** (referências do criador: semente de cabaça em Sekiro; cachimbo em Nine Sols) e **materiais colecionáveis** (ex.: flor específica para side quest) — "podem ter mais futuramente"; **melhorias de vida continuam fora das lojas** (G13). (2) **Fast travel: custo zero** — liberado após o primeiro descanso em um banco novo (confirma G27; PRODUCT §8.8 estava desatualizado). (3) **Exceção de mapa de Kirigakure confirmada** (G59) e propagada a PRODUCT/SCOPE. (4) PRODUCT_DEFINITION e SCOPE foram **fundidos no GDD (§28-§37)** com as divergências decididas pelo criador (Listas A/B da Fase 4); originais na tag `docs-pre-cleanup` | Criador, 04/12/2026 |
+
 # 3. Propostas aguardando aprovação (PROPOSED)
 
 | # | Proposta | Documento |
