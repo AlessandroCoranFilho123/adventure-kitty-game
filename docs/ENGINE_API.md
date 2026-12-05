@@ -1,7 +1,7 @@
 # Adventure Kitty — API da Engine (referência para agentes)
 
 > **Verificado na máquina do projeto:** Godot **4.7.2.stable.official**
-> (`C:/Users/Alessandro/Desktop/Godot_v4.7.2-stable_win64.exe`). Nada aqui é
+> (`C:/Users/<usuário>/Desktop/Godot_v4.7.2-stable_win64.exe`). Nada aqui é
 > presumido — tudo abaixo foi executado e confirmado (PROJECT_RULES 11).
 > Fontes: `tools/probe_godot_api.gd` (sonda) e `--dump-extension-api`.
 
@@ -9,7 +9,7 @@
 
 ```bash
 mkdir -p build/engine_api && cd build/engine_api
-"C:/Users/Alessandro/Desktop/Godot_v4.7.2-stable_win64.exe" --headless --dump-extension-api
+"C:/Users/<usuário>/Desktop/Godot_v4.7.2-stable_win64.exe" --headless --dump-extension-api
 ```
 
 - Gera `extension_api.json` (~7 MB, **1036 classes, 41 singletons** em
@@ -20,7 +20,7 @@ mkdir -p build/engine_api && cd build/engine_api
 ## 2. Sonda de capacidades (`tools/probe_godot_api.gd`)
 
 ```bash
-"C:/Users/Alessandro/Desktop/Godot_v4.7.2-stable_win64.exe" --headless --path . \
+"C:/Users/<usuário>/Desktop/Godot_v4.7.2-stable_win64.exe" --headless --path . \
     --script res://tools/probe_godot_api.gd
 ```
 

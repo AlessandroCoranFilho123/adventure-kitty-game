@@ -123,7 +123,7 @@ Formato: cada decisão possui **Status**, **Contexto**, **Decisão** e **Consequ
 **Status:** CONFIRMED — decisão de ambiente
 **Data:** 04/11/2026
 
-**Contexto:** a auditoria encontrou um repositório Git inicializado no diretório pessoal do usuário (`C:/Users/Alessandro`), sem commits, provavelmente acidental. A estrutura definida pelo criador prevê o projeto como repositório próprio com `.gitignore`.
+**Contexto:** a auditoria encontrou um repositório Git inicializado no diretório pessoal do usuário (`C:/Users/<usuário>`), sem commits, provavelmente acidental. A estrutura definida pelo criador prevê o projeto como repositório próprio com `.gitignore`.
 
 **Decisão:** inicializar repositório Git dentro de `Adventure Kitty/` (repositório aninhado; o externo permanece intocado) e versionar o projeto a partir dele.
 

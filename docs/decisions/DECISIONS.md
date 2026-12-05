@@ -298,6 +298,13 @@ por regra (o histórico completo vive no git log e na tag `docs-pre-cleanup`):
 - **C-26** — achado da auditoria Parte 5 (21/11/2026): "Menu Principal sai sem salvar/confirmação — **relatado, não corrigido à época**". **Reavaliar** contra as réplicas G40/G45 (pode ter mudado de comportamento).
 - **C13** — último item da série de sincronização documental C1–C13 (concluída 13/11/2026, commit 6e73cae).
 
+## 2.11. Publicação e cura (checklist 6.10, 05/12/2026)
+
+| # | Decisão | Fonte |
+|---|---|---|
+| N36 | **Emenda a Q5/G18 — Pílula Curativa (fechando PD-49):** a Pílula inicia com **4 cargas fixas** (Q5 mantido como BASE) e pode **subir de cargas via melhorias compráveis em lojas** (referências do criador: semente de cabaça — Sekiro; cachimbo — Nine Sols). **Custo, teto de cargas e disponibilidade por reino: OPEN** (GAME_BALANCE/lojas — PD-25/DIA-03) | Criador, 05/12/2026 |
+| — | **Checklist de publicação (6.10):** licença do código = **MIT** (LICENSE criada; PD-41 RESOLVIDA); assets do criador = **CC0** (PD-42 RESOLVIDA); histórico = **opção A (filter-repo no atual)** executado pelo criador — receita em `release/PUBLIC_READINESS.md` §6.5 (inclui mailmap para remover o e-mail pessoal); **bastidores de IA publicados** (nada excluído); assets classe C = **substituir com IA + assets do criador** (PD-30/31/12; gate permanece vermelho até a substituição de cada um); caminhos com `C:\Users\Alessandro` neutralizados nos docs; **publicação: agentes preparam (README/ícone/export_presets), o criador publica** | Criador, 05/12/2026 |
+
 # 3. Propostas aguardando aprovação (PROPOSED)
 
 | # | Proposta | Documento |

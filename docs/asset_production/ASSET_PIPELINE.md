@@ -328,7 +328,7 @@ Os scripts do projeto (`assets/common_sword.py`, `build_sabu_house.py`, `build_s
 # Parte IV — Blockbench → Godot (ex-BLOCKBENCH_PIPELINE.md v1.0, 17/11/2026)
 
 > **Status:** CONFIRMED pelo criador (instalado e liberado para uso — "pode usar quando quiser"); fluxo em construção — cresce a cada uso real.
-> **Instalação:** `C:\Users\Alessandro\AppData\Local\Programs\Blockbench`
+> **Instalação:** `C:\Users\<usuário>\AppData\Local\Programs\Blockbench`
 > **Licença:** GPL-3.0, 100% gratuito (verificada 17/11/2026 — site oficial + GitHub JannisX11/blockbench; orçamento R$0 ✓)
 > **Referências:** ART_BIBLE §7.
 
@@ -346,7 +346,7 @@ Divisão resumida: **Blender forma, Blockbench pinta, Godot ilumina** (toon + ou
 
 ## 2. Como abrir/rodar
 
-- **GUI** (padrão): iniciar o executável em `C:\Users\Alessandro\AppData\Local\Programs\Blockbench\Blockbench.exe` (o criador acompanha).
+- **GUI** (padrão): iniciar o executável em `C:\Users\<usuário>\AppData\Local\Programs\Blockbench\Blockbench.exe` (o criador acompanha).
 - **Abrir um modelo direto:** `Blockbench.exe <caminho\do\arquivo.glb|.obj|.bbmodel>`.
 - **Automação:** o Blockbench expõe **plugin API em JavaScript** (scripts internos `Tools > Plugin`); ao contrário do Blender, NÃO há modo `--python` headless confiável para construir assets por código — usar a GUI para pintar/ajustar e registrar passos aqui. Se um dia houver necessidade de lote, escrever um plugin `.js` no diretório de plugins do Blockbench e documentar aqui.
 

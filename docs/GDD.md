@@ -517,7 +517,7 @@ A cura utiliza um **item principal com cargas limitadas**, seguindo como referê
 - Pode ser **utilizado durante o combate**.
 - A utilização possui **animação**; Neko fica **vulnerável** durante o uso.
 
-**CONFIRMED — Q5/G18 (12/11/2026): nome oficial = Pílula Curativa** (ícone: pílula de medicamento — asset a produzir); **4 cargas fixas**; cada carga cura **~40% da vida máxima**; obtida no reino 1, no tutorial, via Sabu. Usável em combate, com vulnerabilidade durante o uso; cargas restauradas nos pontos de descanso. **Nota (N35/PD-49):** lojas poderão vender **melhorias de cura** — a interação com as 4 cargas fixas segue em aberto (PD-49).
+**CONFIRMED - Q5/G18 (12/11/2026): nome oficial = Pílula Curativa** (ícone: pílula de medicamento - asset a produzir); **4 cargas fixas**; cada carga cura **~40% da vida máxima**; obtida no reino 1, no tutorial, via Sabu. Usável em combate, com vulnerabilidade durante o uso; cargas restauradas nos pontos de descanso. **EMENDA (N36, 05/12/2026): a Pílula pode SUBIR de cargas via melhorias compráveis em lojas** (referência do criador: semente de cabaça — Sekiro / cachimbo — Nine Sols); base 4 mantida; custo/teto/disponibilidade OPEN (PD-25/DIA-03). **Nota (N35/PD-49):** lojas poderão vender **melhorias de cura** — a interação com as 4 cargas fixas segue em aberto (PD-49).
 
 ---
 
