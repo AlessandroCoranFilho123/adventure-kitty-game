@@ -17,7 +17,7 @@ extends Node3D
 
 const NEXT_SCENE: String = "res://scenes/world/house.tscn"
 const NARRATION_PATH: String = "res://data/dialogue/opening_narration.tres"
-const MUSIC_PATH: String = "res://assets/audio/music/cutscene.wav"
+const MUSIC_PATH: String = "res://assets/audio/music/cutscene.mp3"
 const MUSIC_VOLUME_DB: float = -8.0
 const FINISH_FADE_SECONDS: float = 1.0
 ## Velocidade da animação de escrita (GATE pós-v2, ordem do criador: textos

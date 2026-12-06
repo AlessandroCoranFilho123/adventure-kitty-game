@@ -80,13 +80,13 @@ de dano animada (tremor + rachadura na metade perdida).
 
 ## 2.0.4. Substituições IA/procedural dos assets classe C (05/12/2026 — refinadas em 06/12/2026)
 
-**Origem:** gerados por IA (opencode/grok-imagine-image-2.0) ou sintetizados/modelados por script, a pedido do criador, para remover do repositório os **18 arquivos do lote de 05/12/2026 — 17 de proveniência desconhecida (PD-30/31/12) + `main_screen.png`, incluída por engano** (gate §6.4 do PUBLIC_READINESS). **Licença: CC0 (PD-42).** As 3 imagens IA (`ui_dialog_background`, `sabu_portrait`, `grass_kirigakure_ground`) têm os MESMOS caminhos dos antigos; o piso `sabu_house_floor.png` é procedural; os áudios trocaram `.mp3`→`.wav` (referências atualizadas); os 3 modelos trocaram `.glb`→`.obj` com cenas-wrapper. **`main_screen.png` NÃO é substituição:** é a imagem OFICIAL do criador (G40/G62) — o lote a trocou por engano e ela foi restaurada em 06/12/2026. **Refinamento (06/12/2026):** as imagens restantes foram refeitas/ajustadas por scripts PIL — grama e piso tileáveis e coerentes, pergaminho sem artefatos e retrato do Sabu com manto roxo (N33) e sem selo. **PD-30/PD-31/PD-12 RESOLVIDAS** — os arquivos antigos foram removidos do repositório e o histórico foi limpo por filter-repo (autorizado pelo criador; receita em `release/PUBLIC_READINESS.md` §6.5).
+**Origem:** gerados por IA (opencode/grok-imagine-image-2.0) ou sintetizados/modelados por script, a pedido do criador, para remover do repositório os **18 arquivos do lote de 05/12/2026 — 17 de proveniência desconhecida (PD-30/31/12) + `main_screen.png`, incluída por engano** (gate §6.4 do PUBLIC_READINESS). **Licença: CC0 (PD-42).** As 3 imagens IA (`ui_dialog_background`, `sabu_portrait`, `grass_kirigakure_ground`) têm os MESMOS caminhos dos antigos; o piso `sabu_house_floor.png` é procedural; os áudios trocaram `.mp3`→`.wav` (referências atualizadas); os 3 modelos trocaram `.glb`→`.obj` com cenas-wrapper. **`main_screen.png` NÃO é substituição:** é a imagem OFICIAL do criador (G40/G62) — o lote a trocou por engano e ela foi restaurada em 06/12/2026. **Migração para MP3 (06/12/2026):** os 18 áudios procedurais em `assets/audio/**` foram convertidos de WAV para MP3 pelo criador (mesmo conteúdo, ~90% de redução — ex.: cutscene 2,73 MB → 245 KB); `.wav` removidos do repositório; `.import` regenerados; referências de código/cenas/docs atualizadas. **Refinamento (06/12/2026):** as imagens restantes foram refeitas/ajustadas por scripts PIL — grama e piso tileáveis e coerentes, pergaminho sem artefatos e retrato do Sabu com manto roxo (N33) e sem selo. **PD-30/PD-31/PD-12 RESOLVIDAS** — os arquivos antigos foram removidos do repositório e o histórico foi limpo por filter-repo (autorizado pelo criador; receita em `release/PUBLIC_READINESS.md` §6.5).
 
 | Arquivo | Tipo | Origem | Licença | Uso | Registro |
 |---|---|---|---|---|---|
-| `assets/audio/music/main_menu_theme.wav` (96 s, mono 22 kHz) | música | **procedural — sintetizada por script (PLACEHOLDER marcado)**; o criador compõe a definitiva (G33) | CC0 (PD-42) | tema do menu (loop — main_menu.gd) | 05/12/2026 |
-| `assets/audio/music/japanese.wav` (58 s, mono 22 kHz) | música | procedural (PLACEHOLDER marcado) | CC0 (PD-42) | tema de Kirigakure (RegionMusic) | 05/12/2026 |
-| `assets/audio/music/cutscene.wav` (62 s, mono 22 kHz) | música | procedural (PLACEHOLDER marcado) | CC0 (PD-42) | abertura (CutsceneMusic) | 05/12/2026 |
+| `assets/audio/music/main_menu_theme.mp3` (96 s, mono 22 kHz) | música | **procedural — sintetizada por script (PLACEHOLDER marcado)**; o criador compõe a definitiva (G33) | CC0 (PD-42) | tema do menu (loop — main_menu.gd) | 05/12/2026 |
+| `assets/audio/music/japanese.mp3` (58 s, mono 22 kHz) | música | procedural (PLACEHOLDER marcado) | CC0 (PD-42) | tema de Kirigakure (RegionMusic) | 05/12/2026 |
+| `assets/audio/music/cutscene.mp3` (62 s, mono 22 kHz) | música | procedural (PLACEHOLDER marcado) | CC0 (PD-42) | abertura (CutsceneMusic) | 05/12/2026 |
 | `assets/audio/sfx/ui/ui_hover.mp3` (1,56 KB) | SFX | procedural (PLACEHOLDER marcado); **MP3 convertido pelo criador a partir do WAV em 06/12/2026 (PD-50)** | CC0 (PD-42) | hover de botões (menu/UiTheme) | 05/12/2026; 06/12/2026 |
 | `assets/sprites/ui_dialog_background.png` (1090×330) | sprite | **procedural — pergaminho gerado por script (PIL) em 06/12/2026**, refinando a substituição IA de 05/12/2026 (removeu artefatos das bordas) | CC0 (PD-42) | fundo pergaminho do DialogueBox e da barra de narração da cutscene (esticada proporcionalmente; texto em tinta escura) | 06/12/2026 |
 | `assets/environment/kirigakure/grass_kirigakure_ground.png` (512×512) | textura | **procedural — gerada por script (PIL) em 06/12/2026**, refinando a substituição IA de 05/12/2026 (tileável, lâminas/trevos/flores; sem vinheta) | CC0 (PD-42) | albedo do chão de Kirigakure (tiling — `kirigakure_environment.tscn`) | 06/12/2026 |
@@ -135,21 +135,21 @@ gratuito (N34) e PD-30 resolvida, os assets do criador e os CC0 podem ser redist
 
 | Arquivo | Descrição | Uso |
 |---|---|---|
-| `assets/audio/sfx/swing.wav` | Sopro de ataque | Ataque básico de Neko |
-| `assets/audio/sfx/hit.wav` | Impacto | Acerto em inimigo |
-| `assets/audio/sfx/block.wav` | Bloqueio metálico | Bloqueio bem-sucedido |
-| `assets/audio/sfx/parry.wav` | Deflexão | Parry normal |
-| `assets/audio/sfx/perfect_parry.wav` | Ping agudo | Parry perfeito (identidade sonora distinta) |
-| `assets/audio/sfx/posture_break.wav` | Quebra | Quebra de postura |
-| `assets/audio/sfx/dodge.wav` | Whoosh | Esquiva |
-| `assets/audio/sfx/enemy_telegraph.wav` | Aviso ascendente | Telegraph de ataque inimigo |
-| `assets/audio/sfx/enemy_hit.wav` | Impacto pesado | Acerto inimigo em Neko |
-| `assets/audio/sfx/cinematic/bell.wav` | Sino grave sintético | Cutscene de abertura (morte dos anciões) |
-| `assets/audio/sfx/cinematic/bell_deep.wav` | Sino profundo sintético | Cutscene de abertura |
-| `assets/audio/sfx/cinematic/drone_dark.wav` | Drone grave dissonante | Atmosfera das cenas 1 e 6 |
-| `assets/audio/sfx/cinematic/whoosh_long.wav` | Whoosh longo | Transições de voo e a estrela (CENA 8) |
-| `assets/audio/sfx/cinematic/chime.wav` | Sineta brilhante | Beams de luz, visão dimensional, título |
-| `assets/audio/sfx/cinematic/thud.wav` | Impacto grave | Guerras (CENA 4) e demonstração de Ryco (CENA 6) |
+| `assets/audio/sfx/swing.mp3` | Sopro de ataque | Ataque básico de Neko |
+| `assets/audio/sfx/hit.mp3` | Impacto | Acerto em inimigo |
+| `assets/audio/sfx/block.mp3` | Bloqueio metálico | Bloqueio bem-sucedido |
+| `assets/audio/sfx/parry.mp3` | Deflexão | Parry normal |
+| `assets/audio/sfx/perfect_parry.mp3` | Ping agudo | Parry perfeito (identidade sonora distinta) |
+| `assets/audio/sfx/posture_break.mp3` | Quebra | Quebra de postura |
+| `assets/audio/sfx/dodge.mp3` | Whoosh | Esquiva |
+| `assets/audio/sfx/enemy_telegraph.mp3` | Aviso ascendente | Telegraph de ataque inimigo |
+| `assets/audio/sfx/enemy_hit.mp3` | Impacto pesado | Acerto inimigo em Neko |
+| `assets/audio/sfx/cinematic/bell.mp3` | Sino grave sintético | Cutscene de abertura (morte dos anciões) |
+| `assets/audio/sfx/cinematic/bell_deep.mp3` | Sino profundo sintético | Cutscene de abertura |
+| `assets/audio/sfx/cinematic/drone_dark.mp3` | Drone grave dissonante | Atmosfera das cenas 1 e 6 |
+| `assets/audio/sfx/cinematic/whoosh_long.mp3` | Whoosh longo | Transições de voo e a estrela (CENA 8) |
+| `assets/audio/sfx/cinematic/chime.mp3` | Sineta brilhante | Beams de luz, visão dimensional, título |
+| `assets/audio/sfx/cinematic/thud.mp3` | Impacto grave | Guerras (CENA 4) e demonstração de Ryco (CENA 6) |
 | `assets/audio/music/japanese.mp3` | Tema de Kirigakure (G51 — substitui `assets/audio/music/kirigakure_theme.mp3`, removida); **proveniência a confirmar — PD-30** | arena+casa, −12 dB, faixa inteira (loop=false), cooldown 30 s |
 | `assets/audio/music/cutscene.mp3` | Faixa da cutscene de abertura (G51); **proveniência a confirmar — PD-30** | cutscene inteira, −8 dB, fade-out no fim |
 

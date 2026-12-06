@@ -6,9 +6,9 @@
 [ext_resource type="Script" path="res://scripts/core/posture_component.gd" id="4"]
 [ext_resource type="Script" path="res://scripts/core/sfx_player.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/prototype3d/enemy_visual_3d.gd" id="6"]
-[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/enemy_telegraph.wav" id="7"]
-[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/posture_break.wav" id="8"]
-[ext_resource type="AudioStreamWAV" path="res://assets/audio/sfx/hit.wav" id="9"]
+[ext_resource type="AudioStreamMP3" path="res://assets/audio/sfx/enemy_telegraph.mp3" id="7"]
+[ext_resource type="AudioStreamMP3" path="res://assets/audio/sfx/posture_break.mp3" id="8"]
+[ext_resource type="AudioStreamMP3" path="res://assets/audio/sfx/hit.mp3" id="9"]
 
 [sub_resource type="CapsuleShape3D" id="1"]
 radius = 0.4
