@@ -10,7 +10,12 @@ extends CanvasLayer
 
 signal finished
 
-const PORTRAIT := "res://assets/sprites/sabu_portrait.png"
+const PORTRAIT_OPEN := "res://assets/sprites/sabu_portrait_open.png"
+const PORTRAIT_BLINK := "res://assets/sprites/sabu_portrait_blink.png"
+## Piscar do Sabu (desenhado pelo criador): frame fechado por um instante a
+## cada intervalo, para um retrato mais natural durante o tutorial.
+const BLINK_INTERVAL := 3.4
+const BLINK_SECONDS := 0.16
 const PARCHMENT := "res://assets/sprites/ui_dialog_background.png"
 ## Tinta sobre o pergaminho (mesma cor do DialogueBox).
 const INK := Color(0.24, 0.12, 0.06, 1)
@@ -33,6 +38,8 @@ var _portrait: TextureRect
 var _text: Label
 var _page_label: Label
 var _index: int = -1
+var _blink_clock: float = 0.0
+var _blink_left: float = 0.0
 
 
 func _ready() -> void:
@@ -85,7 +92,7 @@ func _build_ui() -> void:
 
 	_portrait = TextureRect.new()
 	_portrait.name = "Portrait"
-	_portrait.texture = load(PORTRAIT)
+	_portrait.texture = load(PORTRAIT_OPEN)
 	_portrait.custom_minimum_size = Vector2(76, 96)
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -130,6 +137,21 @@ func _build_ui() -> void:
 	hint.offset_top = -38.0
 	hint.offset_bottom = -18.0
 	add_child(hint)
+
+
+func _process(delta: float) -> void:
+	if not visible:
+		return
+	_blink_clock += delta
+	if _blink_left > 0.0:
+		_blink_left -= delta
+		if _blink_left <= 0.0:
+			_portrait.texture = load(PORTRAIT_OPEN)
+		return
+	if _blink_clock >= BLINK_INTERVAL:
+		_blink_clock = 0.0
+		_blink_left = BLINK_SECONDS
+		_portrait.texture = load(PORTRAIT_BLINK)
 
 
 func _unhandled_input(event: InputEvent) -> void:
