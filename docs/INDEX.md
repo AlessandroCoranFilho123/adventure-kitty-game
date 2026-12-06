@@ -15,7 +15,8 @@
 | `TECHNICAL_DESIGN.md` | Antes de mexer em arquitetura/código — decisões técnicas e estrutura |
 | `ROADMAP.md` | Antes de planejar a próxima fase — gates de produção |
 | `docs/decisions/DECISIONS.md` | Antes de decidir QUALQUER coisa — registro central CONFIRMED/PROPOSED/OPEN |
-| `PENDING_DECISIONS.md` | Antes de implementar — nada daqui é implementado sem resposta do criador |
+| `PENDING_DECISIONS.md` | Antes de implementar — nada daqui é implementado sem resposta do criador (só o que está aberto) |
+| `PENDING_DECISIONS_RESOLVED.md` | Histórico — como cada pendência foi encerrada (IDs preservados) |
 
 ## Design do jogo
 

@@ -50,6 +50,16 @@ SAVE v6 com mapas por reino e % de exploração (G59, captura ortográfica real)
 
 **Repositório:** 62 arquivos `.import` (packs Quaternius, texturas e fonte Cinzel) restaurados do backup pré-filter-repo — removidos por engano na passada de órfãos; os UIDs originais foram preservados.
 
+## 2026-12-06 — Ajustes pós-GATE 0 (feedback do criador)
+
+**Abertura:** texto da narração com revelação 2× mais rápida (`TEXT_REVEAL_SPEED`) — feedback do criador ("os textos passam muito devagar"). A duração total da abertura continua governada pela linha do tempo da câmera (≈198 s); o texto agora termina bem antes de cada corte.
+
+**Tutorial:** o retrato do Sabu agora usa os desenhos do criador (`assets/sprites/sabu_portrait_open.png` / `sabu_portrait_blink.png` — olhos abertos/fechados), alternando com piscar a cada ~3,4 s (fecha por 0,16 s) — mais natural (PD-31 encerrada).
+
+**PD-50 resolvida:** o criador converteu o hover de botões para MP3 (`ui_hover.mp3`, 1,56 KB); o `.wav` foi removido; `ui_theme.gd` e `main_menu.gd` apontam para o `.mp3`; `smoke_flow3d`/menu sem `ERROR: Resource file not found`.
+
+**Docs:** `PENDING_DECISIONS.md` enxuto (só o que está aberto) — as 13 encerradas de junho + 4 linhas de diálogo resolvidas foram movidas para **`PENDING_DECISIONS_RESOLVED.md`** (IDs preservados); `ASSET_REGISTRY` e `INDEX` atualizados.
+
 ## 2026-12-06 — Cutscene de abertura v2: GATE 0 respondido e Fase 1 (infraestrutura)
 
 **GATE 0 (respostas do criador):** sem epílogo (fade direto para a casa, ≈3:38); sachê **dourado `#D9A53F`** (G63); Ryco em **contraluz** com reflexo metálico nas próteses; **poderes dourados genéricos**; **SFX mudo** (G51 preservado); tremor sutil 0,02–0,04 m e clarões ≤0,25 de alfa com `reduce_flash`, sem strobe (Q25/AK-063); duração "ótima" (198 s); manequins UAL2 em **resolução cheia, sem decimação** ("o foco é detalhe e fluidez visual/fidelidade"); barra de progresso **por tempo**. Registro completo no storyboard §9.
