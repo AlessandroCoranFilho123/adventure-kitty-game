@@ -60,6 +60,22 @@ SAVE v6 com mapas por reino e % de exploração (G59, captura ortográfica real)
 
 **Docs:** `PENDING_DECISIONS.md` enxuto (só o que está aberto) — as 13 encerradas de junho + 4 linhas de diálogo resolvidas foram movidas para **`PENDING_DECISIONS_RESOLVED.md`** (IDs preservados); `ASSET_REGISTRY` e `INDEX` atualizados.
 
+## 2026-12-06 — Polimento de HUD, feedback de combate e tutorial (G65)
+
+**HUD:** novo **indicador circular de nível (XP)** no canto superior esquerdo (82×82): círculo âmbar `#FFCA52`→`#F59E0B`→`#D97706` (gradiente radial) com borda `#92400E`, anel externo discreto, sombra projetada, brilho superior interno, silhueta de gato preta e número do nível branco (Nunito 900, 18 px) — fiel ao HTML de referência do criador; lê `Player3D.level` **diretamente** (sem estado duplicado) e pulsa (escala+brilho, ~0,35 s) a cada mudança de nível; o som de level-up usa o baú (`chest_open.mp3`). **Layout superior refeito:** corações à direita do círculo na metade superior (crescem para a direita conforme o máximo de vida aumenta); **Crunchies na metade inferior** do espaço ao lado do círculo, **sem fundo escuro**, com "+N" flutuante abaixo do contador por 1,5 s (alfa menor) a cada coleta (baús e inimigos); barra de postura reposicionada para baixo do bloco; **hotbar principal (espada) REMOVIDA** (a espada é visível no modelo; o inventário ganhará um seletor de equipados — PD-54); **hotbar secundária (arco) mantida** (PD-52).
+
+**Progressão:** `add_xp()` passa a aplicar a `PROGRESSION_XP_TABLE` **PROVISÓRIA** (níveis 2–10; acima disso sem progressão até a curva definitiva — O32/PD-40): cada nível concede 1 ponto de habilidade (G22) e emite `level_gained`. Saves antigos são promovidos ao derivado do XP ao carregar (diferença vira pontos; nível nunca é rebaixado). A compra na árvore de habilidades segue **não implementada**; o indicador reage a qualquer mudança de nível por ler `player.level` (PD-53).
+
+**Feedback de combate:** inimigo atingido → branco puro por ~3 frames (0,05 s) + **hit-stop de 0,12 s** (IA/timers param; knockback continua integrando) + **6 linhas de velocidade radiais por 0,25 s** (`CombatFx3D.speed_lines`); inimigo derrotado → **18 linhas radiais** (0,25 s); Neko atingido → corpo **vermelho a ~90%** com flicker e fade em 0,3 s (corações já tinham shake + rachadura — mantido); **spawn de inimigo** → fumaça (núcleo ≈0,6 u + 8 puffs radiais até ≈0,78 u, fade em 0,45 s — `CombatFx3D.smoke_burst`).
+
+**Tutorial:** dica movida para **dentro do card** ("F avançar - ESC pular", fonte menor); avanço pela ação `interact` (F — G46); retrato do Sabu a **2×** (152×192) vazando pela borda esquerda e alternando entre os 2 quadros em ritmo lento (~2,2 s por quadro), não um piscar realista; pergaminho (`ui_dialog_background.png`) marcado como **OFICIAL do tutorial** — o banco de descanso receberá fundo próprio no futuro (PD-55).
+
+**Crunchies:** ícone mantido (peixe oficial D14/D18) com fundo removido na HUD; **substituição por ícone de alta qualidade pendente (do criador — PD-51)**.
+
+**Docs:** G65 (DECISIONS), PD-51..PD-55 (PENDING_DECISIONS), UI_UX/ASSET_REGISTRY/GAME_BALANCE atualizados; `decisions.json` e `CANON_SUMMARY.md` regenerados; testes estendidos (`smoke_flow3d` cobre o nível derivado do XP). **Testes:** unitários, proto3d, fluxo 3D e Novo Jogo verdes; `--quit-after 300` sem `SCRIPT ERROR`. **Playtest manual pendente** (sensação dos novos feedbacks).
+
+**Achado corrigido de passagem:** `hud_3d.gd` tinha `player = player` no `setup()` (sombreamento do parâmetro — o membro nunca era atribuído; barras de postura de inimigo dependiam dele); corrigido para `self.player = player`.
+
 ## 2026-12-06 — Áudio MP3, museu de pendências e lote de decisões do criador (rodada 2)
 
 **Áudio:** os **18 áudios procedurais em `assets/audio/**` foram convertidos de WAV para MP3 pelo criador** (mesmo conteúdo, ~90% de redução — ex.: cutscene 2,73 MB → 245 KB). `.wav` removidos do repositório; `.import` regenerados; referências de código/cenas/docs atualizadas (cenas `.tscn` passaram a `AudioStreamMP3`). Menu, abertura e Kirigakure seguem válidos (suítes verdes).

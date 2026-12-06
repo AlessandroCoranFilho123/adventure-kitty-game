@@ -8,10 +8,10 @@
  ],
  "counts": {
   "DEPRECATED": 8,
-  "CONFIRMED": 232,
+  "CONFIRMED": 233,
   "SUPERSEDED": 16,
   "PROPOSED": 6,
-  "OPEN": 30,
+  "OPEN": 35,
   "BLOCKED": 2
  },
  "decisions": [
@@ -1119,6 +1119,17 @@
    "date": "",
    "source": "Criador, 06/12/2026 (PD-15)",
    "text": "Recuperação de postura: atraso 0,8 → 1,6 s (PD-15): preserva Q4 (2 parries perfeitos consecutivos quebram os 40 de postura). A taxa de recuperação permanece 12/s; apenas o atraso muda (POSTURE_RECOVERY_DELAY em combat_defaults.gd, constante compartilhada por jogador e inimigo). Com ciclo de ~1,5 s entre impactos, o 2º parry chega antes do início da recuperação — a quebra ocorre no 2º parry perfeito. Replay regravado: quebra_postura_2_parrys.json (substitui quebra_postura_3_parrys.json). Efeito colateral sinalizado: o atraso vale também para o jogador (constante única por decisão de implementação)",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "G65",
+   "status": "CONFIRMED",
+   "date": "06/12/2026",
+   "source": "Criador, 06/12/2026",
+   "text": "Lote de polimento da HUD e do feedback de combate (06/12/2026): (1) Indicador de nível (XP) no canto superior esquerdo (82×82): círculo âmbar #FFCA52→#F59E0B→#D97706 (gradiente radial), borda #92400E, anel externo discreto, sombra projetada, brilho superior interno, silhueta de gato preta e número do nível branco (Nunito 900, 18 px) — fiel ao HTML de referência do criador; lê Player3D.level diretamente (sem estado duplicado no HUD) e pulsa (escala+brilho, ~0,35 s) a cada mudança de nível; o som de level-up é o mesmo do baú (chest_open.mp3); (2) Layout superior: corações à direita do círculo, na metade superior (crescem para a direita conforme o máximo de vida aumenta); Crunchies na metade inferior do espaço ao lado do círculo, sem fundo escuro, com \"+N\" flutuante abaixo do contador por 1,5 s (alfa menor) a cada coleta (baús e inimigos); barra de postura reposicionada para baixo do bloco; hotbar principal (espada) REMOVIDA — a espada é visível no modelo de Neko; o inventário ganhará um seletor de equipados (spec pendente do criador — PD-54); hotbar secundária (arco) MANTIDA (a instrução de remoção citou só a principal — PD-52); (3) add_xp passa a aplicar a PROGRESSION_XP_TABLE PROVISÓRIA (níveis 2–10; acima disso sem progressão até a curva definitiva — O32/PD-40): cada nível concede 1 ponto de habilidade (G22); saves antigos são promovidos ao derivado do XP ao carregar (diferença vira pontos; nível nunca é rebaixado); a compra de habilidades (árvore) continua NÃO implementada — quando existir, o indicador reage a qualquer mudança de nível por ler player.level; a curva segue PROVISÓRIA até O32/PD-40 (PD-53); (4) Feedback de combate: inimigo atingido → branco puro por ~3 frames (0,05 s) + hit-stop de 0,12 s (IA/timers/animação param; knockback continua integrando) + 6 linhas de velocidade radiais por 0,25 s; inimigo derrotado → 18 linhas radiais (0,25 s); Neko atingido → corpo vermelho a ~90% com flicker e fade em 0,3 s (corações já tinham shake + rachadura — mantido); spawn de inimigo → fumaça (núcleo ≈0,6 u + 8 puffs radiais até ≈0,78 u, fade em 0,45 s); (5) Tutorial: dica movida para DENTRO do card (\"F avançar - ESC pular\", fonte menor), avanço pela ação interact (F — G46); retrato do Sabu a 2× (152×192) vazando pela borda esquerda e alternando entre os 2 quadros em ritmo lento (~2,2 s por quadro), não um piscar realista; (6) ui_dialog_background.png (pergaminho) é OFICIAL para o tutorial; o fundo do banco de descanso será substituído por arte própria no futuro (PD-55); (7) ícone de Crunchies: removido o fundo do contador; substituição por ícone de alta qualidade pendente (do criador) — PD-51",
    "closes": "",
    "alias_of": "",
    "superseded_by": [],
@@ -2640,6 +2651,61 @@
    "date": "06/12/2026",
    "source": "PENDING_DECISIONS_RESOLVED.md",
    "text": "UI (G50) — RESOLVIDA (06/12/2026) — scripts/ui3d/main_menu.gd:17 apontava HOVER_SFX para ui_hover.mp3 inexistente (o arquivo era .wav); o hover logava ERROR: Resource file not found a cada montagem do menu. Desfecho: o criador converteu para MP3 (1,56 KB); .wav removido; ui_hover.mp3 registrado em ASSET_REGISTRY; ui_theme.gd atualizado; sem mais erro no menu",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "PD-51",
+   "status": "OPEN",
+   "date": "06/12/2026",
+   "source": "PENDING_DECISIONS.md",
+   "text": "Assets — HUD — Ícone de Crunchies de alta qualidade: o ui_crunchies_icon.png atual (peixe oficial D14/D18, 32×32, do criador) será substituído por um ícone de alta qualidade (spec do criador, 06/12/2026); o fundo do contador já foi removido da HUD",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "PD-52",
+   "status": "OPEN",
+   "date": "06/12/2026",
+   "source": "PENDING_DECISIONS.md",
+   "text": "UI — HUD — Hotbar secundária (arco, canto superior direito): a instrução de 06/12/2026 citou apenas a remoção da hotbar principal (espada — já removida em G65). Confirmar: manter a secundária como está, ou removê-la também?",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "PD-53",
+   "status": "OPEN",
+   "date": "",
+   "source": "PENDING_DECISIONS.md",
+   "text": "Progressão (G65) — Curva de XP: a PROGRESSION_XP_TABLE PROVISÓRIA passou a alimentar add_xp (níveis 2–10; acima disso sem progressão; 1 ponto/nível; saves antigos promovidos ao derivado do XP). Curva definitiva depende de O32/PD-40 — confirmar ou substituir a tabela quando O32 fechar",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "PD-54",
+   "status": "OPEN",
+   "date": "06/12/2026",
+   "source": "PENDING_DECISIONS.md",
+   "text": "UI — inventário — Seletor de itens equipados no inventário (intenção do criador, 06/12/2026): o inventário ganhará um select especial para os itens equipados. Spec (posição, visual, comportamento, teclas) pendente",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "PD-55",
+   "status": "OPEN",
+   "date": "06/12/2026",
+   "source": "PENDING_DECISIONS.md",
+   "text": "Assets — tutorial/descanso — Fundo do banco de descanso: o pergaminho (ui_dialog_background.png) foi marcado como OFICIAL do tutorial (06/12/2026); o banco de descanso receberá fundo próprio no futuro",
    "closes": "",
    "alias_of": "",
    "superseded_by": [],

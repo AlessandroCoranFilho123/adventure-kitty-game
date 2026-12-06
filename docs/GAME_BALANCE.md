@@ -141,7 +141,7 @@ Registrados a pedido do criador (P4): a Fase 3 implementou sistemas sem ID de de
 
 | Sistema | Valor no código | Conforme spec? |
 |---|---|---|
-| Tabela de XP/níveis (3.6) | `PROGRESSION_XP_TABLE = [100, 250, 450, 700, 1000, 1350, 1750, 2200, 2700]` (níveis 2–10) | **NÃO LIGADA** — `add_xp()` só acumula; a tabela está declarada mas nenhum sistema de nível consome (SKILL_TREE_DESIGN diz "não definida — não inventar"; o array é PROVISÓRIO injetável e está em PENDING) |
+| Tabela de XP/níveis (3.6) | `PROGRESSION_XP_TABLE = [100, 250, 450, 700, 1000, 1350, 1750, 2200, 2700]` (níveis 2–10) | **LIGADA (06/12/2026 — G65)** — `add_xp()` aplica a tabela a cada ganho de XP: sobe o nível (1 ponto de habilidade por nível, G22) e emite `level_gained` (o indicador de nível da HUD reage; o som de level-up usa o baú). Saves antigos são promovidos ao derivado do XP ao carregar (diferença vira pontos; nível nunca é rebaixado). Acima do nível 10 (tabela esgotada) não há progressão. **A tabela segue PROVISÓRIA** até O32/PD-40 — não balancear sobre ela (PD-53) |
 | XP por inimigo fraco (Q8) | `ENEMY_XP = 10` | ✓ Q8 (faixa 8–15) |
 | Crunchies (G23) | `XP × 2` automático | ✓ G23 |
 | Cura (Q5) | `CURE_HEAL_FRACTION = 0.4` (~40% da vida máxima); 4 cargas iniciais (G38); uso trava ações 1,0 s | ✓ Q5 (~40%) |
@@ -149,8 +149,9 @@ Registrados a pedido do criador (P4): a Fase 3 implementou sistemas sem ID de de
 | Arco (G20) | `BOW_DAMAGE_RATIO = 0.5`; `BOW_POSTURE_RATIO = 0.5`; `BOW_RELOAD = 5.0` | **NOVO** — G20 não definiu números (PROVISÓRIO) |
 | Pulo (G32) | `JUMP_SPEED = 6.6` | **NOVO** — sem número em decisão (PROVISÓRIO) |
 | Corrida (G47) | `RUN_SPEED_MULTIPLIER = 1.45`; `RUN_STICK_THRESHOLD = 0.95` | PROVISÓRIO (G37) |
+| Hit-stop ao acertar (06/12/2026) | `HIT_FREEZE_DURATION = 0.12` (IA/timers param; knockback continua integrando); `HIT_WHITE_FLASH_HOLD = 0.05` (~3 frames de branco puro) | **NOVO (G65)** — spec do criador, sem valores anteriores (PROVISÓRIO) |
 
-**Resposta P4:** carregado, cura e pulo **batem** com Q10/Q5; o arco e o pulo são novos números sem origem em decisão (PROVISÓRIO PR10); a tabela de XP não está ligada a nenhum sistema de nível.
+**Resposta P4:** carregado, cura e pulo **batem** com Q10/Q5; o arco e o pulo são novos números sem origem em decisão (PROVISÓRIO PR10); a tabela de XP está LIGADA desde 06/12/2026 (G65), mas permanece PROVISÓRIA até O32/PD-40.
 
 # 6. Processo
 

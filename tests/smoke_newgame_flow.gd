@@ -200,7 +200,7 @@ func _run() -> void:
 					tutorial.get("_text").text.begins_with("Muito bem! vejo que conseguiu sua primeira espada"))
 			while get_tree().paused:
 				var skip := InputEventAction.new()
-				skip.action = "ui_accept"
+				skip.action = "interact"
 				skip.pressed = true
 				Input.parse_input_event(skip)
 				await tree.process_frame

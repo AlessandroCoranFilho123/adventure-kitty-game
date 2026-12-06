@@ -1,7 +1,7 @@
 # Adventure Kitty — Pendências do Criador
 
 > **Documento:** decisões e conteúdo que dependem do criador
-> **Última atualização:** 06/12/2026 (limpeza de leitura — encerradas movidas para `PENDING_DECISIONS_RESOLVED.md`)
+> **Última atualização:** 06/12/2026 (polimento de HUD/combate — PD-51..PD-55 adicionadas) | limpeza de leitura anterior (encerradas movidas para `PENDING_DECISIONS_RESOLVED.md`)
 > **Resolvidas:** em `docs/PENDING_DECISIONS_RESOLVED.md` (mesmo diretório). Este arquivo lista apenas o que falta ou não foi totalmente resolvido.
 > **Regra:** nada daqui é implementado **como CONFIRMADO** sem resposta; **implementação provisória SINALIZADA é permitida** (prática registrada desde G36/G38 — auditoria externa 28/11, item D.3). Recomendações técnicas ficam marcadas como PROPOSED.
 
@@ -40,6 +40,11 @@
 | PD-36 | Assets (G38/A-08) |  **Locação das 10 casas de Kirigakure** — posições/rotações PROVISÓRIAS, espalhadas pelo mapa desde 21/11 (commit `68500c4`; antes "ao longo da trilha"); o mapa definitivo é do criador  | Casas: 4 worker + 3 shop + 3 grande; re-ajustar quando o level design avançar |
 | PD-40 | Árvore de habilidades | **Conflitos estruturais da spec da G51 + teto de nível** (SKILL_TREE §8): P01 × O5/G13 (postura máxima fixa em 60) · P10 × G16 (recuperação pós-derrota já existe) · M05 × G19 (esquiva já em 8 direções) · P03 × O5 (custo de bloqueio × habilidade) · teto de nível 54 é DERIVADO — confirmar | Sem os conflitos resolvidos a árvore não é implementável — bloqueia a Vertical Slice tanto quanto os efeitos numéricos (lacuna registrada pela auditoria G.1) |
 | PD-47 | Assets de proveniência desconhecida (N34 / PD-12/13/14/30) | **Plano de substituição dos assets de proveniência desconhecida** — manter músicas e áudios por enquanto; assets de sprites e outros podem ser removidos/substituídos com auxílio de IA (pasta assets/sprites em revisão) | Substituição progressiva dos assets não-esclarecidos |
+| PD-51 | Assets — HUD | **Ícone de Crunchies de alta qualidade**: o `ui_crunchies_icon.png` atual (peixe oficial D14/D18, 32×32, do criador) será **substituído por um ícone de alta qualidade** (spec do criador, 06/12/2026); o fundo do contador já foi removido da HUD | Aguardar o novo ícone do criador (ou especificação de geração); manter o peixe atual até lá |
+| PD-52 | UI — HUD | **Hotbar secundária (arco, canto superior direito)**: a instrução de 06/12/2026 citou apenas a remoção da hotbar principal (espada — já removida em G65). Confirmar: manter a secundária como está, ou removê-la também? | Manter por ora (menos destrutivo); remover é trivial (o código da moldura permanece no HUD) |
+| PD-53 | Progressão (G65) | **Curva de XP**: a `PROGRESSION_XP_TABLE` PROVISÓRIA passou a alimentar `add_xp` (níveis 2–10; acima disso sem progressão; 1 ponto/nível; saves antigos promovidos ao derivado do XP). Curva definitiva depende de O32/PD-40 — confirmar ou substituir a tabela quando O32 fechar | Tratar a tabela como PROVISÓRIA (como já rotulada em GAME_BALANCE §4); não balancear sobre ela |
+| PD-54 | UI — inventário | **Seletor de itens equipados no inventário** (intenção do criador, 06/12/2026): o inventário ganhará um select especial para os itens equipados. Spec (posição, visual, comportamento, teclas) pendente | Aguardar spec do criador; não inventar |
+| PD-55 | Assets — tutorial/descanso | **Fundo do banco de descanso**: o pergaminho (`ui_dialog_background.png`) foi marcado como OFICIAL do tutorial (06/12/2026); o banco de descanso receberá fundo próprio no futuro | Aguardar novo fundo do criador; até lá o banco segue com o pergaminho compartilhado |
 
 ## 3. Árvore de habilidades (spec recebida — A5/D20; itens abertos da própria spec)
 

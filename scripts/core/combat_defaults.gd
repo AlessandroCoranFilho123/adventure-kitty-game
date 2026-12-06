@@ -86,8 +86,15 @@ const FALL_DAMAGE_PER_METER: float = 5.0
 
 ## FASE 3 (3.6 — G22/Q8): progressão — tabela de XP PROVISÓRIA
 ## (injetável; NÃO são efeitos de habilidade). Listada em PENDING_DECISIONS.
+## LIGADA em 06/12/2026 (G65): add_xp aplica a tabela — a cada nível sobe,
+## concede 1 ponto de habilidade (G22). Acima do nível 10 (tabela esgotada)
+## não há progressão até a curva definitiva (O32/PD-40).
 const PROGRESSION_XP_TABLE: Array = [100, 250, 450, 700, 1000, 1350,
         1750, 2200, 2700]
+## Hit-stop: congelamento do inimigo ao ser atingido (06/12/2026).
+const HIT_FREEZE_DURATION: float = 0.12
+## Flash branco do inimigo: preenchimento por 3 frames @60 fps (~0,05 s).
+const HIT_WHITE_FLASH_HOLD: float = 0.05
 
 ## Estados de dano / postura quebrada — reforçados após playtest 04/11/2026
 const STAGGER_DURATION_PLAYER: float = 1.0

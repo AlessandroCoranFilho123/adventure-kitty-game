@@ -83,6 +83,17 @@ func tick(delta: float, state: int, state_time: float) -> void:
 			_pose_dead(state_time)
 
 
+## Flash de acerto (06/12/2026): branco puro por ~3 frames (0,05 s) e fade
+## de volta à cor base — complementa o hit-stop de 0,12 s no Enemy3D.
+func flash_white() -> void:
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	_mat_body.albedo_color = Color.WHITE
+	_flash_tween = create_tween()
+	_flash_tween.tween_interval(CombatDefaults.HIT_WHITE_FLASH_HOLD)
+	_flash_tween.tween_property(_mat_body, "albedo_color", _base_color, 0.16)
+
+
 func flash(color: Color) -> void:
 	if _flash_tween != null and _flash_tween.is_valid():
 		_flash_tween.kill()

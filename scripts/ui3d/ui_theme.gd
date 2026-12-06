@@ -35,8 +35,9 @@ const TEX_CONTAINER := "res://assets/ui/generated/container1_half.png"
 ## Sprites de interface do criador (spec de integração 10/11/2026) —
 ## pixel art LibreSprite; exibir com filtro NEAREST e escala uniforme.
 const TEX_CRUNCHIES := "res://assets/sprites/ui_crunchies_icon.png"
-const TEX_HOTBAR_PRIMARY := "res://assets/sprites/ui_hotbar_primary.png"
 const TEX_HOTBAR_SECONDARY := "res://assets/sprites/ui_hotbar_secondary.png"
+## (TEX_HOTBAR_PRIMARY removida 06/12/2026 — hotbar principal da HUD removida;
+## o asset permanece em disco para uso futuro, ver UI_UX §12.)
 const TEX_ITEM_SWORD := "res://assets/sprites/item_sword.png"
 const TEX_ITEM_BOW := "res://assets/sprites/item_bow.png"
 const TEX_HEART_FULL := "res://assets/sprites/ui_heart_full.png"
@@ -49,6 +50,7 @@ static var _cached: Theme
 static var _title_font: Font
 static var _body_font: FontVariation
 static var _button_font: FontVariation
+static var _black_font: FontVariation
 
 
 static func get_title_font() -> Font:
@@ -67,6 +69,13 @@ static func get_button_font() -> FontVariation:
 	if _button_font == null:
 		_button_font = _make_variation(BUTTON_WEIGHT)
 	return _button_font
+
+
+## Peso Black (900) — números de destaque (ex.: nível no indicador de XP).
+static func get_black_font() -> FontVariation:
+	if _black_font == null:
+		_black_font = _make_variation(900)
+	return _black_font
 
 
 ## AK-040: falha de caminho nunca mais silenciosa.

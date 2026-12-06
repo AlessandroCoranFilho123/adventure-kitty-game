@@ -28,9 +28,18 @@ var _state_time: float = 0.0
 var _attack_cooldown_left: float = 0.0
 var _player: Node3D
 var _attack: AttackData
+## Hit-stop (06/12/2026): congela o inimigo por 0,12 s ao ser atingido.
+var _hit_freeze: float = 0.0
 ## AK-009: empurrão acumulado, decai exponencialmente e é somado à
 ## velocidade do estado — sobrevive em CHASE/WINDUP/etc.
 var _knockback: Vector3 = Vector3.ZERO
+
+
+## Fumaça de spawn deferida (posição global já resolvida quando roda).
+func _spawn_smoke() -> void:
+	if not is_inside_tree():
+		return
+	CombatFx3D.smoke_burst(get_parent(), global_position)
 
 
 func _ready() -> void:
@@ -53,6 +62,8 @@ func _ready() -> void:
 
 	telegraph_label.visible = false
 	visual.setup(self)
+	# Fumaça de spawn (06/12/2026): nuvem-núcleo + 8 puffs radiais.
+	_spawn_smoke.call_deferred()
 
 
 ## Configuração de MINIBOSS (Q18/G38 — criador 16/11/2026): mais vida,
@@ -92,6 +103,20 @@ func set_lock_marker(on: bool) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# Hit-stop: IA, timers e animação param por 0,12 s após levar um golpe;
+	# o empurrão (knockback) continua integrando — a inércia do impacto não
+	# congela, só o inimigo.
+	if _hit_freeze > 0.0:
+		_hit_freeze = maxf(0.0, _hit_freeze - delta)
+		velocity.x = _knockback.x
+		velocity.z = _knockback.z
+		if is_on_floor():
+			velocity.y = 0.0
+		else:
+			velocity.y -= CombatDefaults.GRAVITY_3D * delta
+		_knockback = _knockback.lerp(Vector3.ZERO, 1.0 - exp(-CombatDefaults.KNOCKBACK_DAMP * delta))
+		move_and_slide()
+		return
 	_attack_cooldown_left = maxf(_attack_cooldown_left - delta, 0.0)
 	_state_time += delta
 
@@ -214,8 +239,12 @@ func on_attack_parried(perfect: bool) -> void:
 func on_hit_taken(attack: AttackData, attacker: Node) -> void:
 	if state == State.DEAD:
 		return
-	visual.flash(Color(1.0, 0.5, 0.5))
-	CombatFx3D.burst(get_parent(), global_position + Vector3.UP * 0.9, Color(1.0, 0.4, 0.3), 6, 2.0, 0.04)
+	# Feedback de acerto (06/12/2026): branco puro por ~3 frames, hit-stop de
+	# 0,12 s e 6 linhas de velocidade radiais por 0,25 s.
+	visual.flash_white()
+	_hit_freeze = CombatDefaults.HIT_FREEZE_DURATION
+	CombatFx3D.speed_lines(get_parent(), global_position + Vector3.UP * 0.9,
+			Color.WHITE, CombatFx3D.SPEED_LINES_HIT)
 	if attacker is Node3D:
 		var away := global_position - (attacker as Node3D).global_position
 		away.y = 0.0
@@ -279,6 +308,9 @@ func _on_died() -> void:
 	velocity.x = 0.0
 	velocity.z = 0.0
 	visual.set_dead()
+	# Morte (06/12/2026): 18 linhas de velocidade radiais por 0,25 s.
+	CombatFx3D.speed_lines(get_parent(), global_position + Vector3.UP * 0.9,
+			Color.WHITE, CombatFx3D.SPEED_LINES_DEATH)
 	# O corpo não interfere mais no mundo: sem colisão física e sem
 	# detecção por hitboxes — o jogador atravessa a posição do corpo.
 	collision_layer = 0

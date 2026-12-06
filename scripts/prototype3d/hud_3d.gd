@@ -1,20 +1,37 @@
 extends CanvasLayer
 
-## HUD do protótipo 3D. Vida em corações com sprites (O5) do criador
-## (revisão pixel art 04/12/2026 + sprite de rachadura): cheio, meio
-## (metade esquerda preenchida) e vazio — HeartSlot/HeartsRow
+## HUD do protótipo 3D. Layout superior (spec do criador, 06/12/2026):
+## indicador circular de NÍVEL (XpIndicator — 82×82, canto superior
+## esquerdo); à sua direita, na metade superior, a vida em corações com
+## sprites (O5) do criador (revisão pixel art 04/12/2026 + sprite de
+## rachadura) — cheio, meio (metade esquerda) e vazio — HeartSlot/HeartsRow
 ## (scripts/ui3d/), com transição animada de dano no coração afetado;
-## máximo dinâmico 5→20 corações (Q5).
-## Hotbars (spec de integração 10/11/2026): moldura e ícone do item são
-## elementos independentes, canto superior direito. Contador de Crunchies
-## (nomenclatura oficial — D14) no canto inferior direito, ícone + número
-## dinâmico. Postura permanece em barra: nenhum sprite de postura foi
-## fornecido (dependência registrada na especificação de integração).
+## na metade inferior, o contador de CRUNCHIES (ícone + número, sem fundo)
+## com "+N" flutuante a cada coleta. O máximo de corações é dinâmico
+## (5→20, Q5) e a fileira cresce para a direita.
+## Hotbar secundária (arco, canto superior direito). A hotbar principal
+## (espada) foi REMOVIDA (06/12/2026) — a espada é visível no modelo de
+## Neko; o inventário ganhará um seletor de equipados (spec pendente).
+## Hotbars restantes: moldura e ícone do item são elementos independentes.
+## Contador de Crunchies (nomenclatura oficial — D14) fica abaixo do círculo
+## de nível, à direita dele. Postura permanece em barra: nenhum sprite de
+## postura foi fornecido (dependência registrada na especificação de
+## integração).
 
 const MESSAGE_DURATION: float = 0.9
-## Layout dos corações (HeartsRow.HEART_SIZE/HEART_GAP) e do display de cura.
-const HEARTS_ORIGIN := Vector2(8, 8)
+## Layout do topo-esquerdo (06/12/2026): o círculo de nível (14,14, 82×82)
+## ancora a composição; corações na metade superior à direita dele;
+## Crunchies na metade inferior.
+const XP_ORIGIN := Vector2(14, 14)
+const HEARTS_ORIGIN := Vector2(104, 26)
+const CRUNCHIES_ORIGIN := Vector2(104, 60)
+const POSTURE_ORIGIN := Vector2(14, 104)
+const BREAK_LABEL_ORIGIN := Vector2(16, 124)
 const CURE_GAP := 8.0
+## "+N" flutuante sob o contador de Crunchies (06/12/2026): quanto coletado
+## por vez, por quanto tempo e quão opaco.
+const CRUNCHIES_POPUP_SECONDS: float = 1.5
+const CRUNCHIES_POPUP_ALPHA: float = 0.8
 
 ## G41 — paleta das barras de postura (spec do criador, 21/11/2026).
 const POSTURE_NEKO_TRACK := Color("1a1513")
@@ -38,6 +55,7 @@ var _message_tween: Tween
 var _objective_panel: PanelContainer
 var _objective_tween: Tween
 var _hearts_row: HeartsRow
+var _xp_indicator: XpIndicator
 var _posture_frame: Panel
 var _posture_fill: TextureProgressBar
 var _posture_alert: ColorRect
@@ -49,6 +67,10 @@ var _enemy_health: TextureProgressBar
 var _enemy_bound_target: Node3D
 var player: Player3D
 var _crunchies_label: Label
+var _crunchies_popup: Label
+var _crunchies_popup_tween: Tween
+## Baseline do último valor lido — delta > 0 dispara o "+N" flutuante.
+var _crunchies_shown: float = -1.0
 var _event_sfx: EventSfx
 var _game_over_active: bool = false
 var _banner_label: Label
@@ -64,6 +86,10 @@ func _ready() -> void:
 	_event_sfx = EventSfx.new()
 	add_child(_event_sfx)
 	add_child(_hearts_row)
+	_xp_indicator = XpIndicator.new()
+	_xp_indicator.name = "XpIndicator"
+	_xp_indicator.position = XP_ORIGIN
+	add_child(_xp_indicator)
 	_build_posture_bar()
 	_build_cure_display()
 	_build_enemy_posture_bar()
@@ -109,7 +135,7 @@ func show_item_banner(text: String, callback: Callable = Callable()) -> void:
 
 
 func setup(player: Player3D) -> void:
-	player = player
+	self.player = player
 	player.health.health_changed.connect(_on_health_changed)
 	player.posture.posture_changed.connect(_on_posture_changed)
 	player.posture.posture_broken.connect(_on_player_posture_broken)
@@ -117,20 +143,21 @@ func setup(player: Player3D) -> void:
 	player.player_died.connect(_on_player_died)
 	player.crunchies_changed.connect(_on_crunchies_changed)
 	player.cure_changed.connect(_on_cure_changed)
+	_xp_indicator.bind_player(player)
 	_on_health_changed(player.health.current_health, player.health.max_health)
 	_on_posture_changed(player.posture.current_posture, player.posture.max_posture)
 	_on_cure_changed(player.cure_charges)
 	_on_crunchies_changed(player.crunchies_total)
 
 
-## G41 — barra de postura de Neko (sob os corações): calha escura com
+## G41 — barra de postura de Neko (sob o bloco círculo+corações): calha escura com
 ## marcas a cada 10 pontos, fill âmbar (gradiente), moldura bronze; alerta
 ## >75% (matiz + pulsação) e quebra com flash + shake (posture_broken).
 ## Sem texto numérico (criador, 21/11/2026).
 func _build_posture_bar() -> void:
 	_posture_frame = Panel.new()
 	_posture_frame.name = "PostureBar"
-	_posture_frame.position = Vector2(8, 26)
+	_posture_frame.position = POSTURE_ORIGIN
 	_posture_frame.size = Vector2(210, 14)
 	var frame_style := StyleBoxFlat.new()
 	frame_style.bg_color = POSTURE_NEKO_TRACK
@@ -188,7 +215,7 @@ func _build_posture_bar() -> void:
 	_break_label.add_theme_color_override("font_outline_color",
 			Color(0, 0, 0, 0.9))
 	_break_label.add_theme_constant_override("outline_size", 4)
-	_break_label.position = Vector2(10, 58)
+	_break_label.position = BREAK_LABEL_ORIGIN
 	_break_label.size = Vector2(200, 14)
 	_break_label.modulate.a = 0.0
 	_break_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -351,9 +378,12 @@ func _on_enemy_health_changed(current: float, maximum: float) -> void:
 	_enemy_health.value = current
 
 
+## Especificação 10/11/2026 (3.2) com a revisão de 06/12/2026: SOMENTE a
+## hotbar secundária (arco, canto superior direito). A hotbar principal
+## (espada) foi removida — Neko carrega a espada visível no modelo; o
+## inventário ganhará um seletor de equipados (spec pendente do criador).
 func _build_hotbars() -> void:
 	# Especificação §4.1: moldura e ícone são elementos independentes.
-	# Secundária (80) na borda direita; principal (96) à sua esquerda.
 	var secondary := Control.new()
 	secondary.name = "SecondaryHotbar"
 	secondary.anchor_left = 1.0
@@ -365,18 +395,6 @@ func _build_hotbars() -> void:
 	secondary.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(secondary)
 	_add_frame_with_icon(secondary, UiTheme.TEX_HOTBAR_SECONDARY, UiTheme.TEX_ITEM_BOW)
-
-	var primary := Control.new()
-	primary.name = "PrimaryHotbar"
-	primary.anchor_left = 1.0
-	primary.anchor_right = 1.0
-	primary.offset_left = -186.0
-	primary.offset_right = -90.0
-	primary.offset_top = 6.0
-	primary.offset_bottom = 102.0
-	primary.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(primary)
-	_add_frame_with_icon(primary, UiTheme.TEX_HOTBAR_PRIMARY, UiTheme.TEX_ITEM_SWORD)
 
 
 func _add_frame_with_icon(parent: Control, frame_tex: String, icon_tex: String) -> void:
@@ -404,26 +422,16 @@ func _add_frame_with_icon(parent: Control, frame_tex: String, icon_tex: String) 
 	center.add_child(icon)
 
 
+## Contador de Crunchies (06/12/2026): canto inferior direito do bloco do
+## círculo de nível, SEM fundo (o "backing" escuro foi removido). Ícone +
+## número; "+N" flutuante aparece abaixo a cada coleta (1,5 s, alfa menor).
 func _build_crunchies_counter() -> void:
 	var root := Control.new()
 	root.name = "CrunchiesDisplay"
-	root.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	root.anchor_left = 1.0
-	root.anchor_right = 1.0
-	root.anchor_top = 1.0
-	root.anchor_bottom = 1.0
-	root.offset_left = -118
-	root.offset_right = -10
-	root.offset_top = -46
-	root.offset_bottom = -6
+	root.position = CRUNCHIES_ORIGIN
+	root.size = Vector2(110, 30)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
-
-	var backing := ColorRect.new()
-	backing.set_anchors_preset(Control.PRESET_FULL_RECT)
-	backing.color = Color(0, 0, 0, 0.45)
-	backing.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(backing)
 
 	var icon := TextureRect.new()
 	icon.name = "Icon"
@@ -431,8 +439,8 @@ func _build_crunchies_counter() -> void:
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	icon.position = Vector2(4, 4)
-	icon.size = Vector2(32, 32)
+	icon.position = Vector2(0, 1)
+	icon.size = Vector2(28, 28)
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(icon)
 
@@ -440,15 +448,30 @@ func _build_crunchies_counter() -> void:
 	_crunchies_label.name = "CrunchiesAmount"
 	_crunchies_label.text = "0"
 	_crunchies_label.add_theme_font_override("font", UiTheme.get_body_font())
-	_crunchies_label.add_theme_font_size_override("font_size", 16)
+	_crunchies_label.add_theme_font_size_override("font_size", 17)
 	_crunchies_label.add_theme_color_override("font_color", Color(1.0, 0.92, 0.75))
 	_crunchies_label.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.02, 0.9))
 	_crunchies_label.add_theme_constant_override("outline_size", 4)
-	_crunchies_label.position = Vector2(42, 8)
-	_crunchies_label.size = Vector2(64, 24)
+	_crunchies_label.position = Vector2(34, 0)
+	_crunchies_label.size = Vector2(74, 30)
 	_crunchies_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_crunchies_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(_crunchies_label)
+
+	_crunchies_popup = Label.new()
+	_crunchies_popup.name = "CrunchiesGainPopup"
+	_crunchies_popup.text = "+0"
+	_crunchies_popup.add_theme_font_override("font", UiTheme.get_body_font())
+	_crunchies_popup.add_theme_font_size_override("font_size", 14)
+	_crunchies_popup.add_theme_color_override("font_color", Color(1.0, 0.92, 0.75))
+	_crunchies_popup.add_theme_color_override("font_outline_color", Color(0.1, 0.05, 0.02, 0.85))
+	_crunchies_popup.add_theme_constant_override("outline_size", 3)
+	_crunchies_popup.position = Vector2(36, 28)
+	_crunchies_popup.size = Vector2(74, 16)
+	_crunchies_popup.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_crunchies_popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_crunchies_popup.modulate.a = 0.0
+	root.add_child(_crunchies_popup)
 
 
 ## Distribui current/max em meios-corações pela fileira (HeartsRow): no
@@ -460,17 +483,38 @@ func _on_health_changed(current: float, maximum: float) -> void:
 	_update_cure_display_position(total_hearts)
 
 
-## Posiciona o display de cura logo após a fileira de corações (a posição
-## fixa antiga assumia 3 corações e sobrepunha a fileira com 5).
+## Posiciona o display de cura na altura dos corações (à direita deles).
 func _update_cure_display_position(total_hearts: int) -> void:
 	if _cure_display == null:
 		return
 	var width := total_hearts * HeartsRow.HEART_SIZE.x + (total_hearts - 1) * HeartsRow.HEART_GAP
-	_cure_display.position = Vector2(HEARTS_ORIGIN.x + width + CURE_GAP, 4.0)
+	_cure_display.position = Vector2(HEARTS_ORIGIN.x + width + CURE_GAP, HEARTS_ORIGIN.y - 2.0)
 
 
+## Atualiza o contador e, se o saldo SUBIU, dispara o "+N" flutuante sob o
+## contador (1,5 s, alfa menor — spec do criador, 06/12/2026). A primeira
+## leitura (setup) apenas fixa a baseline, sem popup.
 func _on_crunchies_changed(amount: float) -> void:
+	var previous := _crunchies_shown
+	_crunchies_shown = amount
 	_crunchies_label.text = str(int(amount))
+	if previous >= 0.0 and amount > previous:
+		_show_crunchies_popup(int(amount - previous))
+
+
+func _show_crunchies_popup(gained: int) -> void:
+	if _crunchies_popup == null:
+		return
+	if _crunchies_popup_tween != null and _crunchies_popup_tween.is_valid():
+		_crunchies_popup_tween.kill()
+	_crunchies_popup.text = "+%d" % gained
+	_crunchies_popup.position = Vector2(_crunchies_popup.position.x, 28.0)
+	_crunchies_popup.modulate.a = CRUNCHIES_POPUP_ALPHA
+	_crunchies_popup_tween = create_tween().set_parallel(true)
+	_crunchies_popup_tween.tween_property(_crunchies_popup, "position:y", 40.0,
+			CRUNCHIES_POPUP_SECONDS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_crunchies_popup_tween.tween_property(_crunchies_popup, "modulate:a", 0.0,
+			CRUNCHIES_POPUP_SECONDS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 
 ## G41/FASE 3: display da Pílula Curativa (ícone PLACEHOLDER refinado —

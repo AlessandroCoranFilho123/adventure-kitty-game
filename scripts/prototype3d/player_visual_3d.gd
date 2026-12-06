@@ -22,6 +22,10 @@ const BOB_RUN: float = 0.05
 const SWING_START: float = -2.5   # antecipação: lâmina acima da cabeça
 const SWING_END: float = 0.95     # follow-through do corte
 const DEFLECT_TIME: float = 0.26
+## Flash de dano (06/12/2026): vermelho a ~90%, flicker e fade em 0,3 s.
+const HIT_FLASH_SECONDS: float = 0.3
+const HIT_FLASH_RED := Color(0.9, 0.06, 0.06)
+const BASE_ACCENT := Color(0.93, 0.9, 0.84)
 
 @onready var root: Node3D = $Root
 @onready var torso: MeshInstance3D = $Root/Torso
@@ -49,7 +53,7 @@ func _ready() -> void:
 	_mat_body.albedo_color = _base_orange
 	torso.material_override = _mat_body
 	_mat_accent = StandardMaterial3D.new()
-	_mat_accent.albedo_color = Color(0.93, 0.9, 0.84)
+	_mat_accent.albedo_color = BASE_ACCENT
 	for mesh in [$Root/Head/Snout, $Root/TailA/TailB/Tip]:
 		(mesh as MeshInstance3D).material_override = _mat_accent
 	# Pinta as demais partes com tons coerentes (placeholder paleta fixa).
@@ -118,12 +122,27 @@ func deflect(perfect: bool) -> void:
 	_deflect_perfect = perfect
 
 
-func flash(color: Color) -> void:
+## Recebimento de dano (06/12/2026): o corpo inteiro preenche de vermelho
+## (~90%), com flicker, esmaecendo até a cor base em 0,3 s.
+func flash_hit() -> void:
 	if _flash_tween != null and _flash_tween.is_valid():
 		_flash_tween.kill()
-	_mat_body.albedo_color = color
 	_flash_tween = create_tween()
-	_flash_tween.tween_property(_mat_body, "albedo_color", _base_orange, 0.18)
+	_flash_tween.tween_method(_apply_hit_flash, 0.0, 1.0, HIT_FLASH_SECONDS)
+	_flash_tween.tween_callback(_reset_hit_flash)
+
+
+func _apply_hit_flash(t: float) -> void:
+	var fade := 1.0 - t
+	var flicker := 0.85 + 0.15 * sin(t * TAU * 3.0)
+	var k := clampf(fade * flicker, 0.0, 1.0)
+	_mat_body.albedo_color = _base_orange.lerp(HIT_FLASH_RED, k)
+	_mat_accent.albedo_color = BASE_ACCENT.lerp(HIT_FLASH_RED, k)
+
+
+func _reset_hit_flash() -> void:
+	_mat_body.albedo_color = _base_orange
+	_mat_accent.albedo_color = BASE_ACCENT
 
 
 func set_dead() -> void:

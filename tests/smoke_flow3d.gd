@@ -135,6 +135,13 @@ func _run() -> void:
 			player.health.max_health == 12.0 and player.health.current_health == 12.0)
 	player.add_xp(500.0)
 	_check(failures, "XP acumulado falhou", player.xp_total == 500.0)
+	# G22/G65 (06/12/2026): tabela PROVISÓRIA ligada — 500 XP sobe para o
+	# nível 3 (100 + 250 consumidos; faltam 450 para o nível 4) e concede
+	# 1 ponto de habilidade por nível.
+	_check(failures, "500 XP deveria levar ao nível 3 (tabela PROVISÓRIA)",
+			player.level == 3)
+	_check(failures, "nível 3 deveria conceder 2 pontos de habilidade",
+			player.skill_points == 2)
 
 	# 7. Persistência do jogador (L4/AK-031): ponto único com sinais (AK-032).
 	player.add_crunchies(1000.0)
@@ -144,6 +151,11 @@ func _run() -> void:
 		"inventory": {"outro": {"count": 1}}, "pos": [1.0, 0.5, 2.0],
 	})
 	_check(failures, "carga aplicou Crunchies via sinal", player.crunchies_total == 500.0)
+	# G65: saves sem `level` são promovidos ao derivado do XP acumulado
+	# (750 XP → nível 3 [100+250]; +2 pontos; sem rebaixar nível em saves
+	# com nível maior já persistido).
+	_check(failures, "carga promoveu o nível derivado do XP (G65)",
+			player.level == 3 and player.skill_points == 2)
 	_check(failures, "carga aplicou inventário", player.inventory.get_item_count("outro") == 1
 			and player.inventory.get_item_count("item_test") == 0)
 	_check(failures, "carga aplicou vida restaurada", player.health.current_health == 4.0)

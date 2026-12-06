@@ -273,7 +273,7 @@ func _run() -> void:
 		if gate_tutorial != null:
 			while get_tree().paused:
 				var gate_skip := InputEventAction.new()
-				gate_skip.action = "ui_accept"
+				gate_skip.action = "interact"
 				gate_skip.pressed = true
 				Input.parse_input_event(gate_skip)
 				await get_tree().physics_frame

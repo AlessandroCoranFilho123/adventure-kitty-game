@@ -150,6 +150,10 @@ var _dodge_buffer_left: float = 0.0
 var _block_buffer_left: float = 0.0
 var _current_attack: AttackData
 var _marked_target: Node3D
+var _event_sfx: EventSfx
+var _level_up_stream: AudioStream
+
+const SFX_CHEST_OPEN := "res://assets/audio/sfx/events/chest_open.mp3"
 
 
 func _ready() -> void:
@@ -158,6 +162,11 @@ func _ready() -> void:
 	posture.max_posture = CombatDefaults.PLAYER_MAX_POSTURE
 	posture.recovery_rate = CombatDefaults.PLAYER_POSTURE_RECOVERY_RATE
 	posture.recovery_delay = CombatDefaults.POSTURE_RECOVERY_DELAY
+
+	# SFX de evento (level-up usa o mesmo som de abrir baú — criador, 06/12/2026).
+	_event_sfx = EventSfx.new()
+	_event_sfx.name = "EventSfx"
+	add_child(_event_sfx)
 
 	health.died.connect(_on_died)
 	posture.posture_broken.connect(_on_posture_broken)
@@ -559,7 +568,7 @@ func on_hit_taken(attack: AttackData, attacker: Node) -> void:
 	velocity.x = knockback.x
 	velocity.z = knockback.z
 	_set_state(State.HIT)
-	visual.flash(Color(1.0, 0.35, 0.35))
+	visual.flash_hit()
 
 
 func _process_hit(delta: float) -> void:
@@ -622,10 +631,48 @@ func grant_heart() -> void:
 
 ## Experiência é contabilizada diretamente no jogador no instante da morte
 ## do monstro (N24) — sem item físico e sem coleta.
+## Progressão (G22, ligada em 06/12/2026 — G65): o XP aplica a tabela
+## PROVISÓRIA PROGRESSION_XP_TABLE (níveis 2–10; acima disso não há
+## progressão até a curva definitiva — O32/PD-40). Cada nível concede
+## 1 ponto de habilidade e dispara o som de baú + pulso no indicador de
+## nível (o HUD lê `level` diretamente — sem estado duplicado).
 func add_xp(amount: float) -> void:
 	xp_total += amount
 	add_crunchies(amount * 2.0)
+	_apply_level_ups()
 	xp_gained.emit(amount)
+
+
+## Nível derivado do XP acumulado pela tabela PROVISÓRIA (1 ponto/nível).
+func _level_for_xp(xp: float) -> int:
+	var level_derived := 1
+	var remaining := xp
+	for cost: Variant in CombatDefaults.PROGRESSION_XP_TABLE:
+		var cost_f := float(cost)
+		if remaining >= cost_f:
+			remaining -= cost_f
+			level_derived += 1
+		else:
+			break
+	return level_derived
+
+
+func _apply_level_ups() -> void:
+	var target := _level_for_xp(xp_total)
+	if target <= level:
+		return
+	var gained := target - level
+	level = target
+	skill_points += gained
+	level_gained.emit(level, gained)
+	_play_level_up_sfx()
+
+
+func _play_level_up_sfx() -> void:
+	if _level_up_stream == null:
+		_level_up_stream = load(SFX_CHEST_OPEN)
+	if _level_up_stream != null:
+		_event_sfx.play(_level_up_stream)
 
 
 ## G23: Crunchies recebido = XP recebido × 2, creditado automaticamente.
@@ -788,6 +835,12 @@ func load_save_data(data: Dictionary) -> void:
 			CombatDefaults.CURE_CHARGES_MAX)
 	level = maxi(int(data.get("level", 1)), 1)
 	skill_points = maxi(int(data.get("skill_points", 0)), 0)
+	# Saves gravados antes de a tabela de XP ser ligada (06/12/2026, G65):
+	# promove o nível ao derivado do XP acumulado, concedendo os pontos devidos.
+	var derived_level := _level_for_xp(xp_total)
+	if derived_level > level:
+		skill_points += derived_level - level
+		level = derived_level
 	var rest_v: Variant = data.get("last_rest", null)
 	if typeof(rest_v) == TYPE_ARRAY and (rest_v as Array).size() >= 3 \
 			and bool(data.get("has_last_rest", false)):
