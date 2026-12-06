@@ -13,7 +13,7 @@
 | # | Item | Veredito |
 |---|---|---|
 | 6.1 | Segredos (árvore + histórico) | **ACEITÁVEL** |
-| 6.2 | Dados pessoais (caminhos, e-mail, nome) | **RESOLVIDO (05/12/2026)** — caminhos neutralizados nos docs; e-mail pessoal removido do histórico via mailmap (autor = Adventure Kitty <criador@…>); nome do autor segue escolha do criador (URL do GitHub já o expõe) |
+| 6.2 | Dados pessoais (caminhos, e-mail, nome) | **RESOLVIDO (05/12/2026)** — caminhos neutralizados nos docs; **identidade final dos commits = a conta real do criador** (`Alessandro Coran Filho <alessandrocoran90@gmail.com>` — N37: commits pela conta dele, não "Adventure Kitty"); nome já exposto publicamente pelo URL do GitHub |
 | 6.3 | Arquivos que não devem ir / binários | **ACEITÁVEL** |
 | 6.4 | Proveniência de assets (disco) | **RESOLVIDO (05/12/2026)** — os 18 classe C substituídos por equivalentes IA/procedurais (commit `213f5c6`-era, agora reescrito); gate do projeto VERDE |
 | 6.5 | Histórico Git (classe C/D + órfãos) | **RESOLVIDO (05/12/2026)** — opção A executada com autorização do criador: filter-repo (mailmap + 18 classe C + 2.017 órfãos) + force-push; classe C/órfãos/e-mail = 0 no histórico público; `.git` 797→91 MB |
