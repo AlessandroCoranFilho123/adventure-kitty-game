@@ -7,10 +7,10 @@
  ],
  "counts": {
   "DEPRECATED": 8,
-  "CONFIRMED": 213,
+  "CONFIRMED": 215,
   "SUPERSEDED": 16,
   "PROPOSED": 6,
-  "OPEN": 41,
+  "OPEN": 40,
   "BLOCKED": 2
  },
  "decisions": [
@@ -1088,6 +1088,17 @@
     "PD-30",
     "G51"
    ],
+   "docs_affected": []
+  },
+  {
+   "id": "G62",
+   "status": "CONFIRMED",
+   "date": "05/12/2026",
+   "source": "Criador, 06/12/2026",
+   "text": "Main screen é a imagem OFICIAL do criador (06/12/2026): o fundo do menu (assets/ui/main_screen.png) é a imagem oficial entregue pelo criador (MainScreen.png, G40) — não é placeholder e não é asset de proveniência desconhecida. A auditoria de 05/12/2026 a incluiu por engano entre os 18 classe C (PD-30) e o lote de substituição a trocou por uma imagem IA; a original (1672×941) foi restaurada do backup pré-filter-repo. Registro corrigido em ASSET_REGISTRY §2.0.3/§2.0.4 e PD-30. As demais substituições permanecem.",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
    "docs_affected": []
   },
   {
@@ -2338,10 +2349,10 @@
   },
   {
    "id": "PD-30",
-   "status": "OPEN",
-   "date": "05/12/2026",
+   "status": "CONFIRMED",
+   "date": "28/11/2026",
    "source": "PENDING_DECISIONS.md",
-   "text": "Assets — Proveniência original dos assets de proveniência desconhecida — lista atual (28/11/2026): ui_dialog_background, grass_kirigakure_ground, sabu_house_floor.jpg, main_menu_theme.mp3 (18/11), japanese.mp3 e cutscene.mp3 (G51 — substituíram a kirigakure_theme.mp3, REMOVIDA do repo), treasure_chest.glb (material declara \"Royalty Free\") e suas texturas \"Fresh pixel\", log/stump de carvalho (materiais \"FGA\"), main_screen.png, ui_hover.mp3 — autoria própria vs. pack de terceiros? DECIDIDO (05/12/2026 — checklist 6.10): SUBSTITUIR com IA + assets do criador (mesmo fluxo dos corações; gate vermelho até concluir asset a asset)",
+   "text": "Assets — RESOLVIDA (05/12/2026 — substituição; corrigida em 06/12/2026): os 17 assets classe C foram substituídos por IA/procedurais (ASSET_REGISTRY §2.0.4). O 18º arquivo do lote, main_screen.png, NÃO era classe C — é a imagem OFICIAL do criador (MainScreen.png, G40/G62) e foi restaurada em 06/12/2026. A lista antiga (28/11/2026) permanece como histórico no registro",
    "closes": "",
    "alias_of": "",
    "superseded_by": [],
@@ -2352,7 +2363,7 @@
    "status": "OPEN",
    "date": "05/12/2026",
    "source": "PENDING_DECISIONS.md",
-   "text": "Assets — AGUARDANDO O CRIADOR (21/11/2026): ele está criando desenhos à mão do Sabu e enviará quando prontos (o riscado anterior era enganoso — não está resolvido; auditoria A.5). Reforço (05/12/2026 — checklist 6.10): o retrato atual (sabu_portrait.png, PD-31) será SUBSTITUÍDO — não vai ao público. Prazo (05/12/2026): bem depois — substituição prioritária será por IA + assets do criador",
+   "text": "Assets — AGUARDANDO O CRIADOR (21/11/2026): ele está criando desenhos à mão do Sabu e enviará quando prontos (o riscado anterior era enganoso — não está resolvido; auditoria A.5). Reforço (05/12/2026 — checklist 6.10): o retrato original (sabu_portrait.png, PD-31) foi substituído por um retrato IA CC0; 06/12/2026: o placeholder atual foi refinado por script (manto roxo, rosto legível, sem selo) e permanece público até o desenho do criador. Prazo (05/12/2026): bem depois",
    "closes": "",
    "alias_of": "",
    "superseded_by": [],
