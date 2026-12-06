@@ -473,8 +473,8 @@ func _on_crunchies_changed(amount: float) -> void:
 	_crunchies_label.text = str(int(amount))
 
 
-## G41/FASE 3: display da Pílula Curativa (ícone PLACEHOLDER claramente
-## marcado — o asset definitivo é do criador) + cargas restantes.
+## G41/FASE 3: display da Pílula Curativa (ícone PLACEHOLDER refinado —
+## cápsula procedural; o asset definitivo é do criador) + cargas restantes.
 func _build_cure_display() -> void:
 	var root := Control.new()
 	root.name = "CureDisplay"

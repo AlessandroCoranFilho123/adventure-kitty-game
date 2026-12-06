@@ -44,7 +44,7 @@ SAVE v6 com mapas por reino e % de exploração (G59, captura ortográfica real)
 
 **README:** reescrito para o estado atual — jogo 3D em terceira pessoa (ADR-012), público e gratuito (N34), save v6, requisitos (Windows 10 22H2+, OpenGL 3.3 estimado, O24 pendente), como executar/testar, estrutura, documentação, licenças/créditos e badge do CI; removidas as referências obsoletas a D15/P28, Eastward e save v5.
 
-**Placeholders visuais refinados:** grama e piso da casa de Sabu agora são texturas tileáveis (sem bolinhas/faixas coloridas), o pergaminho do diálogo perdeu os artefatos das bordas e o retrato do Sabu ganhou manto roxo (N33) e perdeu o selo do canto. Todos seguem placeholders CC0; os áudios definitivos continuam com o criador (G33).
+**Placeholders visuais refinados:** grama e piso da casa de Sabu agora são texturas tileáveis (sem bolinhas/faixas coloridas), o pergaminho do diálogo perdeu os artefatos das bordas, o retrato do Sabu ganhou manto roxo (N33) e perdeu o selo do canto, e o ícone da Pílula Curativa na hotbar virou uma cápsula pixel art legível. Todos seguem placeholders CC0; os áudios definitivos continuam com o criador (G33).
 
 **Espelho do site/Context7 (G56):** `docs/` atual copiado para o repo `adventure-kitty` (37 documentos, sem `archive/`), `llms.txt` regenerado e espelho verificado em produção (38 entradas, incluindo `decisions.json`). O refresh da fonte no Context7 foi bloqueado pelo limite de 10 dias entre atualizações (última em 27/11/2026) e ficou reagendado para 08/12/2026.
 
