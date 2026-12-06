@@ -76,7 +76,7 @@ Avaliar dois plugins de terreno (Terrain3D e HTerrain) em uma cena isolada, fora
 
 A cena isolada `tests/terrain_spike.tscn` foi criada e validada no Godot 4.7.2 (headless):
 
-```
+```text
 Godot Engine v4.7.2.stable.official.ed1daf0bf
 TERRAIN_SPIKE: cena carregada sem erro de parse=true
 TERRAIN_SPIKE: raiz TerrainSpike=true

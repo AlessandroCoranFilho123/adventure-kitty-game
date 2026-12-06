@@ -1,0 +1,7 @@
+{
+  // Regras do markdownlint do projeto — fonte única: .markdownlint.json.
+  // O markdownlint-cli2 NÃO lê .markdownlint.json automaticamente (ele usa as
+  // regras padrão); sem este arquivo o CI passaria a usar regras diferentes
+  // das validadas localmente.
+  "config": ".markdownlint.json"
+}

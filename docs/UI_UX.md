@@ -159,7 +159,6 @@ Regras confirmadas (LEVEL_DESIGN.md):
 > Revisão 04/12/2026 registrada no ASSET_REGISTRY §2.0.2: os corações foram substituídos por
 > pixel art nova do criador (mesmos caminhos, 32×32) e acrescentado `ui_heart_crack.png`
 > (transição de dano animada — `HeartSlot`/`HeartsRow` em `scripts/ui3d/`).
-
 > **Projeto:** Adventure Kitty
 > **Documento:** Registro de integração dos sprites de UI do criador (LibreSprite, pixel art)
 > **Versão:** 1.1

@@ -126,11 +126,6 @@ ajustados pela Parte E pendente (PD-10).
 > automatizada), FAIL, BLOCKED ou NOT APPLICABLE — nada marcado PASS sem
 > evidência. Casos de **percepção/sensação** exigem playtest manual do criador.
 
-> **Base:** TEST_PLAN §4 (checklist manual do SCOPE 4.4) + fixes do lote L3
-> **Método:** cada caso classificado como PASS (com evidência de execução
-> automatizada), FAIL, BLOCKED ou NOT APPLICABLE — nada marcado PASS sem
-> evidência. Casos de **percepção/sensação** exigem playtest manual do criador.
-
 | # | Caso (TEST_PLAN §4) | Classificação | Evidência |
 |---|---|---|---|
 | 1 | Movimento relativo à câmera (3D) | **PASS** | live_validation "movimento WASD desloca Neko" (1,66 m) + smoke_proto3d |

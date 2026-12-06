@@ -33,7 +33,7 @@
 
 | Padrão | Commits | Avaliação |
 |---|---|---|
-| `ghp_`, `github_pat_`, `-----BEGIN`, `api_key`, `Bearer `, `password` | **0** | limpo |
+| `ghp_`, `github_pat_`, `-----BEGIN`, `api_key`, `Bearer`, `password` | **0** | limpo |
 | `secret` (−i) | 7 | falso positivo: pt-BR "áreas **secret**as" |
 | `token` (−i) | 10 | falso positivo: contagem de "tokens" de contexto (G54/G55/Context7) |
 | `AKIA` | 2 (ad2e189, db660f1) | falso positivo: bytes de `assets/environment/buildings/Textures/Normals Godot-Unity/T_UnevenBrick_Normal.png` (normal map do pack CC0; `git grep -c AKIA ad2e189` aponta o PNG) |
