@@ -89,6 +89,8 @@ def main() -> int:
     # 3+4. Sincronia com as fontes (IDs e status) e PD resolvido ≠ aberto.
     expected = gen.parse_decisions_md(read(gen.DECISIONS_MD))[0]
     expected += gen.parse_pending_md(read(gen.PENDING_MD))
+    if os.path.isfile(gen.RESOLVED_MD):
+        expected += gen.parse_pending_md(read(gen.RESOLVED_MD), "PENDING_DECISIONS_RESOLVED.md")
     exp_by_id = {e["id"]: e for e in expected}
     missing = sorted(set(exp_by_id) - set(by_id))
     extra = sorted(set(by_id) - set(exp_by_id))

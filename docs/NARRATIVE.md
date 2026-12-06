@@ -54,6 +54,7 @@ A premissa também foi publicada no site oficial do projeto (origem: site anteri
 - A quantidade de portais que Sabu precisaria abrir para procurar e recuperar os sachês seria suficiente para matá-lo (N20).
 - A jornada de Neko é, portanto, necessária.
 - O jogador não deve conhecer toda a verdade imediatamente.
+- **Por que Neko permanece (N39, 06/12/2026):** não porque Sabu seja incapaz de abrir um portal para Sorypez — a razão é que voltar não resolveria a ameaça de Ryco nem o destino dos sachês. O custo de vitalidade dos portais permanece como regra independente (3.3). Não afirmar que Sabu não consegue devolver Neko.
 - **OPEN:** o momento exato da revelação sobre o estado do reino de Neko. Ver proposta em 6.1.
 
 ## 3.3. Custo dos poderes dimensionais
@@ -75,6 +76,7 @@ A premissa também foi publicada no site oficial do projeto (origem: site anteri
 - A história **não** depende de uma justificativa trágica: ele pode ser genuinamente cruel, egoísta e perigoso.
 - Não inventar história de redenção, trauma ou justificativa moral sem aprovação.
 - **Ryco sabe da existência de dois mundos: Zephyros e Sorypez. A humanidade existe nos dois mundos** (N21; Q15: "humanidade" = os povos sencientes — todos os antropomórficos; sem humanos literais).
+- **Exceção do próprio desejo (N40, 06/12/2026):** Ryco pertence à humanidade — é um indivíduo senciente de Zephyros (Q15 mantida) — mas **exclui a si mesmo do alvo do próprio desejo**: não pretende destruir a própria existência. O "desejo de destruir a humanidade" não é a destruição literal de todos os indivíduos sem exceção; é a interpretação de Ryco sobre quem merece ser destruído. Não exige mudança na definição de Q15; apenas esclarece a motivação.
 - Descobriu o outro mundo por meio de uma conversa com um antigo sábio da mesma geração de Sabu, já morto — um sábio que **não possuía o poder dos portais**, mas sabia da existência de outro mundo (N21).
 - A conversa ocorreu em uma época na qual Ryco ainda **fingia ser uma pessoa do bem** e não era considerado maligno (N21).
 - Pretende **destruir Zephyros e, depois, partir para Sorypez** — que não possui sábios (N21).
@@ -86,6 +88,7 @@ A premissa também foi publicada no site oficial do projeto (origem: site anteri
 
 - Existem dez sachês no total, distribuídos conforme os portadores da estrutura narrativa:
   - **Grupo de Neko (7):** um sachê que estava com Sabu + seis sachês encontrados nos reinos.
+  - **Quando Neko recebe o sachê de Sabu (N41, 06/12/2026):** no fim do arco de Ourobor, na mesma cena da revelação de Sabu (N28) — com Sabu vivo, antes de sua morte; posse física não implica sucessão de posição (N30). Antes do Ourobor, Neko não carrega sachê algum.
   - **Grupo de Ryco (3):** um com o primeiro chefe subordinado (Phra-Siam), um com o segundo chefe subordinado (Skalheim) e um com o próprio Ryco (Skalheim).
 - **Não existe mais correspondência obrigatória de um sachê por reino** (N6 deprecada): o reino final, Fiordes de Skalheim, possui dois sachês (o do segundo chefe e o de Ryco).
 - Neko precisará recuperar também os três sachês do grupo de Ryco para completar a reunião dos dez.
@@ -153,7 +156,7 @@ A premissa também foi publicada no site oficial do projeto (origem: site anteri
 - Nesse momento, ele se lembra de tudo o que viveu, de Sabu e dos amigos que conheceu.
 - Neko percebe que **Zephyros se tornou seu verdadeiro lar** e abre mão do desejo de voltar para Sorypez, decidindo permanecer em Zephyros.
 - Como o desejo não é realizado, os sachês não são espalhados (3.9).
-- Após a sucessão dos sábios, Neko **devolve os sachês aos respectivos novos portadores** (Q14: cada novo sábio recebe o seu de Neko — os 7 que ele carrega não teleportam antes do desejo ser recusado).
+- Após a sucessão dos sábios, Neko **devolve os sachês aos respectivos novos portadores** (N18 — cada novo sábio recebe o seu de Neko). **Os sachês não desaparecem na morte de Sabu** (N38, 06/12/2026): a cena da morte não mostra sachês sumindo; não há transferência nem sumiço dos objetos nesse acontecimento — a devolução acontece no final. *(A cláusula da Q14 que pedia cena de sachês sumindo foi superada por N38.)*
 - Neko parte para a **Selva de Brasa-Verde**, reino de temática brasileira (terceiro na ordem — O25), e decide **construir uma família** nesse lugar.
 - **Neko pode visitar Sorypez quando quiser**: um dos novos sábios herdou o poder dos portais e concorda em abrir um portal para ele quando solicitado (N18). A identidade desse sábio permanece **OPEN**.
 - **OPEN:** a identidade de sua futura família, acontecimentos posteriores e detalhes de sua vida nesse reino.
@@ -196,7 +199,7 @@ As propostas abaixo são estruturas de referência `PROPOSED`, criadas para aval
 
 **Atualização (06/11/2026):** por decisão do criador, a informação de que **Sabu é o último sobrevivente da geração atual** deixou de ser revelação do fim da campanha — é apresentada na cutscene de abertura (OPENING_CUTSCENE.md). O segredo de que **Sabu transportou Neko** permanece preservado e não deve ser revelado na abertura.
 
-**Atualização (06/11/2026 — eventos fixos confirmados):** independentemente da ordem de revelações proposta abaixo, os seguintes eventos são fixos e confirmados: a morte de Sabu ocorre **antes** do confronto contra Ryco (3.8); Neko e os nove personagens importantes tornam-se os novos sábios nesse ponto (3.8); os sachês transferem-se automaticamente à nova geração (3.9); o final é único e Neko abre mão do desejo (3.10).
+**Atualização (06/11/2026 — eventos fixos confirmados):** independentemente da ordem de revelações proposta abaixo, os seguintes eventos são fixos e confirmados: a morte de Sabu ocorre **antes** do confronto contra Ryco (3.8); Neko e os nove personagens importantes tornam-se os novos sábios nesse ponto (3.8); os sachês **não desaparecem na morte de Sabu** (N38, 06/12/2026 — a transferência/devolução ocorre no final, 3.10); o final é único e Neko abre mão do desejo (3.10).
 
 ## 6.1. Ordem proposta das grandes revelações
 

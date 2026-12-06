@@ -15,7 +15,7 @@
 2. **Noite em toda a cutscene (PD-19):** lua fria + fontes quentes (fogo/dourado), com névoa baixa; contraste de silhueta > detalhe (G39/ART_BIBLE §2).
 3. **Estilo:** cel shading Wind Waker (G39) — toon em 2 bandas + outline, paleta do guia §3, 1–3 materiais por asset, Compatibility (sem migração).
 4. **Canon protegido:** os nove sábios aparecem **somente como silhuetas sem rosto/identidade** (O31); Ryco tem **aparição parcial** (N10/CHARACTERS §4.1); nenhum poder, história ou aparência nova é inventada (marcas **SUGESTÃO** quando for proposta).
-5. **Áudio:** sem música nova (G33/Q21 — composição é do criador); a cutscene atual usa `cutscene.wav` contínua (G51; hoje placeholder procedural do projeto — `ASSET_REGISTRY`, CC0/PD-42). Pontos de entrada nomeados no controlador para a futura trilha. **Sem SFX na v2 enquanto G51 não for reaberto** (pergunta Q5).
+5. **Áudio:** sem música nova (G33/Q21 — composição é do criador); a cutscene atual usa `cutscene.mp3` contínua (G51; hoje placeholder procedural do projeto — `ASSET_REGISTRY`, CC0/PD-42). Pontos de entrada nomeados no controlador para a futura trilha. **Sem SFX na v2 enquanto G51 não for reaberto** (pergunta Q5).
 6. **UI preservada (G50):** letterbox, chip “ESC · Pular cena”, “F · AVANÇAR” via `binding_text`, barra de progresso por atos.
 7. **Requisitos técnicos herdados** (AK-060/061/063/147/148) viram contrato da Fase 1 — ver §7.
 
@@ -104,7 +104,7 @@ Ponto de entrada de música do epílogo: `music_outro`. Transição final para `
 
 | Marca | Onde dispara | Uso hoje (G51) |
 |---|---|---|
-| `music_intro` | início do Ato 1 | `cutscene.wav` contínua (sem corte) |
+| `music_intro` | início do Ato 1 | `cutscene.mp3` contínua (sem corte) |
 | `music_legacy` | início do Ato 3 | idem |
 | `music_war` | início do Ato 4 | idem |
 | `music_terror` | início do Ato 5 | idem |
@@ -123,7 +123,7 @@ As marcas são registradas no controlador (sinal/evento nomeado) para que a futu
 | Manequim UAL2 (CC0, rig compartilhado) | `assets/characters/animation_library/Mannequin_F.glb` | base das silhuetas dos sábios e do rig dos personagens | **14,6k tris por instância** — propor redução de malha p/ silhueta (Q8); uso como visual permanente pede aprovação |
 | UAL2 com 43 animações | `assets/characters/animation_library/UAL2_Standard.glb` | retarget (ver 3.3) | inventário verificado: **não há** walk simples/run/death/kneel — usar as coberturas listadas |
 | Shaders toon + outline | `assets/shaders/toon.gdshader`, `outline.gdshader` | todo o visual | G39/ADR-014 |
-| Música da cutscene | `assets/audio/music/cutscene.wav` | trilha contínua (G51) | placeholder procedural do projeto (CC0/PD-42), substituível pela música do criador via marcas `music_*` |
+| Música da cutscene | `assets/audio/music/cutscene.mp3` | trilha contínua (G51) | placeholder procedural do projeto (CC0/PD-42), substituível pela música do criador via marcas `music_*` |
 | UI da cutscene (G50) | `scripts/cinematics3d/narrator_bar.gd` + TitleCard/Fade do `.tscn` | legendas, letterbox, chip ESC, F AVANÇAR, progresso | `TOTAL_ACTS` será parametrizado (5–6; Q9) |
 | Cajado e cinta de Sabu | `assets/environment/props/sabu_staff.glb`, `sabu_sash.glb` | caracterização do Sabu | N11/N33 |
 | Espada Comum | `assets/environment/props/common_sword.glb` | bainha de Neko **se** o epílogo 6-B for aprovado | N33: bainha à esquerda |
@@ -288,7 +288,7 @@ Smoke test: contrato `playback_speed`/`acts_done`/`finished` mantido e ampliado 
 - Persistência corrigida em `settings.cfg`: `audio.ambience`, `accessibility.reduce_shake/reduce_flash/ui_scale/subtitles` (antes ficavam só em memória).
 - Cenários 100% procedurais (`opening_sets.gd`) — substituíveis ato a ato na Fase 2 sem tocar no controlador.
 - Bateria (Windows, `godot_console.exe`): `run_tests` ✅ (4 suítes) · `smoke_cutscene3d` ✅ (5 atos, 198 s, 5 marcas `music_*`, pulo concluído em poucos frames) · `smoke_proto3d` ✅ · `smoke_flow3d` ✅ · Novo Jogo (menu → slot → cutscene → casa) ✅ · `--quit-after 300` sem `SCRIPT ERROR` ✅ · persistência de settings verificada em processo novo ✅.
-- Achados fora do escopo (registrados, não corrigidos): `main_menu.gd` referencia `ui_hover.mp3` inexistente (o arquivo é `.wav`) → **PD-50**; warnings pré-existentes do `smoke_proto3d` (leaks no teardown, exit 0).
+- Achados fora do escopo (registrados, não corrigidos): `main_menu.gd` referenciava `ui_hover.mp3` inexistente na época → **PD-50 (resolvida em 06/12/2026)**; warnings pré-existentes do `smoke_proto3d` (leaks no teardown, exit 0).
 
 ---
 

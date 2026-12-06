@@ -36,6 +36,7 @@ from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DECISIONS_MD = os.path.join(ROOT, "docs", "decisions", "DECISIONS.md")
 PENDING_MD = os.path.join(ROOT, "docs", "PENDING_DECISIONS.md")
+RESOLVED_MD = os.path.join(ROOT, "docs", "PENDING_DECISIONS_RESOLVED.md")
 OUT_JSON = os.path.join(ROOT, "docs", "decisions", "decisions.json")
 
 # ID de decisão: 1-2 maiúsculas, hífen opcional, dígitos, sufixo letra
@@ -289,7 +290,7 @@ def parse_decisions_md(content: str) -> tuple:
     return entries, dups
 
 
-def parse_pending_md(content: str) -> list:
+def parse_pending_md(content: str, source: str = "PENDING_DECISIONS.md") -> list:
     """PD-xx / DIA-xx de PENDING_DECISIONS.md. RESOLVIDO -> CONFIRMED."""
     entries = []
     for line in content.splitlines():
@@ -301,7 +302,7 @@ def parse_pending_md(content: str) -> list:
                     "id": seg_m.group(1),
                     "status": "CONFIRMED",
                     "date": (DATE_RE.findall(segment) or [""])[-1],
-                    "source": "PENDING_DECISIONS.md",
+                    "source": source,
                     "text": f"Resolvido recentemente — {clean_text(segment)}",
                     "closes": "",
                     "alias_of": "",
@@ -334,7 +335,7 @@ def parse_pending_md(content: str) -> list:
             "id": cells[0],
             "status": status,
             "date": (DATE_RE.findall(free) or [""])[-1],
-            "source": "PENDING_DECISIONS.md",
+            "source": source,
             "text": clean_text(" — ".join(cells[1:3])),
             "closes": "",
             "alias_of": "",
@@ -353,13 +354,15 @@ def sort_key(entry: dict) -> tuple:
 def main() -> int:
     decisions, dups = parse_decisions_md(read(DECISIONS_MD))
     decisions += parse_pending_md(read(PENDING_MD))
+    if os.path.isfile(RESOLVED_MD):
+        decisions += parse_pending_md(read(RESOLVED_MD), "PENDING_DECISIONS_RESOLVED.md")
     decisions.sort(key=sort_key)
 
     counts = Counter(d["status"] for d in decisions)
     registry = {
         "version": "3.0",
-        "updated": "05/12/2026",
-        "source": ["docs/decisions/DECISIONS.md", "docs/PENDING_DECISIONS.md"],
+        "updated": "06/12/2026",
+        "source": ["docs/decisions/DECISIONS.md", "docs/PENDING_DECISIONS.md", "docs/PENDING_DECISIONS_RESOLVED.md"],
         "counts": dict(counts),
         "decisions": decisions,
     }

@@ -133,6 +133,7 @@ Sabu inicialmente esconde **de Neko** (o jogador pode saber destes fatos pela cu
 | Espécie / aparência | Gato antropomórfico **azul**, com design parcialmente robótico (N10) |
 | Próteses | Perdeu o braço direito e o pé esquerdo em batalhas; substituídos por próteses robóticas de alta tecnologia **desenvolvidas por ele mesmo** (N10) |
 | Objetivo | Reunir os dez sachês e pedir a destruição da humanidade |
+| Exceção do próprio desejo | Ryco se inclui na humanidade (indivíduo senciente de Zephyros, Q15 mantida), mas **exclui a si mesmo do alvo do próprio desejo** — não destrói a própria existência; o desejo é a interpretação dele sobre quem merece ser destruído (N40, 06/12/2026) |
 | Motivação | Ódio pela humanidade, ganância pelo poder, desejo de destruição |
 | Justificativa trágica | Não é obrigatória; pode ser genuinamente cruel, egoísta e perigoso |
 | Progressão | Reúne três sachês durante a história — os dois dos chefes servos e o próprio, guardado até o confronto final (N22) |

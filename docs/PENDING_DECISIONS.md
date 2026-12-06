@@ -15,9 +15,9 @@
 
 | Bloqueia | Pendências |
 |---|---|
-| **Vertical Slice** | PD-15 (conta do 3º parry) · PD-16/17/18/20 (narrativa) · PD-24/25/28 (mundo/economia) · PD-40 (conflitos estruturais da árvore + teto 54) |
+| **Vertical Slice** | PD-20 (narrativa — parcialmente fechada; falta o item 2 das posições/poderes e o item 3/O31) · PD-24/25/28 (mundo/economia) · PD-40 (conflitos estruturais da árvore + teto 54) |
 | **Polimento** | PD-02 (specs de polimento do diálogo virão) · PD-34 (IMPLEMENTAÇÃO do nado + gate do baú — critério PROPOSTO aguardando o criador) · PD-36 (locação das casas) |
-| **Combate** | nenhum bloqueio de decisão — gate PASS INTEGRAL (PD-15 é critério de canon, não de gate) |
+| **Combate** | nenhum bloqueio de decisão — gate PASS INTEGRAL (PD-15 resolvida em 06/12/2026 — G64) |
 | **Mapas** | Fase 4 (Zephyros) bloqueada no LAYOUT do criador (G59) |
 
 ## 2. Decisões abertas
@@ -29,11 +29,7 @@
 | PD-03 | Recompensa do baú |  ~~Que item/conteúdo os baús concedem?~~ **Kirigakure FECHADO (DIA-03/G38 — 7 baús)**; a pendência vale APENAS para os baús dos DEMAIS reinos  | Placeholder até decisão |
 | PD-12 | Assets (Q22) | **Proveniência dos sprites antigos de UI AINDA EM USO** (MenuButton, Container1, Selected, MenuButton2) — confirmar autoria própria vs. pack de terceiros. RoundMenuButton/Map/Setting menu/Kibble **REMOVIDOS 18/11 (varredura de órfãos)** — a questão destes encerra-se pela remoção; Hotbar.png permanece como FONTE do derivado `hotbar_slot.png`. **DECIDIDO (05/12/2026 — checklist 6.10): SUBSTITUIR** os remanescentes em uso (`MenuButton.png`, `Container1.png` + derivados; `Selected`/`Hotbar`/`MenuButton2` já removidos) com IA + assets do criador | Registro em ASSET_REGISTRY §2.0.1; substituição pendente |
 | PD-13 | Assets | **Proveniência original dos 3 MP3s de eventos** (`game_start.mp3`, `game_over.mp3`, `chest_open.mp3` — fornecidos pelo criador; backup original não permanece no disco) | Registro completo em ASSET_REGISTRY §2.1.1; não redistribuir até esclarecer |
-| PD-15 | Combate (C-25) | Q4 afirma "parry perfeito de 20 quebra postura de 40 em 2 acertos"; com os valores atuais do protótipo (recuperação do inimigo 12/s após 0,8 s; ciclo de ataque ≈1,5 s entre impactos), a quebra ocorre no **3º** parry perfeito consecutivo — ver conta em GAME_BALANCE §8. Confirmar o critério do criador (a recuperação entre golpes conta?) | Estimativa registrada; Q4 não alterado (a recuperação entre golpes conta?) |
-| PD-16 | Narrativa | Os sachês que Neko carrega **somem ou não** quando Sabu morre? (o parêntese de N18/NARRATIVE 3.10 "os 7 que ele carrega não teleportam antes do desejo ser recusado" × a linha de transferência Q14/NARRATIVE — a cena da morte de Sabu deve MOSTRAR os sachês de Neko sumindo) | Contradição interna registrada; não resolvida aqui |
-| PD-17 | Narrativa | Por que Sabu não devolve Neko com **um portal** (motivo que torna a jornada necessária)? | N20 cobre a busca pelos sachês; o transporte de volta não foi endereçado |
-| PD-18 | Narrativa | Ryco **se inclui em "humanidade"** (os povos sencientes — Q15)? | Definição de Q15 cobre "humanidade"; se Ryco conta para o próprio desejo não foi dito |
-| PD-20 | Narrativa | **Quando** Neko recebe o sachê de Sabu; **em quais reinos** moram os nove sábios; posição/poder de cada um (O31) | Não inventar; só Ourobor (espadachim) tem vínculo definido |
+| PD-20 | Narrativa | **PARCIALMENTE RESPONDIDA (06/12/2026 — N41):** **(1) Quando Neko recebe o sachê de Sabu — FECHADO:** no fim do arco de Ourobor, na mesma cena da revelação de Sabu (N28), com Sabu vivo, antes de sua morte; posse física não implica sucessão de posição (N30); antes do Ourobor, Neko não carrega sachê algum. **(2) Em quais reinos moram os nove sábios — ABERTO. (3) Posição/poder de cada um (O31) — ABERTO.** Contagem conferida: após o 5º sachê de reino (Elderglen, 7º) Neko soma 6 (N26); documentação já consistente (KINGDOMS §8.2). | Mantida ABERTA — só o item (1) fechado (N41) |
 | PD-23 | Terminologia | **"Chefe opcional" × miniboss**: os dois termos estão em uso no mesmo sentido (G6/G13 × BOSSES §4.3/GDD 8.3) — unificar ou manter ambos? (pendência P-11 da auditoria) | Nota registrada em docs/CHARACTERS.md §8.3 (glossário — Fusão 5a); não unificar sem decisão |
 | PD-24 | Mundo | **Quantidade de chefes de reino**: Q18/G6 declara "8–10 chefes de reino"; o "8" da matriz (docs/KINGDOMS.md §8.3 — ex-CAMPAIGN_BEATS) é DERIVADO (reinos 1–8) — confirmar a contagem explícita | Marcar como DERIVADO; não confirmado |
 | PD-25 | Economia | **O que as lojas vendem** (catálogo além de itens/equipamentos/mapas) — aguarda a spec de lojas do criador | Melhorias de vida NÃO são produto de loja (G13); spec pendente (PENDING §6) |

@@ -60,6 +60,16 @@ SAVE v6 com mapas por reino e % de exploração (G59, captura ortográfica real)
 
 **Docs:** `PENDING_DECISIONS.md` enxuto (só o que está aberto) — as 13 encerradas de junho + 4 linhas de diálogo resolvidas foram movidas para **`PENDING_DECISIONS_RESOLVED.md`** (IDs preservados); `ASSET_REGISTRY` e `INDEX` atualizados.
 
+## 2026-12-06 — Áudio MP3, museu de pendências e lote de decisões do criador (rodada 2)
+
+**Áudio:** os **18 áudios procedurais em `assets/audio/**` foram convertidos de WAV para MP3 pelo criador** (mesmo conteúdo, ~90% de redução — ex.: cutscene 2,73 MB → 245 KB). `.wav` removidos do repositório; `.import` regenerados; referências de código/cenas/docs atualizadas (cenas `.tscn` passaram a `AudioStreamMP3`). Menu, abertura e Kirigakure seguem válidos (suítes verdes).
+
+**Combate (PD-15/G64):** atraso de recuperação de postura **0,8 → 1,6 s** (taxa 12/s mantida) — Q4 preservado: quebra no **2º parry perfeito** consecutivo. `POSTURE_RECOVERY_DELAY` em `combat_defaults.gd` (constante compartilhada jogador/inimigo); replay `quebra_postura_2_parrys.json` regravado e verde (substitui `quebra_postura_3_parrys.json`).
+
+**Narrativa (respostas do criador):** **N38** — sachês NÃO desaparecem na morte de Sabu (supersede a cláusula de Q14); **N39** — voltar a Sorypez não resolveria a ameaça de Ryco nem o destino dos sachês (não é impossibilidade de portal; o custo de vitalidade dos portais permanece regra independente); **N40** — Ryco pertence à humanidade (Q15 mantida) mas exclui a si mesmo do alvo do próprio desejo; **N41 (PD-20 parcial)** — Neko recebe o sachê de Sabu no fim do arco de Ourobor (cena da revelação, N28), com Sabu vivo; posse ≠ sucessão (N30); PD-20 segue ABERTA (reinos dos nove sábios; posição/poder de cada um — O31). NARRATIVE/CHARACTERS atualizados (NARRATIVE §3.2, §3.4, §3.5, §3.10, §6.1).
+
+**Documentação viva:** `decisions.json` e `CANON_SUMMARY.md` regenerados; `tools/generate_decisions.py`/`validate_decisions.py` passam a indexar também `PENDING_DECISIONS_RESOLVED.md` (fonte adicional) — validador íntegro.
+
 ## 2026-12-06 — Cutscene de abertura v2: GATE 0 respondido e Fase 1 (infraestrutura)
 
 **GATE 0 (respostas do criador):** sem epílogo (fade direto para a casa, ≈3:38); sachê **dourado `#D9A53F`** (G63); Ryco em **contraluz** com reflexo metálico nas próteses; **poderes dourados genéricos**; **SFX mudo** (G51 preservado); tremor sutil 0,02–0,04 m e clarões ≤0,25 de alfa com `reduce_flash`, sem strobe (Q25/AK-063); duração "ótima" (198 s); manequins UAL2 em **resolução cheia, sem decimação** ("o foco é detalhe e fluidez visual/fidelidade"); barra de progresso **por tempo**. Registro completo no storyboard §9.

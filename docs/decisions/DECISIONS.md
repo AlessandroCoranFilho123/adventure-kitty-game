@@ -322,6 +322,16 @@ por regra (o histórico completo vive no git log e na tag `docs-pre-cleanup`):
 |---|---|---|
 | G63 | **Sachê místico representado em dourado (`#D9A53F`, tecido mágico da paleta) na cutscene de abertura v2:** o criador escolheu a opção (c) entre pano neutro e 10 cores por posição (que inventaria associação cor↔posição). Aplicado na v2 (Fase 1); propagação para o item em jogo/ITEMS/ART_BIBLE, se desejada, fica registrada aqui e pode ser feita em rodada própria | Criador, 06/12/2026 (GATE 0, Q2) |
 
+## 2.14. Lote do criador (06/12/2026)
+
+| # | Decisão | Fonte |
+|---|---|---|
+| G64 | **Recuperação de postura: atraso 0,8 → 1,6 s (PD-15):** preserva Q4 (2 parries perfeitos consecutivos quebram os 40 de postura). A taxa de recuperação permanece 12/s; apenas o atraso muda (`POSTURE_RECOVERY_DELAY` em `combat_defaults.gd`, constante **compartilhada** por jogador e inimigo). Com ciclo de ~1,5 s entre impactos, o 2º parry chega antes do início da recuperação — a quebra ocorre no 2º parry perfeito. Replay regravado: `quebra_postura_2_parrys.json` (substitui `quebra_postura_3_parrys.json`). Efeito colateral sinalizado: o atraso vale também para o jogador (constante única por decisão de implementação) | Criador, 06/12/2026 (PD-15) |
+| N38 | **Sachês NÃO desaparecem na morte de Sabu (PD-16):** Neko continua carregando os sachês após a morte de Sabu; a cena da morte não mostra sachês sumindo; não há transferência nem sumiço dos objetos nesse acontecimento. Preserva N18/NARRATIVE 3.10; **supersede a cláusula de Q14** que exigia "a cena da morte de Sabu deve mostrar os sachês de Neko sumindo" (o restante de Q14 permanece válido) | Criador, 06/12/2026 (PD-16) |
+| N39 | **Voltar a Sorypez não resolveria o conflito (PD-17):** a razão de Neko permanecer em Zephyros não é impossibilidade de abrir portal; o problema é que retornar não resolveria a ameaça de Ryco nem o destino dos sachês. Não criar nova limitação aos poderes de Sabu; o custo de vitalidade dos portais permanece regra independente; nunca afirmar que Sabu é incapaz de devolver Neko | Criador, 06/12/2026 (PD-17) |
+| N40 | **Ryco se considera uma exceção (PD-18):** Ryco pertence à humanidade (indivíduo senciente de Zephyros — Q15 mantida), mas **exclui a si mesmo do alvo do próprio desejo** — não destrói a própria existência; o "desejo de destruir a humanidade" é a interpretação de Ryco sobre quem merece ser destruído. Não altera a definição de Q15; apenas esclarece a motivação | Criador, 06/12/2026 (PD-18) |
+| N41 | **PD-20 (PARCIAL) — entrega do sachê de Sabu:** Neko recebe o sachê de Sabu no **fim do arco de Ourobor**, na mesma cena da revelação de que Sabu é sábio e o transportou (N28), com Sabu vivo, antes de sua morte. Posse física do sachê **não** implica sucessão de posição (N30). Antes do Ourobor, Neko não carrega sachê algum. Contagem preservada: após o 5º sachê de reino (Elderglen, 7º) Neko soma 6 (N26). **PD-20 segue ABERTA** para os dois pontos restantes: reinos dos nove sábios e posição/poder de cada um (O31) | Criador, 06/12/2026 (PD-20, 1 de 3) |
+
 # 3. Propostas aguardando aprovação (PROPOSED)
 
 | # | Proposta | Documento |
