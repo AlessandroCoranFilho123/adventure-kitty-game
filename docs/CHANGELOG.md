@@ -46,6 +46,6 @@ SAVE v6 com mapas por reino e % de exploração (G59, captura ortográfica real)
 
 **Placeholders visuais refinados:** grama e piso da casa de Sabu agora são texturas tileáveis (sem bolinhas/faixas coloridas), o pergaminho do diálogo perdeu os artefatos das bordas, o retrato do Sabu ganhou manto roxo (N33) e perdeu o selo do canto, e o ícone da Pílula Curativa na hotbar virou uma cápsula pixel art legível. Todos seguem placeholders CC0; os áudios definitivos continuam com o criador (G33).
 
-**Espelho do site/Context7 (G56):** `docs/` atual copiado para o repo `adventure-kitty` (37 documentos, sem `archive/`), `llms.txt` regenerado e espelho verificado em produção (38 entradas, incluindo `decisions.json`). O refresh da fonte no Context7 foi bloqueado pelo limite de 10 dias entre atualizações (última em 27/11/2026) e ficou reagendado para 08/12/2026.
+**Espelho do site/Context7 (G56):** `docs/` atual copiado para o repo `adventure-kitty` (37 documentos, sem `archive/`), `llms.txt` regenerado e espelho verificado em produção (38 entradas, incluindo `decisions.json`). O refresh da fonte no Context7 foi bloqueado pelo limite de 10 dias entre atualizações (última em 27/11/2026) e ficou reagendado para 07/12/2026, após 19:46 (horário de Brasília).
 
 **Repositório:** 62 arquivos `.import` (packs Quaternius, texturas e fonte Cinzel) restaurados do backup pré-filter-repo — removidos por engano na passada de órfãos; os UIDs originais foram preservados.
