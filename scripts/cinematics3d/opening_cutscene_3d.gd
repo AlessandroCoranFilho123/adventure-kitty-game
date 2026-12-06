@@ -20,6 +20,9 @@ const NARRATION_PATH: String = "res://data/dialogue/opening_narration.tres"
 const MUSIC_PATH: String = "res://assets/audio/music/cutscene.wav"
 const MUSIC_VOLUME_DB: float = -8.0
 const FINISH_FADE_SECONDS: float = 1.0
+## Velocidade da animação de escrita (GATE pós-v2, ordem do criador: textos
+## passavam devagar demais). 2.0 = dobro da velocidade de revelação.
+const TEXT_REVEAL_SPEED: float = 2.0
 
 const ACTS_TOTAL: int = 5
 const ACT_SECONDS := [34.0, 32.0, 44.0, 42.0, 46.0]
@@ -214,7 +217,8 @@ func _cue(cue: StringName) -> void:
 func _narrate(index: int, delay: float, reveal_seconds: float) -> void:
 	if narration == null or index < 0 or index >= narration.lines.size():
 		return
-	bar.show_block(narration.lines[index].text, _sec(reveal_seconds), _sec(delay))
+	bar.show_block(narration.lines[index].text,
+			_sec(reveal_seconds / TEXT_REVEAL_SPEED), _sec(delay))
 
 
 func _bump_act() -> void:
