@@ -106,3 +106,8 @@
 - **Descrição:** `docs/CONTROLS_AND_ACCESSIBILITY.md` (tabela ação × teclado/mouse × gamepad × estado na Parte I; requisitos de acessibilidade na Parte II) são fontes prontas para uma página de controles/acessibilidade do site, omitindo os itens OPEN até decisão (**PD-21 RESOLVIDA em G46 — cura = R, arco/troca remapeáveis**).
 - **Dependências:** stack (PD-43); ~~PD-21~~ resolvida (G46 — a página pode usar os defaults + remapeamento).
 - **Origem:** GLM, 15/11/2026 (lote documental).
+
+### WS-015 · Metadados do repositório público + badge de CI
+- **Status:** Ideia registrada · **Prioridade:** média · **Complexidade:** baixa
+- **Oportunidade:** (1) a **descrição do repositório no GitHub** ainda diz "acao-aventura 2D top-down em pixel art ... Repositorio privado de desenvolvimento" — está desatualizado (o jogo é 3D em terceira pessoa desde 05/11/2026 e o repositório é público desde 05/12/2026); atualizar descrição/topics do repo; (2) o site e o README podem exibir o **badge do workflow `validate`** (4 jobs: headless, registro de decisões, links, lint) — passa a ser um sinal confiável de saúde do repositório público para visitantes.
+- **Origem:** verificação do repositório público, 05/12/2026 (rodada do CI verde — `release/PUBLIC_READINESS.md` §6.11).
