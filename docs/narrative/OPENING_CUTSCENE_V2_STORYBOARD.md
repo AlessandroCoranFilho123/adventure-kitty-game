@@ -2,9 +2,9 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** storyboard da refação da cutscene de abertura (Fase 0 da refação — N32)
-> **Versão:** 0.1 — PROPOSTA aguardando GATE 0 (decisão do criador)
+> **Versão:** 0.2 — GATE 0 respondido pelo criador (06/12/2026); Fase 1 implementada e validada (GATE 1 pendente)
 > **Última atualização:** 06/12/2026
-> **Status:** PLANEJAMENTO CINEMATOGRÁFICO — **nada aqui é canon.** Fatos citados como confirmados vêm de `DECISIONS.md`/`CHARACTERS.md` (com ID); todo o resto é proposta de encenação e precisa de aprovação no GATE 0.
+> **Status:** DOCUMENTO DE IMPLEMENTAÇÃO — as escolhas do GATE 0 (§9) estão aprovadas; nada aqui inventa canon. Fatos citados como confirmados vêm de `DECISIONS.md`/`CHARACTERS.md` (com ID); encenação aprovada no GATE 0 e ajustes da Fase 1 constam de §9.
 > **Fontes:** `data/dialogue/opening_narration.tres` (narração OFICIAL v2 — N32; texto intocado), OPENING_CUTSCENE.md §0/Parte I, DECISIONS.md (N9–N14, N32, N33, G39, G42, G50, G51, D17, Q15, Q21/PD-19), ASSET_PIPELINE.md Parte I (guia de estilo — ex-STYLE_GUIDE) e Partes III/IV (Blender/Blockbench), CONTROLS_AND_ACCESSIBILITY §6.2 (Q25/AK-063), TECHNICAL_AUDIT (AK-060/061/063/147/148 — requisitos herdados), CHARACTERS.md (§2–§4).
 
 ---
@@ -165,7 +165,7 @@ Regra: **keyframe manual só para gestos curtos**; toda ação ampla vem da bibl
 
 1. Epílogo existe? Qual variante (6-A/6-B)? Neko aparece? (Q1)
 2. Cor do sachê (Q2).
-3. Uso de manequins UAL2 decimados como silhuetas permanentes dos sábios (Q8).
+3. Uso de manequins UAL2 em resolução cheia (sem decimação) como silhuetas permanentes dos sábios (Q8, respondida — §9).
 4. Reflexo metálico das próteses de Ryco na aparição parcial (Q3).
 5. Linguagem visual dos poderes genéricos dourados (Q4).
 6. SFX: manter G51 (mudo) ou reabrir com fontes D15 (Q5).
@@ -192,14 +192,14 @@ Checagem contra as decisões: N9 (mundos), N10 (Ryco parcial), N11/N33 (Sabu/Nek
 
 | Ato | Conteúdo 3D | Tris estimados | Materiais | Skeletons simultâneos | Partículas | Risco |
 |---|---|---|---|---|---|---|
-| 1 | céu (Environment) + 10 silhuetas + plataforma | 0 + 10×~7 k (decimado) + 3 k ≈ **73 k** | 4–5 | 10 | poeira mínima (CPU) | baixo |
+| 1 | céu (Environment) + 10 silhuetas + plataforma | 0 + 10× manequim UAL2 completo (sem decimação — GATE 0, Q8) + 3 k | 4–5 | 10 | poeira mínima (CPU) | baixo |
 | 2 | reuso do Ato 1 + feixes (quads emissivos) | ≈ **74 k** | 5–6 | 10 | 0 | baixo |
 | 3 | reuso + 10 sachês (10×≤600) | ≈ **80 k** | 7–8 | 10 | poeira leve | baixo |
 | 4 | campo de guerra (2–3 módulos) + exército-imposter + 1 sábio em destaque | ≈ **25–30 k** (com 1–2 manequins) | 8–10 | 1–2 | brasas ~200 + fumaça ~100 | médio |
 | 5 | círculo destruído + 9 caídos + Sabu + Ryco | ≈ **95–115 k** (pico) | 10–12 | até 11 | cinzas ~150 | médio |
 | 6 | céu + TitleCard (+ Neko 8 k, se 6-B) | 0–8 k | 0–2 | 0–1 | 0 | baixo |
 
-Leitura: o pico (~115 k tris, 11 skeletons) é modesto para PC moderno, mas **Compatibility + skinning + Movie Maker** exigem medição real na máquina do criador (Fase 4) — não afirmo FPS antes de medir. Mitigações desde o início: manequins decimados, no máximo 4–5 silhuetas em primeiro plano por enquadramento (as demais em profundidade/escuro), partículas com CPUParticles3D como fallback.
+Leitura: o pico (~115 k tris, 11 skeletons) é modesto para PC moderno, mas **Compatibility + skinning + Movie Maker** exigem medição real na máquina do criador (Fase 4) — não afirmo FPS antes de medir. Mitigações desde o início: manequins UAL2 em resolução cheia (Q8 — o foco é detalhe e fidelidade visual); se o FPS exigir redução, apresentar números medidos ao criador **antes** de qualquer decimação; no máximo 4–5 silhuetas em primeiro plano por enquadramento (as demais em profundidade/escuro), partículas com CPUParticles3D como fallback.
 
 ### Riscos técnicos (ordem de gravidade)
 
@@ -212,21 +212,29 @@ Leitura: o pico (~115 k tris, 11 skeletons) é modesto para PC moderno, mas **Co
 
 ---
 
-## 6. Perguntas abertas para o GATE 0 (f)
+## 6. Perguntas do GATE 0 — RESPONDIDAS pelo criador (06/12/2026)
 
-> Formato: pergunta → opções → impacto. Nenhuma será decidida por conta própria.
+> Formato: pergunta → opções → impacto → **resposta**. Respostas registradas na íntegra em §9.
 
 1. **Epílogo (existe encerramento após Ryco?)**
    Opções: (a) **6-A só título** → 20–25 s, zero assets novos; (b) **6-B vinheta no quintal de Neko** → 30 s, exige Neko v2 na Fase 2; (c) **nenhum** → fade direto para a casa (3:38 total).
-   Impacto: duração final, produção do Neko na refação, transição para `house.tscn`.
+   **Resposta: (c) — sem epílogo; fade direto para a casa.** Impacto: duração final (≈3:38, 198 s), sem produção de Neko para a refação, transição direta para `house.tscn`.
 2. **Cor do sachê.** O formato é canon (pacote N33), mas a cor não está definida. Sugestões: (a) cor única de pano neutro (exigiria registrar 1 cor nova no guia §3); (b) 10 cores diferentes (uma por posição — **inventaria** associação cor↔posição: só com aprovação explícita); (c) usar o dourado da paleta (`#D9A53F`) como tecido mágico.
+   **Resposta: (c) — dourado da paleta (`#D9A53F`) como tecido mágico.** Registrada em DECISIONS como **G63**.
 3. **Ryco na aparição parcial.** (a) Contraluz + reflexo metálico nas próteses (recomendado — mostra o “parcialmente robótico” sem rosto); (b) silhueta 100% sem brilho (mais misteriosa, menos informação de N10); (c) outro nível de revelação que o criador definir.
+   **Resposta: (a) — contraluz + reflexo metálico nas próteses.**
 4. **Linguagem visual dos poderes.** Proposta: luz dourada genérica (sem elemento) nos feixes do destino e nos golpes dos sábios — sem inventar poderes por posição. Aprovar?
+   **Resposta: sim — poderes genéricos dourados, sem elemento e sem poderes por posição.**
 5. **SFX.** G51 removeu os SFX da cutscene (hoje só música). Manter **mudo de SFX** nesta refação ou reabrir com fontes D15 (Bfxr sintéticos, origem registrada)? Recomendação: manter mudo até a trilha do criador.
+   **Resposta: manter mudo de SFX (G51 preservado).**
 6. **Tremor e clarões.** Padrão proposto: tremor sutil 0,02–0,04 m (guerra/passo de Ryco) e nenhum strobe; ambos desligáveis pela opção existente (Q25). Aprovar intensidades?
+   **Resposta: ok — tremor 0,02–0,04 m, sem strobe; ambos desligáveis por Q25/AK-063.** (`reduce_flash` ligado = pulso lento ≤ 0,25 de alfa.)
 7. **Duração-alvo.** ≈ 4:08 com epílogo (≈ 3:38 sem) está ok? (I.4 diz ≈ 4:30 ±30 s; posso alongar respiros para chegar a ~4:20.)
+   **Resposta: ótimo — o tempo está bom (≈ 3:38, 198 s).** Durações por plano mantidas (34/32/44/42/46 s).
 8. **Manequins UAL2 como silhuetas permanentes.** Usar o manequim CC0 (decimado ~7 k tris) como corpo das silhuetas dos sábios é aceitável esteticamente? Alternativa: silhuetas 100% artesanais por script (~600 tris, formas mais chapadas). Recomendação: manequim decimado (movimento humano real + silhueta escura esconde a origem).
+   **Resposta: usar em resolução cheia, SEM decimação** — o criador não conhecia o termo e esclareceu: *"não entendi, são polígonos? o foco é detalhe e fluidez visual/fidelidade"*. Interpretação: preservar a densidade de triângulos original do manequim ("detalhe e fidelidade") e priorizar fluidez (fps) por outros meios (enquadramento, profundidade, poucas silhuetas em primeiro plano). Decimação só com números medidos apresentados ao criador e aprovação explícita. *(Nota técnica: os manequins UAL2 são low-poly de jogo; a fidelidade percebida virá de materiais/luz/outline cel-shaded, não de tesselação extra.)*
 9. **Barra de progresso (G50).** O spec `cutscene_dialog.html`/v1 tinha 8 atos; a v2 tem **5 atos narrados** (+1 epílogo). A barra deve ter 5 segmentos (sem epílogo), 6 (com epílogo) ou ser contínua proporcional ao tempo?
+   **Resposta: por tempo** — barra contínua proporcional à duração da timeline (implementado em `set_progress_ratio`).
 
 ---
 
@@ -239,22 +247,49 @@ Leitura: o pico (~115 k tris, 11 skeletons) é modesto para PC moderno, mas **Co
 | AK-063 | shake/flash respeitam opção global (Q25) | leitura de `GameSettings.get_reduce_shake()/get_reduce_flash()` em cada efeito |
 | AK-147 | **um único controlador de tempo** (F → avança texto; nunca pula câmera por rotina concorrente) | timeline única ato→plano→eventos; F consome 1 evento de texto; câmera só avança por evento |
 | AK-148 | fade também no caminho de pular (ESC) | `_finish(skip)` faz o mesmo fade-out antes da troca de cena |
-| G50 | UI preservada (letterbox, chip, F dinâmico, progresso) | `narrator_bar.gd` mantido; `TOTAL_ACTS` parametrizado (Q9) |
+| G50 | UI preservada (letterbox, chip, F dinâmico, progresso) | `narrator_bar.gd` mantido; total de atos parametrizado (`configure_acts`); barra **por tempo** (GATE 0, Q9) |
 | D17 | sem voz/blips; legendas obrigatórias | typewriter por caractere + texto oficial integral |
 | G51 | música contínua −8 dB, fade-out no fim | `RegionMusic` mantido; marcas `music_*` só como ganchos |
-| — | gap de persistência: `reduce_shake/reduce_flash` não entram em `settings.cfg` | corrigir na Fase 1 (load/save) — é código, não canon |
+| — | gap de persistência: `reduce_shake/reduce_flash` (e `ui_scale`, `subtitles`, `ambience`) não entravam em `settings.cfg` | **corrigido na Fase 1** (load/save/reset cobrem a seção `accessibility` e `audio/ambience`) |
 
-Smoke test: manter o contrato (`playback_speed`, `acts_done`, `finished`) e atualizar o teste para os 5–6 atos; `MAX_FRAMES` recalibrado na Fase 1.
+Smoke test: contrato `playback_speed`/`acts_done`/`finished` mantido e ampliado (`music_cues`, `total_duration`, `progress_ratio`); teste reescrito para os 5 atos (~198 s) + caminho de pulo (AK-147/AK-148). Bateria completa executada em 06/12/2026 — ver §9.
 
 ---
 
-## 8. Próximos passos (após aprovação do GATE 0)
+## 8. Próximos passos
 
-1. Criar PDs novas para pendências estruturais aprovadas (próximo ID livre: **PD-50**).
-2. Fase 1: controlador único + timeline + acessibilidade persistida + smoke verde → GATE 1 (bateria completa).
-3. Fase 2: ato por ato, loop de asset (script → validador → fotos → revisor visual → correção → textura → export → import → prova toon → registro → commit) → GATE 2 por ato.
+1. ~~GATE 0~~ **respondido em 06/12/2026** (§9); sachê dourado registrado em DECISIONS como **G63**.
+2. Fase 1 (infraestrutura): **implementada e validada em 06/12/2026** — controlador único, timeline de 5 atos (~198 s), cenários procedurais, smoke reescrito, bateria verde (§9). **Aguardando GATE 1.**
+3. Fase 2: ato por ato, loop de asset (script → validador → fotos → revisor visual → correção → textura → export → import → prova toon → registro → commit) → GATE 2 por ato. Pré-requisito de maior risco: spike de export glTF com esqueleto no Blender 5.3 (ver §5, risco 1).
 4. Fase 3: montagem/captura; Fase 4: polimento/validação.
 
 ---
 
-> **Este documento é uma proposta.** Aprovação no GATE 0 registra as escolhas em `DECISIONS.md` como novas decisões (se canônicas) ou mantém o storyboard como documento de implementação com as respostas anotadas aqui. Nada de canon é alterado por este arquivo.
+## 9. Registro do GATE 0 (respostas do criador — 06/12/2026)
+
+> Mensagem do criador (texto quase integral): *"1.c, 2.c, 3.a, 4. sim, 5. manter mudo, 6.ok, 7. ótimo, tempo bom, 8. não entendi, são polígonos? o foco é detalhe e fluidez visual/fidelidade, 9.por tempo"*
+
+| # | Pergunta | Decisão |
+|---|---|---|
+| 1 | Epílogo? | **(c) nenhum** — fade direto para a casa; ≈3:38 (198 s) |
+| 2 | Cor do sachê | **(c) dourado `#D9A53F`** (tecido mágico da paleta) — registrado como **G63** |
+| 3 | Ryco parcial | **(a) contraluz + reflexo metálico** nas próteses |
+| 4 | Poderes | **Sim** — luz dourada genérica, sem elemento, sem poderes por posição |
+| 5 | SFX | **Mudo** — G51 preservado; trilha é do criador (G33/Q21) |
+| 6 | Tremor/clarões | **ok** — 0,02–0,04 m, sem strobe; `reduce_shake`/`reduce_flash` respeitados (Q25/AK-063) |
+| 7 | Duração-alvo | **"Ótimo, tempo bom"** — mantida ≈ 3:38 (198 s) |
+| 8 | Manequins UAL2 | **resolução cheia, sem decimação** — o criador não conhecia o termo; foco em "detalhe e fluidez visual/fidelidade". Esclarecimento dado a ele: polígonos = triângulos que formam a superfície; "decimação" = reduzir esse número. Decimação só com números medidos apresentados antes e aprovação explícita |
+| 9 | Barra de progresso | **Por tempo** — contínua, proporcional à duração da timeline |
+
+**Consequências da Fase 1 (implementadas em 06/12/2026, branch `glm/2026-12-06-cutscene-v2`, sem push):**
+
+- Timeline única de 5 atos (34/32/44/42/46 s) em `opening_cutscene_3d.gd`; F só completa o texto do bloco corrente; ESC faz o mesmo fade único antes da troca de cena (AK-147/AK-148).
+- Barra de progresso por tempo (`narrator_bar.set_progress_ratio`); `configure_acts(5)`; `flash_white` limita alfa a 0,25 com `reduce_flash` ligado.
+- Persistência corrigida em `settings.cfg`: `audio.ambience`, `accessibility.reduce_shake/reduce_flash/ui_scale/subtitles` (antes ficavam só em memória).
+- Cenários 100% procedurais (`opening_sets.gd`) — substituíveis ato a ato na Fase 2 sem tocar no controlador.
+- Bateria (Windows, `godot_console.exe`): `run_tests` ✅ (4 suítes) · `smoke_cutscene3d` ✅ (5 atos, 198 s, 5 marcas `music_*`, pulo concluído em poucos frames) · `smoke_proto3d` ✅ · `smoke_flow3d` ✅ · Novo Jogo (menu → slot → cutscene → casa) ✅ · `--quit-after 300` sem `SCRIPT ERROR` ✅ · persistência de settings verificada em processo novo ✅.
+- Achados fora do escopo (registrados, não corrigidos): `main_menu.gd` referencia `ui_hover.mp3` inexistente (o arquivo é `.wav`) → **PD-50**; warnings pré-existentes do `smoke_proto3d` (leaks no teardown, exit 0).
+
+---
+
+> **Este documento é o documento de implementação da refação.** As escolhas do criador (§9) estão registradas; o canon só muda por DECISIONS (G63 neste caso) ou por instrução explícita do criador.

@@ -49,3 +49,11 @@ SAVE v6 com mapas por reino e % de exploração (G59, captura ortográfica real)
 **Espelho do site/Context7 (G56):** `docs/` atual copiado para o repo `adventure-kitty` (37 documentos, sem `archive/`), `llms.txt` regenerado e espelho verificado em produção (38 entradas, incluindo `decisions.json`). O refresh da fonte no Context7 foi bloqueado pelo limite de 10 dias entre atualizações (última em 27/11/2026) e ficou reagendado para 07/12/2026, após 19:46 (horário de Brasília).
 
 **Repositório:** 62 arquivos `.import` (packs Quaternius, texturas e fonte Cinzel) restaurados do backup pré-filter-repo — removidos por engano na passada de órfãos; os UIDs originais foram preservados.
+
+## 2026-12-06 — Cutscene de abertura v2: GATE 0 respondido e Fase 1 (infraestrutura)
+
+**GATE 0 (respostas do criador):** sem epílogo (fade direto para a casa, ≈3:38); sachê **dourado `#D9A53F`** (G63); Ryco em **contraluz** com reflexo metálico nas próteses; **poderes dourados genéricos**; **SFX mudo** (G51 preservado); tremor sutil 0,02–0,04 m e clarões ≤0,25 de alfa com `reduce_flash`, sem strobe (Q25/AK-063); duração "ótima" (198 s); manequins UAL2 em **resolução cheia, sem decimação** ("o foco é detalhe e fluidez visual/fidelidade"); barra de progresso **por tempo**. Registro completo no storyboard §9.
+
+**Fase 1 (branch `glm/2026-12-06-cutscene-v2`, sem push):** controlador único de timeline (5 atos — 34/32/44/42/46 s; F só completa o texto do bloco; ESC → fade único → casa — AK-147/AK-148); cenários 100% procedurais (`opening_sets.gd`) substituíveis ato a ato na Fase 2; pool de áudio (`cine_audio_pool.gd`); barra de progresso por tempo e `flash_white` com alfa limitado quando `reduce_flash` ativo; **persistência de `accessibility`/`ambience` em `settings.cfg`** (antes só em memória); smoke v2 reescrito (198 s, marcas `music_*`, caminho de pulo) e **bateria completa verde** (unitários, proto3d, cutscene, fluxo 3D, Novo Jogo, `--quit-after 300` sem `SCRIPT ERROR`).
+
+**Achados:** `main_menu.gd` referencia `ui_hover.mp3` inexistente (arquivo real: `.wav`) → **PD-50** (pré-existente, não corrigido nesta branch); vazamentos/avisos do `smoke_proto3d` pré-existentes (exit 0). Pendente: **GATE 1**; depois Fase 2 (assets ato por ato, com spike prévio de export glTF com esqueleto no Blender 5.3).

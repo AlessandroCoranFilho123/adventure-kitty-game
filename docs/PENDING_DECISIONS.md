@@ -59,6 +59,7 @@
 | PD-47 | Assets de proveniência desconhecida (N34 / PD-12/13/14/30) | **Plano de substituição dos assets de proveniência desconhecida** — manter músicas e áudios por enquanto; assets de sprites e outros podem ser removidos/substituídos com auxílio de IA (pasta assets/sprites em revisão) | Substituição progressiva dos assets não-esclarecidos |
 | PD-48 | Histórico Git (N34) | **Tratamento do histórico Git** — manter histórico atual (repositório já público) | Nenhuma ação pendente |
 | PD-49 | Cura/lojas (N35) | ~~Interação entre as "4 cargas fixas" da Pílula (Q5/G18) e as melhorias de cura vendáveis~~ **RESOLVIDA (05/12/2026 — N36):** a Pílula **inicia com 4 cargas (base) e sobe via melhorias compráveis** (estilo semente de cabaça); custo/teto/disponibilidade = OPEN (GAME_BALANCE/lojas) | N36 (DECISIONS §2.11); emenda registrada em GDD §6.2 |
+| PD-50 | UI (G50) | `scripts/ui3d/main_menu.gd:17` aponta `HOVER_SFX` para `res://assets/audio/sfx/ui/ui_hover.mp3`, mas o arquivo existente é `ui_hover.wav` — o hover do menu loga `ERROR: Resource file not found` a cada montagem do menu (pré-existente, encontrado na validação da Fase 1 da cutscene em 06/12/2026). Aprovar a correção de 1 linha (`.mp3` → `.wav`, igual a `ui_theme.gd:212`)? | Correção fora do escopo da branch da cutscene; não aplicada |
 
 ## 3. Árvore de habilidades (spec recebida — A5/D20; itens abertos da própria spec)
 

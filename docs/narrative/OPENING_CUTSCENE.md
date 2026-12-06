@@ -2,12 +2,20 @@
 
 > **Projeto:** Adventure Kitty
 > **Documento:** Roteiro da cutscene de abertura
-> **Versão:** 1.3 — narração OFICIAL v2 definida pelo criador em 17/11/2026 (N32); cenas aguardam redesenho do zero
-> **Última atualização:** 15/11/2026
-> **Status:** DOCUMENTAÇÃO NARRATIVA E CINEMATOGRÁFICA — **a narração oficial agora é a v2 do criador (5 blocos, `data/dialogue/opening_narration.tres` — N32)**; as descrições de cena abaixo (v1.1/v1.2) ficaram HISTÓRICAS e TODAS as cenas serão redesenhadas do zero contra a narração oficial (decisão do criador, 17/11/2026)
+> **Versão:** 1.4 — narração OFICIAL v2 definida pelo criador em 17/11/2026 (N32); refação v2 em andamento (Fase 1 concluída — aguardando GATE 1)
+> **Última atualização:** 06/12/2026
+> **Status:** DOCUMENTAÇÃO NARRATIVA E CINEMATOGRÁFICA — **a narração oficial agora é a v2 do criador (5 blocos, `data/dialogue/opening_narration.tres` — N32)**; as descrições de cena abaixo (v1.1/v1.2) ficaram HISTÓRICAS e estão sendo redesenhadas do zero contra a narração oficial (decisão do criador, 17/11/2026). A refação está especificada em `OPENING_CUTSCENE_V2_STORYBOARD.md` (fonte operacional: planos, durações, GATE 0 respondido em 06/12/2026); Fase 1 (infraestrutura) implementada e validada em 06/12/2026 (5 atos, ~198 s, sem epílogo) — aguardando GATE 1
 > **Referências:** NARRATIVE.md, CHARACTERS.md, KINGDOMS.md, GDD.md, ART_BIBLE.md, AUDIO_BIBLE.md, decisions/DECISIONS.md
 
 **Nota de canon:** o criador forneceu nesta solicitação informações novas e definitivas que ainda não constavam dos documentos: o mundo **Zephyros**, o mundo natal de Neko (**Sorypez**), o antagonista **Ryco** (aparência parcial), a **aparência de Sabu** e a **mitologia dos sábios** (sucessão por gerações) com os **nomes dos dez anciões**. Esses fatos são canon e estão registrados em `decisions/DECISIONS.md` (N9–N14). Tudo o que foi além deles está marcado como **SUGESTÃO NARRATIVA — AGUARDANDO APROVAÇÃO** (Parte IV). As três contradições apontadas na v1.0 foram **resolvidas pelo criador** (Parte V).
+
+---
+
+# 0.1. ATUALIZAÇÃO 06/12/2026 — Refação v2: GATE 0 respondido e Fase 1 (infraestrutura)
+
+- **GATE 0 (respostas do criador, 06/12/2026):** sem epílogo (fade direto para a casa, ≈3:38); sachê **dourado `#D9A53F`** (G63); Ryco em **contraluz** com reflexo metálico nas próteses; **poderes dourados genéricos** (sem elemento); **SFX mudo** (G51 preservado); tremor sutil 0,02–0,04 m e clarões ≤0,25 de alfa com `reduce_flash`, sem strobe (Q25/AK-063); duração "ótima" (198 s); manequins UAL2 em **resolução cheia, sem decimação** (o criador: "o foco é detalhe e fluidez visual/fidelidade"); barra de progresso **por tempo**. Registro completo no storyboard §9.
+- **Fase 1 (implementada em 06/12/2026, branch `glm/2026-12-06-cutscene-v2`, sem push):** controlador único de timeline (5 atos; F só completa o texto do bloco; ESC → fade único → casa — AK-147/AK-148), cenários 100% procedurais (`opening_sets.gd`), barra por tempo, persistência de `accessibility`/`ambience` em `settings.cfg`, smoke v2 reescrito (198 s, marcas `music_*`, caminho de pulo) e bateria completa verde. **Aguardando GATE 1.**
+- **Próximas fases:** Fase 2 (assets ato por ato, com spike prévio de export glTF com esqueleto no Blender 5.3) → GATE 2 por ato; Fase 3 (montagem/captura); Fase 4 (polimento/validação).
 
 ---
 

@@ -5,8 +5,10 @@ extends CanvasLayer
 ## do criador (G50): letterboxes cinematográficas, legenda centralizada
 ## (texto branco em Nunito; falante em Cinzel laranja-claro quando houver),
 ## chip persistente "ESC · Pular cena", controle "F · AVANÇAR" (ligação
-## dinâmica) e barra de progresso dos atos. Construída por código; o Fade e
-## a TitleCard continuam vindos da cena. Escala = HTML px ÷ 2 (640×360).
+## dinâmica) e barra de progresso. Na v2 a barra avança POR TEMPO (GATE 0,
+## Q9) e o total de atos é configurado pelo controlador. Construída por
+## código; o Fade e a TitleCard continuam vindos da cena. Escala = HTML px ÷ 2
+## (640×360).
 
 const LETTERBOX_BG := Color(0.02, 0.024, 0.024, 0.94)
 const WHITE_SOFT := Color(0.961, 0.945, 0.914, 0.72)
@@ -17,7 +19,9 @@ const ORANGE_SOFT := Color("ffb45e")
 const LINE := Color(0.87, 0.745, 0.545, 0.34)
 
 const BAR_HEIGHT: float = 36.0
-const TOTAL_ACTS: int = 8
+
+## Total de atos da timeline corrente (o controlador chama `configure_acts`).
+var total_acts: int = 5
 
 @onready var fade_rect: ColorRect = $Fade
 @onready var title_card: Control = $TitleCard
@@ -36,8 +40,16 @@ func _ready() -> void:
 	_build_skip_chip()
 	_build_advance_control()
 	_build_progress()
+	# O Fade cobre TODA a UI (letterbox, legenda, chips e progresso) nas
+	# transições; os elementos abaixo dele são criados por código.
+	fade_rect.move_to_front()
 	hide_bar()
 	title_card.visible = false
+
+
+## Define o total de atos exibido pela timeline (5 na v2, sem epílogo).
+func configure_acts(total: int) -> void:
+	total_acts = maxi(total, 1)
 
 
 ## Barras cinematográficas superior e inferior (10 vh do HTML ≈ 36 design).
@@ -186,7 +198,7 @@ func _key_chip(text: String) -> PanelContainer:
 
 
 ## .progress: trilha 1 px na borda da barra inferior; preenchimento laranja
-## conforme os atos concluídos (8 atos).
+## proporcional ao TEMPO da timeline (GATE 0, Q9).
 func _build_progress() -> void:
 	var track := ColorRect.new()
 	track.name = "ProgressTrack"
@@ -213,22 +225,32 @@ func _build_progress() -> void:
 	add_child(_progress_fill)
 
 
-func set_progress(done: int, total: int) -> void:
+func set_progress_ratio(ratio: float) -> void:
 	if _progress_fill == null or not is_instance_valid(_progress_fill):
 		return
-	var ratio := 0.0 if total <= 0 else clampf(float(done) / float(total), 0.0, 1.0)
-	_progress_fill.anchor_right = ratio
+	_progress_fill.anchor_right = clampf(ratio, 0.0, 1.0)
 
 
-## Revela um bloco de narração, palavra a palavra, ao longo de `duration`.
-func show_block(text: String, duration: float) -> void:
+## Conveniência por atos (mantida para chamadas antigas).
+func set_progress(done: int, total: int) -> void:
+	set_progress_ratio(0.0 if total <= 0 else float(done) / float(total))
+
+
+## Revela um bloco de narração, caractere a caractere, após `delay` e ao
+## longo de `duration` (independente da duração do plano — GATE 0).
+func show_block(text: String, duration: float, delay: float = 0.0) -> void:
 	_caption_root.visible = true
 	_speaker_label.visible = false
 	_text_label.text = text
 	_text_label.visible_characters = 0
 	if _reveal_tween != null and _reveal_tween.is_valid():
 		_reveal_tween.kill()
+	if duration <= 0.0:
+		_text_label.visible_characters = -1
+		return
 	_reveal_tween = create_tween()
+	if delay > 0.0:
+		_reveal_tween.tween_interval(delay)
 	_reveal_tween.tween_property(_text_label, "visible_characters", text.length(), duration)
 
 
@@ -240,7 +262,8 @@ func show_speaker(speaker: String) -> void:
 func complete_block() -> void:
 	if _reveal_tween != null and _reveal_tween.is_valid():
 		_reveal_tween.kill()
-	_text_label.visible_characters = -1
+	if _text_label != null:
+		_text_label.visible_characters = -1
 
 
 func hide_bar() -> void:
@@ -252,8 +275,13 @@ func fade_to(alpha: float, duration: float) -> void:
 	tween.tween_property(fade_rect, "color:a", alpha, duration)
 
 
-func flash_white(duration: float = 0.35) -> void:
-	fade_rect.color = Color(1, 1, 1, 0.9)
+## Clarão branco; `alpha` limitado a 0,25 quando a opção de reduzir flash
+## está ligada (o controlador já decide, esta é a segunda barreira).
+func flash_white(alpha: float = 0.9, duration: float = 0.35) -> void:
+	var peak := alpha
+	if GameSettings.get_reduce_flash():
+		peak = minf(alpha, 0.25)
+	fade_rect.color = Color(1, 1, 1, peak)
 	var tween := create_tween()
 	tween.tween_property(fade_rect, "color:a", 0.0, duration)
 

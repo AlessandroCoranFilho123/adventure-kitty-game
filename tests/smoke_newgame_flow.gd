@@ -79,12 +79,12 @@ func _run() -> void:
 	_check(failures, "cutscene não assumiu a cena após escolher o slot", cutscene != null)
 	if failures.is_empty():
 		print("OK: cutscene assumiu a cena")
-		cutscene.playback_speed = 40.0
+		cutscene.playback_speed = 80.0
 	var frames := 0
-	while frames < 2400 and tree.current_scene is OpeningCutscene3D:
+	while frames < 12000 and tree.current_scene is OpeningCutscene3D:
 		await tree.process_frame
 		frames += 1
-	_check(failures, "cutscene não finalizou dentro do limite de frames", frames < 2400)
+	_check(failures, "cutscene não finalizou dentro do limite de frames", frames < 12000)
 
 	# 5. Casa deve ser a cena atual, com Sabu e Neko presentes fisicamente.
 	await tree.process_frame

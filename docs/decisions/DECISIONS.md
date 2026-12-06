@@ -316,6 +316,12 @@ por regra (o histórico completo vive no git log e na tag `docs-pre-cleanup`):
 |---|---|---|
 | G62 | **Main screen é a imagem OFICIAL do criador (06/12/2026):** o fundo do menu (`assets/ui/main_screen.png`) é a **imagem oficial** entregue pelo criador (`MainScreen.png`, G40) — **não é placeholder** e não é asset de proveniência desconhecida. A auditoria de 05/12/2026 a incluiu por engano entre os 18 classe C (PD-30) e o lote de substituição a trocou por uma imagem IA; a original (1672×941) foi **restaurada** do backup pré-filter-repo. Registro corrigido em `ASSET_REGISTRY` §2.0.3/§2.0.4 e PD-30. As demais substituições permanecem. | Criador, 06/12/2026 |
 
+## 2.13. Cutscene de abertura v2 — GATE 0 (06/12/2026)
+
+| # | Decisão | Fonte |
+|---|---|---|
+| G63 | **Sachê místico representado em dourado (`#D9A53F`, tecido mágico da paleta) na cutscene de abertura v2:** o criador escolheu a opção (c) entre pano neutro e 10 cores por posição (que inventaria associação cor↔posição). Aplicado na v2 (Fase 1); propagação para o item em jogo/ITEMS/ART_BIBLE, se desejada, fica registrada aqui e pode ser feita em rodada própria | Criador, 06/12/2026 (GATE 0, Q2) |
+
 # 3. Propostas aguardando aprovação (PROPOSED)
 
 | # | Proposta | Documento |

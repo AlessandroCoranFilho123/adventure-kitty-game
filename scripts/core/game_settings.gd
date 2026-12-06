@@ -78,6 +78,11 @@ static func load_settings() -> void:
 	_master_volume = clampf(float(config.get_value("audio", "master", 1.0)), 0.0, 1.0)
 	_music_volume = clampf(float(config.get_value("audio", "music", 1.0)), 0.0, 1.0)
 	_sfx_volume = clampf(float(config.get_value("audio", "sfx", 1.0)), 0.0, 1.0)
+	_ambience_volume = clampf(float(config.get_value("audio", "ambience", 1.0)), 0.0, 1.0)
+	_reduce_shake = bool(config.get_value("accessibility", "reduce_shake", false))
+	_reduce_flash = bool(config.get_value("accessibility", "reduce_flash", false))
+	_ui_scale = clampf(float(config.get_value("accessibility", "ui_scale", 1.0)), 0.8, 1.2)
+	_subtitles = bool(config.get_value("accessibility", "subtitles", true))
 	var raw: Dictionary = config.get_value("bindings", "overrides", {})
 	for action: StringName in raw:
 		if action in REMAPPABLE_ACTIONS:
@@ -93,6 +98,11 @@ static func save_settings() -> void:
 	config.set_value("audio", "master", _master_volume)
 	config.set_value("audio", "music", _music_volume)
 	config.set_value("audio", "sfx", _sfx_volume)
+	config.set_value("audio", "ambience", _ambience_volume)
+	config.set_value("accessibility", "reduce_shake", _reduce_shake)
+	config.set_value("accessibility", "reduce_flash", _reduce_flash)
+	config.set_value("accessibility", "ui_scale", _ui_scale)
+	config.set_value("accessibility", "subtitles", _subtitles)
 	config.set_value("bindings", "overrides", _bindings)
 	config.save(SETTINGS_PATH)
 
@@ -105,6 +115,11 @@ static func reset_to_defaults() -> void:
 	_master_volume = 1.0
 	_music_volume = 1.0
 	_sfx_volume = 1.0
+	_ambience_volume = 1.0
+	_reduce_shake = false
+	_reduce_flash = false
+	_ui_scale = 1.0
+	_subtitles = true
 	_bindings = {}
 	save_settings()
 	apply_all()
