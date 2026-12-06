@@ -12,7 +12,12 @@ const PLAYER_MAX_HEALTH: float = 10.0
 const PLAYER_MAX_HEALTH_MAX: float = 40.0
 const PLAYER_MAX_POSTURE: float = 60.0
 const PLAYER_POSTURE_RECOVERY_RATE: float = 25.0
-const POSTURE_RECOVERY_DELAY: float = 0.8
+## Q4 preservado (PD-15/G64, 06/12/2026): com ciclo de ~1,5 s entre impactos,
+## 2 parries perfeitos consecutivos (20 + 20) quebram os 40 de postura do
+## inimigo — a recuperação (12/s) só começa após este atraso. Compartilhado
+## entre jogador e inimigo (comportamento anterior preservado; a assimetria
+## de taxa fica em PLAYER/ENEMY_POSTURE_RECOVERY_RATE).
+const POSTURE_RECOVERY_DELAY: float = 1.6
 
 ## Custos defensivos (O5): custo fixo por ataque, independente do ataque.
 ## Parte E (caso 11 do gate — "postura desce rápido"): os 6 originais de

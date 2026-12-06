@@ -104,9 +104,11 @@ Os valores abaixo existem apenas para tornar o protótipo jogável e testável. 
 | Esquiva | 0,30 s, i-frames 0,18 s | Distância: equivalente 3D pendente de medição (a referência ~90 px era unidade 2D) |
 | Windup do inimigo | 0,75 s, 2 fases + "!" + direção travada cedo | Antecipação legível (feedback de playtest) |
 | Quebra de postura | Stagger 1,0 s (Neko) / 2,0 s (inimigo); dano recebido ×1,5 durante stagger **somente para inimigos — D4; Neko recebe dano normal** | Durações e multiplicador seguem parâmetros de balanceamento |
-| Recuperação de postura | Após 0,8 s sem dano de postura | Ajustado após playtest |
+| Recuperação de postura | Após **1,6 s** sem dano de postura | G64 (06/12/2026): 0,8 → 1,6 s para preservar Q4 (2 parries perfeitos quebram 40) |
 
 **Revisão 04/11/2026 (playtest do criador):** janelas de parry ampliadas (0,30/0,15), windup do inimigo mais longo e antecipável (2 fases de animação + indicador "!" + direção travada nos primeiros 40%), quebra de postura mais longa e punitiva (dano ×1,5 durante stagger; reset do inimigo para 35%), recuperação de postura mais rápida (0,8 s). Todos os valores seguem PROPOSED até nova rodada de playtest.
+
+**Revisão 06/12/2026 (PD-15/G64 — decisão do criador):** atraso de recuperação de postura **0,8 → 1,6 s**; taxa de recuperação mantida em 12/s. Com ciclo de ~1,5 s entre impactos, o 2º parry perfeito chega antes do início da recuperação — a quebra de 40 de postura ocorre no **2º parry perfeito consecutivo**, preservando Q4. Implementado em `CombatDefaults.POSTURE_RECOVERY_DELAY` (constante compartilhada jogador/inimigo); replay `quebra_postura_2_parrys.json` regravado e verde. Nota: o atraso vale também para o jogador (constante única).
 
 **Revisão 14/11/2026 (Parte E — casos 6 e 11 do COMBAT_GATE reprovados no playtest, R2/D22):** (1) a janela de parry sobrevive à soltura do botão — um toque defende os 0,30 s completos (antes, soltar encerrava a defesa e o golpe seguinte era dano total; medido em `tests/measure_defense_sweep.gd`); (2) custos defensivos padrão rebaixados: parry imperfeito 6→3, bloqueio 6→4 (canon O5/Q3 de 6/6 registrado em §7 com nota de divergência). **VALIDADOS no re-playtest do gate (21/11/2026 — PD-10: "pd10 certo"; gate PASS 11/11). Deixam de ser provisórios.**
 
@@ -190,7 +192,7 @@ Registrados a pedido do criador (P4): a Fase 3 implementou sistemas sem ID de de
 - Recompensas numéricas dos chefes opcionais.
 - Diferenças numéricas entre armas (espada agora; machado futuro).
 
-**Estimativa de quebra da postura do inimigo com os valores atuais do protótipo (15/11/2026 — C-25; leitura de `combat_defaults.gd`/`enemy_3d.gd`, não é playtest):** postura do inimigo 40; parry perfeito causa 20 de dano de postura; recuperação do inimigo = 12/s após 0,8 s sem dano (D3/Q1); ciclo de ataque do inimigo após um parry perfeito ≈ 1,5 s entre impactos (flinch 0,35 + cooldown 0,4 + windup 0,75, presumindo Neko em alcance e parando todo golpe). Recuperando ~8,4 pontos entre parries consecutivos, a quebra ocorre no **3º parry perfeito consecutivo** (~40 acumulados); ignorando a recuperação entre golpes, seria no 2º — o enunciado de Q4 ("quebra em 2") vale para parries dentro da janela de atraso de recuperação (0,8 s), inviável contra um único inimigo. Divergência registrada como pergunta ao criador (PD-15) — Q4 não foi alterado.
+**Estimativa de quebra da postura do inimigo com os valores atuais do protótipo (atualizado em 06/12/2026 — PD-15/G64; antes: 15/11/2026 — C-25; leitura de `combat_defaults.gd`/`enemy_3d.gd`, não é playtest):** postura do inimigo 40; parry perfeito causa 20 de dano de postura; recuperação do inimigo = 12/s após **1,6 s** sem dano (D3/Q1; era 0,8 s); ciclo de ataque do inimigo após um parry perfeito ≈ 1,5 s entre impactos (flinch 0,35 + cooldown 0,4 + windup 0,75, presumindo Neko em alcance e parando todo golpe). **Resolvido (06/12/2026, PD-15/G64, decisão do criador):** o atraso subiu para 1,6 s — o 2º parry perfeito atinge o inimigo antes do início da recuperação; a quebra ocorre no **2º parry perfeito consecutivo** (20 + 20 = 40), preservando Q4. Verificado end-to-end pelo replay `quebra_postura_2_parrys.json` (substitui `quebra_postura_3_parrys.json`).
 
 # 9. Valores de movimento/câmera do protótipo 3D
 
