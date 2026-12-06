@@ -88,17 +88,52 @@ def extract_ids(text: str) -> list:
     return seen
 
 
+STATUS_MARKER_WORDS = (
+    "BLOCKED", "SUPERSEDED", "SUPERADO", "ENCERRADO por", "DEPRECATED",
+    "CONFIRMED", "RESOLVIDO", "RESOLVIDA", "PROPOSTO", "PROPOSED",
+)
+PAREN_RE = re.compile(r"\(([^()]*)\)")
+# Parêntese imediatamente após uma referência a outra decisão ("G34 (…)",
+# "**G34** (…)").
+ID_BEFORE_PAREN_RE = re.compile(r"\**[A-Z]{1,2}-?\d+[a-z]?\**\s*$")
+# Marcador no INÍCIO do parênteses = status da própria linha.
+PAREN_MARKER_RE = re.compile(
+    r"^\**\s*(BLOCKED|SUPERSEDED|DEPRECATED|CONFIRMED|RESOLVIDO|RESOLVIDA"
+    r"|PROPOSTO|PROPOSED)\b"
+)
+
+
+def status_scan_text(text_free: str) -> str:
+    """Remove do scan os marcadores de status que descrevem OUTRA decisão.
+
+    Ex.: N34 cita "G34 (distribuição: jogo pago — DEPRECATED)" — o
+    DEPRECATED pertence ao G34, não ao N34 (que é CONFIRMED).
+    """
+    out = text_free
+    for m in PAREN_RE.finditer(text_free):
+        inner = m.group(1)
+        if not any(w in inner for w in STATUS_MARKER_WORDS):
+            continue
+        if PAREN_MARKER_RE.match(inner):
+            continue  # marcador no início do parênteses = status desta linha
+        if not ID_BEFORE_PAREN_RE.search(text_free[:m.start()]):
+            continue  # parêntese não está colado a outra decisão
+        out = out.replace(m.group(0), " ")
+    return out
+
+
 def detect_status(text_free: str, section_default: str) -> str:
-    if "BLOCKED" in text_free:
+    text = status_scan_text(text_free)
+    if "BLOCKED" in text:
         return "BLOCKED"
-    if re.search(r"SUPERSEDED|SUPERADO|superseded|ENCERRADO por", text_free):
+    if re.search(r"SUPERSEDED|SUPERADO|superseded|ENCERRADO por", text):
         return "SUPERSEDED"
-    if "DEPRECATED" in text_free:
+    if "DEPRECATED" in text:
         return "DEPRECATED"
-    if "CONFIRMED" in text_free or "RESOLVIDO" in text_free \
-            or "RESOLVIDA" in text_free:
+    if "CONFIRMED" in text or "RESOLVIDO" in text \
+            or "RESOLVIDA" in text:
         return "CONFIRMED"
-    if "PROPOSTO" in text_free or "PROPOSED" in text_free:
+    if "PROPOSTO" in text or "PROPOSED" in text:
         return "PROPOSED"
     return section_default
 
@@ -178,9 +213,18 @@ def parse_decisions_md(content: str) -> tuple:
         source = cells[-1] if len(cells) >= 3 and cells[-1] != cells[1] else ""
         free = strike_free(raw_text)
         status = detect_status(free, section_default)
+        # Rótulo curto (Bloco A/B): "**(A4)**" no início do texto da D-xx.
+        # Detectado aqui para (a) não confundir o próprio rótulo com um
+        # "superseded_by" e (b) registrar o alias no pós-processamento.
+        alias_id = ""
+        if dec_id.startswith("D"):
+            alias_m = ALIAS_RE.search(free[:80])
+            if alias_m:
+                alias_id = alias_m.group(1)
         superseded_by = []
         if status in ("SUPERSEDED", "DEPRECATED"):
-            superseded_by = [i for i in extract_ids(free) if i != dec_id][:3]
+            superseded_by = [i for i in extract_ids(free)
+                             if i != dec_id and i != alias_id][:3]
         closes_m = re.match(r"^([A-Z]{1,2}-?\d+[a-z]?)\s*\(([^)]+)\)\s*$",
                             cells[0].replace("~~", "").strip())
         closes = closes_m.group(2) if closes_m else closes
@@ -239,7 +283,7 @@ def parse_decisions_md(content: str) -> tuple:
                     f"{entry['text']}",
             "closes": "",
             "alias_of": entry["id"],
-            "superseded_by": [],
+            "superseded_by": entry["superseded_by"],
             "docs_affected": entry["docs_affected"],
         })
     return entries, dups
@@ -314,7 +358,7 @@ def main() -> int:
     counts = Counter(d["status"] for d in decisions)
     registry = {
         "version": "3.0",
-        "updated": "27/11/2026",
+        "updated": "05/12/2026",
         "source": ["docs/decisions/DECISIONS.md", "docs/PENDING_DECISIONS.md"],
         "counts": dict(counts),
         "decisions": decisions,

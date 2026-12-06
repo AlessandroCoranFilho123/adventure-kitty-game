@@ -1,16 +1,16 @@
 {
  "version": "3.0",
- "updated": "27/11/2026",
+ "updated": "05/12/2026",
  "source": [
   "docs/decisions/DECISIONS.md",
   "docs/PENDING_DECISIONS.md"
  ],
  "counts": {
-  "DEPRECATED": 10,
-  "CONFIRMED": 209,
+  "DEPRECATED": 8,
+  "CONFIRMED": 213,
+  "SUPERSEDED": 16,
   "PROPOSED": 6,
-  "SUPERSEDED": 11,
-  "OPEN": 35,
+  "OPEN": 41,
   "BLOCKED": 2
  },
  "decisions": [
@@ -49,13 +49,15 @@
   },
   {
    "id": "A4",
-   "status": "CONFIRMED",
-   "date": "",
-   "source": "Criador, 12/11/2026",
-   "text": "Rótulo curto (Bloco A/B) da decisão D19 — Sem comercialização — reafirmação (A4, complementa D15): uso pessoal, só o criador joga; nunca será vendido. Sem Steam/itch.io, sem preço, sem classificação indicativa, sem pesquisa de mercado, sem data de lançamento. Não elimina o registro de licenças, atribuições e proveniência",
+   "status": "SUPERSEDED",
+   "date": "03/12/2026",
+   "source": "Criador, 12/11/2026 → SUPERSEDED POR N34 (03/12/2026)",
+   "text": "Rótulo curto (Bloco A/B) da decisão D19 — (A4) SUPERSEDED POR N34 (03/12/2026) — o jogo será público e gratuito, distribuído no site próprio (vercel) e repositório GitHub público.",
    "closes": "",
    "alias_of": "D19",
-   "superseded_by": [],
+   "superseded_by": [
+    "N34"
+   ],
    "docs_affected": []
   },
   {
@@ -245,16 +247,15 @@
   },
   {
    "id": "D15",
-   "status": "DEPRECATED",
-   "date": "10/11/2026",
-   "source": "Criador, 10/11/2026",
-   "text": "Escopo de distribuição: uso pessoal (10/11/2026). O jogo NÃO será comercializado nem disponibilizado para venda (sem Steam ou outras plataformas); exclusivamente para uso do criador. Consequências: G34/O22 DEPRECATED; requisitos de licenciamento comercial deixam de ser requisito de produção — porém proveniência e restrições continuam registradas (ausência de comercialização não é autorização automática de direitos autorais); músicas de jogos antigos (ex.: Zelda) podem ser referência e material de composição (atualiza G33), com origem registrada; fontes de SFX: Bfxr (síntese) + Pixabay + FreeGameAssets (bibliotecas), registrando origem e condições de cada arquivo efetivamente utilizado (atualiza AUDIO_BIBLE)",
+   "status": "SUPERSEDED",
+   "date": "03/12/2026",
+   "source": "Criador, 10/11/2026 → SUPERSEDED POR N34 (03/12/2026)",
+   "text": "SUPERSEDED POR N34 (03/12/2026) — o jogo será público, distribuído no site próprio (vercel) e no repositório GitHub público (https://github.com/AlessandroCoranFilho123/adventure-kitty); será gratuito; idioma só pt-BR; todos os assets serão criados do zero pelo criador; músicas e áudios mantidos por enquanto; assets de proveniência desconhecida (PD-12/13/14/30) serão removidos/substituídos com auxílio de IA.",
    "closes": "",
    "alias_of": "",
    "superseded_by": [
-    "G34",
-    "O22",
-    "G33"
+    "N34",
+    "PD-12"
    ],
    "docs_affected": []
   },
@@ -266,9 +267,7 @@
    "text": "Sem localização (A1): jogo de uso pessoal, apenas pt-BR; sem sistema de localização e sem arquivos de tradução. Diálogos permanecem em data/dialogue/*.tres. SCOPE §7 \"Suporte a outros idiomas\" → DEPRECATED",
    "closes": "",
    "alias_of": "",
-   "superseded_by": [
-    "A1"
-   ],
+   "superseded_by": [],
    "docs_affected": []
   },
   {
@@ -295,13 +294,15 @@
   },
   {
    "id": "D19",
-   "status": "CONFIRMED",
-   "date": "",
-   "source": "Criador, 12/11/2026",
-   "text": "Sem comercialização — reafirmação (A4, complementa D15): uso pessoal, só o criador joga; nunca será vendido. Sem Steam/itch.io, sem preço, sem classificação indicativa, sem pesquisa de mercado, sem data de lançamento. Não elimina o registro de licenças, atribuições e proveniência",
+   "status": "SUPERSEDED",
+   "date": "03/12/2026",
+   "source": "Criador, 12/11/2026 → SUPERSEDED POR N34 (03/12/2026)",
+   "text": "(A4) SUPERSEDED POR N34 (03/12/2026) — o jogo será público e gratuito, distribuído no site próprio (vercel) e repositório GitHub público.",
    "closes": "",
    "alias_of": "",
-   "superseded_by": [],
+   "superseded_by": [
+    "N34"
+   ],
    "docs_affected": []
   },
   {
@@ -765,10 +766,10 @@
   },
   {
    "id": "G34",
-   "status": "DEPRECATED",
-   "date": "15/11/2026",
-   "source": "Criador (07/11/2026) / Solicitação do criador (10/11/2026)",
-   "text": "DEPRECATED — ver D15 (10/11/2026): o jogo é de uso pessoal, sem comercialização. Registro histórico: jogo pago, com preço acessível; preço definitivo e classificação indicativa permanecem OPEN; plataforma e requisitos mínimos inalterados (T3/ADR-011 — a referência original \"G11\" era do tutorial e foi corrigida em 15/11/2026); prioridade de hardware: computadores intermediários e superiores (hardware de baixo custo não é alvo obrigatório)",
+   "status": "SUPERSEDED",
+   "date": "03/12/2026",
+   "source": "Criador (07/11/2026) / Solicitação do criador (10/11/2026) → SUPERSEDED POR N34 (03/12/2026)",
+   "text": "DEPRECATED — ver D15 (10/11/2026): o jogo é de uso pessoal, sem comercialização. Registro histórico: jogo pago, com preço acessível; preço definitivo e classificação indicativa permanecem OPEN; plataforma e requisitos mínimos inalterados (T3/ADR-011 — a referência original \"G11\" era do tutorial e foi corrigida em 15/11/2026); prioridade de hardware: computadores intermediários e superiores (hardware de baixo custo não é alvo obrigatório). SUPERSEDED POR N34 (03/12/2026): o jogo será público e gratuito, distribuído no site próprio (Vercel) e repositório GitHub público.",
    "closes": "",
    "alias_of": "",
    "superseded_by": [
@@ -1525,6 +1526,50 @@
    "docs_affected": []
   },
   {
+   "id": "N34",
+   "status": "CONFIRMED",
+   "date": "03/12/2026",
+   "source": "Criador, 03/12/2026",
+   "text": "Escopo de distribuição e modelo de negócio (03/12/2026). O jogo será público, distribuído no site próprio (Vercel) e no repositório GitHub público (https://github.com/AlessandroCoranFilho123/adventure-kitty) — ambos já existentes e públicos. Será gratuito (sem venda, sem preço, sem microtransações). Idioma inicial: só pt-BR (D16 mantido). Todos os assets serão criados do zero pelo criador; músicas e áudios mantidos por enquanto; assets de proveniência desconhecida (PD-12/13/14/30) serão removidos/substituídos com auxílio de IA. Supersede D15 (escopo de uso pessoal), D19 (sem comercialização), A4 (distribuição pública), G34 (distribuição: jogo pago — DEPRECATED) e R8 (quanto à distribuição: validar apenas na máquina do criador). Revoga explicitamente a permissão de D15/G33 de usar músicas/materiais de jogos antigos como referência sem origem registrada.",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "N35",
+   "status": "CONFIRMED",
+   "date": "04/12/2026",
+   "source": "Criador, 04/12/2026",
+   "text": "Lojas e fast travel (respostas à Fusão Fase 4, 04/12/2026). (1) As lojas vendem: mapas para desbloquear local, itens de melhoria de cura (referências do criador: semente de cabaça em Sekiro; cachimbo em Nine Sols) e materiais colecionáveis (ex.: flor específica para side quest) — \"podem ter mais futuramente\"; melhorias de vida continuam fora das lojas (G13). (2) Fast travel: custo zero — liberado após o primeiro descanso em um banco novo (confirma G27; PRODUCT §8.8 estava desatualizado). (3) Exceção de mapa de Kirigakure confirmada (G59) e propagada a PRODUCT/SCOPE. (4) PRODUCT_DEFINITION e SCOPE foram fundidos no GDD (§28-§37) com as divergências decididas pelo criador (Listas A/B da Fase 4); originais na tag docs-pre-cleanup",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "N36",
+   "status": "CONFIRMED",
+   "date": "",
+   "source": "Criador, 05/12/2026",
+   "text": "Emenda a Q5/G18 — Pílula Curativa (fechando PD-49): a Pílula inicia com 4 cargas fixas (Q5 mantido como BASE) e pode subir de cargas via melhorias compráveis em lojas (referências do criador: semente de cabaça — Sekiro; cachimbo — Nine Sols). Custo, teto de cargas e disponibilidade por reino: OPEN (GAME_BALANCE/lojas — PD-25/DIA-03)",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "N37",
+   "status": "CONFIRMED",
+   "date": "05/12/2026",
+   "source": "Criador, 05/12/2026",
+   "text": "Identidade dos commits (05/12/2026): os commits devem ser pela conta real do criador (Alessandro Coran Filho <alessandrocoran90@gmail.com>) — NÃO como \"Adventure Kitty\". Aplicado novo mailmap à identidade real em todas as refs (master, glm/2026-11-20-fase1, tag docs-pre-cleanup) + force-push. Config local do repositório ajustada para a identidade real",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
    "id": "O1",
    "status": "CONFIRMED",
    "date": "",
@@ -1760,13 +1805,13 @@
   {
    "id": "O22",
    "status": "SUPERSEDED",
-   "date": "",
+   "date": "03/12/2026",
    "source": "",
-   "text": "CONFIRMED/superseded por D15 — sem comercialização; o jogo é de uso pessoal do criador",
+   "text": "CONFIRMED/superseded por N34 (03/12/2026) — sem comercialização; o jogo é público e gratuito",
    "closes": "",
    "alias_of": "",
    "superseded_by": [
-    "D15"
+    "N34"
    ],
    "docs_affected": []
   },
@@ -2094,9 +2139,9 @@
   {
    "id": "PD-12",
    "status": "OPEN",
-   "date": "",
+   "date": "05/12/2026",
    "source": "PENDING_DECISIONS.md",
-   "text": "Assets (Q22) — Proveniência dos sprites antigos de UI AINDA EM USO (MenuButton, Container1, Selected, MenuButton2) — confirmar autoria própria vs. pack de terceiros. RoundMenuButton/Map/Setting menu/Kibble REMOVIDOS 18/11 (varredura de órfãos) — a questão destes encerra-se pela remoção; Hotbar.png permanece como FONTE do derivado hotbar_slot.png",
+   "text": "Assets (Q22) — Proveniência dos sprites antigos de UI AINDA EM USO (MenuButton, Container1, Selected, MenuButton2) — confirmar autoria própria vs. pack de terceiros. RoundMenuButton/Map/Setting menu/Kibble REMOVIDOS 18/11 (varredura de órfãos) — a questão destes encerra-se pela remoção; Hotbar.png permanece como FONTE do derivado hotbar_slot.png. DECIDIDO (05/12/2026 — checklist 6.10): SUBSTITUIR os remanescentes em uso (MenuButton.png, Container1.png + derivados; Selected/Hotbar/MenuButton2 já removidos) com IA + assets do criador",
    "closes": "",
    "alias_of": "",
    "superseded_by": [],
@@ -2228,12 +2273,12 @@
    "status": "OPEN",
    "date": "",
    "source": "PENDING_DECISIONS.md",
-   "text": "Mundo — Quantidade de chefes de reino: Q18/G6 declara \"8–10 chefes de reino\"; o \"8\" da matriz de CAMPAIGN_BEATS.md é DERIVADO (reinos 1–8) — confirmar a contagem explícita",
+   "text": "Mundo — Quantidade de chefes de reino: Q18/G6 declara \"8–10 chefes de reino\"; o \"8\" da matriz (docs/KINGDOMS.md §8.3 — ex-CAMPAIGN_BEATS) é DERIVADO (reinos 1–8) — confirmar a contagem explícita",
    "closes": "",
    "alias_of": "",
    "superseded_by": [],
    "docs_affected": [
-    "CAMPAIGN_BEATS"
+    "KINGDOMS"
    ]
   },
   {
@@ -2294,9 +2339,9 @@
   {
    "id": "PD-30",
    "status": "OPEN",
-   "date": "28/11/2026",
+   "date": "05/12/2026",
    "source": "PENDING_DECISIONS.md",
-   "text": "Assets — Proveniência original dos assets de proveniência desconhecida — lista atual (28/11/2026): ui_dialog_background, grass_kirigakure_ground, sabu_house_floor.jpg, main_menu_theme.mp3 (18/11), japanese.mp3 e cutscene.mp3 (G51 — substituíram a kirigakure_theme.mp3, REMOVIDA do repo), treasure_chest.glb (material declara \"Royalty Free\") e suas texturas \"Fresh pixel\", log/stump de carvalho (materiais \"FGA\"), main_screen.png, ui_hover.mp3 — autoria própria vs. pack de terceiros?",
+   "text": "Assets — Proveniência original dos assets de proveniência desconhecida — lista atual (28/11/2026): ui_dialog_background, grass_kirigakure_ground, sabu_house_floor.jpg, main_menu_theme.mp3 (18/11), japanese.mp3 e cutscene.mp3 (G51 — substituíram a kirigakure_theme.mp3, REMOVIDA do repo), treasure_chest.glb (material declara \"Royalty Free\") e suas texturas \"Fresh pixel\", log/stump de carvalho (materiais \"FGA\"), main_screen.png, ui_hover.mp3 — autoria própria vs. pack de terceiros? DECIDIDO (05/12/2026 — checklist 6.10): SUBSTITUIR com IA + assets do criador (mesmo fluxo dos corações; gate vermelho até concluir asset a asset)",
    "closes": "",
    "alias_of": "",
    "superseded_by": [],
@@ -2305,9 +2350,9 @@
   {
    "id": "PD-31",
    "status": "OPEN",
-   "date": "21/11/2026",
+   "date": "05/12/2026",
    "source": "PENDING_DECISIONS.md",
-   "text": "Assets — AGUARDANDO O CRIADOR (21/11/2026): ele está criando desenhos à mão do Sabu e enviará quando prontos (o riscado anterior era enganoso — não está resolvido; auditoria A.5)",
+   "text": "Assets — AGUARDANDO O CRIADOR (21/11/2026): ele está criando desenhos à mão do Sabu e enviará quando prontos (o riscado anterior era enganoso — não está resolvido; auditoria A.5). Reforço (05/12/2026 — checklist 6.10): o retrato atual (sabu_portrait.png, PD-31) será SUBSTITUÍDO — não vai ao público. Prazo (05/12/2026): bem depois — substituição prioritária será por IA + assets do criador",
    "closes": "",
    "alias_of": "",
    "superseded_by": [],
@@ -2407,6 +2452,105 @@
    "date": "",
    "source": "PENDING_DECISIONS.md",
    "text": "Árvore de habilidades — Conflitos estruturais da spec da G51 + teto de nível (SKILL_TREE §8): P01 × O5/G13 (postura máxima fixa em 60) · P10 × G16 (recuperação pós-derrota já existe) · M05 × G19 (esquiva já em 8 direções) · P03 × O5 (custo de bloqueio × habilidade) · teto de nível 54 é DERIVADO — confirmar",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "PD-41",
+   "status": "CONFIRMED",
+   "date": "05/12/2026",
+   "source": "PENDING_DECISIONS.md",
+   "text": "Código (N34) — RESOLVIDA (05/12/2026): MIT — texto criado em LICENSE na raiz (copyright Alessandro Coran Filho)",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "PD-42",
+   "status": "CONFIRMED",
+   "date": "05/12/2026",
+   "source": "PENDING_DECISIONS.md",
+   "text": "Assets (N34) — RESOLVIDA (05/12/2026): CC0 para os assets de autoria do criador — nota registrada em LICENSE (nota de assets) e ASSET_REGISTRY §2.0.2",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "PD-43",
+   "status": "OPEN",
+   "date": "",
+   "source": "PENDING_DECISIONS.md",
+   "text": "Site/repositório (N34) — Hospedagem/domínio do site oficial — site já hospedado na Vercel; repositório GitHub público (https://github.com/AlessandroCoranFilho123/Adventure_Kitty_Game) já existente e público",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "PD-44",
+   "status": "OPEN",
+   "date": "",
+   "source": "PENDING_DECISIONS.md",
+   "text": "Modelo comercial (N34) — Preço/modelo — jogo será gratuito (sem venda, sem preço, sem microtransações)",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "PD-45",
+   "status": "OPEN",
+   "date": "",
+   "source": "PENDING_DECISIONS.md",
+   "text": "Publicação (N34) — Data/gatilho de publicação do repo e site — ambos já existem e são públicos",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "PD-46",
+   "status": "OPEN",
+   "date": "",
+   "source": "PENDING_DECISIONS.md",
+   "text": "Idiomas (N34 / D16) — Idiomas — D16 \"só pt-BR\" continua válido até o criador mudar",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "PD-47",
+   "status": "OPEN",
+   "date": "",
+   "source": "PENDING_DECISIONS.md",
+   "text": "Assets de proveniência desconhecida (N34 / PD-12/13/14/30) — Plano de substituição dos assets de proveniência desconhecida — manter músicas e áudios por enquanto; assets de sprites e outros podem ser removidos/substituídos com auxílio de IA (pasta assets/sprites em revisão)",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "PD-48",
+   "status": "OPEN",
+   "date": "",
+   "source": "PENDING_DECISIONS.md",
+   "text": "Histórico Git (N34) — Tratamento do histórico Git — manter histórico atual (repositório já público)",
+   "closes": "",
+   "alias_of": "",
+   "superseded_by": [],
+   "docs_affected": []
+  },
+  {
+   "id": "PD-49",
+   "status": "CONFIRMED",
+   "date": "05/12/2026",
+   "source": "PENDING_DECISIONS.md",
+   "text": "Cura/lojas (N35) — RESOLVIDA (05/12/2026 — N36): a Pílula inicia com 4 cargas (base) e sobe via melhorias compráveis (estilo semente de cabaça); custo/teto/disponibilidade = OPEN (GAME_BALANCE/lojas)",
    "closes": "",
    "alias_of": "",
    "superseded_by": [],
@@ -3023,13 +3167,16 @@
   },
   {
    "id": "R8",
-   "status": "CONFIRMED",
-   "date": "",
-   "source": "Criador, 12/11/2026",
-   "text": "Anotação (O24): \"validar apenas na máquina do criador\" — deixa de ser requisito de produto/distribuição",
+   "status": "SUPERSEDED",
+   "date": "03/12/2026",
+   "source": "Criador, 12/11/2026 → SUPERSEDED POR N34 (03/12/2026) quanto à distribuição",
+   "text": "Anotação (O24): \"validar apenas na máquina do criador\" — deixa de ser requisito de produto/distribuição. SUPERSEDED POR N34 (03/12/2026) quanto à distribuição: o jogo será público no GitHub e site próprio.",
    "closes": "",
    "alias_of": "",
-   "superseded_by": [],
+   "superseded_by": [
+    "O24",
+    "N34"
+   ],
    "docs_affected": []
   },
   {
