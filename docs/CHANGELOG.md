@@ -37,3 +37,15 @@ SAVE v6 com mapas por reino e % de exploração (G59, captura ortográfica real)
 **Repositório público:** `adventure-kitty-game` no GitHub público; `LICENSE` na raiz (código MIT — PD-41; assets do criador CC0 — PD-42); 18 assets de proveniência desconhecida substituídos por equivalentes IA/procedurais (§2.0.4 do ASSET_REGISTRY) e **histórico reescrito** com filter-repo (autorizado pelo criador): mailmap, remoção dos 18 classe C e de 2.017 órfãos, force-push; `.git` 797 → 91 MB; commits pela conta real do criador (N37).
 
 **CI verde (correção de 3 jobs quebrados na 1ª execução pública):** (1) as 4 imagens substitutas não estavam no repo — o `--invert-paths` removeu do histórico os **mesmos caminhos** dos assets antigos — restauradas do backup pré-filter-repo; (2) registro de decisões regenerado (alias `A4` de D19 registrado; `N34` deixou de ser marcado DEPRECATED por um marcador que descrevia outra decisão); (3) lint dos docs: removida a **segunda colagem duplicada** do ex-SCOPE.md no GDD (536 linhas) e normalizados os headings; `cspell.json` com 11 palavras novas; `.markdownlint-cli2.jsonc` ligando o `.markdownlint.json` do projeto. Workflow `validate.yml` simulado em clone limpo: **verde** (import, suítes, smokes, 7 replays, docs).
+
+## 2026-12-06 — README, main screen oficial, placeholders visuais e espelho dos docs
+
+**Main screen (G62):** o fundo do menu `assets/ui/main_screen.png` é a imagem **OFICIAL** do criador (`MainScreen.png`, G40) — não era placeholder nem asset de proveniência desconhecida. A auditoria de 05/12 a incluiu por engano entre os 18 classe C e o lote de substituição a trocou por uma imagem IA; a original (1672×941) foi restaurada do backup pré-filter-repo. PD-30 corrigida no PENDING e no ASSET_REGISTRY.
+
+**README:** reescrito para o estado atual — jogo 3D em terceira pessoa (ADR-012), público e gratuito (N34), save v6, requisitos (Windows 10 22H2+, OpenGL 3.3 estimado, O24 pendente), como executar/testar, estrutura, documentação, licenças/créditos e badge do CI; removidas as referências obsoletas a D15/P28, Eastward e save v5.
+
+**Placeholders visuais refinados:** grama e piso da casa de Sabu agora são texturas tileáveis (sem bolinhas/faixas coloridas), o pergaminho do diálogo perdeu os artefatos das bordas e o retrato do Sabu ganhou manto roxo (N33) e perdeu o selo do canto. Todos seguem placeholders CC0; os áudios definitivos continuam com o criador (G33).
+
+**Espelho do site/Context7 (G56):** `docs/` atual copiado para o repo `adventure-kitty` (37 documentos, sem `archive/`) + `llms.txt` regenerado e fonte refrescada no Context7.
+
+**Repositório:** 62 arquivos `.import` (packs Quaternius, texturas e fonte Cinzel) restaurados do backup pré-filter-repo — removidos por engano na passada de órfãos; os UIDs originais foram preservados.

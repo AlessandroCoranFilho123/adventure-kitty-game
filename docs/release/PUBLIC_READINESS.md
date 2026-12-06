@@ -13,12 +13,12 @@
 | 6.1 | Segredos (árvore + histórico) | **ACEITÁVEL** |
 | 6.2 | Dados pessoais (caminhos, e-mail, nome) | **RESOLVIDO (05/12/2026)** — caminhos neutralizados nos docs; **identidade final dos commits = a conta real do criador** (`Alessandro Coran Filho <alessandrocoran90@gmail.com>` — N37: commits pela conta dele, não "Adventure Kitty"); nome já exposto publicamente pelo URL do GitHub |
 | 6.3 | Arquivos que não devem ir / binários | **ACEITÁVEL** |
-| 6.4 | Proveniência de assets (disco) | **RESOLVIDO (05/12/2026)** — os 18 classe C substituídos por equivalentes IA/procedurais (commit `213f5c6`-era, agora reescrito); gate do projeto VERDE |
+| 6.4 | Proveniência de assets (disco) | **RESOLVIDO (05/12/2026)** — os 18 classe C substituídos por equivalentes IA/procedurais (commit `213f5c6`-era, agora reescrito); gate do projeto VERDE. **Correção (06/12/2026):** `main_screen.png` era a imagem OFICIAL do criador (G62) — restaurada; ver §6.4 |
 | 6.5 | Histórico Git (classe C/D + órfãos) | **RESOLVIDO (05/12/2026)** — opção A executada com autorização do criador: filter-repo (mailmap + 18 classe C + 2.017 órfãos) + force-push; classe C/órfãos/e-mail = 0 no histórico público; `.git` 797→91 MB |
-| 6.6 | Licenças do repo | **PARCIALMENTE RESOLVIDO (05/12/2026)** — LICENSE MIT criada (PD-41) + CC0 dos assets (PD-42); resta: aviso de créditos dos packs no README/site e AK-091 (textos no export) |
+| 6.6 | Licenças do repo | **RESOLVIDO (06/12/2026)** — LICENSE MIT (PD-41) + CC0 dos assets (PD-42) + créditos de terceiros no README; resta AK-091 (textos de licença no export) |
 | 6.7 | Marcas e terceiros no conteúdo | **ACEITÁVEL** |
 | 6.8 | Conteúdo interno (IA/bastidores) | **DECISÃO DO CRIADOR** — 16 arquivos listados |
-| 6.9 | Jogo público (build/ícone/README) | **CORRIGIR ANTES** — lacunas listadas |
+| 6.9 | Jogo público (build/ícone/README) | **PARCIAL (06/12/2026)** — README atualizado; restam `export_presets.cfg`, ícone, requisitos testados (O24) e textos no build (AK-091) |
 | 6.10 | Checklist de decisões | lista final para o criador |
 | 6.11 | **CI do repositório público** | **RESOLVIDO (05/12/2026)** — os 3 jobs quebrados (headless, registro de decisões, lint dos docs) foram corrigidos; simulação local do workflow `validate.yml` em clone limpo: **verde** |
 
@@ -61,11 +61,11 @@
 
 ## 6.4. Proveniência de assets — RESOLVIDO (05/12/2026)
 
-**Estado:** os 18 assets classe C foram **substituídos** por equivalentes gerados por IA (imagens) ou procedurais (áudio/modelos), nos mesmos caminhos ou com caminhos novos (§2.0.4 do ASSET_REGISTRY); `python tools/asset_coverage.py --gate` → **GATE OK** (nenhum asset de proveniência desconhecida no disco).
+**Estado:** os **17 assets classe C** foram **substituídos** por equivalentes gerados por IA (imagens) ou procedurais (áudio/modelos), nos mesmos caminhos ou com caminhos novos (§2.0.4 do ASSET_REGISTRY). O 18º arquivo do lote, `main_screen.png`, era um **falso positivo** (imagem oficial do criador — G62) e foi restaurado. `python tools/asset_coverage.py --gate` → **GATE OK** (nenhum asset de proveniência desconhecida no disco).
 
 **Evidência da auditoria (05/12/2026, antes da substituição):** `python tools/asset_coverage.py` → "348 no disco | 120 paths no registro | proveniência a confirmar (PD-12/PD-30): 18" e `--gate` → **exit 1, 16 arquivos não-redistribuíveis**. Cruzando com ASSET_REGISTRY/THIRD_PARTY e o disco:
 
-### Classe C — substituída em 05/12/2026 (18 arquivos que estavam no disco)
+### Lote de 05/12/2026 — 18 arquivos removidos do disco (17 classe C + 1 falso positivo)
 
 | Arquivo (no disco) | Registro | Uso |
 |---|---|---|
@@ -79,11 +79,13 @@
 | `assets/environment/props/hollow_veteran_oak_stump.glb` (+ albedo) | PD-30 | cenário |
 | `assets/environment/props/treasure_chest.glb` (+ 3 texturas) | PD-30 | baú (N33: "está muito bom" — criador mantém) |
 | `assets/sprites/ui_dialog_background.png` | PD-30 | pergaminho de diálogo/tutorial/árvore/descanso |
-| `assets/ui/main_screen.png` | PD-30 | fundo do menu |
+| `assets/ui/main_screen.png` | PD-30 | fundo do menu — **falso positivo; imagem oficial do criador, restaurada (G62)** |
 | `assets/sprites/sabu_portrait.png` | PD-31 | retrato dos tutoriais |
 | `assets/sprites/MenuButton.png` + `Container1.png` | PD-12 | tema de botões/painéis (UiTheme global) |
 
-**PD-30/PD-31/PD-12 (05/12/2026):** substituídos por IA + assets do criador (mesmo fluxo dos corações) — nenhum classe C foi redistribuído; as substituições estão no ASSET_REGISTRY §2.0.4.
+**PD-30/PD-31/PD-12 (05/12/2026):** os 17 classe C foram substituídos por IA + assets do criador (mesmo fluxo dos corações) — nenhum classe C foi redistribuído; as substituições estão no ASSET_REGISTRY §2.0.4.
+
+**Correção de proveniência (06/12/2026):** `main_screen.png` **não era classe C** — é a imagem **OFICIAL** do criador (`MainScreen.png`, G40/G62), usada no menu desde 17/11/2026. O lote de substituição a trocou por engano; a original (1672×941) foi restaurada do backup pré-filter-repo. As demais substituições permanecem.
 
 *(kirigakure_theme.mp3 consta no gate mas já foi removida do disco — G51; SquareMenuButton.png consta como ausente no disco sem tombstone no registro — sincronizar registro.)*
 
@@ -96,7 +98,7 @@
 
 ## 6.5. Histórico Git — RESOLVIDO (05/12/2026, opção A executada)
 
-**Estado:** filter-repo executado com autorização do criador — mailmap (identidade real do criador, N37) + remoção dos 18 classe C + 2.017 órfãos; force-push de `master`, `glm/2026-11-20-fase1` e tag `docs-pre-cleanup`. Verificação no repositório público: classe C = 0 commits, órfãos = 0, e-mail fora do registro = 0, `.git` 797 → 91 MB.
+**Estado:** filter-repo executado com autorização do criador — mailmap (identidade real do criador, N37) + remoção dos 18 arquivos do lote de limpeza + 2.017 órfãos; force-push de `master`, `glm/2026-11-20-fase1` e tag `docs-pre-cleanup`. Verificação no repositório público: classe C = 0 commits, órfãos = 0, e-mail fora do registro = 0, `.git` 797 → 91 MB.
 
 **Evidência da auditoria (05/12/2026, antes da limpeza):**
 - Classe C atual estava em **todo o histórico** desde que foi commitada (`git log --all --stat -- <caminho>`).
@@ -112,17 +114,17 @@
 - **Prós:** simples e seguro; escolhe-se exatamente o que entra (sem classe C/órfãos); sem force-push; o atual continua como arquivo privado.
 - **Contras:** perde o histórico público (commits/AKs); o espelho Context7/G56 e os URLs citados precisariam apontar ao novo repo; o e-mail do autor some automaticamente (só o que o novo git configurar).
 
-**PD-48/6.10 (05/12/2026): opção A — filter-repo no repositório atual.** Executada com autorização do criador; a receita aplicada (mailmap + `--invert-paths` dos 18 classe C + lista de órfãos + force-push) e o backup do `.git` ficaram registrados no CHANGELOG da rodada. Ordem executada: **substituir os assets primeiro** e só então rodar o filter-repo (o filter-repo remove os arquivos também da pasta atual — sem o cuidado, os assets em uso saem do disco junto).
+**PD-48/6.10 (05/12/2026): opção A — filter-repo no repositório atual.** Executada com autorização do criador; a receita aplicada (mailmap + `--invert-paths` dos 18 arquivos do lote + lista de órfãos + force-push) e o backup do `.git` ficaram registrados no CHANGELOG da rodada. Ordem executada: **substituir os assets primeiro** e só então rodar o filter-repo (o filter-repo remove os arquivos também da pasta atual — sem o cuidado, os assets em uso saem do disco junto).
 
-**Efeito colateral registrado (05/12/2026):** o `--invert-paths` usa os **caminhos**, então arquivos que SUBSTITUÍAM um classe C no mesmo caminho (imagens IA de `main_screen`, `ui_dialog_background`, `sabu_portrait`, `grass_kirigakure_ground`) foram removidos do histórico junto com os antigos. Restaurados do backup pré-filter-repo no commit seguinte (`c75c7d5`); o `.git` foi copiado antes da operação (`xcopy /E /I .git %TEMP%\git-backup`).
+**Efeito colateral registrado (05/12/2026):** o `--invert-paths` usa os **caminhos**, então arquivos que SUBSTITUÍAM um classe C no mesmo caminho (imagens IA de `ui_dialog_background`, `sabu_portrait`, `grass_kirigakure_ground` e a substituição de `main_screen`, depois revertida para a oficial — G62) foram removidos do histórico junto com os antigos. Restaurados do backup pré-filter-repo no commit seguinte (`c75c7d5`); o `.git` foi copiado antes da operação (`xcopy /E /I .git %TEMP%\git-backup`).
 
-## 6.6. Licenças do repo — PARCIALMENTE RESOLVIDO (05/12/2026)
+## 6.6. Licenças do repo — RESOLVIDO (06/12/2026)
 
 - **LICENSE na raiz: NÃO EXISTE** (`Get-ChildItem LICENSE*` → nada). **PD-41** respondeu "MIT" — registrar o texto (CORRIGIR ANTES: criar `LICENSE`).
 - **Aviso de assets:** separar licença de código (MIT) da de assets (**PD-42** — resposta CC0 a registrar; aviso em `ASSET_REGISTRY`/`THIRD_PARTY_LICENSES`).
 - **THIRD_PARTY_LICENSES:** completo para os packs em uso (Quaternius ×3, UAL2, fontes com OFL **distribuído** em `assets/fontes/` — verificado). Godot MIT citado.
 - **AK-091:** o build exportado deve incluir os textos de licença — a Godot não exporta .txt por padrão (verificar no primeiro export; `export_presets.cfg` ainda não existe).
-- **README:** existe e descreve o jogo, mas está **desatualizado**: cita "vitrine pessoal — D15/P28" (stale — N34), "Eastward" como referência visual (G31: referência só do 2D) e "save v5" (atual: v6) — CORRIGIR ANTES.
+- **README:** atualizado em 06/12/2026 — descreve o jogo 3D, o estado real (protótipo, save v6), requisitos, como executar, testes, documentação e licenças/créditos; removidas as referências obsoletas a "vitrine pessoal — D15/P28", Eastward e save v5.
 
 ## 6.7. Marcas e terceiros no conteúdo — ACEITÁVEL
 
@@ -146,7 +148,7 @@
 | `export_presets.cfg` ausente | `.gitignore` nota + AK-083 | AK-083 |
 | Ícone do jogo ausente | `project.godot` sem `config/icon`; `icon.svg` não existe | AK-083 |
 | Requisitos **testados** vazios | WS-013/`DISTRIBUTION.md` §3 (O24 pendente em hardware real) | O24 |
-| README desatualizado | D15/P28, Eastward, save v5 | 6.6 |
+| README atualizado | 3D, save v6, requisitos, execução, testes e créditos (06/12/2026) | 6.6 |
 | Página de download no site | depende de stack/domínio | PD-43/45 |
 | Textos de licença no build | AK-091 (verificar no primeiro export) | AK-091 |
 | Descrição honesta | README descreve só o que existe (protótipo Kirigakure) ✓ — manter ao evoluir | — |
@@ -159,7 +161,7 @@
 | 2 | Licença dos **assets** (CC0 respondido — registrar aviso) | PD-42 |
 | 3 | **Histórico:** opção A (reescrever) ou B (repo novo limpo) | 6.5 |
 | 4 | O que dos **docs internos** fica visível (6.8 — 16 arquivos) | 6.8 |
-| 5 | **Substituição/prova** dos 18 assets classe C (6.4) | PD-12/30/31 |
+| 5 | **Substituição/prova** dos 18 arquivos do lote (17 classe C) | PD-12/30/31 |
 | 6 | **Quando publicar** e o que a página do site expõe | PD-45/WS-013 |
 | 7 | Nome/e-mail no Git (6.2) e caminhos com nome de usuário nos docs | 6.2 |
 | 8 | Melhorias de cura em loja × Pílula de 4 cargas | PD-49 |

@@ -1,8 +1,8 @@
 # Adventure Kitty — Site Oficial (backlog)
 
 > **Documento:** backlog de oportunidades de melhoria do site oficial (movido de `WEBSITE_FUTURE_IMPROVEMENTS.md` na Fase 4 do plano de docs, 04/12/2026 — o Git guarda o original na tag `docs-pre-cleanup`)
-> **Versão:** 1.2
-> **Última atualização:** 04/12/2026
+> **Versão:** 1.3
+> **Última atualização:** 06/12/2026
 > **Status:** backlog de ideias — nada aqui é requisito implementado nem decisão confirmada
 
 ## Regras deste backlog
@@ -108,6 +108,13 @@
 - **Origem:** GLM, 15/11/2026 (lote documental).
 
 ### WS-015 · Metadados do repositório público + badge de CI
-- **Status:** Ideia registrada · **Prioridade:** média · **Complexidade:** baixa
-- **Oportunidade:** (1) a **descrição do repositório no GitHub** ainda diz "acao-aventura 2D top-down em pixel art ... Repositorio privado de desenvolvimento" — está desatualizado (o jogo é 3D em terceira pessoa desde 05/11/2026 e o repositório é público desde 05/12/2026); atualizar descrição/topics do repo; (2) o site e o README podem exibir o **badge do workflow `validate`** (4 jobs: headless, registro de decisões, links, lint) — passa a ser um sinal confiável de saúde do repositório público para visitantes.
-- **Origem:** verificação do repositório público, 05/12/2026 (rodada do CI verde — `release/PUBLIC_READINESS.md` §6.11).
+- **Status:** Em implementação (06/12/2026) · **Prioridade:** média · **Complexidade:** baixa
+- **Oportunidade:** (1) atualizar a **descrição/topics do repositório no GitHub** — a descrição ainda dizia "acao-aventura 2D top-down em pixel art ... Repositorio privado de desenvolvimento", desatualizada desde a migração 2D→3D (05/11/2026) e a abertura do repositório (05/12/2026); (2) exibir o **badge do workflow `validate`** (4 jobs: headless, registro de decisões, links, lint) no site e no README.
+- **Andamento (06/12/2026):** descrição do repositório atualizada via API — "Adventure Kitty - ação-aventura 3D (Godot 4.7.2). Repositório de desenvolvimento."; badge do CI adicionado ao `README.md` do jogo. **Pendente:** topics do repositório (vazio; exige token/UI do GitHub, sem `gh` CLI no ambiente) e badge no site (o CSP do `vercel.json` restringe `img-src` a `'self'` — exigiria hospedar o badge localmente ou ajustar a política).
+- **Origem:** verificação do repositório público, 05/12/2026 (rodada do CI verde — `release/PUBLIC_READINESS.md` §6.11); andamento em 06/12/2026.
+
+### WS-016 · Conteúdo do site ainda descreve o jogo 2D
+- **Status:** Ideia registrada · **Prioridade:** importante · **Complexidade:** média
+- **Oportunidade:** o site oficial ainda apresenta o Adventure Kitty como "jogo de ação e aventura 2D (top-down) em pixel art" (`index.html`, meta description) e o README do repo do site fala em "jogo de aventura em plataforma". Desde a ADR-012 (05/11/2026) o jogo é **3D em terceira pessoa** com câmera atrás do personagem e lock-on; os textos, capturas e requisitos precisam ser atualizados junto com WS-013. As capturas do site também são da versão 2D.
+- **Dependências:** WS-000/PD-43 (propósito editorial), WS-013 (requisitos) e novas capturas 3D.
+- **Origem:** observação na rodada de publicação do repositório, 06/12/2026.

@@ -26,6 +26,7 @@ NOTA DE ASSETS (PD-42, 05/12/2026): os assets criados pelo autor deste
 projeto (arte, modelos, músicas e sons próprios registrados em
 docs/ASSET_REGISTRY.md como autoria do criador) são licenciados sob
 CC0 1.0 (domínio público). Assets de terceiros seguem as licenças de
-cada pack, registradas em docs/THIRD_PARTY_LICENSES.md. Assets com
-proveniência a confirmar (PD-12/PD-30/PD-31) NÃO devem ser
-redistribuídos até resolução (ver docs/release/PUBLIC_READINESS.md §6.4).
+cada pack, registradas em docs/THIRD_PARTY_LICENSES.md. As pendências de
+proveniência (PD-12/PD-30/PD-31) foram resolvidas em 05/12/2026 por
+substituição dos arquivos de origem desconhecida; o estado atual está em
+docs/release/PUBLIC_READINESS.md §6.4.
