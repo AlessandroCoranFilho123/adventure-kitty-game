@@ -46,6 +46,8 @@ godot --headless --path . --script res://tests/smoke_proto3d.gd
 godot --headless --path . res://tests/smoke_newgame_flow.tscn
 ```
 
+> No Windows, use `godot_console.exe` nos comandos headless; o `godot.exe` é a variante GUI e não bloqueia o terminal.
+
 ## Estrutura
 
 ```text

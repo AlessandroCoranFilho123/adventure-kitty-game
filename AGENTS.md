@@ -65,6 +65,8 @@ godot --headless --path . res://tests/smoke_newgame_flow.tscn
 godot --headless --path . --quit-after 300
 ```
 
+> **Windows:** use `godot_console.exe` no lugar de `godot` nos comandos acima — o `godot.exe` do WinGet é a variante GUI e o PowerShell retorna antes do término (exit code vazio).
+
 Não afirmar que algo foi testado sem executar. Playtest manual continua obrigatório para sensação de combate (TEST_PLAN.md).
 
 ## Git

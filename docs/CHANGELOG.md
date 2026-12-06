@@ -42,7 +42,7 @@ SAVE v6 com mapas por reino e % de exploração (G59, captura ortográfica real)
 
 **Main screen (G62):** o fundo do menu `assets/ui/main_screen.png` é a imagem **OFICIAL** do criador (`MainScreen.png`, G40) — não era placeholder nem asset de proveniência desconhecida. A auditoria de 05/12 a incluiu por engano entre os 18 classe C e o lote de substituição a trocou por uma imagem IA; a original (1672×941) foi restaurada do backup pré-filter-repo. PD-30 corrigida no PENDING e no ASSET_REGISTRY.
 
-**README:** reescrito para o estado atual — jogo 3D em terceira pessoa (ADR-012), público e gratuito (N34), save v6, requisitos (Windows 10 22H2+, OpenGL 3.3 estimado, O24 pendente), como executar/testar, estrutura, documentação, licenças/créditos e badge do CI; removidas as referências obsoletas a D15/P28, Eastward e save v5.
+**README:** reescrito para o estado atual — jogo 3D em terceira pessoa (ADR-012), público e gratuito (N34), save v6, requisitos (Windows 10 22H2+, OpenGL 3.3 estimado, O24 pendente), como executar/testar, estrutura, documentação, licenças/créditos e badge do CI; removidas as referências obsoletas a D15/P28, Eastward e save v5. README e AGENTS.md agora indicam `godot_console.exe` nos comandos headless no Windows — o `godot.exe` GUI retorna exit code vazio no PowerShell e mascarava os replays.
 
 **Placeholders visuais refinados:** grama e piso da casa de Sabu agora são texturas tileáveis (sem bolinhas/faixas coloridas), o pergaminho do diálogo perdeu os artefatos das bordas, o retrato do Sabu ganhou manto roxo (N33) e perdeu o selo do canto, e o ícone da Pílula Curativa na hotbar virou uma cápsula pixel art legível. Todos seguem placeholders CC0; os áudios definitivos continuam com o criador (G33).
 
