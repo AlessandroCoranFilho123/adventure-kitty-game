@@ -18,18 +18,26 @@ extends CanvasLayer
 ## permanece em barra, logo abaixo do bloco círculo/corações.
 
 const MESSAGE_DURATION: float = 0.9
-## Layout do topo-esquerdo (06/12/2026): o círculo de nível (14,26, 64×64)
-## ancora a composição; seu diâmetro cobre do topo dos corações (26) à base
-## dos Crunchies (90). Corações na metade superior à direita dele;
-## Crunchies na metade inferior; pílulas abaixo dos Crunchies.
-const XP_SIZE := 64.0
-const XP_ORIGIN := Vector2(14, 26)
-const HEARTS_ORIGIN := Vector2(104, 26)
-const CRUNCHIES_ORIGIN := Vector2(104, 60)
-const CURE_ORIGIN := Vector2(104, 92)
+## Layout do topo-esquerdo (07/12/2026): o círculo de nível fica ancorado no
+## canto superior esquerdo; seu **diâmetro é proporcional à altura vertical
+## ocupada pelos elementos ao lado** (do topo dos corações à base dos
+## Crunchies), sem ultrapassar esses limites. Corações na metade superior à
+## direita do círculo; Crunchies na metade inferior; pílulas abaixo dos
+## Crunchies (mesmo alinhamento à direita).
+const HEARTS_TOP := 26.0
+const HEARTS_ORIGIN := Vector2(104, HEARTS_TOP)
+const CRUNCHIES_ORIGIN := Vector2(104, 60.0)
+const CRUNCHIES_HEIGHT := 30.0
+const CRUNCHIES_BASE := CRUNCHIES_ORIGIN.y + CRUNCHIES_HEIGHT  # base dos Crunchies
+const CURE_ORIGIN := Vector2(104, CRUNCHIES_BASE)            # pílulas logo abaixo dos Crunchies
 const POSTURE_ORIGIN := Vector2(14, 104)
 const BREAK_LABEL_ORIGIN := Vector2(16, 124)
 const CURE_GAP := 8.0
+## Proporção do diâmetro do círculo em relação à altura disponível entre
+## o topo dos corações e a base dos Crunchies (não excede os limites).
+const XP_CIRCLE_PROPORTION := 0.85
+## Diâmetro máximo do círculo (px).
+const XP_SIZE_MAX := 64.0
 ## "+N" flutuante sob o contador de Crunchies (06/12/2026): quanto coletado
 ## por vez, por quanto tempo e quão opaco.
 const CRUNCHIES_POPUP_SECONDS: float = 1.5
@@ -90,8 +98,15 @@ func _ready() -> void:
 	add_child(_hearts_row)
 	_xp_indicator = XpIndicator.new()
 	_xp_indicator.name = "XpIndicator"
-	_xp_indicator.position = XP_ORIGIN
-	_xp_indicator.size = Vector2(XP_SIZE, XP_SIZE)
+	# Diâmetro proporcional ao espaço entre topo dos corações e base dos
+	# Crunchies, centralizado verticalmente nesse intervalo (não ultrapassa
+    # os limites).
+	var available_height: float = CRUNCHIES_BASE - HEARTS_TOP
+	var xp_size: float = min(XP_SIZE_MAX, available_height * XP_CIRCLE_PROPORTION)
+	var xp_y: float = HEARTS_TOP + (available_height - xp_size) * 0.5
+	_xp_indicator.position = Vector2(14.0, xp_y)
+	_xp_indicator.size = Vector2(xp_size, xp_size)
+	_xp_indicator.indicator_size = xp_size
 	add_child(_xp_indicator)
 	_build_posture_bar()
 	_build_cure_display()

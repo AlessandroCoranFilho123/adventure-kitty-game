@@ -69,7 +69,7 @@ Este documento define os requisitos de interface de Adventure Kitty. Os layouts 
 
 Elementos principais:
 
-- **Indicador de nível (G65, 06/12/2026)** no canto superior esquerdo (**64×64**): círculo âmbar `#FFCA52`→`#F59E0B`→`#D97706` (gradiente radial) com borda `#92400E`, anel externo discreto, sombra projetada, brilho superior interno, silhueta de gato preta e número do nível branco (Nunito 900, 18 px) — fiel ao HTML de referência do criador; lê `Player3D.level` diretamente (sem estado duplicado) e pulsa (escala+brilho, ~0,35 s) a cada mudança de nível; o som de level-up usa o baú (`chest_open.mp3`). O diâmetro cobre do topo dos corações à base dos Crunchies.
+- **Indicador de nível (G65, 06/12/2026)** no canto superior esquerdo: círculo âmbar `#FFCA52`→`#F59E0B`→`#D97706` (gradiente radial) com borda `#92400E`, anel externo discreto, sombra projetada, brilho superior interno, silhueta de gato preta e número do nível branco (Nunito 900, 18 px) — fiel ao HTML de referência do criador; lê `Player3D.level` diretamente (sem estado duplicado) e pulsa (escala+brilho, ~0,35 s) a cada mudança de nível; o som de level-up usa o baú (`chest_open.mp3`). O **diâmetro é proporcional à altura entre o topo dos corações e a base dos Crunchies** (≈85% desse espaço, centralizado verticalmente, sem ultrapassar os limites).
 - Vida de Neko representada em **corações com metades** (O5) — sprites do criador (`ui_heart_full/half/empty.png`), à **direita do indicador de nível, na metade superior** (crescem para a direita conforme o máximo de vida aumenta; spec: seção 12).
 - **Minimapa** no canto inferior esquerdo (`ui_map_locked.png`, pergaminho-base),
   alternável com M/dpad↑ (D6) — conteúdo descoberto conforme G28. **A primeira

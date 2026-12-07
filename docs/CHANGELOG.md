@@ -105,3 +105,11 @@ SAVE v6 com mapas por reino e % de exploração (G59, captura ortográfica real)
 **PDs resolvidas/descartadas (07/12/2026):** PD-01 (Yarn Spinner descartada — sem necessidade de diálogos ramificados; incompatível com GDScript-only); PD-02 (design do diálogo aprovado); PD-51 (ícones do criador integrados); PD-52 (hotbar secundária fora da tela). Movidas para PENDING_DECISIONS_RESOLVED.md.
 
 **Testes:** unitários, proto3d, fluxo 3D e Novo Jogo verdes; --quit-after 300 sem SCRIPT ERROR. Playtest manual dos novos feedbacks pendente.
+
+## 2026-12-07 â€” CorreÃ§Ãµes de layout da HUD (cÃ­rculo XP proporcional e pÃ­lulas ao lado dos Crunchies)
+
+**CÃ­rculo de nÃ­vel (XpIndicator):** o diÃ¢metro nÃ£o Ã© mais fixo em 64Ã—64. Agora Ã© calculado proporcionalmente Ã  altura vertical ocupada pelos elementos adjacentes (do topo dos coraÃ§Ãµes Ã  base dos Crunchies), usando â‰ˆ85% desse espaÃ§o, centralizado verticalmente e sem ultrapassar os limites. XpIndicator aceita indicator_size configurÃ¡vel.
+
+**PÃ­lulas medicinais:** reposicionadas para logo abaixo dos Crunchies (mesmo alinhamento Ã  direita, parte inferior do HUD), aproximando visualmente consumÃ­veis e recursos do jogador.
+
+**Testes:** unitÃ¡rios, proto3d, fluxo 3D, Novo Jogo e --quit-after 300 verdes.
