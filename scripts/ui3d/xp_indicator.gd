@@ -13,6 +13,8 @@ extends Control
 ## duplicado para o indicador.
 
 const SIZE: float = 82.0
+## Tamanho atual do indicador (pode ser sobrescrito externamente pelo HUD).
+var indicator_size: float = SIZE
 ## Canvas lógico do cromado (112) em escala 2× para o bake (224).
 const CANVAS: float = 112.0
 const BAKE_SIZE: int = 224
@@ -60,9 +62,9 @@ var _pulse_tween: Tween
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	custom_minimum_size = Vector2(SIZE, SIZE)
+	custom_minimum_size = Vector2(indicator_size, indicator_size)
 	size = custom_minimum_size
-	pivot_offset = Vector2(SIZE, SIZE) * 0.5
+	pivot_offset = Vector2(indicator_size, indicator_size) * 0.5
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_chrome = ImageTexture.create_from_image(_bake_chrome())
 
@@ -140,9 +142,9 @@ func _pulse() -> void:
 
 
 func _draw() -> void:
-	# Canvas lógico do cromado: 112×112 com o círculo centrado em (56, 53)
-	# → desenhar em (41-56, 41-53) para centralizar o círculo no controle.
-	draw_texture_rect(_chrome, Rect2(Vector2(-15.0, -12.0), Vector2(CANVAS, CANVAS)), false)
+	# Desenha o cromado assado cobrindo todo o controle (textura é esticada
+	# proporcionalmente; o bake em 224×224 contém o círculo com margens).
+	draw_texture_rect(_chrome, Rect2(Vector2.ZERO, Vector2(indicator_size, indicator_size)), false)
 
 
 # --- Bake do cromado (uma vez, na carga) -----------------------------------

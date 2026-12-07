@@ -26,20 +26,21 @@ const FONT_TITLE := "res://assets/fontes/Cinzel/static/Cinzel-Bold.ttf"
 const BODY_WEIGHT: int = 500
 const BUTTON_WEIGHT: int = 600
 const TEX_MENU_BUTTON := "res://assets/ui/generated/menu_button_488.png"
-const TEX_MENU_BUTTON_SRC := "res://assets/sprites/MenuButton.png"
 ## AK-105/106: painéis e slots usam as versões derivadas em 50% com o
 ## entalhe do topo preenchido (geradas por tools/generate_ui_derivatives.gd).
 ## (TEX_MENU_BUTTON2/TEX_SLOT/TEX_SELECTED removidas em 04/12/2026 — os
 ## arquivos foram excluídos pelo criador: sem uso desde as réplicas flat G44-G46.)
+## TEX_MENU_BUTTON_SRC (MenuButton.png) removida em 07/12/2026 — arquivo excluído
+## pelo criador; painéis de madeira não usados atualmente no jogo.
 const TEX_CONTAINER := "res://assets/ui/generated/container1_half.png"
 ## Sprites de interface do criador (spec de integração 10/11/2026) —
 ## pixel art LibreSprite; exibir com filtro NEAREST e escala uniforme.
 const TEX_CRUNCHIES := "res://assets/sprites/ui_crunchies_icon.png"
-const TEX_HOTBAR_SECONDARY := "res://assets/sprites/ui_hotbar_secondary.png"
-## (TEX_HOTBAR_PRIMARY removida 06/12/2026 — hotbar principal da HUD removida;
-## o asset permanece em disco para uso futuro, ver UI_UX §12.)
+## (TEX_HOTBAR_SECONDARY removida 07/12/2026 — hotbar secundária fora da tela,
+## PD-52; arquivo ui_hotbar_secondary.png excluído pelo criador.)
 const TEX_ITEM_SWORD := "res://assets/sprites/item_sword.png"
-const TEX_ITEM_BOW := "res://assets/sprites/item_bow.png"
+## (TEX_ITEM_BOW removida 07/12/2026 — arquivo item_bow.png excluído pelo criador;
+## Neko ainda não recebeu arco, PD-52.)
 const TEX_HEART_FULL := "res://assets/sprites/ui_heart_full.png"
 const TEX_HEART_HALF := "res://assets/sprites/ui_heart_half.png"
 const TEX_HEART_EMPTY := "res://assets/sprites/ui_heart_empty.png"

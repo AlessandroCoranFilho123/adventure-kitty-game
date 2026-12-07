@@ -93,3 +93,15 @@ SAVE v6 com mapas por reino e % de exploração (G59, captura ortográfica real)
 **Fase 1 (branch `glm/2026-12-06-cutscene-v2`, sem push):** controlador único de timeline (5 atos — 34/32/44/42/46 s; F só completa o texto do bloco; ESC → fade único → casa — AK-147/AK-148); cenários 100% procedurais (`opening_sets.gd`) substituíveis ato a ato na Fase 2; pool de áudio (`cine_audio_pool.gd`); barra de progresso por tempo e `flash_white` com alfa limitado quando `reduce_flash` ativo; **persistência de `accessibility`/`ambience` em `settings.cfg`** (antes só em memória); smoke v2 reescrito (198 s, marcas `music_*`, caminho de pulo) e **bateria completa verde** (unitários, proto3d, cutscene, fluxo 3D, Novo Jogo, `--quit-after 300` sem `SCRIPT ERROR`).
 
 **Achados:** `main_menu.gd` referencia `ui_hover.mp3` inexistente (arquivo real: `.wav`) → **PD-50** (pré-existente, não corrigido nesta branch); vazamentos/avisos do `smoke_proto3d` pré-existentes (exit 0). Pendente: **GATE 1**; depois Fase 2 (assets ato por ato, com spike prévio de export glTF com esqueleto no Blender 5.3).
+
+## 2026-12-07 — Layout da HUD, ícones do criador, remoção de hotbars e PDs resolvidas
+
+**HUD:** círculo de nível reduzido para **64×64** (diâmetro cobre do topo dos corações à base dos Crunchies); posicionado em (14, 26); corações à direita na metade superior; Crunchies na metade inferior sem fundo; **pílulas medicinais movidas abaixo dos Crunchies** (mesmo alinhamento à direita); **todas as hotbars removidas da tela** — principal (espada, já removida em G65) e secundária (arco, PD-52 — Neko ainda não recebeu arco). Barra de postura mantida abaixo do bloco. Código de hotbars deixado como placeholder (_build_hotbars()/_add_frame_with_icon() sem efeito).
+
+**Ícones do criador integrados (07/12/2026):** currency_crunchie_bite.png (512×512, de ssets/temp/) → ssets/sprites/ui_crunchies_icon.png; item_healing_potion.png (512×512, de ssets/temp/) → ssets/ui/hud/pill_placeholder.png. Ambos de alta qualidade, substituindo placeholders antigos. (PD-51 resolvida.)
+
+**Sprites excluídos do repositório (07/12/2026):** MenuButton.png, Container1.png, item_bow.png, ui_hotbar_primary.png, ui_hotbar_secondary.png — não usados em lugar nenhum do jogo. Referências no código removidas (ui_theme.gd, inventory_ui.gd, hud_3d.gd). (PD-12 parcialmente resolvida.)
+
+**PDs resolvidas/descartadas (07/12/2026):** PD-01 (Yarn Spinner descartada — sem necessidade de diálogos ramificados; incompatível com GDScript-only); PD-02 (design do diálogo aprovado); PD-51 (ícones do criador integrados); PD-52 (hotbar secundária fora da tela). Movidas para PENDING_DECISIONS_RESOLVED.md.
+
+**Testes:** unitários, proto3d, fluxo 3D e Novo Jogo verdes; --quit-after 300 sem SCRIPT ERROR. Playtest manual dos novos feedbacks pendente.

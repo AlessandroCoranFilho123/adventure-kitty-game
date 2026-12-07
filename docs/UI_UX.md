@@ -69,16 +69,17 @@ Este documento define os requisitos de interface de Adventure Kitty. Os layouts 
 
 Elementos principais:
 
-- **Indicador de nível (G65, 06/12/2026)** no canto superior esquerdo (82×82): círculo âmbar `#FFCA52`→`#F59E0B`→`#D97706` (gradiente radial) com borda `#92400E`, anel externo discreto, sombra projetada, brilho superior interno, silhueta de gato preta e número do nível branco (Nunito 900, 18 px) — fiel ao HTML de referência do criador; lê `Player3D.level` diretamente (sem estado duplicado) e pulsa (escala+brilho, ~0,35 s) a cada mudança de nível; o som de level-up usa o baú (`chest_open.mp3`).
+- **Indicador de nível (G65, 06/12/2026)** no canto superior esquerdo (**64×64**): círculo âmbar `#FFCA52`→`#F59E0B`→`#D97706` (gradiente radial) com borda `#92400E`, anel externo discreto, sombra projetada, brilho superior interno, silhueta de gato preta e número do nível branco (Nunito 900, 18 px) — fiel ao HTML de referência do criador; lê `Player3D.level` diretamente (sem estado duplicado) e pulsa (escala+brilho, ~0,35 s) a cada mudança de nível; o som de level-up usa o baú (`chest_open.mp3`). O diâmetro cobre do topo dos corações à base dos Crunchies.
 - Vida de Neko representada em **corações com metades** (O5) — sprites do criador (`ui_heart_full/half/empty.png`), à **direita do indicador de nível, na metade superior** (crescem para a direita conforme o máximo de vida aumenta; spec: seção 12).
 - **Minimapa** no canto inferior esquerdo (`ui_map_locked.png`, pergaminho-base),
   alternável com M/dpad↑ (D6) — conteúdo descoberto conforme G28. **A primeira
   interação com o banco de descanso desbloqueia a vista 2D de topo** (G36):
   pontos dos marcos + ponto laranja = Neko sobre o pergaminho.
-- **Hotbar de equipamento** no canto superior direito: somente a **secundária** (80×80, arco; moldura e ícone independentes — spec: seção 12). A **hotbar principal (espada) foi removida (G65, 06/12/2026)** — a espada é visível no modelo de Neko; o inventário ganhará um seletor de equipados (spec pendente do criador — PD-54).
+- **Sem hotbars na HUD** (07/12/2026): a hotbar principal (espada) foi removida (G65, 06/12/2026) — a espada é visível no modelo de Neko; a hotbar secundária (arco) também está fora da tela por enquanto (PD-52) — Neko ainda não recebeu arco, não faz sentido exibir. O inventário ganhará um seletor de equipados (spec pendente do criador — PD-54).
 - Barra de postura de Neko (sob o bloco círculo+corações).
 - **Crunchies** (D14) à direita do círculo, na metade inferior (06/12/2026): ícone + número, **sem fundo escuro**; a cada coleta (baús e inimigos), um "+N" flutuante aparece abaixo do contador por 1,5 s com alfa reduzido.
-- Indicador de Crunchies com ícone oficial **provisório: o peixe** (`ui_crunchies_icon.png` — D14/A3), junto à quantidade **à direita do círculo de nível, metade inferior** (06/12/2026), sem fundo; consistente em todas as telas que exibem Crunchies; economia inalterada (G23). (O36 resolvido — o criador entregou o ícone; **substituição por ícone de alta qualidade pendente — PD-51**.)
+- Indicador de Crunchies com ícone **do criador** (`ui_crunchies_icon.png` — D14/A3, 512×512, `currency_crunchie_bite.png`), junto à quantidade **à direita do círculo de nível, metade inferior** (06/12/2026), sem fundo; consistente em todas as telas que exibem Crunchies; economia inalterada (G23). (O36 resolvido — o criador entregou o ícone; PD-51 resolvida em 07/12/2026.)
+- **Pílulas medicinais** abaixo dos Crunchies (mesmo alinhamento à direita, 07/12/2026): ícone `pill_placeholder.png` (512×512, `item_healing_potion.png`) + cargas restantes.
 - Barra de postura de inimigos/chefes durante confrontos (formato a definir).
 - **Banner de item encontrado** (G35): nome do item em destaque no topo (Cinzel) com fade — ex.: "Espada Comum Encontrada".
 - Informações contextuais de combate (ex.: feedback de parry perfeito).

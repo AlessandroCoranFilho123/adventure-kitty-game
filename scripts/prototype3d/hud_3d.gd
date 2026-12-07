@@ -1,30 +1,32 @@
 extends CanvasLayer
 
 ## HUD do protótipo 3D. Layout superior (spec do criador, 06/12/2026):
-## indicador circular de NÍVEL (XpIndicator — 82×82, canto superior
-## esquerdo); à sua direita, na metade superior, a vida em corações com
-## sprites (O5) do criador (revisão pixel art 04/12/2026 + sprite de
-## rachadura) — cheio, meio (metade esquerda) e vazio — HeartSlot/HeartsRow
-## (scripts/ui3d/), com transição animada de dano no coração afetado;
-## na metade inferior, o contador de CRUNCHIES (ícone + número, sem fundo)
-## com "+N" flutuante a cada coleta. O máximo de corações é dinâmico
-## (5→20, Q5) e a fileira cresce para a direita.
-## Hotbar secundária (arco, canto superior direito). A hotbar principal
-## (espada) foi REMOVIDA (06/12/2026) — a espada é visível no modelo de
-## Neko; o inventário ganhará um seletor de equipados (spec pendente).
-## Hotbars restantes: moldura e ícone do item são elementos independentes.
-## Contador de Crunchies (nomenclatura oficial — D14) fica abaixo do círculo
-## de nível, à direita dele. Postura permanece em barra: nenhum sprite de
-## postura foi fornecido (dependência registrada na especificação de
-## integração).
+## indicador circular de NÍVEL (XpIndicator — 64×64, canto superior
+## esquerdo; diâmetro igual ao espaço vertical entre o topo dos corações
+## e a base dos Crunchies); à sua direita, na metade superior, a vida em
+## corações com sprites (O5) do criador (revisão pixel art 04/12/2026 +
+## sprite de rachadura) — cheio, meio (metade esquerda) e vazio —
+## HeartSlot/HeartsRow (scripts/ui3d/), com transição animada de dano no
+## coração afetado; na metade inferior, o contador de CRUNCHIES (ícone
+## + número, sem fundo) com "+N" flutuante a cada coleta. As pílulas
+## medicinais ficam abaixo dos Crunchies (mesmo alinhamento à direita).
+## O máximo de corações é dinâmico (5→20, Q5) e a fileira cresce para a
+## direita. A hotbar principal (espada) foi REMOVIDA (06/12/2026) — a
+## espada é visível no modelo de Neko; o inventário ganhará um seletor de
+## equipados (spec pendente). A hotbar secundária (arco) também foi
+## removida por enquanto — Neko ainda não recebeu arco (PD-52). Postura
+## permanece em barra, logo abaixo do bloco círculo/corações.
 
 const MESSAGE_DURATION: float = 0.9
-## Layout do topo-esquerdo (06/12/2026): o círculo de nível (14,14, 82×82)
-## ancora a composição; corações na metade superior à direita dele;
-## Crunchies na metade inferior.
-const XP_ORIGIN := Vector2(14, 14)
+## Layout do topo-esquerdo (06/12/2026): o círculo de nível (14,26, 64×64)
+## ancora a composição; seu diâmetro cobre do topo dos corações (26) à base
+## dos Crunchies (90). Corações na metade superior à direita dele;
+## Crunchies na metade inferior; pílulas abaixo dos Crunchies.
+const XP_SIZE := 64.0
+const XP_ORIGIN := Vector2(14, 26)
 const HEARTS_ORIGIN := Vector2(104, 26)
 const CRUNCHIES_ORIGIN := Vector2(104, 60)
+const CURE_ORIGIN := Vector2(104, 92)
 const POSTURE_ORIGIN := Vector2(14, 104)
 const BREAK_LABEL_ORIGIN := Vector2(16, 124)
 const CURE_GAP := 8.0
@@ -89,11 +91,11 @@ func _ready() -> void:
 	_xp_indicator = XpIndicator.new()
 	_xp_indicator.name = "XpIndicator"
 	_xp_indicator.position = XP_ORIGIN
+	_xp_indicator.size = Vector2(XP_SIZE, XP_SIZE)
 	add_child(_xp_indicator)
 	_build_posture_bar()
 	_build_cure_display()
 	_build_enemy_posture_bar()
-	_build_hotbars()
 	_build_crunchies_counter()
 	_build_item_banner()
 
@@ -378,48 +380,18 @@ func _on_enemy_health_changed(current: float, maximum: float) -> void:
 	_enemy_health.value = current
 
 
-## Especificação 10/11/2026 (3.2) com a revisão de 06/12/2026: SOMENTE a
-## hotbar secundária (arco, canto superior direito). A hotbar principal
-## (espada) foi removida — Neko carrega a espada visível no modelo; o
-## inventário ganhará um seletor de equipados (spec pendente do criador).
+## Especificação 10/11/2026 (3.2): a hotbar primária (espada) foi removida
+## (06/12/2026 — G65) e a secundária (arco) também está fora da tela por
+## enquanto (PD-52): Neko ainda não recebeu arco.
 func _build_hotbars() -> void:
-	# Especificação §4.1: moldura e ícone são elementos independentes.
-	var secondary := Control.new()
-	secondary.name = "SecondaryHotbar"
-	secondary.anchor_left = 1.0
-	secondary.anchor_right = 1.0
-	secondary.offset_left = -86.0
-	secondary.offset_right = -6.0
-	secondary.offset_top = 6.0
-	secondary.offset_bottom = 86.0
-	secondary.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(secondary)
-	_add_frame_with_icon(secondary, UiTheme.TEX_HOTBAR_SECONDARY, UiTheme.TEX_ITEM_BOW)
+	# Sem hotbars na HUD por enquanto. Mantido como placeholder para futura
+	# especificação do criador.
+	pass
 
 
 func _add_frame_with_icon(parent: Control, frame_tex: String, icon_tex: String) -> void:
-	var frame := TextureRect.new()
-	frame.name = "Frame"
-	frame.texture = load(frame_tex)
-	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
-	frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	frame.stretch_mode = TextureRect.STRETCH_SCALE
-	frame.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(frame)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(center)
-	var icon := TextureRect.new()
-	icon.name = "ItemIcon"
-	icon.texture = load(icon_tex)
-	icon.custom_minimum_size = Vector2(64, 64)
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	center.add_child(icon)
+	# Placeholder — sem uso enquanto não houver hotbars na HUD.
+	pass
 
 
 ## Contador de Crunchies (06/12/2026): canto inferior direito do bloco do
@@ -480,15 +452,11 @@ func _build_crunchies_counter() -> void:
 func _on_health_changed(current: float, maximum: float) -> void:
 	var total_hearts := int(round(maximum / 2.0))
 	_hearts_row.update_units(int(floor(current)), total_hearts)
-	_update_cure_display_position(total_hearts)
+	# Cura agora posicionada em CURE_ORIGIN (abaixo dos Crunchies).
 
-
-## Posiciona o display de cura na altura dos corações (à direita deles).
+## Posiciona o display de cura (placeholder — CuraDisplay fixo em CURE_ORIGIN).
 func _update_cure_display_position(total_hearts: int) -> void:
-	if _cure_display == null:
-		return
-	var width := total_hearts * HeartsRow.HEART_SIZE.x + (total_hearts - 1) * HeartsRow.HEART_GAP
-	_cure_display.position = Vector2(HEARTS_ORIGIN.x + width + CURE_GAP, HEARTS_ORIGIN.y - 2.0)
+	pass
 
 
 ## Atualiza o contador e, se o saldo SUBIU, dispara o "+N" flutuante sob o
@@ -517,17 +485,17 @@ func _show_crunchies_popup(gained: int) -> void:
 			CRUNCHIES_POPUP_SECONDS).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
 
-## G41/FASE 3: display da Pílula Curativa (ícone PLACEHOLDER refinado —
-## cápsula procedural; o asset definitivo é do criador) + cargas restantes.
+## G41/FASE 3: display da Pílula Curativa (ícone do criador — 512×512,
+## substituído de assets/temp/item_healing_potion.png em 07/12/2026) + cargas
+## restantes. Posicionado abaixo dos Crunchies (mesmo alinhamento à direita).
 func _build_cure_display() -> void:
 	var root := Control.new()
 	root.name = "CureDisplay"
+	root.position = CURE_ORIGIN
 	root.size = Vector2(74, 20)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 	_cure_display = root
-	_update_cure_display_position(
-			int(round(CombatDefaults.PLAYER_MAX_HEALTH / 2.0)))
 	var icon := TextureRect.new()
 	icon.name = "PillIcon"
 	icon.texture = load("res://assets/ui/hud/pill_placeholder.png")

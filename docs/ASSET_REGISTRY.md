@@ -71,12 +71,12 @@ de dano animada (tremor + rachadura na metade perdida).
 | `assets/sprites/ui_heart_half.png` (32×32) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026; revisão pixel art 04/12/2026 |
 | `assets/sprites/ui_heart_empty.png` (32×32) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026; revisão pixel art 04/12/2026 |
 | `assets/sprites/ui_heart_crack.png` (32×32) | sprite | criador (autoria própria) | do criador | idem | 04/12/2026 (rachadura da transição de dano da HUD) |
-| `assets/sprites/ui_hotbar_primary.png` (96×96) | sprite | criador (autoria própria) | do criador | idem — **removida da HUD em 06/12/2026 (G65); asset preservado em disco** | 10/11/2026; removida da HUD 06/12/2026 |
-| `assets/sprites/ui_hotbar_secondary.png` (80×80) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 |
+| `assets/sprites/ui_hotbar_primary.png` (96×96) | sprite | criador (autoria própria) | do criador | idem — **EXCLUÍDA pelo criador em 07/12/2026 (G65/PD-12); não usada em lugar nenhum do jogo** | 10/11/2026; excluída 07/12/2026 |
+| `assets/sprites/ui_hotbar_secondary.png` (80×80) | sprite | criador (autoria própria) | do criador | idem — **EXCLUÍDA pelo criador em 07/12/2026 (PD-52); hotbar secundária fora da tela** | 10/11/2026; excluída 07/12/2026 |
 | `assets/sprites/item_sword.png` (64×64) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 |
-| `assets/sprites/item_bow.png` (64×64) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 |
-| `assets/sprites/ui_crunchies_icon.png` (32×32) | sprite | criador (autoria própria) | do criador | idem — **substituição por ícone de alta qualidade pendente (PD-51); na HUD desde 06/12/2026 sem fundo** | 10/11/2026 (ícone oficial - D14/A3); HUD sem fundo 06/12/2026 |
-| `assets/sprites/ui_map_locked.png` (512×512) | sprite | criador (autoria própria) | do criador | idem | 10/11/2026 (minimapa — §2.1 do SPRITE_INTEGRATION_SPEC) |
+| `assets/sprites/item_bow.png` (64×64) | sprite | criador (autoria própria) | do criador | idem — **EXCLUÍDA pelo criador em 07/12/2026 (PD-52); Neko ainda não recebeu arco** | 10/11/2026; excluída 07/12/2026 |
+| `assets/sprites/ui_crunchies_icon.png` (512×512) | sprite | criador (autoria própria) | do criador | idem — **substituída por `currency_crunchie_bite.png` do criador (512×512, de `assets/temp/`) em 07/12/2026 (PD-51 resolvida); sem fundo na HUD** | 10/11/2026 (ícone oficial - D14/A3); substituída 07/12/2026 |
+| `assets/ui/hud/pill_placeholder.png` (512×512) | sprite | criador (autoria própria) | do criador | idem — **substituída por `item_healing_potion.png` do criador (512×512, de `assets/temp/`) em 07/12/2026 (PD-51 resolvida)** | —; substituída 07/12/2026 |
 
 ## 2.0.4. Substituições IA/procedural dos assets classe C (05/12/2026 — refinadas em 06/12/2026)
 

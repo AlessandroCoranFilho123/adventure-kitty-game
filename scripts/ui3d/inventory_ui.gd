@@ -26,7 +26,6 @@ const ORANGE_LIGHT := Color("ffb45e")
 ## com o swatch de cor até o criador produzir os ícones — PD-04 família).
 const ITEM_ICONS: Dictionary = {
 	"weapon_common_sword": {"texture": "res://assets/sprites/item_sword.png", "type": "Arma"},
-	"weapon_bow": {"texture": "res://assets/sprites/item_bow.png", "type": "Arma"},
 }
 
 const GRID_COLUMNS: int = 5
